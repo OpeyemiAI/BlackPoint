@@ -1,0 +1,39 @@
+import React from 'react';
+import AuthSlider from '../../components/AuthSlider';
+
+import logo from '../../assets/logo.svg';
+
+interface AuthLayoutProps {
+  children: React.ReactNode;
+  headerText?: string;
+  subtitleText?: string;
+}
+
+export default function AuthLayout({
+  children,
+  headerText,
+  subtitleText,
+}: AuthLayoutProps) {
+  return (
+    <div className="mx-auto flex min-h-screen">
+      {/* Left side - Form content */}
+      <div className="flex w-full items-center justify-center p-4 sm:p-8 md:p-12 lg:w-1/2 lg:p-16">
+        <div className="w-full">
+          <div className="mb-8 text-center">
+            <img src={logo} alt="Logo" className="mx-auto mb-4 h-8 md:mb-8 md:h-12" />
+            <h2 className="text-2xl font-semibold sm:text-3xl xl:text-4xl">
+              {headerText}
+            </h2>
+            <p className="text-gray-500">{subtitleText}</p>
+            {children}
+          </div>
+        </div>
+      </div>
+
+      {/* Right side - Image Content/Slider (hidden on smaller screens) */}
+      <div className="hidden items-center justify-center bg-[#E5DCFD] lg:flex lg:w-1/2">
+        <AuthSlider />
+      </div>
+    </div>
+  );
+}

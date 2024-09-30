@@ -17,14 +17,14 @@ export default function AuthLayout({
   return (
     <div className="mx-auto flex min-h-screen">
       {/* Left side - Form content */}
-      <div className="flex w-full items-center justify-center p-4 sm:p-8 md:p-12 lg:w-1/2 lg:p-16">
-        <div className="w-full">
+      <div className="flex w-full items-center justify-center p-4 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
+        <div className="w-full sm:h-full">
           <div className="mb-8 text-center">
-            <img src={logo} alt="Logo" className="mx-auto mb-4 h-8 md:mb-8 md:h-12" />
-            <h2 className="text-2xl font-semibold sm:text-3xl xl:text-4xl">
+            <img src={logo} alt="Logo" className="mx-auto mb-8 h-6 sm:h-8 md:h-12" />
+            <h2 className="text-xl font-semibold sm:text-3xl xl:text-4xl">
               {headerText}
             </h2>
-            <p className="text-gray-500">{subtitleText}</p>
+            <p className="mb-10 max-sm:text-sm">{subtitleText}</p>
             {children}
           </div>
         </div>

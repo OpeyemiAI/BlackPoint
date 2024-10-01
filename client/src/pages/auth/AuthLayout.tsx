@@ -1,7 +1,6 @@
 import React from 'react';
-import AuthSlider from '../../components/AuthSlider';
 
-import logo from '../../assets/logo.svg';
+import AuthSlider from '@/components/AuthSlider';
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -20,7 +19,11 @@ export default function AuthLayout({
       <div className="flex w-full items-center justify-center p-4 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
         <div className="w-full sm:h-full">
           <div className="mb-8 text-center">
-            <img src={logo} alt="Logo" className="mx-auto mb-8 h-6 sm:h-8 md:h-12" />
+            <img
+              src="./assets/logo.svg"
+              alt="Logo"
+              className="mx-auto mb-8 h-6 sm:h-8 md:h-12"
+            />
             <h2 className="text-xl font-semibold sm:text-3xl xl:text-4xl">
               {headerText}
             </h2>

@@ -1,7 +1,17 @@
 import React from 'react';
-import { AddIcon, ChatIcon, HomeIcon, ProfileIcon, TradeIcon } from '@/assets/svg';
+import {
+  AddIcon,
+  ChatIcon,
+  HomeIcon,
+  ProfileIcon,
+  TradeIcon,
+  SearchIcon,
+  CandleIcon,
+  BellIcon,
+} from '@/assets/svg';
 import { useLocation } from 'react-router-dom';
 import Button from '@/components/ui/Button';
+import SearchInput from '@/components/ui/SearchInput';
 
 interface NavItem {
   icon: React.ElementType;
@@ -60,14 +70,14 @@ const Navigation = ({
       </ul>
 
       {!isMobile && (
-        <div className="mx-auto mt-5 flex w-full items-center gap-2 pl-4">
+        <div className="mt-5 flex w-full items-center gap-2 pl-2 lg:pl-4">
           <img
             src="https://via.placeholder.com/150"
             alt="Profile Image"
             className="h-12 w-12 rounded-full"
           />
-          <div className="flex flex-col *:leading-none">
-            <span className="text-muted-foreground text-sm">Welcome back</span>
+          <div className="flex flex-col *:leading-none max-lg:hidden">
+            <span className="text-sm text-[#8B8B8B]">Welcome back</span>
             <span className="font-medium">Omitoyin David</span>
           </div>
         </div>
@@ -80,6 +90,17 @@ const RightSidebar = () => {
   return (
     <aside className="max-w-sm p-3">
       <div className="space-y-4">
+        <div className="flex items-center gap-4">
+          <SearchInput
+            leftIcon={SearchIcon}
+            placeholder="Search currencies"
+            rightIcon={CandleIcon}
+          />
+          <div className="relative h-12">
+            <BellIcon className="text-primary h-full w-full rounded-full bg-white p-2" />
+            <span className="absolute right-3 top-3 z-10 inline-block h-2 w-2 rounded-full bg-red-600"></span>
+          </div>
+        </div>
         <div className="rounded-lg border p-3">
           <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
           <p className="text-muted-foreground text-sm leading-tight text-[#8D8D8D]">

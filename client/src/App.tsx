@@ -8,22 +8,36 @@ import Verify from './pages/auth/Verify';
 import ChangePassword from './pages/auth/ChangePassword';
 import Success from './pages/auth/Success';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import TradePage from './pages/main/TradePage';
+import MainLayout from './pages/main/MainLayout';
+import { Suspense } from 'react';
+import CreateTrade from './pages/main/CreateTrade';
+import ProfilePage from './pages/main/ProfilePage';
+
 
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/dashboard" element={<Home />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/change-password" element={<ChangePassword />} />
-        <Route path="/verify" element={<Verify />} />
-        <Route path="/success" element={<Success />} />
+      <Suspense fallback={<div>Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/change-password" element={<ChangePassword />} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/success" element={<Success />} />
 
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/dashboard" element={<Home />} />
+            <Route path="/trades" element={<TradePage />} />
+            <Route path="/post" element={<CreateTrade />} />
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

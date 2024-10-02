@@ -14,7 +14,7 @@
   --secondary: 0, 0%, 94%, 1;
   --secondary-foreground: 256, 88%, 64%, 1;
   --accent: 0, 0%, 60%;
-  --accent-foreground: 0, 0%, 88%, 1;
+  --accent-foreground: 0, 0%, 71%, 1;
   --warning: 38 92% 50%;
   --warning-foreground: 48 96% 89%;
   --destructive: 0 100% 50%;
@@ -23,7 +23,7 @@
   --popover-foreground: 222.2 47.4% 11.2%;
   --card: 0 0% 100%;
   --card-foreground: 0, 0%, 54%, 1;
-  --muted: 210 40% 96.1%;
+  --muted: 0 0% 55% 1;
   --muted-foreground: 200, 2%, 75%, 1;
 
   --tw-shadow-color: 0 0% 100% 1;
@@ -42,6 +42,7 @@
     @apply bg-background text-foreground;
   }
 }
+
 
 /* Scrollbar for webkit browsers (Chrome, Safari) */
 ::-webkit-scrollbar {
@@ -70,3 +71,15 @@
 /* For Firefox
 scrollbar-width: thin;
 scrollbar-color: #7c3aed #f2f0ff; */
+
+.inner-container {
+  @apply p-4 sm:p-6 md:p-8;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-between {
+  @apply flex items-center justify-between;
+}

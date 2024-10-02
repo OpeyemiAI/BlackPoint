@@ -4,11 +4,16 @@ import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
 import NotFound from './pages/NotFound';
 import Home from './pages/main/Home';
+import Verify from './pages/auth/Verify';
+import ChangePassword from './pages/auth/ChangePassword';
+import Success from './pages/auth/Success';
+import ForgotPassword from './pages/auth/ForgotPassword';
 import TradePage from './pages/main/TradePage';
 import MainLayout from './pages/main/MainLayout';
 import { Suspense } from 'react';
 import CreateTrade from './pages/main/CreateTrade';
 import ProfilePage from './pages/main/ProfilePage';
+
 
 function App() {
   return (
@@ -18,6 +23,10 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/change-password" element={<ChangePassword />} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/success" element={<Success />} />
 
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<Home />} />

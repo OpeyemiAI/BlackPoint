@@ -8,6 +8,7 @@ import Verify from './pages/auth/Verify';
 import ChangePassword from './pages/auth/ChangePassword';
 import Success from './pages/auth/Success';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import Messages from './pages/dashboard/Messages';
 
 function App() {
   return (
@@ -21,6 +22,8 @@ function App() {
         <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/verify" element={<Verify />} />
         <Route path="/success" element={<Success />} />
+
+        <Route path="/chats" element={<Messages />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

@@ -97,13 +97,13 @@ const RightSidebar = () => {
             rightIcon={CandleIcon}
           />
           <div className="relative h-12">
-            <BellIcon className="text-primary h-full w-full rounded-full bg-white p-2" />
+            <BellIcon className="h-full w-full rounded-full bg-white p-2 text-primary" />
             <span className="absolute right-3 top-3 z-10 inline-block h-2 w-2 rounded-full bg-red-600"></span>
           </div>
         </div>
         <div className="rounded-lg border p-3">
           <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
-          <p className="text-muted-foreground text-sm leading-tight text-[#8D8D8D]">
+          <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
             Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
             facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
           </p>
@@ -128,7 +128,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">{children}</main>
+      {/* <main className="flex-1 overflow-hidden p-4 md:p-6 lg:p-8">{children}</main> */}
+      <main className="flex-1 overflow-hidden p-2">{children}</main>
 
       {/* Right sidebar for medium and large screens */}
       <div className="hidden h-screen border-l md:block">

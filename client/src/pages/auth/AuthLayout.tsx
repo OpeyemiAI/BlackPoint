@@ -14,10 +14,10 @@ export default function AuthLayout({
   subtitleText,
 }: AuthLayoutProps) {
   return (
-    <div className="mx-auto flex min-h-screen">
+    <div className="mx-auto flex h-screen">
       {/* Left side - Form content */}
-      <div className="flex w-full items-center justify-center p-4 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
-        <div className="w-full sm:h-full">
+      <div className="flex w-full items-center justify-center overflow-y-auto p-4 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
+        <div className="h-full w-full">
           <div className="mb-8 text-center">
             <img
               src="./assets/logo.svg"
@@ -34,7 +34,7 @@ export default function AuthLayout({
       </div>
 
       {/* Right side - Image Content/Slider (hidden on smaller screens) */}
-      <div className="hidden items-center justify-center bg-[#E5DCFD] lg:flex lg:w-1/2">
+      <div className="hidden h-screen items-center justify-center bg-[#E5DCFD] lg:flex lg:w-1/2">
         <AuthSlider />
       </div>
     </div>

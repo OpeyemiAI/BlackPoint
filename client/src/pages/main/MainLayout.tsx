@@ -29,6 +29,7 @@ const navItems: NavItem[] = [
 
 interface MainLayoutProps {
   children: React.ReactNode;
+  showRightSidebar?: boolean;
 }
 
 interface NavProps {
@@ -114,7 +115,10 @@ const RightSidebar = () => {
   );
 };
 
-export default function MainLayout({ children }: MainLayoutProps) {
+export default function MainLayout({
+  children,
+  showRightSidebar = true,
+}: MainLayoutProps) {
   return (
     <div className="flex h-screen">
       {/* Sidebar for large screens */}
@@ -132,9 +136,11 @@ export default function MainLayout({ children }: MainLayoutProps) {
       <main className="flex-1 overflow-hidden p-2">{children}</main>
 
       {/* Right sidebar for medium and large screens */}
-      <div className="hidden h-screen border-l md:block">
-        <RightSidebar />
-      </div>
+      {showRightSidebar && (
+        <div className="hidden h-screen border-l md:block">
+          <RightSidebar />
+        </div>
+      )}
 
       {/* Bottom navigation for mobile screens */}
       <div className="md:hidden">

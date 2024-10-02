@@ -65,7 +65,7 @@ const Report = () => {
   );
 };
 
-const MessagesAside = () => {
+const UserInfo = () => {
   const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
 
   return (
@@ -208,7 +208,7 @@ const MessagesAside = () => {
   );
 };
 
-export default MessagesAside;
+export default UserInfo;
 
 interface DialogProps {
   visible: boolean;

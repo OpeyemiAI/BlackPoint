@@ -1,18 +1,26 @@
-import Input from '@/components/ui/Input';
 import MainLayout from '../main/MainLayout';
-import SearchIcon from '@/assets/svg/search.svg';
 import user from '@/assets/temp-user.png';
 import MessageComponent from '@/components/dashboard/Message';
-import MessagesAside from '@/components/dashboard/MessagesAside';
+import UserInfo from '@/components/dashboard/UserInfo';
+import Chat from '@/components/dashboard/Chat';
+import { useState } from 'react';
+import SearchInput from '@/components/ui/SearchInput';
+import { CandleIcon, SearchIcon } from '@/assets/svg';
 
 const Messages = () => {
+  const [view, setView] = useState<'PROFILE' | 'MESSAGE' | undefined>(undefined);
   return (
-    <MainLayout>
+    <MainLayout showRightSidebar={!view || view === 'PROFILE'}>
       <div className="flex flex-row justify-between gap-4">
         <main className="mt-4 h-screen flex-1 overflow-y-auto px-4 pb-24">
           <header>
             <h3 className="mb-3 text-lg font-semibold">All Messages</h3>
-            <Input type="text" placeholder="Search messages" icon={SearchIcon} />
+
+            <SearchInput
+              leftIcon={SearchIcon}
+              placeholder="Search messages"
+              rightIcon={CandleIcon}
+            />
           </header>
 
           <section className="mt-6">
@@ -22,10 +30,13 @@ const Messages = () => {
               description="Hello can we talk more about the USD/NGN trade, i need............"
               time="1hr"
               profile_picture={user}
+              onProfileClick={() => setView('PROFILE')}
+              onMessageClick={() => setView('MESSAGE')}
             />
           </section>
         </main>
-        <MessagesAside />
+        {view === 'PROFILE' && <UserInfo />}
+        {view === 'MESSAGE' && <Chat onProfileClick={() => setView('PROFILE')} />}
       </div>
     </MainLayout>
   );

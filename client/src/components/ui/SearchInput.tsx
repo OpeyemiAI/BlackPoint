@@ -24,7 +24,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
       <input
         type="text"
         placeholder={placeholder}
-        className="flex-1 border-none bg-transparent placeholder-gray-400 focus:outline-none max-sm:text-sm"
+        className="flex-1 border-none bg-transparent text-sm placeholder-gray-400 focus:outline-none"
         {...props}
       />
 

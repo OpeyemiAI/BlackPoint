@@ -23,7 +23,7 @@ const CreateTrade = () => {
   };
 
   return (
-    <div className="inner-container">
+    <div className="inner-container overflow-y-auto">
       <form onSubmit={handleSubmit} className="lg:mt-8">
         <div className="flex flex-col space-y-4">
           <Label id="currency" text="Currency" htmlFor="currency">

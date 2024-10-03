@@ -16,7 +16,7 @@ const MainLayout = () => {
       </aside>
 
       {/* Main content */}
-      <main className="mx-auto flex max-h-[100dvh] flex-1 flex-col overflow-y-auto py-2 pb-10 max-md:pb-20 lg:pt-8">
+      <main className="mx-auto flex max-h-[100dvh] flex-1 flex-col overflow-y-hidden pb-10 max-md:pb-20">
         {/* p-4 md:p-6 lg:p-8 */}
         <Outlet />
       </main>

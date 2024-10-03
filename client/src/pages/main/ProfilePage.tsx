@@ -11,7 +11,7 @@ import { user } from '@/data';
 
 const ProfilePage = () => {
   return (
-    <>
+    <div className="overflow-y-auto">
       <div className="flex w-full flex-1 flex-col items-center">
         <div className="relative">
           <img
@@ -43,7 +43,7 @@ const ProfilePage = () => {
         <h5 className="mt-4 pl-4 text-lg font-medium md:pl-8">Account</h5>
         <ProfileItem icon={SignOutIcon} text="Sign Out" onClick={() => {}} />
       </div>
-    </>
+    </div>
   );
 };
 

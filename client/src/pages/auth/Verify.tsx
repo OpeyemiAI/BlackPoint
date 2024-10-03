@@ -17,7 +17,7 @@ export default function Verify() {
       <main className="pb-6">
         {!proceed && (
           <div className="flex flex-col justify-center">
-            <img className="mt-12" draggable={false} src={VerifyIcon} />
+            <img className="mt-12 h-48 md:h-64" draggable={false} src={VerifyIcon} />
 
             <Button
               onClick={() => setProceed(true)}

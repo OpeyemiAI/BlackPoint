@@ -7,4 +7,5 @@ export interface Trade {
   rate: string;
   views: string;
   payment_mode: string;
+  currency: string;
 }

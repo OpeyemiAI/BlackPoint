@@ -1,22 +1,20 @@
 import Button from '@/components/ui/Button';
 import Tabs from '@/components/ui/Tabs';
+import Trades from '@/components/trade/Trades';
+import { trades } from '@/data';
 
 const tabs = [
   {
-    label: 'All Users',
-    content: <div>This is the content for Tab 1</div>,
+    label: 'Drafts',
+    content: <Trades trades={trades} editable />,
   },
   {
-    label: 'Verified',
-    content: <div>This is the content for Tab 2</div>,
-  },
-  {
-    label: 'Non-verified',
-    content: <div>This is the content for Tab 3</div>,
+    label: 'Published',
+    content: <Trades trades={[]} />,
   },
 ];
 
-export default function Home() {
+export default function TradePage() {
   return (
     <div className="inner-container">
       <div className="mx-auto flex h-40 w-full rounded-xl bg-primary p-4">

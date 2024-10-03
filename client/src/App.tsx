@@ -3,17 +3,16 @@ import LandingPage from './pages/Landing';
 import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
 import NotFound from './pages/NotFound';
-import Home from './pages/main/Home';
+import Home from './pages/dashboard/Home';
 import Verify from './pages/auth/Verify';
 import ChangePassword from './pages/auth/ChangePassword';
 import Success from './pages/auth/Success';
 import ForgotPassword from './pages/auth/ForgotPassword';
-import TradePage from './pages/main/TradePage';
-import MainLayout from './pages/main/MainLayout';
+import TradePage from './pages/dashboard/TradePage';
+import MainLayout from './pages/dashboard/MainLayout';
 import { Suspense } from 'react';
-import CreateTrade from './pages/main/CreateTrade';
-import ProfilePage from './pages/main/ProfilePage';
-
+import CreateTrade from './pages/dashboard/CreateTrade';
+import ProfilePage from './pages/dashboard/ProfilePage';
 
 function App() {
   return (

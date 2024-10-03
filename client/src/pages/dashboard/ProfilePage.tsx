@@ -6,13 +6,19 @@ import {
   SignOutIcon,
   AddIcon,
 } from '@/assets/svg';
+import { EditModal } from '@/components/main/profile/EditProfileModal';
+import { LogoutModal } from '@/components/main/profile/LogoutModal';
 import ProfileItem from '@/components/main/profile/ProfileItem';
 import { user } from '@/data';
+import { useState } from 'react';
 
 const ProfilePage = () => {
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
   return (
     <>
-      <div className="flex flex-1 flex-col items-center">
+      <div className="mt-4 flex flex-1 flex-col items-center">
         <div className="relative">
           <img
             src={user.profilePicture}
@@ -41,8 +47,23 @@ const ProfilePage = () => {
       </>
       <>
         <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Account</h2>
-        <ProfileItem icon={SignOutIcon} text="Sign Out" onClick={() => {}} />
+        <ProfileItem
+          icon={SignOutIcon}
+          text="Sign Out"
+          onClick={() => {
+            setIsLogoutModalOpen(true);
+          }}
+        />
       </>
+      {isLogoutModalOpen && (
+        <LogoutModal
+          isOpen={isLogoutModalOpen}
+          onClose={() => setIsLogoutModalOpen(false)}
+        />
+      )}
+      {isEditModalOpen && (
+        <EditModal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} />
+      )}
     </>
   );
 };

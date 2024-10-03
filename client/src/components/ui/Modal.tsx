@@ -5,6 +5,7 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
+  titleCenter?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
 }
@@ -13,6 +14,7 @@ export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   title,
+  titleCenter = false,
   children,
   footer,
 }) => {
@@ -50,7 +52,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black bg-opacity-50 transition-opacity duration-300 sm:items-center ${
         isOpen ? 'opacity-100' : 'opacity-0'
       }`}
       onClick={handleBackdropClick}
@@ -59,11 +61,13 @@ export const Modal: React.FC<ModalProps> = ({
       role="dialog"
     >
       <div
-        className={`relative w-full max-w-md transform rounded-lg bg-secondary p-2 shadow-xl transition-all duration-300 max-sm:w-10/12 sm:p-6 ${
+        className={`relative w-full transform rounded-t-xl bg-secondary p-6 shadow-xl transition-all duration-300 max-sm:min-h-[40vh] sm:max-w-md sm:rounded-xl ${
           isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
       >
-        <h2 className="my-6 text-center font-medium">{title}</h2>
+        <h2 className={`my-5 ${titleCenter ? 'text-center' : 'text-left'} font-medium`}>
+          {title}
+        </h2>
         <button
           onClick={onClose}
           className="absolute right-3 top-3 rounded-full p-1 hover:bg-gray-100 hover:text-red-600"

@@ -17,7 +17,7 @@ const ProfilePage = () => {
           <img
             src={user.profilePicture}
             alt="profile image"
-            className="h-48 w-48 rounded-full border object-cover lg:h-64 lg:w-64"
+            className="h-44 w-44 rounded-full border object-cover lg:h-60 lg:w-60"
           />
           <button
             className="absolute bottom-5 right-5 rounded-md bg-primary p-1 text-white shadow-lg transition-colors duration-200"
@@ -29,20 +29,20 @@ const ProfilePage = () => {
         <h5 className="mt-4 text-xl font-semibold md:text-2xl">{user.name}</h5>
         <span className="text-sm md:text-base">{user.email}</span>
       </div>
-      <div className="w-full">
-        <h2 className="mt-4 pl-4 text-lg font-medium md:pl-8">Personal</h2>
+      <>
+        <h2 className="mt-2 pl-4 text-lg font-medium md:pl-8">Personal</h2>
         <ProfileItem icon={ProfileIcon} text="Profile Details" onClick={() => {}} />
         <ProfileItem icon={LockIcon} text="Password" onClick={() => {}} />
-      </div>
-      <div className="">
-        <h5 className="mt-4 pl-4 text-lg font-medium md:pl-8">Help and Support</h5>
+      </>
+      <>
+        <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Help and Support</h2>
         <ProfileItem icon={HelpIcon} text="Help Center" onClick={() => {}} />
         <ProfileItem icon={LegalIcon} text="Legal" onClick={() => {}} />
-      </div>
-      <div className="w-full">
-        <h5 className="mt-4 pl-4 text-lg font-medium md:pl-8">Account</h5>
+      </>
+      <>
+        <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Account</h2>
         <ProfileItem icon={SignOutIcon} text="Sign Out" onClick={() => {}} />
-      </div>
+      </>
     </div>
   );
 };

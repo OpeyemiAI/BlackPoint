@@ -29,7 +29,7 @@ const CreateTrade = () => {
           <Label id="currency" text="Currency" htmlFor="currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}
-              className={`${selectedCurrency ? '' : 'text-muted-foreground'} cursor-pointer rounded-md border px-4 py-2`}
+              className={`${selectedCurrency ? '' : 'text-muted-foreground'} cursor-pointer rounded-md border-2 border-accent px-4 py-3`}
             >
               {selectedCurrency || 'Select Currency'}
             </div>
@@ -48,7 +48,6 @@ const CreateTrade = () => {
               placeholder="NGN 1600/$"
               value={rate}
               onChange={(e) => setRate(e.target.value)}
-              className="w-full"
             />
           </Label>
 
@@ -58,7 +57,6 @@ const CreateTrade = () => {
               placeholder="Bank Transfer"
               value={paymentMode}
               onChange={(e) => setPaymentMode(e.target.value)}
-              className="w-full"
             />
           </Label>
           <Label id="caption" text="Caption" htmlFor="caption">
@@ -67,7 +65,7 @@ const CreateTrade = () => {
               placeholder="Add caption"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              className="w-full rounded-md border bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
+              className="w-full rounded-md border-2 border-accent bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
             />
           </Label>
           <Button type="submit" className="rounded-[4px]">

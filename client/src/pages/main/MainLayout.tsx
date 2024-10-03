@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom';
 
 const MainLayout = () => {
   return (
-    <div className="flex h-screen">
+    <div className="flex h-[100dvh]">
       {/* Sidebar for large screens */}
       <aside className="hidden w-64 flex-col border-r bg-white lg:flex">
         <Navigation showText />
@@ -16,7 +16,7 @@ const MainLayout = () => {
       </aside>
 
       {/* Main content */}
-      <main className="mx-auto flex max-h-screen flex-1 flex-col overflow-y-hidden pb-10 max-md:pb-20">
+      <main className="mx-auto flex max-h-[100dvh] flex-1 flex-col overflow-y-hidden pb-10 max-md:pb-20">
         {/* p-4 md:p-6 lg:p-8 */}
         <Outlet />
       </main>

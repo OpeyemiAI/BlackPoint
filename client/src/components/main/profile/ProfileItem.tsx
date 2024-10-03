@@ -15,7 +15,7 @@ const ProfileItem: React.FC<ProfileItemProps> = ({ icon: Icon, text, onClick }) 
     >
       <div className="flex items-center space-x-3">
         <Icon className="h-6 w-6 md:w-7 lg:h-7" />
-        <span className="text-sm font-medium lg:text-base">{text}</span>
+        <span className="text-sm lg:text-base">{text}</span>
       </div>
       <ArrowRight className="h-5 w-5 text-gray-400" />
     </button>

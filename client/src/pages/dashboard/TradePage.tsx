@@ -5,11 +5,11 @@ import { trades } from '@/data';
 
 const tabs = [
   {
-    label: 'Ongoing',
+    label: 'Drafts',
     content: <Trades trades={trades} editable />,
   },
   {
-    label: 'Completed',
+    label: 'Published',
     content: <Trades trades={[]} />,
   },
 ];

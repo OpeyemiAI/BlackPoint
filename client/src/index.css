@@ -4,9 +4,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: "Bricolage Grotesque", sans-serif;
 
+:root {
   --background: 0 0% 96%;
   --foreground: 0, 0%, 24%, 1;
   --primary: 256, 88%, 64%, 1;
@@ -35,6 +34,7 @@
 
 @layer base {
   * {
+    font-family: "Bricolage Grotesque", sans-serif;
     @apply border-border;
   }
 
@@ -82,4 +82,10 @@ scrollbar-color: #7c3aed #f2f0ff; */
 
 .flex-between {
   @apply flex items-center justify-between;
+}
+
+@media (min-width: 1280px) {
+  .right-sidebar {
+    display: block;
+  }
 }

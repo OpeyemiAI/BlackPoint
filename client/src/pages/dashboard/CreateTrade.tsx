@@ -3,9 +3,11 @@ import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
 import React, { useState } from 'react';
+import { RestrictionModal } from '@/components/ui/RestrictionModal';
 
 const CreateTrade = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
+  const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('');
   const [rate, setRate] = useState('');
   const [paymentMode, setPaymentMode] = useState('');
@@ -15,6 +17,11 @@ const CreateTrade = () => {
     console.log('Selected option:', option);
     setSelectedCurrency(option);
     setIsSelectModalOpen(false);
+  };
+
+  const handleSave = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log('Form saved', { selectedCurrency, rate, paymentMode, caption });
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -68,11 +75,31 @@ const CreateTrade = () => {
               className="w-full rounded-md border-2 border-accent bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
             />
           </Label>
-          <Button type="submit" className="rounded-[4px]">
-            Create Trade
-          </Button>
+          <div className="flex-center gap-[10%]">
+            <Button
+              className="w-full text-primary"
+              variant="secondary"
+              onClick={() => handleSave}
+            >
+              Save as draft
+            </Button>
+            <Button
+              type="submit"
+              className="w-full rounded-[4px]"
+              onClick={() => handleSubmit}
+            >
+              Create Trade
+            </Button>
+          </div>
         </div>
       </form>
+
+      {isSubscriptionModalOpen && (
+        <RestrictionModal
+          isOpen={isSubscriptionModalOpen}
+          onClose={() => setIsSubscriptionModalOpen(false)}
+        />
+      )}
     </div>
   );
 };

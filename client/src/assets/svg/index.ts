@@ -2,6 +2,7 @@ import AddIcon from './add.svg?react';
 import ArrowRight from './arrow-right.svg?react';
 import CandleIcon from './candle.svg?react';
 import ChatIcon from './chat.svg?react';
+import HeartIcon from './heart.svg?react';
 import HomeIcon from './home.svg?react';
 import HelpIcon from './note.svg?react';
 import LegalIcon from './24-support.svg?react';
@@ -21,6 +22,7 @@ export {
   BellIcon,
   CandleIcon,
   ChatIcon,
+  HeartIcon,
   HomeIcon,
   HelpIcon,
   LegalIcon,

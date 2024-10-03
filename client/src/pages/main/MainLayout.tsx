@@ -137,7 +137,7 @@ export default function MainLayout({
 
       {/* Right sidebar for medium and large screens */}
       {showRightSidebar && (
-        <div className="hidden h-screen border-l md:block">
+        <div className="hidden h-screen border-l lg:block">
           <RightSidebar />
         </div>
       )}

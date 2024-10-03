@@ -12,6 +12,7 @@ import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
 import { Rating } from 'primereact/rating';
 import UploadIcon from '@/assets/svg/upload.svg';
+import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
@@ -20,7 +21,11 @@ const Review = () => {
   const [value, setValue] = useState<number>(0);
 
   return (
-    <div>
+    <div className="w-full">
+      {/* <div className="flex flex-col items-center">
+        <div className="h-1 w-16 rounded-full bg-accent-foreground md:hidden"></div>
+        <h2 className="w-full text-center font-semibold">Post Review</h2>
+      </div> */}
       <div>
         <h3 className="font-medium">Rate this user</h3>
         <Rating
@@ -45,8 +50,8 @@ const Review = () => {
 
 const Report = () => {
   return (
-    <div>
-      <div className="">
+    <div className="mb-16 h-full">
+      <div>
         <h3 className="font-medium">Enter Report</h3>
         <textarea
           className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
@@ -65,12 +70,16 @@ const Report = () => {
   );
 };
 
-const UserInfo = () => {
+const UserInfo = ({ closeView }: UserInfoProps) => {
   const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
 
   return (
     <aside className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
-      <header className="mt-12 grid place-items-center">
+      <header className="flex flex-row gap-1 py-4 md:hidden">
+        <img src={ArrowIcon} onClick={closeView} alt="Go back" />
+        <span className="font-semibold">Chats</span>
+      </header>
+      <section className="mt-12 grid place-items-center">
         <img
           src={user}
           draggable={false}
@@ -85,9 +94,9 @@ const UserInfo = () => {
           <img className="mr-1 inline" src={StarIcon} />
           <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
         </article>
-      </header>
+      </section>
 
-      <section className="my-8 flex flex-row justify-between px-8">
+      <section className="my-8 flex flex-row justify-between sm:px-8">
         <div className="flex flex-col items-center gap-6">
           <img className="h-12 w-12" src={TodoIcon} />
           <div className="grid place-items-center">
@@ -192,10 +201,28 @@ const UserInfo = () => {
       <Dialog
         header={dialog.mode === 'REVIEW' ? 'Post Review' : 'Report'}
         visible={dialog.visible}
-        style={{ width: '50vw', backgroundColor: 'white' }}
+        style={{ width: '50vw' }}
         dismissableMask
         draggable={false}
         resizable={false}
+        // content={() => {
+        //   return (
+        //     <div>
+        //       <div className="relative h-screen w-screen md:hidden">
+        //         <div className="fixed -bottom-10 h-[400px] w-screen overflow-y-scroll rounded-t-xl bg-white p-4">
+        //           {dialog.mode === 'REVIEW' && <Review />}
+        //           {dialog.mode === 'REPORT' && <Report />}
+        //         </div>
+        //       </div>
+        //       <div className="hidden h-80 place-content-center bg-transparent md:grid">
+        //         <div className="w-[25vw] overflow-y-scroll rounded-md bg-white p-4">
+        //           {dialog.mode === 'REVIEW' && <Review />}
+        //           {dialog.mode === 'REPORT' && <Report />}
+        //         </div>
+        //       </div>
+        //     </div>
+        //   );
+        // }}
         onHide={() => {
           if (!dialog.visible) return;
           setDialog((prev) => ({ ...prev, visible: false }));
@@ -213,4 +240,8 @@ export default UserInfo;
 interface DialogProps {
   visible: boolean;
   mode?: 'REPORT' | 'REVIEW';
+}
+
+interface UserInfoProps {
+  closeView: () => void;
 }

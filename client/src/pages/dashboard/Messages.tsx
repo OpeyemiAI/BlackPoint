@@ -9,10 +9,14 @@ import { CandleIcon, SearchIcon } from '@/assets/svg';
 
 const Messages = () => {
   const [view, setView] = useState<'PROFILE' | 'MESSAGE' | undefined>(undefined);
+  const [toggleSidebar, setToggleSidebar] = useState(true);
+
   return (
-    <MainLayout showRightSidebar={!view || view === 'PROFILE'}>
+    <MainLayout showRightSidebar={(!view || view === 'PROFILE') && toggleSidebar}>
       <div className="flex flex-row justify-between gap-4">
-        <main className="mt-4 h-screen flex-1 overflow-y-auto px-4 pb-24">
+        <main
+          className={`mt-4 h-screen min-w-64 flex-1 overflow-y-auto px-4 pb-24 ${view != undefined && 'hidden md:block'}`}
+        >
           <header>
             <h3 className="mb-3 text-lg font-semibold">All Messages</h3>
 
@@ -35,8 +39,13 @@ const Messages = () => {
             />
           </section>
         </main>
-        {view === 'PROFILE' && <UserInfo />}
-        {view === 'MESSAGE' && <Chat onProfileClick={() => setView('PROFILE')} />}
+        {view === 'PROFILE' && <UserInfo closeView={() => setView(undefined)} />}
+        {view === 'MESSAGE' && (
+          <Chat
+            closeView={() => setView(undefined)}
+            onProfileClick={() => setView('PROFILE')}
+          />
+        )}
       </div>
     </MainLayout>
   );

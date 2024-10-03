@@ -14,6 +14,7 @@ import { Suspense } from 'react';
 import CreateTrade from './pages/main/CreateTrade';
 import ProfilePage from './pages/main/ProfilePage';
 
+import Messages from './pages/dashboard/Messages';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
             <Route path="/trades" element={<TradePage />} />
             <Route path="/post" element={<CreateTrade />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/chats" element={<Messages />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

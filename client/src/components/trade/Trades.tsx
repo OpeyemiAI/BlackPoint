@@ -15,28 +15,28 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
           {trades.map((trade) => (
             <div
               key={trade.id}
-              className="border-border flex w-full flex-1 items-center justify-between border-b pb-1 pt-4"
+              className="flex w-full flex-1 items-center justify-between border-b border-border pb-1 pt-4"
             >
               <div className="flex w-full flex-col items-start">
                 <div className="flex w-full items-start justify-between">
                   <div className="mb-1 flex">
-                    <span className="bg-primary inline-flex h-6 w-6 rounded-full text-white">
+                    <span className="inline-flex h-6 w-6 rounded-full bg-primary text-white">
                       $
                     </span>
                     <div className="ml-1 flex flex-col *:leading-none">
                       <span className="text-xs font-semibold uppercase">
                         {trade.title}
                       </span>
-                      <span className="text-accent text-[10px] font-light lowercase">
+                      <span className="text-[10px] font-light lowercase text-accent">
                         {trade.posted_at}
                       </span>
                     </div>
                   </div>
-                  <p className="text-accent items-start text-xs">{trade.views} views</p>
+                  <p className="items-start text-xs text-accent">{trade.views} views</p>
                 </div>
                 <span className="text-sm font-semibold leading-none">{trade.rate}</span>
                 <div className="flex w-full items-end justify-between">
-                  <p className="border-primary border-l-2 pl-1 text-xs">
+                  <p className="border-l-2 border-primary pl-1 text-xs">
                     {trade.payment_mode}
                   </p>
                   {editable && (
@@ -54,7 +54,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center">
-          <img src="./assets/no-trade.svg" alt="No trade" className="h-40 w-40" />
+          <img src="./assets/no-trade.svg" alt="No trade" className="my-14 h-40 w-40" />
           <p className="mt-4 text-sm">No trades yet</p>
         </div>
       )}

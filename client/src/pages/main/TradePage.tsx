@@ -16,7 +16,7 @@ const tabs = [
 
 export default function TradePage() {
   return (
-    <div className="inner-container">
+    <div className="inner-container overflow-y-auto">
       <div className="mx-auto flex h-40 w-full rounded-xl bg-primary p-4">
         <div className="flex-center flex-1 border-r border-white">
           <div className="flex flex-col text-center text-white">

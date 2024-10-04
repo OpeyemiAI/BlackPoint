@@ -15,7 +15,7 @@ const Button: React.FC<ButtonProps> = ({
   const variantStyles =
     variant === 'primary'
       ? 'text-[#F2F2F2] bg-primary hover:bg-purple-700 hover:text-white'
-      : 'border border-primary';
+      : 'border-2 border-primary';
 
   return (
     <button className={`${baseStyles} ${variantStyles} ${className}`} {...props}>

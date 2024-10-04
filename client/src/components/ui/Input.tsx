@@ -14,7 +14,7 @@ const Input = ({ placeholder, icon, type, isDisabled, ...props }: InputProps) =>
     >
       <input
         type={type}
-        className="w-full bg-transparent py-4 outline-none placeholder:text-accent"
+        className="w-full bg-transparent py-3 outline-none placeholder:text-accent"
         disabled={isDisabled}
         placeholder={placeholder}
         {...props}

@@ -15,8 +15,8 @@ const Input = ({
   icon,
   type,
   isDisabled,
-  ...props,
   inputClassName,
+  ...props
 }: InputProps) => {
   return (
     <div

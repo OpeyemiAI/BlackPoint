@@ -155,7 +155,7 @@ const PrimeReactConfig: any = {
     },
   },
   avatar: {
-    root: ({ props, state }) => ({
+    root: ({ props, state }: any) => ({
       className: classNames(
         'flex items-center justify-center',
         'bg-gray-300 dark:bg-gray-800',

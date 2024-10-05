@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import { useNavigate } from 'react-router-dom';
-=======
->>>>>>> 5d409fca35cdca872fec4e7e353a575eccd841e1
 import Button from './Button';
 import { Modal } from './Modal';
 

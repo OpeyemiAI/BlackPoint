@@ -1,14 +1,7 @@
-<<<<<<< HEAD
 import { Rating } from 'primereact/rating';
 import React from 'react';
 import { HeartIcon } from '@/assets/svg';
 import { Trade } from '@/types';
-=======
-import { HeartIcon } from '@/assets/svg';
-import { user as userData } from '@/data';
-import { Trade } from '@/types';
-import React from 'react';
->>>>>>> 5d409fca35cdca872fec4e7e353a575eccd841e1
 
 interface TradeListItemProps {
   trade: Trade;

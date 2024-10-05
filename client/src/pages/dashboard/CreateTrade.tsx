@@ -35,7 +35,7 @@ const CreateTrade = () => {
           <Label id="currency" text="Currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}
-              className={`${selectedCurrency ? '' : 'text-accent'} cursor-pointer rounded-md border border-accent px-4 py-3`}
+              className={`${selectedCurrency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
             >
               {selectedCurrency || 'Select Currency'}
             </div>
@@ -74,7 +74,7 @@ const CreateTrade = () => {
               placeholder="Add caption"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              className="w-full rounded-md border border-accent bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
+              className="w-full rounded-md border bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
             />
           </Label>
           <div className="flex-center gap-[10%]">

@@ -31,7 +31,7 @@ const Chat = ({ onProfileClick, closeView }: ChatProps) => {
         <img src={ArrowIcon} onClick={closeView} alt="Go back" />
         <span className="font-semibold">Chats</span>
       </header>
-      <section className="flex w-full flex-row items-center justify-between border-l bg-accent-foreground p-4 md:border-none">
+      <section className="flex w-full flex-row items-center justify-between border-l bg-[#E2E2E2] p-4 md:border-none">
         <div className="flex flex-row items-center gap-1">
           <img
             src={user}

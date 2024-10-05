@@ -111,7 +111,6 @@ const PrimeReactConfig = {
                 };
     },
   },
-
   rating: {
     root: ({ props }) => ({
       className: classNames('relative flex items-center', 'gap-2', {
@@ -150,6 +149,30 @@ const PrimeReactConfig = {
     onicon: {
       className: classNames('text-primary', 'w-5 h-5', 'transition duration-200 ease-in'),
     },
+  },
+  avatar: {
+    root: ({ props, state }) => ({
+      className: classNames(
+        'flex items-center justify-center',
+        'bg-gray-300 dark:bg-gray-800',
+        {
+          'rounded-lg': props.shape == 'square',
+          'rounded-full': props.shape == 'circle',
+        },
+        {
+          'text-base h-8 w-8': props.size == null || props.size == 'normal',
+          'w-12 h-12 text-xl': props.size == 'large',
+          'w-16 h-16 text-2xl': props.size == 'xlarge',
+        },
+        {
+          '-ml-4 border-2 border-white dark:border-gray-900': state.isNestedInAvatarGroup,
+        }
+      ),
+    }),
+    image: 'h-full w-full',
+  },
+  avatargroup: {
+    root: 'flex items-center',
   },
 };
 

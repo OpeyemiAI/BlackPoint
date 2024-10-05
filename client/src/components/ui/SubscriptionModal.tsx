@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Button from './Button';
 import { Modal } from './Modal';
 
@@ -12,6 +13,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   onClose,
   title = 'Ad Declined',
 }) => {
+  const navigate = useNavigate();
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>
       <div className="flex-center flex-col">
@@ -25,7 +27,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           Free plan is limited to 3 trade ad per account. Subscribe now to enjoy unlimited
           trade ad posting
         </p>
-        <Button onClick={() => {}} className="w-full sm:mt-5">
+        <Button onClick={() => navigate('/subscription')} className="w-full sm:mt-5">
           Subscribe Now
         </Button>
       </div>

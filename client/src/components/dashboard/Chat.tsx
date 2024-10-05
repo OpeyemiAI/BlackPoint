@@ -26,8 +26,8 @@ const Reply = ({ content, time }: MessageProps) => {
 
 const Chat = ({ onProfileClick, closeView }: ChatProps) => {
   return (
-    <aside className="relative h-screen w-full border-l border-transparent pb-16 md:w-2/3 md:border-accent-foreground">
-      <header className="flex flex-row gap-1 py-4 md:hidden">
+    <aside className="relative h-full w-full border-l border-transparent pb-16 md:w-2/3 md:border-accent-foreground">
+      <header className="sticky -top-2 flex flex-row gap-1 border-b bg-background py-4 shadow-md md:hidden">
         <img src={ArrowIcon} onClick={closeView} alt="Go back" />
         <span className="font-semibold">Chats</span>
       </header>

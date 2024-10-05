@@ -84,6 +84,10 @@ scrollbar-color: #7c3aed #f2f0ff; */
   @apply flex items-center justify-between;
 }
 
+.flex-start {
+  @apply flex items-start;
+}
+
 @media (min-width: 1280px) {
   .right-sidebar {
     display: block;

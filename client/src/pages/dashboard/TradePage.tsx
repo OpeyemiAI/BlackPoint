@@ -2,6 +2,8 @@ import Button from '@/components/ui/Button';
 import Tabs from '@/components/ui/Tabs';
 import Trades from '@/components/trade/Trades';
 import { trades } from '@/data';
+import { Link } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
 
 const tabs = [
   {
@@ -15,6 +17,8 @@ const tabs = [
 ];
 
 export default function TradePage() {
+  const { user } = useAuth();
+
   return (
     <div className="inner-container overflow-y-auto">
       <div className="mx-auto flex h-40 w-full rounded-xl bg-primary p-4">
@@ -26,10 +30,14 @@ export default function TradePage() {
         </div>
         <div className="relative flex-1">
           <Button
-            className="absolute right-0 top-0 rounded-sm border text-xs"
+            className="absolute right-0 top-0 rounded-sm border text-xs capitalize"
             onClick={() => {}}
           >
-            Subscribe
+            {user?.subscription.active ? (
+              <>{user.subscription.type}&nbsp;Plan</>
+            ) : (
+              <Link to="/subscription">Subscribe</Link>
+            )}
           </Button>
         </div>
       </div>

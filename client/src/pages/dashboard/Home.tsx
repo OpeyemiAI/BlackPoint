@@ -3,17 +3,6 @@ import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
 import { trades, user } from '@/data';
 
-const tabs = [
-  {
-    label: 'Marketplace',
-    content: <MarketplaceListing trades={trades} />,
-  },
-  {
-    label: 'Verified',
-    content: <div>This is the content for Tab 2</div>,
-  },
-];
-
 export default function Home() {
   return (
     <div className="inner-container">

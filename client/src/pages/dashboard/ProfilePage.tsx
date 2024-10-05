@@ -1,68 +1,53 @@
-import {
-  HelpIcon,
-  LockIcon,
-  LegalIcon,
-  ProfileIcon,
-  SignOutIcon,
-  AddIcon,
-} from '@/assets/svg';
-import { EditModal } from '@/components/main/profile/EditProfileModal';
-import { LogoutModal } from '@/components/main/profile/LogoutModal';
-import ProfileItem from '@/components/main/profile/ProfileItem';
-import { user } from '@/data';
 import { useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
+import HelpCenter from '@/components/main/profile/HelpCenter';
+import { LogoutModal } from '@/components/main/profile/LogoutModal';
+import Profile from '@/components/main/profile/Profile';
+import PrivacyPolicy from '@/components/main/profile/PrivacyPolicy';
+import PasswordChange from '@/components/main/profile/PasswordChange';
+import ProfileDetails from '@/components/main/profile/ProfileDetails';
+import UploadPicture from '@/components/main/profile/UploadPicture';
 
 const ProfilePage = () => {
+  const { user } = useAuth();
+  const [currentView, setCurrentView] = useState('profile'); // Initialize with default view
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  const handleViewChange = (view: string) => {
+    setCurrentView(view);
+  };
 
   return (
     <>
-      <div className="mt-4 flex flex-1 flex-col items-center">
-        <div className="relative">
-          <img
-            src={user.profilePicture}
-            alt="profile image"
-            className="h-44 w-44 rounded-full border object-cover lg:h-60 lg:w-60"
-          />
-          <button
-            className="absolute bottom-5 right-5 rounded-md bg-primary p-1 text-white shadow-lg transition-colors duration-200"
-            aria-label="Edit profile picture"
-          >
-            <AddIcon className="h-5 w-5" />
-          </button>
-        </div>
-        <h5 className="mt-4 text-xl font-semibold md:text-2xl">{user.name}</h5>
-        <span className="text-sm md:text-base">{user.email}</span>
-      </div>
-      <>
-        <h2 className="mt-2 pl-4 text-lg font-medium md:pl-8">Personal</h2>
-        <ProfileItem icon={ProfileIcon} text="Profile Details" onClick={() => {}} />
-        <ProfileItem icon={LockIcon} text="Password" onClick={() => {}} />
-      </>
-      <>
-        <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Help and Support</h2>
-        <ProfileItem icon={HelpIcon} text="Help Center" onClick={() => {}} />
-        <ProfileItem icon={LegalIcon} text="Legal" onClick={() => {}} />
-      </>
-      <>
-        <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Account</h2>
-        <ProfileItem
-          icon={SignOutIcon}
-          text="Sign Out"
-          onClick={() => {
-            setIsLogoutModalOpen(true);
-          }}
-        />
-      </>
       {isLogoutModalOpen && (
         <LogoutModal
           isOpen={isLogoutModalOpen}
           onClose={() => setIsLogoutModalOpen(false)}
         />
       )}
-      {isEditModalOpen && (
-        <EditModal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} />
+
+      {currentView === 'profile' && (
+        <Profile user={user!} onViewChange={handleViewChange} />
+      )}
+
+      {currentView === 'upload-picture' && (
+        <UploadPicture onBack={() => handleViewChange('profile')} />
+      )}
+
+      {currentView === 'profile-details' && (
+        <ProfileDetails onBack={() => handleViewChange('profile')} />
+      )}
+
+      {currentView === 'password-change' && (
+        <PasswordChange onBack={() => handleViewChange('profile')} />
+      )}
+
+      {currentView === 'help' && (
+        <HelpCenter onBack={() => handleViewChange('profile')} />
+      )}
+
+      {currentView === 'legal' && (
+        <PrivacyPolicy onBack={() => handleViewChange('profile')} />
       )}
     </>
   );

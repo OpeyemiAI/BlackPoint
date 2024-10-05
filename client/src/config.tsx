@@ -1,6 +1,6 @@
 import { classNames } from 'primereact/utils';
 
-const PrimeReactConfig = {
+const PrimeReactConfig: any = {
   inputotp: {
     root: { className: 'flex items-center gap-2' },
     input: {
@@ -42,7 +42,7 @@ const PrimeReactConfig = {
       ),
     },
     closeButtonIcon: 'w-4 h-4 inline-block',
-    content: ({ state }) => ({
+    content: ({ state }: any) => ({
       className: classNames(
         'overflow-y-auto',
         'bg-white text-gray-700 px-6 pb-8 pt-0',
@@ -58,12 +58,12 @@ const PrimeReactConfig = {
         'border-t-0 bg-white text-gray-700 px-6 pb-6 text-right rounded-b-lg'
       ),
     },
-    mask: ({ state }) => ({
+    mask: ({ state }: any) => ({
       className: classNames('transition duration-200', {
         'bg-black/40': state.containerVisible,
       }),
     }),
-    transition: ({ props }) => {
+    transition: ({ props }: any) => {
       return props.position === 'top'
         ? {
             enterFromClass:
@@ -112,12 +112,12 @@ const PrimeReactConfig = {
     },
   },
   rating: {
-    root: ({ props }) => ({
+    root: ({ props }: any) => ({
       className: classNames('relative flex items-center', 'gap-2', {
         'opacity-60 select-none pointer-events-none cursor-default': props.disabled,
       }),
     }),
-    cancelitem: ({ context }) => ({
+    cancelitem: ({ context }: any) => ({
       className: classNames('inline-flex items-center cursor-pointer', {
         'outline-none outline-offset-0 shadow-[0_0_0_0.2rem_rgba(191,219,254,1)] dark:shadow-[0_0_0_0.2rem_rgba(147,197,253,0.5)]':
           context && context.focused,
@@ -126,7 +126,7 @@ const PrimeReactConfig = {
     cancelicon: {
       className: classNames('text-red-500', 'w-5 h-5', 'transition duration-200 ease-in'),
     },
-    item: ({ props, context }) => ({
+    item: ({ props, context }: any) => ({
       className: classNames(
         'inline-flex items-center',
         {
@@ -142,12 +142,16 @@ const PrimeReactConfig = {
     officon: {
       className: classNames(
         'text-gray-700 hover:text-blue-400',
-        'w-5 h-5',
+        'w-4 h-4',
         'transition duration-200 ease-in'
       ),
     },
     onicon: {
-      className: classNames('text-primary', 'w-5 h-5', 'transition duration-200 ease-in'),
+      className: classNames(
+        'text-[#D9B100]',
+        'w-4 h-4',
+        'transition duration-200 ease-in'
+      ),
     },
   },
   avatar: {

@@ -14,7 +14,6 @@ const CreateTrade = () => {
   const [caption, setCaption] = useState('');
 
   const handleSelect = (option: string) => {
-    console.log('Selected option:', option);
     setSelectedCurrency(option);
     setIsSelectModalOpen(false);
   };
@@ -33,10 +32,10 @@ const CreateTrade = () => {
     <div className="inner-container overflow-y-auto">
       <form onSubmit={handleSubmit} className="lg:mt-8">
         <div className="flex flex-col space-y-4">
-          <Label id="currency" text="Currency" htmlFor="currency">
+          <Label id="currency" text="Currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}
-              className={`${selectedCurrency ? '' : 'text-muted-foreground'} cursor-pointer rounded-md border border-accent px-4 py-3`}
+              className={`${selectedCurrency ? '' : 'text-accent'} cursor-pointer rounded-md border border-accent px-4 py-3`}
             >
               {selectedCurrency || 'Select Currency'}
             </div>
@@ -51,6 +50,7 @@ const CreateTrade = () => {
 
           <Label id="rate" text="Rate" htmlFor="rate">
             <Input
+              id="rate"
               type="text"
               placeholder="NGN 1600/$"
               value={rate}
@@ -60,6 +60,7 @@ const CreateTrade = () => {
 
           <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
             <Input
+              id="paymentMode"
               type="number"
               placeholder="Bank Transfer"
               value={paymentMode}
@@ -68,6 +69,7 @@ const CreateTrade = () => {
           </Label>
           <Label id="caption" text="Caption" htmlFor="caption">
             <textarea
+              id="caption"
               rows={6}
               placeholder="Add caption"
               value={caption}

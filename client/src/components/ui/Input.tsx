@@ -20,7 +20,7 @@ const Input = ({
 }: InputProps) => {
   return (
     <div
-      className={`flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border-2 border-accent bg-white px-4 outline-none focus-within:border-primary ${className && className} ${isDisabled ? 'border-secondary bg-gray-400' : ''}`}
+      className={`flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border-2 border-transparent bg-inherit px-4 outline-none focus-within:border-primary ${className && className} ${isDisabled ? 'border-secondary bg-gray-400' : ''}`}
     >
       <input
         type={type}

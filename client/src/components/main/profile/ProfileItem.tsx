@@ -4,14 +4,15 @@ import React from 'react';
 interface ProfileItemProps {
   icon: React.ElementType;
   text: string;
-  onClick: () => void;
+  onClick?: () => void;
+  href?: string;
 }
 
 const ProfileItem: React.FC<ProfileItemProps> = ({ icon: Icon, text, onClick }) => {
   return (
     <button
       onClick={onClick}
-      className="flex-between w-full border-b bg-white px-4 py-3 transition-colors duration-200 hover:bg-gray-50 md:px-6 md:py-4"
+      className="flex-between w-full border-b bg-white px-4 py-3 transition-colors duration-200 hover:bg-gray-200 md:px-6 md:py-4"
     >
       <div className="flex items-center space-x-3">
         <Icon className="h-6 w-6 md:w-7 lg:h-7" />

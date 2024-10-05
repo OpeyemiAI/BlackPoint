@@ -14,11 +14,19 @@ import MainLayout from './pages/dashboard/MainLayout';
 import CreateTrade from './pages/dashboard/CreateTrade';
 import ProfilePage from './pages/dashboard/ProfilePage';
 import Messages from './pages/dashboard/Messages';
+import Subscription from './components/Subscription';
+// import ProfileDetails from './pages/dashboard/profile/ProfileDetails';
+// import HelpCenter from './components/main/profile/HelpCenter';
+// import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+import Loader from './pages/Loader';
+import { ProtectedRoute } from './pages/ProtectedRoute';
+import HelpCenter from './components/main/profile/HelpCenter';
+import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 
 function App() {
   return (
     <Router>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/signup" element={<Signup />} />
@@ -27,13 +35,18 @@ function App() {
           <Route path="/change-password" element={<ChangePassword />} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/success" element={<Success />} />
+          <Route path="/help" element={<HelpCenter />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
 
-          <Route element={<MainLayout />}>
-            <Route path="/dashboard" element={<Home />} />
-            <Route path="/trades" element={<TradePage />} />
-            <Route path="/post" element={<CreateTrade />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/chats" element={<Messages />} />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<MainLayout />}>
+              <Route path="/dashboard" element={<Home />} />
+              <Route path="/trades" element={<TradePage />} />
+              <Route path="/post" element={<CreateTrade />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/chats" element={<Messages />} />
+              <Route path="/subscription" element={<Subscription />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />

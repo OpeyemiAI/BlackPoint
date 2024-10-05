@@ -1,12 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
-import { AddIcon, ChatIcon, HomeIcon, ProfileIcon, TradeIcon } from '@/assets/svg';
-import { user } from '@/data';
-
-interface NavItem {
-  icon: React.ElementType;
-  text: string;
-  href: string;
-}
+import { navItems } from '@/constants';
+import { useAuth } from '@/context/AuthContext';
 
 interface NavProps {
   showText?: boolean;
@@ -14,20 +8,14 @@ interface NavProps {
   isCompact?: boolean;
 }
 
-const navItems: NavItem[] = [
-  { icon: HomeIcon, text: 'Home', href: '/dashboard' },
-  { icon: TradeIcon, text: 'My Trades', href: '/trades' },
-  { icon: AddIcon, text: 'Post', href: '/post' },
-  { icon: ChatIcon, text: 'Chats', href: '/chats' },
-  { icon: ProfileIcon, text: 'Profile', href: '/profile' },
-];
-
 const Navigation = ({
   showText = false,
   isMobile = false,
   isCompact = false,
 }: NavProps) => {
   const location = useLocation();
+
+  const { user } = useAuth();
 
   return (
     <nav
@@ -57,13 +45,13 @@ const Navigation = ({
       {!isMobile && (
         <div className="mt-5 flex w-full items-center gap-2 pl-2 lg:pl-4">
           <img
-            src={user.profilePicture}
+            src={user?.profilePicture}
             alt="Profile Image"
             className="h-12 w-12 rounded-full"
           />
           <div className="flex flex-col *:leading-none max-lg:hidden">
             <span className="text-sm text-[#8B8B8B]">Welcome back</span>
-            <span className="font-medium">{user.name}</span>
+            <span className="font-medium">{user?.name}</span>
           </div>
         </div>
       )}

@@ -1,4 +1,3 @@
-import Logo from '@/assets/logo-main.png';
 import LogoWhite from '@/assets/logo-white.png';
 import LogoGray from '@/assets/svg/landing-page/Logo-gray.svg';
 import Button from '@/components/ui/Button';
@@ -59,7 +58,7 @@ export default function LandingPage() {
       {/* Nav Bar */}
       <nav className="flex flex-row items-center justify-between px-8 md:px-16">
         <Link to={'/'}>
-          <img src={Logo} alt="Blackpoint" />
+          <img src="./assets/logo.svg" alt="Blackpoint" />
         </Link>
 
         <ul className="hidden flex-row gap-12 font-medium text-primary-foreground md:flex">

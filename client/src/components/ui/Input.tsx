@@ -1,6 +1,6 @@
 import React from 'react';
 
-interface InputProps {
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   placeholder?: string;
   icon?: string;
   type: React.HTMLInputTypeAttribute;
@@ -15,6 +15,7 @@ const Input = ({
   icon,
   type,
   isDisabled,
+  ...props,
   inputClassName,
 }: InputProps) => {
   return (
@@ -26,6 +27,7 @@ const Input = ({
         className={`w-full bg-transparent py-4 outline-none placeholder:text-accent ${inputClassName && inputClassName}`}
         disabled={isDisabled}
         placeholder={placeholder}
+        {...props}
       />
       {icon && <img src={icon} />}
     </div>

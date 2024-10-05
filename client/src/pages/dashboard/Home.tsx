@@ -6,9 +6,9 @@ import { trades, user } from '@/data';
 export default function Home() {
   return (
     <div className="inner-container">
-      <div className="block md:hidden">
+      <div className="md:hidden">
         <div className="flex-between">
-          <div className="mt-5 flex w-full items-center gap-2 pl-2 lg:pl-4">
+          <div className="flex w-full items-center gap-2 pl-2 sm:mt-5 lg:pl-4">
             <img
               src={user.profilePicture}
               alt="Profile Image"
@@ -32,7 +32,7 @@ export default function Home() {
           className="my-5 w-full"
         />
       </div>
-      <h3 className="border-b-2 border-primary text-start text-primary max-sm:text-sm">
+      <h3 className="border-b-2 border-primary text-start text-lg font-bold text-primary sm:text-xl">
         Marketplace
       </h3>
       <MarketplaceListing trades={trades} />

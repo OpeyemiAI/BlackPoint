@@ -20,7 +20,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, initialActiveTab = 0, className = '' 
           <button
             key={tab.label}
             onClick={() => setActiveTab(index)}
-            className={`flex-1 pt-2 text-start text-xs sm:text-sm ${activeTab === index ? 'border-primary text-primary border-b-2' : 'border-border text-accent border-b-2'} `}
+            className={`flex-1 pt-2 text-start max-sm:text-sm ${activeTab === index ? 'border-b-2 border-primary text-primary' : 'border-b-2 border-border text-accent'} `}
           >
             {tab.label}
           </button>

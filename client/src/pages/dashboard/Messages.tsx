@@ -12,7 +12,7 @@ const Messages = () => {
   return (
     <div className="flex flex-row justify-between gap-4">
       <main
-        className={`mt-4 h-screen min-w-64 flex-1 overflow-y-auto px-4 pb-24 ${view != undefined && 'hidden md:block'}`}
+        className={`mt-4 h-screen min-w-64 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-24 ${view != undefined && 'hidden md:block'}`}
       >
         <header>
           <h3 className="mb-3 text-lg font-semibold">All Messages</h3>

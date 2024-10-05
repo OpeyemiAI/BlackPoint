@@ -41,7 +41,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                   </p>
                   {editable && (
                     <Button
-                      className="rounded-xs w-20 items-end py-1 text-xs"
+                      className="rounded-xs w-16 items-end py-[7px] text-xs leading-none"
                       onClick={() => {}}
                     >
                       Edit

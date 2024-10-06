@@ -28,7 +28,7 @@ export default function Signup() {
           </article>
           <div className="grid place-content-end">
             <Link
-              to={'/forgot-password'}
+              to={'/forgetpassword'}
               className="text-sm font-medium text-primary duration-150 hover:opacity-80"
             >
               Forgot password?

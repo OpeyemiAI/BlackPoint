@@ -1,10 +1,13 @@
 import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import Button from '../ui/Button';
 import SearchInput from '../ui/SearchInput';
+import { useNavigate } from 'react-router-dom';
 import Notifications from '../Notifications';
 import { useState } from 'react';
 
 const RightSidebar = () => {
+  const navigate = useNavigate();
+
   const [showNotifications, setShowNotifications] = useState<boolean>(false);
 
   return (
@@ -38,7 +41,9 @@ const RightSidebar = () => {
             Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
             facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
           </p>
-          <Button className="my-3 w-full">Subscribe</Button>
+          <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
+            Subscribe
+          </Button>
         </div>
       </div>
     </aside>

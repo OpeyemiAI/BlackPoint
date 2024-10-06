@@ -83,9 +83,9 @@ export default function LandingPage() {
       </nav>
 
       {/* HERO */}
-      <main className="relative mt-16 flex flex-col items-center justify-between px-8 md:flex-row md:items-baseline md:px-12 lg:px-16">
+      <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
         <div className="max-w-[530px] py-4">
-          <h1 className="text-2xl font-semibold md:text-4xl lg:text-6xl">
+          <h1 className="text-2xl font-semibold sm:text-4xl lg:text-6xl">
             Elevate your Trading Experience with{' '}
             <span className="text-primary">Blackpoint</span>
           </h1>
@@ -98,7 +98,7 @@ export default function LandingPage() {
             <Button className="px-16 py-3" variant="primary">
               Get Started
             </Button>
-            <AvatarGroup className="flex flex-row">
+            <AvatarGroup className="flex -space-x-4 overflow-hidden">
               <Avatar
                 image="https://primefaces.org/cdn/primereact/images/avatar/amyelsner.png"
                 size="large"

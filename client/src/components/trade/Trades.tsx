@@ -1,0 +1,79 @@
+import { Trade } from '@/types';
+import React from 'react';
+import Button from '../ui/Button';
+import { useNavigate } from 'react-router-dom';
+
+interface TradeProps {
+  trades: Trade[];
+  editable?: boolean;
+}
+
+const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
+  const navigate = useNavigate();
+
+  const handleEditTrade = (id: string) => {
+    navigate(`/trades/${id}`);
+  };
+
+  const handleCreateTrade = () => {
+    navigate('/trades');
+  };
+
+  return (
+    <>
+      {trades.length > 0 ? (
+        <div>
+          {trades.map((trade) => (
+            <div
+              key={trade.id}
+              className="flex w-full flex-1 items-center justify-between border-b border-border pb-1 pt-4"
+            >
+              <div className="flex w-full flex-col items-start">
+                <div className="flex w-full items-start justify-between">
+                  <div className="mb-1 flex">
+                    <span className="inline-flex h-6 w-6 rounded-full bg-primary text-white">
+                      $
+                    </span>
+                    <div className="ml-1 flex flex-col *:leading-none">
+                      <span className="text-xs font-semibold uppercase">
+                        {trade.title}
+                      </span>
+                      <span className="text-[10px] font-light lowercase text-accent">
+                        {trade.posted_at}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="items-start text-xs text-accent">{trade.views} views</p>
+                </div>
+                <span className="text-sm font-semibold leading-none">{trade.rate}</span>
+                <div className="flex w-full items-end justify-between">
+                  <p className="border-l-2 border-primary pl-1 text-xs">
+                    {trade.paymentMode}
+                  </p>
+                  {editable && (
+                    <Button
+                      className="rounded-xs w-16 items-end py-[7px] text-xs leading-none"
+                      onClick={() => handleEditTrade(trade.id)}
+                    >
+                      Edit
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-1 flex-col items-center justify-center">
+          <img src="./assets/no-trade.svg" alt="No trade" className="my-14 h-40 w-40" />
+          <p className="mt-4 text-sm">No trades yet</p>
+        </div>
+      )}
+      <Button className="mt-20 w-full rounded-sm lg:py-3" onClick={handleCreateTrade}>
+        Create Trade
+      </Button>
+    </>
+  );
+};
+
+export default Trades;

@@ -1,29 +1,57 @@
+import { Suspense } from 'react';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import LandingPage from './pages/Landing';
 import Signup from './pages/auth/Signup';
 import Login from './pages/auth/Login';
 import NotFound from './pages/NotFound';
-import Home from './pages/main/Home';
+import Home from './pages/dashboard/Home';
 import Verify from './pages/auth/Verify';
-import ForgetPassword from './pages/auth/ForgetPassword';
 import ChangePassword from './pages/auth/ChangePassword';
 import Success from './pages/auth/Success';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import TradePage from './pages/dashboard/TradePage';
+import MainLayout from './pages/dashboard/MainLayout';
+import CreateTrade from './pages/dashboard/CreateTrade';
+import ProfilePage from './pages/dashboard/ProfilePage';
+import Messages from './pages/dashboard/Messages';
+import Subscription from './components/Subscription';
+// import ProfileDetails from './pages/dashboard/profile/ProfileDetails';
+// import HelpCenter from './components/main/profile/HelpCenter';
+// import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+import Loader from './pages/Loader';
+import { ProtectedRoute } from './pages/ProtectedRoute';
+import HelpCenter from './components/main/profile/HelpCenter';
+import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/dashboard" element={<Home />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/forgetpassword" element={<ForgetPassword />} />
-        <Route path="/changepassword" element={<ChangePassword />} />
-        <Route path="/verify" element={<Verify />} />
-        <Route path="/success" element={<Success />} />
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/change-password" element={<ChangePassword />} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/success" element={<Success />} />
+          <Route path="/help" element={<HelpCenter />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
 
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<MainLayout />}>
+              <Route path="/marketplace" element={<Home />} />
+              <Route path="/dashboard" element={<TradePage />} />
+              <Route path="/trades/:tradeId?" element={<CreateTrade />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/chats" element={<Messages />} />
+              <Route path="/subscription" element={<Subscription />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

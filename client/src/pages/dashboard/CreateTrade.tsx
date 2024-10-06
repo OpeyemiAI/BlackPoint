@@ -2,8 +2,10 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
+import { useParams } from 'react-router-dom';
+import { getTradeById } from '@/api';
 
 const CreateTrade = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
@@ -13,24 +15,42 @@ const CreateTrade = () => {
   const [paymentMode, setPaymentMode] = useState('');
   const [caption, setCaption] = useState('');
 
+  const { tradeId } = useParams();
+
+  useEffect(() => {
+    if (tradeId) {
+      const fetchTrade = async () => {
+        console.log('Fetching trade with id:', tradeId);
+        const trade = await getTradeById(tradeId);
+        if (trade) {
+          setSelectedCurrency(trade.currency);
+          setRate(trade.rate);
+          setPaymentMode(trade.paymentMode);
+          setCaption(trade.description);
+        }
+      };
+      fetchTrade();
+    }
+  }, [tradeId]);
+
   const handleSelect = (option: string) => {
     setSelectedCurrency(option);
     setIsSelectModalOpen(false);
   };
 
-  const handleSave = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSave = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     console.log('Form saved', { selectedCurrency, rate, paymentMode, caption });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     console.log('Form submitted', { selectedCurrency, rate, paymentMode, caption });
   };
 
   return (
     <div className="inner-container overflow-y-auto">
-      <form onSubmit={handleSubmit} className="lg:mt-8">
+      <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
           <Label id="currency" text="Currency">
             <div
@@ -61,7 +81,7 @@ const CreateTrade = () => {
           <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
             <Input
               id="paymentMode"
-              type="number"
+              type="text"
               placeholder="Bank Transfer"
               value={paymentMode}
               onChange={(e) => setPaymentMode(e.target.value)}
@@ -79,17 +99,14 @@ const CreateTrade = () => {
           </Label>
           <div className="flex-center gap-[10%]">
             <Button
+              type="button"
               className="w-full text-primary"
               variant="secondary"
-              onClick={() => handleSave}
+              onClick={handleSave}
             >
               Save as draft
             </Button>
-            <Button
-              type="submit"
-              className="w-full rounded-[4px]"
-              onClick={() => handleSubmit}
-            >
+            <Button type="submit" className="w-full rounded-[4px]" onClick={handleSubmit}>
               Create Trade
             </Button>
           </div>

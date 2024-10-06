@@ -207,9 +207,11 @@ export default function LandingPage() {
       {/* Faq */}
       <section className="mt-12 bg-primary py-8 pb-12 md:p-8">
         <header className="grid w-full place-items-center">
-          <h3 className="text-3xl font-medium text-white">Frequently asked questions</h3>
+          <h3 className="text-center text-3xl font-medium text-white">
+            Frequently asked questions
+          </h3>
           <p className="max-w-[500px] text-center text-sm text-accent-foreground">
-            Have Question?We’re here to help
+            Have Question? We&apos;re here to help
           </p>
         </header>
 

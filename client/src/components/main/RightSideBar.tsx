@@ -2,9 +2,13 @@ import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import Button from '../ui/Button';
 import SearchInput from '../ui/SearchInput';
 import { useNavigate } from 'react-router-dom';
+import Notifications from '../Notifications';
+import { useState } from 'react';
 
 const RightSidebar = () => {
   const navigate = useNavigate();
+
+  const [showNotifications, setShowNotifications] = useState<boolean>(false);
 
   return (
     <aside className="max-w-sm p-3">
@@ -15,10 +19,21 @@ const RightSidebar = () => {
             placeholder="Search currencies"
             rightIcon={CandleIcon}
           />
-          <div className="relative h-12">
+          <div
+            className={`relative h-12 cursor-pointer duration-300 ${showNotifications ? 'hidden' : 'block'}`}
+            onClick={() => setShowNotifications(true)}
+          >
             <BellIcon className="h-full w-full rounded-full bg-white p-2 text-primary" />
             <span className="absolute right-3 top-3 inline-block h-2 w-2 rounded-full bg-red-600"></span>
           </div>
+          {showNotifications && (
+            <div className="relative w-full bg-red-300">
+              <Notifications
+                setShowNotifications={setShowNotifications}
+                showNotifications={showNotifications}
+              />
+            </div>
+          )}
         </div>
         <div className="rounded-lg border p-3">
           <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>

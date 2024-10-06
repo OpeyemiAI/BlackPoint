@@ -28,7 +28,7 @@ const Profile: React.FC<ProfileProps> = ({ user, onViewChange }) => {
             className="h-44 w-44 rounded-full border object-cover lg:h-60 lg:w-60"
           />
           <button
-            className="absolute bottom-5 right-5 rounded-md bg-primary p-1 text-white shadow-lg transition-colors duration-200"
+            className="absolute bottom-2 right-5 rounded-md bg-primary p-1 text-white shadow-lg transition-colors duration-200 lg:right-9"
             onClick={() => onViewChange('upload-picture')}
             aria-label="Edit profile picture"
           >

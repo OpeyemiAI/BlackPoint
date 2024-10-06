@@ -29,9 +29,9 @@ interface PrivacyPolicyItem {
 }
 
 export const navItems: NavItem[] = [
-  { icon: HomeIcon, text: 'Home', href: '/dashboard' },
-  { icon: TradeIcon, text: 'My Trades', href: '/trades' },
-  { icon: AddIcon, text: 'Post', href: '/post' },
+  { icon: HomeIcon, text: 'Home', href: '/marketplace' },
+  { icon: TradeIcon, text: 'My Trades', href: '/dashboard' },
+  { icon: AddIcon, text: 'Post', href: '/trades' },
   { icon: ChatIcon, text: 'Chats', href: '/chats' },
   { icon: ProfileIcon, text: 'Profile', href: '/profile' },
 ];

@@ -1,6 +1,7 @@
 import { Trade } from '@/types';
 import React from 'react';
 import Button from '../ui/Button';
+import { useNavigate } from 'react-router-dom';
 
 interface TradeProps {
   trades: Trade[];
@@ -8,6 +9,16 @@ interface TradeProps {
 }
 
 const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
+  const navigate = useNavigate();
+
+  const handleEditTrade = (id: string) => {
+    navigate(`/trades/${id}`);
+  };
+
+  const handleCreateTrade = () => {
+    navigate('/trades');
+  };
+
   return (
     <>
       {trades.length > 0 ? (
@@ -37,12 +48,12 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                 <span className="text-sm font-semibold leading-none">{trade.rate}</span>
                 <div className="flex w-full items-end justify-between">
                   <p className="border-l-2 border-primary pl-1 text-xs">
-                    {trade.payment_mode}
+                    {trade.paymentMode}
                   </p>
                   {editable && (
                     <Button
                       className="rounded-xs w-16 items-end py-[7px] text-xs leading-none"
-                      onClick={() => {}}
+                      onClick={() => handleEditTrade(trade.id)}
                     >
                       Edit
                     </Button>
@@ -58,7 +69,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
           <p className="mt-4 text-sm">No trades yet</p>
         </div>
       )}
-      <Button className="mt-20 w-full rounded-sm lg:py-3" onClick={() => {}}>
+      <Button className="mt-20 w-full rounded-sm lg:py-3" onClick={handleCreateTrade}>
         Create Trade
       </Button>
     </>

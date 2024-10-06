@@ -40,9 +40,9 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/dashboard" element={<Home />} />
-              <Route path="/trades" element={<TradePage />} />
-              <Route path="/post" element={<CreateTrade />} />
+              <Route path="/marketplace" element={<Home />} />
+              <Route path="/dashboard" element={<TradePage />} />
+              <Route path="/trades/:tradeId?" element={<CreateTrade />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/chats" element={<Messages />} />
               <Route path="/subscription" element={<Subscription />} />

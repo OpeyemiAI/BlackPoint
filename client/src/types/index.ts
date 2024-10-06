@@ -19,7 +19,7 @@ export interface Trade {
   status: string;
   rate: string;
   views: string;
-  payment_mode: string;
+  paymentMode: string;
   currency: string;
   postedBy: Partial<User>;
 }

@@ -37,7 +37,7 @@ export const trades = [
     currency: 'USD/NGN',
     status: 'ongoing',
     views: '200',
-    payment_mode: 'All payment mode',
+    paymentMode: 'All payment mode',
     postedBy: user,
   },
   {
@@ -49,7 +49,7 @@ export const trades = [
     currency: 'USD/NGN',
     status: 'ongoing',
     views: '200',
-    payment_mode: 'Transfer mode',
+    paymentMode: 'Transfer mode',
     postedBy: trader,
   },
   {
@@ -61,7 +61,7 @@ export const trades = [
     currency: 'USD/NGN',
     status: 'ongoing',
     views: '200',
-    payment_mode: 'All payment mode',
+    paymentMode: 'All payment mode',
     postedBy: user,
   },
 ];

@@ -73,7 +73,7 @@ export default function Navbar() {
             to="/login"
             //   className="rounded-md bg-gray-200 px-6 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300"
           >
-            <Button variant="secondary" className="py-2">
+            <Button variant="secondary" className="py-2 lg:px-8">
               Sign In
             </Button>
           </Link>
@@ -81,7 +81,7 @@ export default function Navbar() {
             to="/signup"
             //   className="hover:bg-primary-dark rounded-md bg-primary px-6 py-2 text-sm font-medium text-white"
           >
-            <Button className="py-2">Sign Up</Button>
+            <Button className="py-2 lg:px-8">Sign Up</Button>
           </Link>
           {/* </div> */}
         </div>

@@ -32,7 +32,7 @@ const Faq = () => {
   const [faqs, setFaqs] = useState(faq);
 
   return (
-    <section className="mt-12 bg-primary py-8 pb-12 md:p-8">
+    <section id="faq" className="mt-12 bg-primary py-8 pb-12 md:p-8">
       <header className="grid w-full place-items-center">
         <h3 className="text-center text-3xl font-medium text-white">
           Frequently asked questions

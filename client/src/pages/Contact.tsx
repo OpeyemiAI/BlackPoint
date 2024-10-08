@@ -6,16 +6,16 @@ const Contact = () => {
   return (
     <div className="mt-12">
       <header className="mx-auto grid w-4/5 place-items-center">
-        <h1 className="text-center text-5xl font-semibold text-primary-foreground">
+        <h1 className="text-center text-3xl font-semibold text-primary-foreground md:text-5xl">
           Contact Our Team
         </h1>
-        <p className="w-2/3 text-center text-sm">
+        <p className="text-center text-xs sm:text-sm md:w-2/3">
           Got any questions about the product or scaling on our platform? We’re here to
           help. Chat to our friendly team 24/7 and get onboard in less than 5 minutes
         </p>
       </header>
 
-      <main className="mx-auto mt-12 w-full max-w-[600px]">
+      <main className="mx-auto mt-12 w-full max-w-[600px] px-4 md:px-0">
         <div className="flex flex-col gap-2">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Fullname</h6>

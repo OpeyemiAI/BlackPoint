@@ -25,6 +25,7 @@ import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 import Layout from './pages/Layout';
 import Contact from './pages/Contact';
 import About from './pages/About';
+import Legal from './pages/dashboard/Legal';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/legal" element={<Legal />} />
           </Route>
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />

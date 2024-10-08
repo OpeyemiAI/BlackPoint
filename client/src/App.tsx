@@ -22,13 +22,20 @@ import Loader from './pages/Loader';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
 import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+import Layout from './pages/Layout';
+import Contact from './pages/Contact';
+import About from './pages/About';
 
 function App() {
   return (
     <Router>
       <Suspense fallback={<Loader />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route element={<Layout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Route>
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />

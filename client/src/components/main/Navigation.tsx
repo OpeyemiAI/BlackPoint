@@ -30,7 +30,9 @@ const Navigation = ({
                 to={item.href}
                 className={`flex items-center md:py-3 ${isCompact ? 'justify-center' : 'md:px-4'} ${isMobile ? 'flex-col p-2' : ''} ${isActive ? 'text-secondary-foreground' : 'text-primary-foreground'}`}
               >
-                <item.icon className="size-6 md:size-9 lg:mr-3 lg:h-10 lg:w-10" />
+                {item.icon && (
+                  <item.icon className="size-6 md:size-9 lg:mr-3 lg:h-10 lg:w-10" />
+                )}
                 {showText && (
                   <span className={`${isMobile ? 'mt-0.5 text-[12px]' : ''}`}>
                     {item.text}

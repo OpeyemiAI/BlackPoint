@@ -26,6 +26,8 @@ import Layout from './pages/Layout';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Legal from './pages/dashboard/Legal';
+import MainAdminLayout from './pages/admin/MainLayout';
+import AdminHome from '@/pages/admin/Home';
 
 function App() {
   return (
@@ -55,6 +57,12 @@ function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/chats" element={<Messages />} />
               <Route path="/subscription" element={<Subscription />} />
+            </Route>
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<MainAdminLayout />}>
+              <Route path="/admin" element={<AdminHome />} />
             </Route>
           </Route>
 

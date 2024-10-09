@@ -42,6 +42,14 @@ export const homeNavItems: NavItem[] = [
   { icon: undefined, text: 'Contact Us', href: '/contact' },
 ];
 
+export const adminNavItems: NavItem[] = [
+  { icon: undefined, text: 'Overview', href: '/admin/overview' },
+  { icon: undefined, text: 'Users', href: '/admin/users' },
+  { icon: undefined, text: 'Trades', href: '/admin/trades' },
+  { icon: undefined, text: 'Currencies', href: '/admin/currencies' },
+  { icon: undefined, text: 'Payment History', href: '/admin/payments' },
+];
+
 export const helpOptions: HelpItem[] = [
   {
     icon: CallIcon,

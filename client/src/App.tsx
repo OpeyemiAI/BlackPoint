@@ -22,6 +22,7 @@ import Loader from './pages/Loader';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
 import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+import Marketplace from './pages/Marketplace';
 
 function App() {
   return (
@@ -37,10 +38,11 @@ function App() {
           <Route path="/success" element={<Success />} />
           <Route path="/help" element={<HelpCenter />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/marketplace" element={<Marketplace />} />
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/marketplace" element={<Home />} />
+              <Route path="/home" element={<Home />} />
               <Route path="/dashboard" element={<TradePage />} />
               <Route path="/trades/:tradeId?" element={<CreateTrade />} />
               <Route path="/profile" element={<ProfilePage />} />

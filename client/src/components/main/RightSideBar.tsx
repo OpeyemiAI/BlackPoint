@@ -4,8 +4,10 @@ import SearchInput from '../ui/SearchInput';
 import { useNavigate } from 'react-router-dom';
 import Notifications from '../Notifications';
 import { useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
 
 const RightSidebar = () => {
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [showNotifications, setShowNotifications] = useState<boolean>(false);
@@ -35,16 +37,19 @@ const RightSidebar = () => {
             </div>
           )}
         </div>
-        <div className="rounded-lg border p-3">
-          <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
-          <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
-            Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
-            facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
-          </p>
-          <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
-            Subscribe
-          </Button>
-        </div>
+        {!user?.subscription.active ||
+          (user.subscription.type === 'trial' && (
+            <div className="rounded-lg border p-3">
+              <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
+              <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
+                Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
+                facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
+              </p>
+              <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
+                Subscribe
+              </Button>
+            </div>
+          ))}
       </div>
     </aside>
   );

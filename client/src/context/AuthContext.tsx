@@ -1,4 +1,3 @@
-import { user } from '@/data';
 import { User } from '@/types';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
@@ -9,9 +8,8 @@ interface AuthContextType {
   isLoading: boolean;
 }
 
-const userData = user;
-
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -23,38 +21,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const checkUserLoggedIn = async () => {
-    try {
-      //   const response = await fetch('https://dummyjson.com/users/2', {
-      //     credentials: 'include', // to send cookies
-      //   });
-      //   if (response.ok) {
-      //     const userData = await response.json();
-      //     setUser(userData);
-      //   }
-      setUser(userData);
-    } catch (error) {
-      console.error('Failed to fetch user data:', error);
-    } finally {
-      setIsLoading(false);
+    const storedToken = localStorage.getItem('token');
+    if (storedToken) {
+      try {
+        const response = await fetch(`${baseUrl}/auth/me`, {
+          headers: {
+            Authorization: `Bearer ${storedToken}`,
+          },
+        });
+        if (response.ok) {
+          const data = await response.json();
+          setUser(data.user);
+          // setToken(storedToken);
+        }
+      } catch (error) {
+        console.error('Failed to verify token:', error);
+      }
     }
+    setIsLoading(false);
   };
 
-  const login = async (_email: string, _password: string) => {
+  const login = async (email: string, password: string) => {
     setIsLoading(true);
     try {
-      //   const response = await fetch('https://dummyjson.com/auth/login', {
-      //     method: 'POST',
-      //     headers: { 'Content-Type': 'application/json' },
-      //     body: JSON.stringify({ email, password }),
-      //     credentials: 'include',
-      //   });
-      //   if (response.ok) {
-      //     const userData = await response.json();
-      //     setUser(userData);
-      //   } else {
-      //     throw new Error('Login failed');
-      //   }
-      setUser(userData);
+      const response = await fetch(`${baseUrl}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.data.user);
+        localStorage.setItem('token', data.data.token);
+      } else {
+        throw new Error('Login failed');
+      }
     } catch (error) {
       console.error('Login error:', error);
       throw error;
@@ -64,17 +65,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
-    try {
-      //   await fetch('/api/logout', {
-      //     method: 'POST',
-      //     credentials: 'include',
-      //   });
-      setUser(null);
-    } catch (error) {
-      console.error('Logout error:', error);
-    } finally {
-      setUser(null);
-    }
+    localStorage.removeItem('token');
+    setUser(null);
+    localStorage.removeItem('token');
   };
 
   return (

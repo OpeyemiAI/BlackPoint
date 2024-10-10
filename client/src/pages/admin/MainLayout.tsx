@@ -1,5 +1,4 @@
 import Navigation from '@/components/admin/Navigation';
-import RightSidebar from '@/components/main/RightSideBar';
 import { Outlet } from 'react-router-dom';
 
 const MainLayout = () => {
@@ -20,16 +19,6 @@ const MainLayout = () => {
         {/* p-4 md:p-6 lg:p-8 */}
         <Outlet />
       </main>
-
-      {/* Right sidebar for medium and large screens */}
-      <div className="right-sidebar hidden h-screen border-l">
-        <RightSidebar />
-      </div>
-
-      {/* Bottom navigation for mobile screens */}
-      {/* <div className="md:hidden">
-        <Navigation isMobile showText />
-      </div> */}
     </div>
   );
 };

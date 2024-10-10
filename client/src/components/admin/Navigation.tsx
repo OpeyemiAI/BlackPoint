@@ -19,11 +19,11 @@ const Navigation = () => {
           Add new Price
         </Button>
       </header>
-      <section className="mt-6 pl-4">
+      <section className="mt-3 border-t pl-4 pt-3">
         <div>
           <h2 className="text-sm text-accent-foreground">MENU</h2>
 
-          <section className="flex flex-col gap-2">
+          <section className="mt-6 flex flex-col gap-2">
             <Link to={'/admin/overview'}>
               <Button
                 variant="secondary"

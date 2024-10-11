@@ -28,6 +28,10 @@ import About from './pages/About';
 import Legal from './pages/dashboard/Legal';
 import MainAdminLayout from './pages/admin/MainLayout';
 import AdminHome from '@/pages/admin/Home';
+import Users from './pages/admin/Users';
+import Currencies from './pages/admin/Currencies';
+import Trades from './pages/admin/Trades';
+import Payments from './pages/admin/Payments';
 
 function App() {
   return (
@@ -62,7 +66,11 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/admin" element={<MainAdminLayout />}>
-              <Route path="/admin" element={<AdminHome />} />
+              <Route path="/admin/overview" element={<AdminHome />} />
+              <Route path="/admin/users" element={<Users />} />
+              <Route path="/admin/currencies" element={<Currencies />} />
+              <Route path="/admin/trades" element={<Trades />} />
+              <Route path="/admin/payments" element={<Payments />} />
             </Route>
           </Route>
 

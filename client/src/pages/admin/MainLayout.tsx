@@ -1,3 +1,4 @@
+import Header from '@/components/admin/Header';
 import Navigation from '@/components/admin/Navigation';
 import { Outlet } from 'react-router-dom';
 
@@ -9,14 +10,9 @@ const MainLayout = () => {
         <Navigation />
       </aside>
 
-      {/* Sidebar for medium screens (icons only) */}
-      {/* <aside className="hidden w-16 flex-col border-r bg-white md:flex lg:hidden">
-        <Navigation isCompact />
-      </aside> */}
-
       {/* Main content */}
-      <main className="mx-auto flex max-h-[100dvh] flex-1 flex-col overflow-y-auto py-2 pb-10 max-md:pb-20">
-        {/* p-4 md:p-6 lg:p-8 */}
+      <main className="mx-auto flex max-h-[100dvh] flex-1 flex-col overflow-y-auto pb-10 max-md:pb-20">
+        <Header />
         <Outlet />
       </main>
     </div>

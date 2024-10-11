@@ -8,6 +8,11 @@ import {
   HomeIcon,
   ProfileIcon,
   TradeIcon,
+  OverviewIcon,
+  UsersIcon,
+  TradesIcon,
+  CurrenciesIcon,
+  PaymentIcon,
 } from '@/assets/svg';
 
 interface NavItem {
@@ -43,11 +48,11 @@ export const homeNavItems: NavItem[] = [
 ];
 
 export const adminNavItems: NavItem[] = [
-  { icon: undefined, text: 'Overview', href: '/admin/overview' },
-  { icon: undefined, text: 'Users', href: '/admin/users' },
-  { icon: undefined, text: 'Trades', href: '/admin/trades' },
-  { icon: undefined, text: 'Currencies', href: '/admin/currencies' },
-  { icon: undefined, text: 'Payment History', href: '/admin/payments' },
+  { icon: OverviewIcon, text: 'Overview', href: '/admin/overview' },
+  { icon: UsersIcon, text: 'Users', href: '/admin/users' },
+  { icon: TradesIcon, text: 'Trades', href: '/admin/trades' },
+  { icon: CurrenciesIcon, text: 'Currencies', href: '/admin/currencies' },
+  { icon: PaymentIcon, text: 'Payment History', href: '/admin/payments' },
 ];
 
 export const helpOptions: HelpItem[] = [

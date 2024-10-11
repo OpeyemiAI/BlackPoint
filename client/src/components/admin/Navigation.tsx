@@ -1,15 +1,13 @@
 import Button from '../ui/Button';
 import Logo from '@/assets/logo-main.png';
-import { AddIcon } from '@/assets/svg';
-import OverviewIcon from '@/assets/svg/admin/overview.svg';
-import UsersIcon from '@/assets/svg/admin/Users.svg';
-import TradesIcon from '@/assets/svg/admin/Trades.svg';
-import CurrenciesIcon from '@/assets/svg/admin/currencies.svg';
-import PaymentIcon from '@/assets/svg/admin/payment.svg';
-import LogoutIcon from '@/assets/svg/admin/logout.svg';
-import { Link } from 'react-router-dom';
+import { AddIcon, LogoutIcon } from '@/assets/svg';
+
+import { Link, useLocation } from 'react-router-dom';
+import { adminNavItems } from '@/constants';
 
 const Navigation = () => {
+  const location = useLocation();
+
   return (
     <nav className="relative h-screen overflow-hidden">
       <header className="mt-4 grid place-items-center p-4">
@@ -24,51 +22,20 @@ const Navigation = () => {
           <h2 className="text-sm text-accent-foreground">MENU</h2>
 
           <section className="mt-6 flex flex-col gap-2">
-            <Link to={'/admin/overview'}>
-              <Button
-                variant="secondary"
-                className="flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-r-2 border-t-0"
-              >
-                <img src={OverviewIcon} alt="Overview" />
-                <p>Overview</p>
-              </Button>
-            </Link>
-            <Link to={'/admin/users'}>
-              <Button
-                variant="secondary"
-                className="flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
-              >
-                <img src={UsersIcon} alt="Users" />
-                <p>Users</p>
-              </Button>
-            </Link>
-            <Link to={'/admin/trades'}>
-              <Button
-                variant="secondary"
-                className="flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
-              >
-                <img src={TradesIcon} alt="Trades" />
-                <p>Trades</p>
-              </Button>
-            </Link>
-            <Link to={'/admin/currencies'}>
-              <Button
-                variant="secondary"
-                className="flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
-              >
-                <img src={CurrenciesIcon} alt="Currencies" />
-                <p>Currencies</p>
-              </Button>
-            </Link>
-            <Link to={'/admin/payments'}>
-              <Button
-                variant="secondary"
-                className="flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
-              >
-                <img src={PaymentIcon} alt="Payment History" />
-                <p>Payment History</p>
-              </Button>
-            </Link>
+            {adminNavItems.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link to={item.href}>
+                  <Button
+                    variant="secondary"
+                    className={`${isActive ? 'border-r-2 text-primary' : 'border-r-0 text-primary-foreground'} flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-t-0`}
+                  >
+                    {item.icon && <item.icon />}
+                    <p>{item.text}</p>
+                  </Button>
+                </Link>
+              );
+            })}
           </section>
         </div>
 
@@ -76,7 +43,7 @@ const Navigation = () => {
           variant="secondary"
           className="absolute bottom-20 flex w-full flex-row items-center gap-4 self-end rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
         >
-          <img src={LogoutIcon} alt="Logout" />
+          <LogoutIcon />
           <p>Logout</p>
         </Button>
       </section>

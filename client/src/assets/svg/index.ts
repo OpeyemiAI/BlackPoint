@@ -21,6 +21,12 @@ import SelectIcon from './select.svg?react';
 import SignOutIcon from './logout.svg?react';
 import MessageIcon from './message.svg?react';
 import XIcon from './close.svg?react';
+import OverviewIcon from './admin/overview.svg?react';
+import UsersIcon from './admin/Users.svg?react';
+import TradesIcon from './admin/Trades.svg?react';
+import CurrenciesIcon from './admin/currencies.svg?react';
+import PaymentIcon from './admin/payment.svg?react';
+import LogoutIcon from './admin/logout.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -47,4 +53,10 @@ export {
   SelectIcon,
   SignOutIcon,
   XIcon,
+  PaymentIcon,
+  OverviewIcon,
+  UsersIcon,
+  TradesIcon,
+  CurrenciesIcon,
+  LogoutIcon,
 };

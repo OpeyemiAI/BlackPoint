@@ -19,7 +19,7 @@ import Subscription from './components/Subscription';
 // import HelpCenter from './components/main/profile/HelpCenter';
 // import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 import Loader from './pages/Loader';
-import { ProtectedRoute } from './pages/ProtectedRoute';
+import ProtectedRoute from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
 import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 import Marketplace from './pages/Marketplace';

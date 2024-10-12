@@ -1,6 +1,5 @@
 import { model, Schema } from 'mongoose';
 import { IUser } from '../interfaces';
-import { subscriptionSchema } from './subscriptions';
 
 const userSchema = new Schema<IUser>(
   {
@@ -14,7 +13,7 @@ const userSchema = new Schema<IUser>(
     },
     rating: { type: Number, default: 0 },
     isVerified: { type: Boolean, default: false },
-    subscription: { subscriptionSchema, default: {} },
+    subscription: { type: Schema.Types.ObjectId, ref: 'Subscription' },
 
     googleId: { type: String, unique: true, sparse: true },
     isGoogleUser: { type: Boolean, default: false },

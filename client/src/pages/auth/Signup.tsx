@@ -5,7 +5,7 @@ import Input from '@/components/ui/Input';
 import EyeIcon from '@/assets/svg/eye.svg';
 import GoogleIcon from '@/assets/svg/google.svg';
 
-export default function Login() {
+export default function Signup() {
   return (
     <AuthLayout
       headerText="Get Started with Blackpoint"

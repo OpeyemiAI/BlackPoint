@@ -1,11 +1,42 @@
+import { getTrades } from '@/api';
 import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
-import { useAuth } from '@/context/AuthContext';
-import { trades } from '@/data';
+import { useAuth } from '@/context/useAuth';
+import { useEffect, useState } from 'react';
+import Loader from '../Loader';
 
 export default function Home() {
   const { user } = useAuth();
+  const [trades, setTrades] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Fetch the trades from the server on component mount
+    const fetchTrades = async () => {
+      try {
+        // Fetch trades
+        const fetchedTrades = await getTrades();
+
+        setTrades(fetchedTrades.trades); // Assuming getTrades returns an object with 'trades'
+        setLoading(false);
+      } catch (err) {
+        setError(`Failed to load trades ${err}`);
+        setLoading(false);
+      }
+    };
+
+    fetchTrades();
+  }, []);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return;
+  }
 
   return (
     <div className="inner-container">

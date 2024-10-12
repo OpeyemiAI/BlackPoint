@@ -4,21 +4,30 @@ import AuthLayout from './AuthLayout';
 import Input from '@/components/ui/Input';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import { useState } from 'react';
 
-export default function Signup() {
+export default function Login() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, googleLogin } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleLogin = async () => {
+  const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     try {
       setError('');
       await login(email, password);
       navigate('/home');
+    } catch (err) {
+      setError(`Login failed. Please check your credentials, ${err}`);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      await googleLogin();
     } catch (err) {
       setError(`Login failed. Please check your credentials, ${err}`);
     }
@@ -30,7 +39,7 @@ export default function Signup() {
       subtitleText="Trade currencies easily starting from now!"
     >
       <main className="pb-6">
-        <div className="flex flex-col gap-2">
+        <form className="flex flex-col gap-2">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Email</h6>
             <Input
@@ -47,6 +56,7 @@ export default function Signup() {
               type="password"
               icon={EyeIcon}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete=""
             />
           </article>
           <div className="grid place-content-end">
@@ -57,23 +67,28 @@ export default function Signup() {
               Forgot password?
             </Link>
           </div>
-        </div>
 
-        {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+          {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
-        <Button variant="primary" className="mt-6 w-full py-4" onClick={handleLogin}>
-          Sign In
-        </Button>
+          <Button variant="primary" className="mt-6 w-full py-4" onClick={handleLogin}>
+            Sign In
+          </Button>
+        </form>
         <div className="my-8 flex w-full flex-row items-center gap-8">
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
           <p className="cursor-default text-muted-foreground">Or sign in with</p>
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
         </div>
 
-        <div className="mb-4 flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border-2 border-muted-foreground py-3 text-muted-foreground duration-300 hover:border-primary hover:text-primary">
+        <Button
+          variant="secondary"
+          onClick={handleGoogleLogin}
+          className="flex-center w-full gap-2"
+          // className="mb-4 flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border-2 border-muted-foreground py-3 text-muted-foreground duration-300 hover:border-primary hover:text-primary"
+        >
           <img src={GoogleIcon} />
           <p className="font-medium">Google</p>
-        </div>
+        </Button>
 
         <p className="cursor-default text-sm font-medium text-gray-500">
           Don't have an account?{' '}

@@ -4,7 +4,7 @@ import SearchInput from '../ui/SearchInput';
 import { useNavigate } from 'react-router-dom';
 import Notifications from '../Notifications';
 import { useState } from 'react';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 
 const RightSidebar = () => {
   const { user } = useAuth();

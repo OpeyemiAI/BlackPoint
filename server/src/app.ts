@@ -1,11 +1,12 @@
 import express, { Express, Router } from 'express';
-import cors from 'cors';
 import http from 'http';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
+import passport from 'passport';
 import { routes } from './routes';
 import { connectDB } from './config/db';
 import { errorHandler } from './middlewares/error.handler';
-import passport from 'passport';
 
 export class Application {
   private app: Express;
@@ -21,7 +22,13 @@ export class Application {
   }
 
   private initializeMiddlewares(): void {
-    this.app.use(cors());
+    const corsOptions = {
+      origin: process.env.FRONTEND_URL,
+      credentials: true,
+      optionsSuccessStatus: 200,
+    };
+    this.app.use(cookieParser());
+    this.app.use(cors(corsOptions));
     this.app.use(morgan('dev'));
     this.app.use(express.json());
     this.app.use(passport.initialize());

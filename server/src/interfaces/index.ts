@@ -1,4 +1,4 @@
-import { Document, Schema } from 'mongoose';
+import { Schema, Document } from 'mongoose';
 
 export interface IUser extends Document {
   name: string;
@@ -10,16 +10,16 @@ export interface IUser extends Document {
   isVerified: boolean;
   googleId: string;
   isGoogleUser: boolean;
-  subscription: Schema;
+  subscription: Schema.Types.ObjectId;
 }
 
 export interface ITrade extends Document {
   title: string;
   description: string;
-  posted_at: string;
+  posted_at: Date;
   status: string;
   rate: string;
-  views: string;
+  views: number;
   paymentMode: string;
   currency: string;
   postedBy: Partial<IUser>;

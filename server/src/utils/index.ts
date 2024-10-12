@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { HttpError } from '../middlewares/error.handler';
 
 const secretKey = process.env.JWT_SECRET;
 
@@ -35,8 +36,8 @@ export const comparePassword = async (
 };
 
 // Function to generate a JWT token
-export const generateToken = (payload: object): string => {
-  return jwt.sign(payload, secretKey, { expiresIn: '1h' }); // Token expires in 1 hour
+export const generateToken = (payload: object, expiresIn: string = '1hr'): string => {
+  return jwt.sign(payload, secretKey, { expiresIn: expiresIn }); // Token expires in 1 hour
 };
 
 // Function to verify a JWT token
@@ -44,7 +45,7 @@ export const verifyToken = (token: string): any => {
   try {
     return jwt.verify(token, secretKey);
   } catch (error) {
-    throw new Error('Invalid token');
+    throw new HttpError('Invalid token', 403);
   }
 };
 

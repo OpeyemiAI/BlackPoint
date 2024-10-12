@@ -12,7 +12,7 @@ export interface User {
 }
 
 export interface Trade {
-  id: string;
+  _id: string;
   title: string;
   description: string;
   posted_at: string;

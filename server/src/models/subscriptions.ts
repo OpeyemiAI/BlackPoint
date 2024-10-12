@@ -1,7 +1,7 @@
 import { model, Schema } from 'mongoose';
 import { ISubscription } from '../interfaces';
 
-export const subscriptionSchema = new Schema<ISubscription>(
+const subscriptionSchema = new Schema<ISubscription>(
   {
     type: { type: String, required: true, default: 'free-trial' },
     active: { type: Boolean, default: false },

@@ -25,7 +25,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
         <div>
           {trades.map((trade) => (
             <div
-              key={trade.id}
+              key={trade._id}
               className="flex w-full flex-1 items-center justify-between border-b border-border pb-1 pt-4"
             >
               <div className="flex w-full flex-col items-start">
@@ -53,7 +53,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                   {editable && (
                     <Button
                       className="rounded-xs w-16 items-end py-[7px] text-xs leading-none"
-                      onClick={() => handleEditTrade(trade.id)}
+                      onClick={() => handleEditTrade(trade._id)}
                     >
                       Edit
                     </Button>

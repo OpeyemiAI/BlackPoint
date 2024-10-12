@@ -1,0 +1,68 @@
+import { Request, Response } from 'express';
+import TradeService from '../services/trade.service';
+import BaseController from './base.controller';
+import { tradeSchema } from '../validation/trade.schema';
+
+export default class TradeController extends BaseController {
+  private tradeService: TradeService;
+
+  constructor() {
+    super();
+    this.tradeService = new TradeService();
+  }
+
+  // async createTrade(req: Request, res: Response): Promise<any> {
+  //   const trade = await this.tradeService.createTrade((req.body);
+  //   this.success(res, 'Trade created', 201, trade);
+  // }
+
+  // async getTrade(req: Request, res: Response): Promise<any> {
+  //   const trade = await this.tradeService.getTradeById((req as any).trade.id);
+  //   this.success(res, 'Successfully retrieved Trade', 200, trade);
+  // }
+
+  async createTrade(req: Request, res: Response): Promise<any> {
+    this.validate(tradeSchema, req.body);
+
+    const userId = (req as any).user.id;
+    const trade = await this.tradeService.createTrade(userId, req.body);
+    this.success(res, 'Trade created', 201, trade);
+  }
+
+  async getTrade(req: Request, res: Response): Promise<any> {
+    const trade = await this.tradeService.getTradeById((req as any).params.id);
+    if (!trade) {
+      return this.error(res, 'Trade not found', 404);
+    }
+    this.success(res, 'Successfully retrieved trade', 200, trade);
+  }
+
+  async getTrades(req: Request, res: Response): Promise<any> {
+    const { page = 1, limit = 10, search = '', status } = req.query;
+    const filter: any = {};
+    if (status) {
+      filter.status = status;
+    }
+    const trades = await this.tradeService.getTrades(
+      filter,
+      String(search),
+      Number(page),
+      Number(limit)
+    );
+    this.success(res, 'Successfully retrieved trades', 200, trades);
+  }
+
+  async updateTrade(req: Request, res: Response): Promise<any> {
+    const userId = (req as any).user.id;
+    const tradeId = req.params.id;
+    const trade = await this.tradeService.updateTrade(userId, tradeId, req.body);
+    this.success(res, 'Trade updated successfully', 200, trade);
+  }
+
+  async deleteTrade(req: Request, res: Response): Promise<any> {
+    const userId = (req as any).user.id;
+    const tradeId = req.params.id;
+    await this.tradeService.deleteTrade(userId, tradeId);
+    this.success(res, 'Trade deleted successfully', 200);
+  }
+}

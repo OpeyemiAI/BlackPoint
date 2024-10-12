@@ -2,7 +2,7 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import AuthController from '../controllers/auth.controller';
 import { oAuthService } from '../services/oauth.service';
-// import isAuthenticated, { isAuthUser } from '../middlewares/auth';
+import { isAuthenticated } from '../middlewares/auth';
 
 class AuthRoutes {
   router: Router;
@@ -42,6 +42,7 @@ class AuthRoutes {
 
     this.router.get(
       `${this.path}/me`,
+      isAuthenticated,
       useWrapper(this.AuthController.getUser.bind(this.AuthController))
     );
   }

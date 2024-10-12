@@ -1,7 +1,7 @@
 import { EditIcon } from '@/assets/svg';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import { User } from '@/types';
 
 import React, { useState } from 'react';

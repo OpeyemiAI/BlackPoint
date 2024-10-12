@@ -5,6 +5,7 @@ import { Column } from 'primereact/column';
 import { Chart } from 'primereact/chart';
 import { useEffect, useState } from 'react';
 import RecentActivities from '@/components/admin/RecentActivities';
+import { DeleteIcon } from '@/assets/svg';
 
 const data = [
   {
@@ -41,7 +42,15 @@ const data = [
   },
 ];
 
-const Card = ({ icon, title, chartIcon }) => {
+const Card = ({
+  icon,
+  title,
+  chartIcon,
+}: {
+  icon: string;
+  title: string;
+  chartIcon: string;
+}) => {
   return (
     <div className="max-w-[300px] flex-1 overflow-hidden rounded-md border">
       <header className="flex flex-row items-center justify-between gap-4 p-2">
@@ -107,7 +116,7 @@ const Home = () => {
             display: false,
           },
           ticks: {
-            callback: function (value: any) {
+            callback: function (value: number) {
               // Format large numbers as 'k' for thousands
               if (value >= 1000) {
                 return value / 1000 + 'k';
@@ -194,7 +203,8 @@ const Home = () => {
               field="activity"
               header="Activity"
               body={() => (
-                <div className="mx-auto w-fit cursor-pointer rounded-md border px-3 py-1 text-xs text-accent">
+                <div className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent">
+                  <DeleteIcon className="h-2.5 w-2.5" />
                   Delete
                 </div>
               )}

@@ -53,6 +53,7 @@ export const adminNavItems: NavItem[] = [
   { icon: TradesIcon, text: 'Trades', href: '/admin/trades' },
   { icon: CurrenciesIcon, text: 'Currencies', href: '/admin/currencies' },
   { icon: PaymentIcon, text: 'Payment History', href: '/admin/payments' },
+  { icon: PaymentIcon, text: 'Reports', href: '/admin/reports' },
 ];
 
 export const helpOptions: HelpItem[] = [

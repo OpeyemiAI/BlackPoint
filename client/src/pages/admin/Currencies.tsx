@@ -1,7 +1,9 @@
-import { AddIcon } from '@/assets/svg';
+import { AddIcon, DeleteIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
 import { Column } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
+import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
 
 const data = [
@@ -39,7 +41,7 @@ const data = [
   },
 ];
 const Currencies = () => {
-  const [selectedItems, setSelectedItems] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
     <div className="px-8">
@@ -48,7 +50,11 @@ const Currencies = () => {
       <section className="mt-8 h-full rounded-md border px-2 py-4">
         <header className="flex w-full flex-row items-center justify-between">
           <h3 className="font-semibold">Currency List</h3>
-          <Button variant="primary" className="flex flex-row !px-8 !py-2 font-light">
+          <Button
+            onClick={() => setIsVisible(true)}
+            variant="primary"
+            className="flex flex-row !px-8 !py-2 font-light"
+          >
             <AddIcon className="h-6 w-fit" />
             Add new
           </Button>
@@ -77,14 +83,41 @@ const Currencies = () => {
             field="actions"
             header="Actions"
             body={() => (
-              <div className="mx-auto w-fit cursor-pointer rounded-md border px-3 py-1 text-xs text-accent">
-                <img />
+              <div className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent">
+                <DeleteIcon className="h-2.5 w-2.5" />
                 Delete
               </div>
             )}
           ></Column>
         </DataTable>
       </section>
+
+      <Dialog
+        header="Add Currency"
+        visible={isVisible}
+        draggable={false}
+        resizable={false}
+        className="h-3/5"
+        contentStyle={{
+          height: '100%',
+        }}
+        dismissableMask={true}
+        onHide={() => isVisible && setIsVisible(false)}
+      >
+        <div className="h-full px-8">
+          <article className="flex flex-col items-start">
+            <h6 className="text-sm font-medium">Currency Name</h6>
+            <Input type="text" className="py-2" placeholder="Australian Dollar" />
+          </article>
+          <article className="mt-3 flex flex-col items-start">
+            <h6 className="text-sm font-medium">Currency Symbol</h6>
+            <Input type="text" className="py-2" placeholder="AUD" />
+          </article>
+          <Button className="mt-12 w-full" variant="primary">
+            Add Currency
+          </Button>
+        </div>
+      </Dialog>
     </div>
   );
 };

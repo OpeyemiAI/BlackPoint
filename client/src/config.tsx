@@ -292,7 +292,7 @@ const PrimeReactConfig: any = {
     },
     bodyrow: ({ context }) => ({
       className: classNames(
-        context.selected ? 'bg-blue-50 text-blue-700 ' : 'text-gray-600 ',
+        context.selected ? 'bg-gray-100 ' : 'text-gray-600 ',
         context.stripedRows
           ? context.index % 2 === 0
             ? 'bg-white text-gray-600 '

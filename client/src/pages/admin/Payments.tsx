@@ -1,4 +1,4 @@
-import { ArrowLeft } from '@/assets/svg';
+import { ArrowRight } from '@/assets/svg';
 import RecentActivities from '@/components/admin/RecentActivities';
 import Button from '@/components/ui/Button';
 
@@ -16,7 +16,8 @@ const Payments = () => {
               variant="secondary"
               className="w-fit rounded-r-none !border-accent-foreground"
             >
-              Last 7 days <ArrowLeft className="inline" />
+              Last 7 days
+              <ArrowRight className="mx-2 inline h-4 w-4 rotate-90" />
             </Button>
             <Button
               variant="secondary"
@@ -31,7 +32,31 @@ const Payments = () => {
           <div className="flex w-full flex-row items-center justify-between rounded-md border p-4">
             <div className="flex flex-row items-center gap-4">
               <div className="grid h-24 w-24 place-content-center rounded-full bg-[#7C52F429]">
-                <ArrowLeft className="h-12 w-12 -rotate-45 text-primary" />
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-12 w-12 -rotate-45"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.57 5.93018L3.5 12.0002L9.57 18.0702"
+                    stroke="#7C52F4"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M20.5 12H3.67001"
+                    stroke="#7C52F4"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
               <div className="">
                 <h4 className="text-lg text-primary-foreground">

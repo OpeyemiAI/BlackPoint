@@ -33,6 +33,7 @@ import Currencies from './pages/admin/Currencies';
 import Trades from './pages/admin/Trades';
 import Payments from './pages/admin/Payments';
 import Reports from './pages/admin/Reports';
+import UserReview from './pages/admin/UserReview';
 
 function App() {
   return (
@@ -71,6 +72,7 @@ function App() {
               <Route path="/admin/users" element={<Users />} />
               <Route path="/admin/currencies" element={<Currencies />} />
               <Route path="/admin/trades" element={<Trades />} />
+              <Route path="/admin/review" element={<UserReview />} />
               <Route path="/admin/payments" element={<Payments />} />
               <Route path="/admin/reports" element={<Reports />} />
             </Route>

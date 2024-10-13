@@ -19,7 +19,9 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             className="h-10 w-10 rounded-full object-cover"
           />
           <div className="ml-1 flex flex-col *:leading-none">
-            <span className="text-s font-medium">{trade.postedBy.name}</span>
+            <span className="text-s font-medium">
+              {trade.postedBy?.firstName + ' ' + trade.postedBy?.lastName}
+            </span>
             <span className="text-xs font-light lowercase text-accent">
               {formatDistanceToNow(new Date(trade.posted_at), { addSuffix: true })}
             </span>

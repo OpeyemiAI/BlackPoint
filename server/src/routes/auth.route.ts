@@ -45,6 +45,11 @@ class AuthRoutes {
       isAuthenticated,
       useWrapper(this.AuthController.getUser.bind(this.AuthController))
     );
+
+    this.router.post(
+      `${this.path}/logout`,
+      useWrapper(this.AuthController.logout.bind(this.AuthController))
+    );
   }
 }
 

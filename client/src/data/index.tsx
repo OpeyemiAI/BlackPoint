@@ -2,7 +2,8 @@ import { User } from '@/types';
 
 export const user: User = {
   id: '1',
-  name: 'Julius Adedamola',
+  firstName: 'Julius',
+  lastName: 'Adedamola',
   email: 'jadedamola@gmail.com',
   phone: '08131234567',
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
@@ -15,7 +16,8 @@ export const user: User = {
 
 const trader: User = {
   id: '1',
-  name: 'Suniala John',
+  firstName: 'Suniala',
+  lastName: 'John',
   email: 'johndoe@mail.com',
   phone: '08131234568',
   profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',

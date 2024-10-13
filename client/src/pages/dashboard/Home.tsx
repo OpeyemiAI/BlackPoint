@@ -50,7 +50,7 @@ export default function Home() {
             />
             <div className="flex flex-col *:leading-none">
               <span className="text-[12px] text-[#8B8B8B]">Welcome back</span>
-              <span className="font-medium">{user?.name}</span>
+              <span className="font-medium">{user?.firstName}</span>
             </div>
           </div>
 

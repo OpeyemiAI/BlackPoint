@@ -1,80 +1,82 @@
-import { EditIcon } from '@/assets/svg';
+import React, { useState } from 'react';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
-import { useAuth } from '@/context/useAuth';
-import { User } from '@/types';
-
-import React, { useState } from 'react';
-
-type FieldType = 'name' | 'phone' | 'email';
 
 interface PasswordChangeProps {
   onBack: () => void;
 }
 
 const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
-  const { user } = useAuth();
+  const [passwords, setPasswords] = useState<{ [key: string]: string }>({
+    oldPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const [editField, setEditField] = useState<FieldType | null>(null);
-  const [editValue, setEditValue] = useState('');
-  const [userData, setUserData] = useState<User>(user!);
+  // const handleInputChange = (field: keyof PasswordFields, value: string) => {
+  //   setPasswords((prev) => ({ ...prev, [field]: value }));
+  // };
 
-  const openEditModal = (field: FieldType) => {
-    setEditField(field);
-    setEditValue(userData[field]);
+  const openModal = () => {
+    setIsModalOpen(true);
   };
 
-  const closeEditModal = () => {
-    setEditField(null);
-    setEditValue('');
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setPasswords({
+      oldPassword: '',
+      newPassword: '',
+      confirmPassword: '',
+    });
+    setError(null);
   };
 
   const handleSave = () => {
-    if (editField) {
-      setUserData((prevData) => ({ ...prevData, [editField]: editValue }));
+    // Basic validation
+    if (passwords.newPassword !== passwords.confirmPassword) {
+      setError('New password and confirm password do not match.');
+      return;
     }
-    closeEditModal();
+
+    console.log('Saving password change:', passwords);
+
+    // Call your API or service to handle password change
+    // For example:
+    // await changePassword(passwords.oldPassword, passwords.newPassword);
+
+    // Reset state after saving
+    closeModal();
   };
 
   return (
-    <ProfileWrapper title="Profile Details" onBack={onBack}>
-      <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
+    <ProfileWrapper title="Change Password" onBack={onBack}>
+      <div className="flex-between rounded-lg bg-white px-4 py-3 text-sm leading-tight text-[#5D5D5D] drop-shadow">
         <div className="flex flex-col">
-          <span className="font-medium">Account Name</span>
-          <span className="">{userData.name}</span>
+          <span className="font-medium">Change Password</span>
         </div>
-        <button onClick={() => openEditModal('name')}>
-          <EditIcon className="h-5 w-5" />
+        <button onClick={openModal}>
+          <span className="h-5 w-5 text-blue-500">Edit</span>
         </button>
       </div>
-      <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
-        <div className="flex flex-col">
-          <span className="font-medium">Phone Number</span>
-          <span className="">{userData.phone}</span>
-        </div>
-        <button onClick={() => openEditModal('phone')}>
-          <EditIcon className="h-5 w-5" />
-        </button>
-      </div>
-      <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
-        <div className="flex flex-col">
-          <span className="font-medium">Email address</span>
-          <span className="">{userData.email}</span>
-        </div>
-        <button onClick={() => openEditModal('email')}>
-          <EditIcon className="h-5 w-5" />
-        </button>
-      </div>
-      {editField && (
+
+      {isModalOpen && (
         <EditProfileModal
-          isOpen={!!editField}
-          onClose={closeEditModal}
+          isOpen={isModalOpen}
+          onClose={closeModal}
           onSave={handleSave}
-          editValue={editValue}
-          setEditValue={setEditValue}
-          field={editField}
+          editValue={passwords}
+          setEditValue={setPasswords}
+          fields={['oldPassword', 'newPassword', 'confirmPassword']}
+          types={{
+            oldPassword: 'password',
+            newPassword: 'password',
+            confirmPassword: 'password',
+          }}
         />
       )}
+      {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </ProfileWrapper>
   );
 };

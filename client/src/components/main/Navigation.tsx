@@ -51,7 +51,7 @@ const Navigation = ({
           />
           <div className="flex flex-col *:leading-none max-lg:hidden">
             <span className="text-sm text-[#8B8B8B]">Welcome back</span>
-            <span className="font-medium">{user?.name}</span>
+            <span className="font-medium">{user?.firstName}</span>
           </div>
         </div>
       )}

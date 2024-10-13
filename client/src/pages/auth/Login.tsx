@@ -29,7 +29,7 @@ export default function Login() {
     try {
       await googleLogin();
     } catch (err) {
-      setError(`Login failed. Please check your credentials, ${err}`);
+      setError(`Google login failed. Please try again. ${err}`);
     }
   };
 
@@ -83,11 +83,11 @@ export default function Login() {
         <Button
           variant="secondary"
           onClick={handleGoogleLogin}
-          className="flex-center w-full gap-2"
+          className="flex-center w-full gap-2 font-medium"
           // className="mb-4 flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border-2 border-muted-foreground py-3 text-muted-foreground duration-300 hover:border-primary hover:text-primary"
         >
           <img src={GoogleIcon} />
-          <p className="font-medium">Google</p>
+          Google
         </Button>
 
         <p className="cursor-default text-sm font-medium text-gray-500">

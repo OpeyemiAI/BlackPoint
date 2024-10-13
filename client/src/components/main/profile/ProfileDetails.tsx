@@ -16,22 +16,45 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
   const { user } = useAuth();
 
   const [editField, setEditField] = useState<FieldType | null>(null);
-  const [editValue, setEditValue] = useState('');
+  const [editValue, setEditValue] = useState<{ [key: string]: string }>({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+  });
   const [userData, setUserData] = useState<User>(user!);
 
   const openEditModal = (field: FieldType) => {
-    setEditField(field);
-    setEditValue(userData[field]);
+    if (field === 'name') {
+      setEditField(field);
+      setEditValue((prev) => ({
+        ...prev,
+        firstName: userData.firstName || '',
+        lastName: userData.lastName || '',
+      }));
+    } else {
+      setEditField(field);
+      setEditValue((prev) => ({ ...prev, [field]: userData[field] || '' }));
+    }
   };
 
   const closeEditModal = () => {
     setEditField(null);
-    setEditValue('');
+    setEditValue({ firstName: '', lastName: '', phone: '', email: '' });
   };
 
   const handleSave = () => {
-    if (editField) {
-      setUserData((prevData) => ({ ...prevData, [editField]: editValue }));
+    if (editField === 'name') {
+      setUserData((prevData) => ({
+        ...prevData,
+        firstName: editValue.firstName,
+        lastName: editValue.lastName,
+      }));
+    } else if (editField) {
+      setUserData((prevData) => ({
+        ...prevData,
+        [editField]: editValue[editField],
+      }));
     }
     closeEditModal();
   };
@@ -41,7 +64,7 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
       <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
         <div className="flex flex-col">
           <span className="font-medium">Account Name</span>
-          <span className="">{userData.name}</span>
+          <span className="">{userData?.firstName + ' ' + userData?.lastName}</span>
         </div>
         <button onClick={() => openEditModal('name')}>
           <EditIcon className="h-5 w-5" />
@@ -72,7 +95,15 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
           onSave={handleSave}
           editValue={editValue}
           setEditValue={setEditValue}
-          field={editField}
+          fields={editField === 'name' ? ['firstName', 'lastName'] : [editField]}
+          types={{
+            ...(editField === 'email' && { email: 'email' }),
+            ...(editField === 'phone' && { phone: 'text' }),
+            ...(editField === 'name' && {
+              firstName: 'text',
+              lastName: 'text',
+            }),
+          }}
         />
       )}
     </ProfileWrapper>

@@ -44,7 +44,7 @@ const Currencies = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <div className="px-8">
+    <div className="">
       <h2 className="my-4 text-lg font-semibold">Manage Currencies</h2>
 
       <section className="mt-8 h-full rounded-md border px-2 py-4">

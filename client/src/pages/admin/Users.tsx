@@ -1,10 +1,12 @@
 import Button from '@/components/ui/Button';
+import { user } from '@/data';
 import { Column } from 'primereact/column';
 import {
   DataTable,
   DataTableSelectionSingleChangeEvent,
   DataTableValueArray,
 } from 'primereact/datatable';
+import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
 
 const data = [
@@ -47,9 +49,10 @@ const data = [
 ];
 const Users = () => {
   const [selectedItems, setSelectedItems] = useState<DataTableValueArray>([]);
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <div className="px-8">
+    <div className="">
       <header className="mt-12 flex flex-row items-center justify-between border-b py-1">
         <div className="text-sm text-accent">
           <img />
@@ -71,6 +74,7 @@ const Users = () => {
           ) => setSelectedItems(e.value as DataTableValueArray)}
           value={data}
           dataKey="id"
+          onRowDoubleClick={() => setIsVisible(true)}
         >
           <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column>
           <Column field="no" header="No" />
@@ -146,6 +150,91 @@ const Users = () => {
           ></Column>
         </DataTable>
       </section>
+
+      <Dialog
+        header="Personal Details"
+        visible={isVisible}
+        style={{ width: '50vw' }}
+        onHide={() => {
+          if (!isVisible) return;
+          setIsVisible(false);
+        }}
+      >
+        <main className="grid place-items-center">
+          <img
+            draggable={false}
+            src={user.profilePicture}
+            className="h-48 w-48 rounded-full object-cover object-center"
+          />
+          <div className="my-4 flex w-full flex-row justify-between px-12">
+            <div>
+              <div className="flex flex-col gap-1">
+                {' '}
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Name:</label>
+                  <p className="text-primary-foreground">{user.name}</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Email:</label>
+                  <p className="text-primary-foreground">{user.email}</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Password:</label>
+                  <p className="text-primary-foreground">**********</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Account Type:</label>
+                  <p className="text-primary-foreground">Premium</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Ads Posted:</label>
+                  <p className="text-primary-foreground">155</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Member Since:</label>
+                  <p className="text-primary-foreground">Sept 20, 2022</p>
+                </article>
+              </div>
+
+              <Button className="mt-12 !px-8 text-primary" variant="secondary">
+                Delete Account
+              </Button>
+            </div>
+            <div>
+              <div className="flex flex-col gap-1">
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Last Name:</label>
+                  <p className="text-primary-foreground">Omitoyin</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Username:</label>
+                  <p className="text-primary-foreground">david@ayomide</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Phone Number:</label>
+                  <p className="text-primary-foreground">09049733613</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Reports:</label>
+                  <p className="text-primary-foreground">10</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Total Views:</label>
+                  <p className="text-primary-foreground">1535</p>
+                </article>
+                <article className="flex flex-row items-center gap-1">
+                  <label className="block text-accent">Total Likes</label>
+                  <p className="text-primary-foreground">205</p>
+                </article>
+              </div>
+
+              <Button className="mt-12 !px-8" variant="primary">
+                Restrict Account
+              </Button>
+            </div>
+          </div>
+        </main>
+      </Dialog>
     </div>
   );
 };

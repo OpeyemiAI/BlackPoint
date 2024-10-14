@@ -4,8 +4,8 @@ import { user } from '@/data';
 
 const Reports = () => {
   return (
-    <div className="flex h-screen flex-row gap-4 px-2">
-      <div className="h-full flex-1 border-r-2 px-6">
+    <div className="flex h-screen flex-row gap-4">
+      <div className="h-full flex-1 border-r-2 px-1">
         <h2 className="mt-8 font-semibold">Reports</h2>
 
         <section className="mt-8 flex flex-col gap-4">

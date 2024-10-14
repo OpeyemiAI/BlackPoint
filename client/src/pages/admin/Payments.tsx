@@ -4,7 +4,7 @@ import Button from '@/components/ui/Button';
 
 const Payments = () => {
   return (
-    <div className="flex w-full flex-row gap-4 px-8">
+    <div className="flex w-full flex-row gap-4">
       <div className="mt-4 flex-1">
         <h2 className="text-lg font-semibold">Transaction History</h2>
         <div className="mt-4 flex flex-row items-center gap-6">

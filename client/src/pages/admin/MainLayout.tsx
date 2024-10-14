@@ -13,7 +13,9 @@ const MainLayout = () => {
       {/* Main content */}
       <main className="mx-auto flex h-screen flex-1 flex-col overflow-y-auto bg-white pb-10 max-md:pb-20">
         <Header />
-        <Outlet />
+        <div className="px-8">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

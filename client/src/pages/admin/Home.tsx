@@ -144,7 +144,7 @@ const Home = () => {
   }, []);
 
   return (
-    <main className="px-6">
+    <main className="">
       <div className="flex w-full flex-row gap-4">
         <div className="flex-1">
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">

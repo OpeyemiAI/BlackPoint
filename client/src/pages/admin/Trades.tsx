@@ -4,8 +4,8 @@ import { trades } from '@/data';
 
 const Trades = () => {
   return (
-    <div className="flex h-screen flex-row gap-4 px-2">
-      <div className="mt-6 flex-1 border-r-2 px-2">
+    <div className="flex h-screen flex-row gap-4">
+      <div className="mt-6 flex-1 border-r-2 pr-2">
         <h3 className="mb-4 w-2/4 border-b-2 border-primary text-start text-lg font-bold text-primary sm:text-xl">
           Marketplace
         </h3>

@@ -4,9 +4,9 @@ import { trades, user } from '@/data';
 
 const UserReview = () => {
   return (
-    <div className="flex flex-row gap-4 px-2 pt-4">
-      <div className="flex-1 border-r-2 px-4">
-        <h2 className="font-semibold">Reports</h2>
+    <div className="flex flex-row gap-4 pt-4">
+      <div className="flex-1 border-r-2 pr-2">
+        <h2 className="font-semibold">User Reviews</h2>
 
         <section className="mt-12">
           <header className="grid place-items-center">

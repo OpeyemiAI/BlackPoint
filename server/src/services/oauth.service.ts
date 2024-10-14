@@ -81,7 +81,7 @@ class OAuthService {
         // Generate JWT token for authenticated user
         const token = generateToken({ id: user.id, email: user.email });
 
-        res.cookie('__bpacetkn', token, { httpOnly: true });
+        res.cookie(process.env.ACCESS_COOKIE_NAME!, token, { httpOnly: true });
         res.redirect(`${process.env.FRONTEND_URL}/dashboard`);
       }
     )(req, res, next);

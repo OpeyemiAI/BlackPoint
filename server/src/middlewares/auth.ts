@@ -9,7 +9,7 @@ export const isAuthenticated = (req: Request, res: Response, next: NextFunction)
     token = req.cookies['__bpacetkn'];
   }
 
-  if (!token) throw new HttpError('You are not authorized', 401);
+  if (!token) throw new HttpError('Unauthorized', 401);
 
   try {
     const payload = verifyToken(token);
@@ -19,5 +19,25 @@ export const isAuthenticated = (req: Request, res: Response, next: NextFunction)
     next();
   } catch (error) {
     next(error);
+  }
+};
+
+export const isAuthUser = (req: Request, res: Response, next: NextFunction) => {
+  const cookieName = process.env.PASSWORD_COOKIE_NAME as string;
+  const token = req.cookies[cookieName];
+
+  if (!token) throw new HttpError('Unauthorized', 401);
+
+  try {
+    const payload = verifyToken(token);
+
+    (req as any).user = {};
+    (req as any).user = payload;
+    // console.log((req as any).user);
+    next();
+  } catch (error) {
+    return res
+      .status(401)
+      .json({ success: false, message: 'Invalid or expired OTP code' });
   }
 };

@@ -42,7 +42,7 @@ class AuthRoutes {
 
     this.router.post(
       `${this.path}/forgot-password`,
-      useWrapper(this.AuthController.register.bind(this.AuthController))
+      useWrapper(this.AuthController.forgotPassword.bind(this.AuthController))
     );
 
     this.router.get(

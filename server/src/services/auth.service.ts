@@ -10,6 +10,7 @@ import {
   hashPassword,
   verifyToken,
 } from '../utils';
+import mailService from './mail.service';
 
 export default class AuthService {
   async getUserById(userId: string) {
@@ -97,11 +98,17 @@ export default class AuthService {
   async forgotPassword(email: string) {
     const user = await this.getUserByEmail(email);
     if (!user) throw new HttpError('User not found', 404);
+
+    // Check if the user is an Oauth User
+    if (!user.password || user.isGoogleUser) {
+      throw new HttpError('Login with Google', 400);
+    }
+
     const code = generateOTP();
     const token = generateToken({ id: user.id, code }, '5m');
     const resetLink = `/${token}`;
     // // SEND PASSWORD RESET LINK TO USER MAIL
-    // await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);
+    await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);
     return token;
   }
 

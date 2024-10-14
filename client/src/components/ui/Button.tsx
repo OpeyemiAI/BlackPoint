@@ -11,11 +11,12 @@ const Button: React.FC<ButtonProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = 'px-2 sm:px-4 py-3 rounded-md duration-150 max-sm:text-sm';
+  const baseStyles =
+    'px-2 sm:px-4 py-3 rounded-md duration-150 max-sm:text-sm border border-primary ';
   const variantStyles =
     variant === 'primary'
       ? 'text-[#F2F2F2] bg-primary hover:bg-[#7C52F4]/80 hover:text-white'
-      : 'border border-primary hover:bg-[#7C52F4]/10';
+      : 'hover:bg-[#7C52F4]/10';
 
   return (
     <button className={`${baseStyles} ${variantStyles} ${className}`} {...props}>

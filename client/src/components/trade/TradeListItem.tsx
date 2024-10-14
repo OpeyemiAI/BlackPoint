@@ -10,7 +10,7 @@ interface TradeListItemProps {
 
 const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   return (
-    <div className="flex w-full flex-col items-start border-b-2 border-border pb-1 pt-4">
+    <div className="flex w-full flex-col items-start border-b-2 border-border bg-background px-2 pb-1 pt-4">
       <div className="flex w-full items-start justify-between">
         <div className="flex-center mb-1">
           <img
@@ -29,7 +29,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       </div>
       <span className="font-medium">{trade.currency}</span>
       <p className="my-2 text-sm text-gray-500">{trade.description}</p>
-      <span className="flex-center gap-1 text-sm text-gray-500">
+      <span className="flex-center mt-auto gap-1 text-sm text-gray-500">
         {trade.postedBy.subscription?.active && (
           <>
             <img src={PremiumIcon} alt="premium" className="h-6 w-6" />

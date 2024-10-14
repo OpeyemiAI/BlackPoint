@@ -22,6 +22,7 @@ import Loader from './pages/Loader';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
 import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+
 import Layout from './pages/Layout';
 import Contact from './pages/Contact';
 import About from './pages/About';
@@ -34,6 +35,8 @@ import Trades from './pages/admin/Trades';
 import Payments from './pages/admin/Payments';
 import Reports from './pages/admin/Reports';
 import UserReview from './pages/admin/UserReview';
+import Marketplace from './pages/Marketplace';
+
 
 function App() {
   return (
@@ -54,10 +57,11 @@ function App() {
           <Route path="/success" element={<Success />} />
           <Route path="/help" element={<HelpCenter />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/marketplace" element={<Marketplace />} />
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/marketplace" element={<Home />} />
+              <Route path="/home" element={<Home />} />
               <Route path="/dashboard" element={<TradePage />} />
               <Route path="/trades/:tradeId?" element={<CreateTrade />} />
               <Route path="/profile" element={<ProfilePage />} />

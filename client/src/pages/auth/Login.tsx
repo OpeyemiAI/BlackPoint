@@ -2,10 +2,28 @@ import EyeIcon from '@/assets/svg/eye.svg';
 import GoogleIcon from '@/assets/svg/google.svg';
 import AuthLayout from './AuthLayout';
 import Input from '@/components/ui/Input';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
+import { useAuth } from '@/context/AuthContext';
+import { useState } from 'react';
 
 export default function Signup() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleLogin = async () => {
+    try {
+      setError('');
+      await login(email, password);
+      navigate('/home');
+    } catch (err) {
+      setError(`Login failed. Please check your credentials, ${err}`);
+    }
+  };
+
   return (
     <AuthLayout
       headerText="Get Started with Blackpoint"
@@ -15,15 +33,20 @@ export default function Signup() {
         <div className="flex flex-col gap-2">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Email</h6>
-            <Input type="email" placeholder="Omitoyinayomide20@gmail.com" />
+            <Input
+              type="email"
+              placeholder="johndoe@email.com"
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </article>
 
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Password</h6>
             <Input
-              placeholder="Omitoyinayomide20@gmail.com"
-              icon={EyeIcon}
+              placeholder="*********"
               type="password"
+              icon={EyeIcon}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </article>
           <div className="grid place-content-end">
@@ -36,7 +59,9 @@ export default function Signup() {
           </div>
         </div>
 
-        <Button variant="primary" className="mt-6 w-full py-4">
+        {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+
+        <Button variant="primary" className="mt-6 w-full py-4" onClick={handleLogin}>
           Sign In
         </Button>
         <div className="my-8 flex w-full flex-row items-center gap-8">

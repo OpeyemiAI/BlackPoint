@@ -9,12 +9,53 @@ import LockIcon from '@/assets/svg/landing-page/lock.svg';
 import ArrowIcon from '@/assets/svg/landing-page/arrow.svg';
 import ArrowPrimaryIcon from '@/assets/svg/landing-page/arrow_primary.svg';
 
+
 import Faq from '@/components/main/Main/Faq';
 import HowItWorks from '@/components/main/Main/How-it-works';
 
+import MinusIcon from '@/assets/svg/landing-page/minus.svg';
+import AddIcon from '@/assets/svg/landing-page/add.svg';
+
+import { useState } from 'react';
+import Navbar from '@/components/ui/Navbar';
+import Footer from '@/components/ui/Footer';
+
+const faq: { id: number; question: string; answer: string; expanded: boolean }[] = [
+  {
+    id: 1,
+    question: 'Is there a free plan available?',
+    answer:
+      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+    expanded: true,
+  },
+  {
+    id: 2,
+    question: 'Is there a free plan available?',
+    answer:
+      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+    expanded: false,
+  },
+  {
+    id: 3,
+
+    question: 'Is there a free plan available?',
+    answer:
+      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+    expanded: false,
+  },
+];
+
+
 export default function LandingPage() {
   return (
+
     <div className="mb-12">
+
+    <>
+      {/* Nav Bar */}
+      <Navbar />
+
+
       {/* HERO */}
       <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
         <div className="max-w-[530px] py-4">
@@ -191,6 +232,13 @@ export default function LandingPage() {
           <div className="h-2 w-2 rounded-full bg-[#7C52F4]/40"></div>
         </div>
       </section>
+
     </div>
+
+
+      {/* Footer */}
+      <Footer />
+    </>
+
   );
 }

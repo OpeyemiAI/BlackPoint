@@ -1,22 +1,25 @@
 import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
-import { trades, user } from '@/data';
+import { useAuth } from '@/context/AuthContext';
+import { trades } from '@/data';
 
 export default function Home() {
+  const { user } = useAuth();
+
   return (
     <div className="inner-container">
       <div className="md:hidden">
         <div className="flex-between">
           <div className="flex w-full items-center gap-2 pl-2 sm:mt-5 lg:pl-4">
             <img
-              src={user.profilePicture}
+              src={user?.profilePicture}
               alt="Profile Image"
               className="h-12 w-12 rounded-full"
             />
             <div className="flex flex-col *:leading-none">
               <span className="text-[12px] text-[#8B8B8B]">Welcome back</span>
-              <span className="font-medium">{user.name}</span>
+              <span className="font-medium">{user?.name}</span>
             </div>
           </div>
 

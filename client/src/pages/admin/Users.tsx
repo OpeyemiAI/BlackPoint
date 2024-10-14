@@ -172,7 +172,9 @@ const Users = () => {
                 {' '}
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Name:</label>
-                  <p className="text-primary-foreground">{user.name}</p>
+                  <p className="text-primary-foreground">
+                    {user.firstName + ' ' + user.lastName}
+                  </p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Email:</label>

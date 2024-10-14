@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { classNames } from 'primereact/utils';
 
 const TRANSITIONS = {
@@ -15,7 +16,7 @@ const TRANSITIONS = {
 
 const PrimeReactConfig: any = {
   datatable: {
-    root: ({ props }) => ({
+    root: ({ props }: any) => ({
       className: classNames('relative', {
         'flex flex-col h-full': props.scrollable && props.scrollHeight === 'flex',
       }),
@@ -28,30 +29,30 @@ const PrimeReactConfig: any = {
       ),
     },
     loadingicon: 'w-8 h-8',
-    wrapper: ({ props }) => ({
+    wrapper: ({ props }: any) => ({
       className: classNames({
         relative: props.scrollable,
         'flex flex-col grow h-full': props.scrollable && props.scrollHeight === 'flex',
       }),
     }),
-    header: ({ props }) => ({
+    header: ({ props }: any) => ({
       className: classNames(
         'text-slate-700 border-gray-300 font-bold p-4',
         props.showGridlines ? 'border-x border-t border-b-0' : 'border-y border-x-0'
       ),
     }),
     table: 'w-full border-spacing-0',
-    thead: ({ context }) => ({
+    thead: ({ context }: any) => ({
       className: classNames({
         'top-0 z-[1]': context.scrollable,
       }),
     }),
-    tbody: ({ props, context }) => ({
+    tbody: ({ props, context }: any) => ({
       className: classNames({
         'sticky z-[1]': props.frozenRow && context.scrollable,
       }),
     }),
-    tfoot: ({ context }) => ({
+    tfoot: ({ context }: any) => ({
       className: classNames({
         'bg-slate-50 bottom-0 z-[1]': context.scrollable,
       }),
@@ -62,7 +63,7 @@ const PrimeReactConfig: any = {
       ),
     },
     column: {
-      headercell: ({ context, props }) => ({
+      headercell: ({ context, props }: any) => ({
         className: classNames(
           'text-left border-0 border-b border-solid border-gray-300 font-bold',
           'transition duration-200',
@@ -77,7 +78,7 @@ const PrimeReactConfig: any = {
         ),
       }),
       headercontent: 'flex items-center',
-      bodycell: ({ props, context }) => ({
+      bodycell: ({ props, context }: any) => ({
         className: classNames(
           'text-left border-0 border-b border-solid border-gray-300',
           context?.size === 'small' ? 'p-2' : context?.size === 'large' ? 'p-5' : 'p-4', // Size
@@ -87,7 +88,7 @@ const PrimeReactConfig: any = {
           }
         ),
       }),
-      footercell: ({ context }) => ({
+      footercell: ({ context }: any) => ({
         className: classNames(
           'text-left border-0 border-b border-solid border-gray-300 font-bold',
           'bg-slate-50 text-slate-700',
@@ -98,7 +99,7 @@ const PrimeReactConfig: any = {
           }
         ),
       }),
-      sorticon: ({ context }) => ({
+      sorticon: ({ context }: any) => ({
         className: classNames(
           'ml-2',
           context.sorted ? 'text-blue-700' : 'text-slate-700'
@@ -121,7 +122,7 @@ const PrimeReactConfig: any = {
         root: 'min-[0px]:flex mb-2',
       },
       filterrowitems: 'm-0 p-0 py-3 list-none ',
-      filterrowitem: ({ context }) => ({
+      filterrowitem: ({ context }: any) => ({
         className: classNames(
           'm-0 py-3 px-5 bg-transparent',
           'transition duration-200',
@@ -154,7 +155,7 @@ const PrimeReactConfig: any = {
       filterapplybutton: {
         root: 'w-auto min-[0px]:text-sm px-4 py-3',
       },
-      filtermenubutton: ({ context }) => ({
+      filtermenubutton: ({ context }: any) => ({
         className: classNames(
           'inline-flex justify-center items-center cursor-pointer no-underline overflow-hidden relative ml-2',
           'w-8 h-8 rounded-[50%]',
@@ -166,7 +167,7 @@ const PrimeReactConfig: any = {
           }
         ),
       }),
-      headerfilterclearbutton: ({ context }) => ({
+      headerfilterclearbutton: ({ context }: any) => ({
         className: classNames(
           'inline-flex justify-center items-center cursor-pointer no-underline overflow-hidden relative',
           'text-left bg-transparent m-0 p-0 border-none select-none ml-2',
@@ -224,7 +225,7 @@ const PrimeReactConfig: any = {
           'cursor-pointer peer'
         ),
       },
-      radioButtonBox: ({ context }) => ({
+      radioButtonBox: ({ context }: any) => ({
         className: classNames(
           'flex items-center justify-center',
           'h-6 w-6 rounded-full border-2 text-gray-700 transition duration-200 ease-in-out',
@@ -238,7 +239,7 @@ const PrimeReactConfig: any = {
           }
         ),
       }),
-      radioButtonIcon: ({ context }) => ({
+      radioButtonIcon: ({ context }: any) => ({
         className: classNames(
           'transform rounded-full',
           'block h-3 w-3 bg-white transition duration-200 ',
@@ -254,7 +255,7 @@ const PrimeReactConfig: any = {
           'w-6 h-6'
         ),
       },
-      headercheckbox: ({ context }) => ({
+      headercheckbox: ({ context }: any) => ({
         className: classNames(
           'flex items-center justify-center',
           'border-2 w-6 h-6 text-gray-600 rounded-lg transition-colors duration-200',
@@ -275,7 +276,7 @@ const PrimeReactConfig: any = {
           'w-6 h-6'
         ),
       },
-      checkbox: ({ context }) => ({
+      checkbox: ({ context }: any) => ({
         className: classNames(
           'flex items-center justify-center',
           'border-2 w-6 h-6 text-gray-600 rounded-lg transition-colors duration-200',
@@ -290,7 +291,7 @@ const PrimeReactConfig: any = {
       checkboxicon: 'w-4 h-4 transition-all duration-200 text-white text-base ',
       transition: TRANSITIONS.overlay,
     },
-    bodyrow: ({ context }) => ({
+    bodyrow: ({ context }: any) => ({
       className: classNames(
         context.selected ? 'bg-gray-100 ' : 'text-gray-600 ',
         context.stripedRows

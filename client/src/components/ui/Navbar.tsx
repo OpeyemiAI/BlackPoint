@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Button from './Button';
+import { homeNavItems } from '@/constants';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,7 +15,7 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-10 bg-background px-4 py-4 shadow-md md:px-8 lg:px-16">
-      <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <div className="mx-auto flex w-full items-center justify-between">
         <Link to="/" className="flex items-center">
           <img src="/assets/logo.svg" alt="Blackpoint" className="h-8 w-auto" />
         </Link>
@@ -41,49 +42,27 @@ export default function Navbar() {
         </button>
 
         {/* Desktop menu */}
-        {/* <div className="hidden md:flex md:items-center md:space-x-8"> */}
-        <ul className="hidden flex-row gap-8 text-lg font-medium text-primary-foreground md:flex">
-          <li>
-            <Link
-              to="/marketplace"
-              className={`hover:text-primary ${isActive('/marketplace') ? 'text-primary' : ''}`}
-            >
-              Marketplace
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/about"
-              className={`hover:text-primary ${isActive('/about') ? 'text-primary' : ''}`}
-            >
-              About Us
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/contact"
-              className={`hover:text-primary ${isActive('/contact') ? 'text-primary' : ''}`}
-            >
-              Contact Us
-            </Link>
-          </li>
+        <ul className="hidden flex-row gap-8 text-nowrap text-lg font-medium text-primary-foreground md:flex md:text-base">
+          {homeNavItems.map((item) => (
+            <li key={item.text}>
+              <Link
+                to={item.href}
+                className={`hover:text-primary ${isActive(item.href) ? 'text-primary' : ''}`}
+              >
+                {item.text}
+              </Link>
+            </li>
+          ))}
         </ul>
-        <div className="hidden flex-row gap-4 md:flex">
-          <Link
-            to="/login"
-            //   className="rounded-md bg-gray-200 px-6 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300"
-          >
+        <div className="hidden flex-row gap-4 text-nowrap md:flex">
+          <Link to="/login">
             <Button variant="secondary" className="py-2 lg:px-8">
               Sign In
             </Button>
           </Link>
-          <Link
-            to="/signup"
-            //   className="hover:bg-primary-dark rounded-md bg-primary px-6 py-2 text-sm font-medium text-white"
-          >
+          <Link to="/signup">
             <Button className="py-2 lg:px-8">Sign Up</Button>
           </Link>
-          {/* </div> */}
         </div>
       </div>
 
@@ -91,30 +70,16 @@ export default function Navbar() {
       {isMenuOpen && (
         <div className="mt-4 md:hidden">
           <ul className="flex flex-col space-y-4 font-medium text-primary-foreground">
-            <li>
-              <Link
-                to="/marketplace"
-                className={`hover:text-primary ${isActive('/marketplace') ? 'text-primary' : ''}`}
-              >
-                Marketplace
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/about"
-                className={`hover:text-primary ${isActive('/about') ? 'text-primary' : ''}`}
-              >
-                About Us
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/contact"
-                className={`hover:text-primary ${isActive('/contact') ? 'text-primary' : ''}`}
-              >
-                Contact Us
-              </Link>
-            </li>
+            {homeNavItems.map((item) => (
+              <li key={item.text}>
+                <Link
+                  to={item.href}
+                  className={`hover:text-primary ${isActive(item.href) ? 'text-primary' : ''}`}
+                >
+                  {item.text}
+                </Link>
+              </li>
+            ))}
           </ul>
           <div className="mt-4 flex flex-col space-y-4">
             <Link

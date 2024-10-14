@@ -2,31 +2,7 @@ import { useState } from 'react';
 import MinusIcon from '@/assets/svg/landing-page/minus.svg';
 import AddIcon from '@/assets/svg/landing-page/add.svg';
 import ArrowDownIcon from '@/assets/svg/landing-page/arrow_down.svg';
-
-const faq: { id: number; question: string; answer: string; expanded: boolean }[] = [
-  {
-    id: 1,
-    question: 'Is there a free plan available?',
-    answer:
-      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
-    expanded: true,
-  },
-  {
-    id: 2,
-    question: 'Is there a free plan available?',
-    answer:
-      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
-    expanded: false,
-  },
-  {
-    id: 3,
-
-    question: 'Is there a free plan available?',
-    answer:
-      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
-    expanded: false,
-  },
-];
+import { faq } from '@/constants';
 
 const Faq = () => {
   const [faqs, setFaqs] = useState(faq);
@@ -46,7 +22,6 @@ const Faq = () => {
         {faqs.map((faq) => {
           const toggleFaq = (id: number) => {
             setFaqs((prev) => {
-              console.log(prev);
               return prev.map((f) => (f.id === id ? { ...f, expanded: !f.expanded } : f));
             });
           };

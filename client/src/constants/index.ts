@@ -42,9 +42,10 @@ export const navItems: NavItem[] = [
 ];
 
 export const homeNavItems: NavItem[] = [
-  { icon: undefined, text: 'Home', href: '/' },
-  { icon: undefined, text: 'About Us', href: '/about' },
-  { icon: undefined, text: 'Contact Us', href: '/contact' },
+  { text: 'Home', href: '/' },
+  { text: 'Marketplace', href: '/marketplace' },
+  { text: 'About Us', href: '/about' },
+  { text: 'Contact Us', href: '/contact' },
 ];
 
 export const adminNavItems: NavItem[] = [
@@ -106,3 +107,29 @@ export const privacyPolicy: PrivacyPolicyItem[] = [
       'Lorem ipsum dolor sit amet consectetur. Facilisi tortor magna mauris lectus dui pulvinar enim amet. Diam curabitur neque proin sed varius platea. Consectetur at amet facilisi sem rhoncus mi. Turpis non malesuada odio pulvinar et dolor. Gravida aliquet a magna montes risus at. Nisi pharetra condimentum praesent nunc sed. Cursus libero amet amet fames sodales faucibus. Pharetra id sed urna condimentum. Non mi netus venenatis sodales massa cursus tempus metus. Nibh neque viverra quam cursus aliquet. Pharetra at aliquam facilisis sit lectus vitae ullamcorper elit blandit. Sed amet et rutrum nulla aliquet ultricies. Euismod a urna nisl sit magnis vivamus sagittis vitae pretium. Enim amet eget ut eros placerat amet enim tristique. Suspendisse iaculis et orci nunc lorem malesuada tincidunt donec. Faucibus massa et risus amet facilisis tristique. Et accumsan eget at id mi placerat volutpat in tincidunt. Morbi platea cras ac aliquet nibh. Vulputate in vel scelerisque sollicitudin quis cursus phasellus sed donec.',
   },
 ];
+
+export const faq: { id: number; question: string; answer: string; expanded: boolean }[] =
+  [
+    {
+      id: 1,
+      question: 'Is there a free plan available?',
+      answer:
+        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+      expanded: true,
+    },
+    {
+      id: 2,
+      question: 'Is there a free plan available?',
+      answer:
+        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+      expanded: false,
+    },
+    {
+      id: 3,
+
+      question: 'Is there a free plan available?',
+      answer:
+        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+      expanded: false,
+    },
+  ];

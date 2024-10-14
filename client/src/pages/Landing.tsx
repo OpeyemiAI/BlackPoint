@@ -7,11 +7,11 @@ import EmailIcon from '@/assets/svg/landing-page/email.svg';
 import MoneyIcon from '@/assets/svg/landing-page/money.svg';
 import LockIcon from '@/assets/svg/landing-page/lock.svg';
 import ArrowIcon from '@/assets/svg/landing-page/arrow.svg';
-import ArrowDownIcon from '@/assets/svg/landing-page/arrow_down.svg';
 import ArrowPrimaryIcon from '@/assets/svg/landing-page/arrow_primary.svg';
-import StoryOne from '@/assets/svg/landing-page/story_one.svg';
-import StoryTwo from '@/assets/svg/landing-page/story_two.svg';
-import StoryThree from '@/assets/svg/landing-page/story_three.svg';
+
+
+import Faq from '@/components/main/Main/Faq';
+import HowItWorks from '@/components/main/Main/How-it-works';
 
 import MinusIcon from '@/assets/svg/landing-page/minus.svg';
 import AddIcon from '@/assets/svg/landing-page/add.svg';
@@ -45,18 +45,16 @@ const faq: { id: number; question: string; answer: string; expanded: boolean }[]
   },
 ];
 
-export default function LandingPage() {
-  const [faqs, setFaqs] = useState(faq);
-  const [footerItemsExpanded, setFooterItemsExpanded] = useState({
-    productPage: false,
-    productDetails: false,
-    company: false,
-  });
 
+export default function LandingPage() {
   return (
+
+    <div className="mb-12">
+
     <>
       {/* Nav Bar */}
       <Navbar />
+
 
       {/* HERO */}
       <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
@@ -182,125 +180,12 @@ export default function LandingPage() {
       </section>
 
       {/* Faq */}
-      <section className="mt-12 bg-primary py-8 pb-12 md:p-8">
-        <header className="grid w-full place-items-center">
-          <h3 className="text-center text-3xl font-medium text-white">
-            Frequently asked questions
-          </h3>
-          <p className="max-w-[500px] text-center text-sm text-accent-foreground">
-            Have Question? We&apos;re here to help
-          </p>
-        </header>
-
-        <div className="px-4 md:px-8">
-          {faqs.map((faq) => {
-            const toggleFaq = (id: number) => {
-              setFaqs((prev) => {
-                console.log(prev);
-                return prev.map((f) =>
-                  f.id === id ? { ...f, expanded: !f.expanded } : f
-                );
-              });
-            };
-
-            return (
-              <div className="border-b py-4 text-white">
-                <div className="flex flex-row items-center justify-between gap-4">
-                  <h6 className="font-semibold">{faq.question}</h6>
-                  {!faq.expanded && (
-                    <div>
-                      <img
-                        className="hidden h-8 cursor-pointer md:block"
-                        onClick={() => toggleFaq(faq.id)}
-                        src={ArrowDownIcon}
-                      />
-                      <img
-                        className="block h-4 cursor-pointer md:hidden"
-                        onClick={() => toggleFaq(faq.id)}
-                        src={AddIcon}
-                      />
-                    </div>
-                  )}
-                  {faq.expanded && (
-                    <img
-                      className="block h-4 cursor-pointer md:hidden"
-                      onClick={() => toggleFaq(faq.id)}
-                      src={MinusIcon}
-                    />
-                  )}
-                </div>
-
-                {faq.expanded && (
-                  // <div className="flex flex-row gap-4">
-                  <div className="flex flex-row items-center justify-between gap-4">
-                    <p className="mt-1 text-sm">{faq.answer}</p>
-
-                    <img
-                      className="hidden h-8 rotate-180 cursor-pointer md:block"
-                      onClick={() => toggleFaq(faq.id)}
-                      src={ArrowDownIcon}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <Faq />
 
       {/* How it works */}
-      <section className="mt-12 px-4 py-8">
-        <header className="grid w-full place-items-center">
-          <h3 className="text-3xl font-medium text-primary-foreground">How it works</h3>
-          <p className="max-w-[500px] text-center text-sm text-accent-foreground">
-            Elevate your Trading Experience with Blackpoint Elevate your Trading
-            Experience with Blackpoint Elevate your Trading Experience with Blackpoint
-          </p>
-        </header>
-        <div className="mt-8 flex flex-row flex-wrap items-center justify-evenly gap-y-12 px-1 lg:px-12">
-          <div className="w-[400px]">
-            <img src={StoryOne} className="mx-auto h-[250px]" />
-            <div className="mt-6 px-8">
-              <h6 className="w-full text-center font-medium">
-                Sign up and set up account
-              </h6>
-              <p className="mt-2 w-full px-8 text-center text-sm">
-                Create account on Blackpoint and set up the trader account to be able to
-                create trade or make trade
-              </p>
-            </div>
-          </div>
-
-          <div className="w-[400px]">
-            <img src={StoryTwo} className="mx-auto h-[250px]" />
-            <div className="mt-6 px-8">
-              <h6 className="w-full text-center font-medium">
-                Search for preferred currency
-              </h6>
-              <p className="mt-2 w-full px-8 text-center text-sm">
-                After setting up account, user can search for currency to trade with or
-                buy and sell
-              </p>
-            </div>
-          </div>
-
-          <div className="w-[400px]">
-            <img src={StoryThree} className="mx-auto h-[250px]" />
-            <div className="mt-6 px-8">
-              <h6 className="w-full text-center font-medium">
-                Set a meeting with vendor
-              </h6>
-              <p className="mt-2 w-full px-8 text-center text-sm">
-                After finding the preferred currency, users can set up a meeting with the
-                vendor to buy the currency
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* Testimonials */}
-
       <section className="mt-12 bg-[#E5E5E5] px-4 py-8">
         <header className="grid w-full place-items-center">
           <h3 className="text-3xl font-medium text-primary-foreground">
@@ -348,8 +233,12 @@ export default function LandingPage() {
         </div>
       </section>
 
+    </div>
+
+
       {/* Footer */}
       <Footer />
     </>
+
   );
 }

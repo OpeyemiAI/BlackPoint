@@ -31,17 +31,26 @@ class OAuthService {
             if (!user) {
               user = await UserModel.findOne({ email: profile.emails[0].value });
 
-              // If the user does not exist, create a new one
-              const payload = {
-                firstName: profile.name.givenName,
-                lastName: profile.name.familyName,
-                email: profile.emails[0].value,
-                profilePicture: profile.photos[0].value,
-                isGoogleUser: true,
-                password: '',
-                isVerified: true,
-              };
-              user = await this.authService.createUser(payload);
+              if (!user) {
+                user = await UserModel.findOne({ email: profile.emails[0].value });
+
+                // If the user does not exist, create a new one
+                const payload = {
+                  firstName: profile.name.givenName,
+                  lastName: profile.name.familyName,
+                  email: profile.emails[0].value,
+                  profilePicture: profile.photos[0].value,
+                  isGoogleUser: true,
+                  password: '',
+                  isVerified: true,
+                };
+                user = await this.authService.createUser(payload);
+              } else {
+                // Update user's Google ID
+                user.googleId = profile.id;
+                user.isGoogleUser = true;
+                await user.save();
+              }
             }
 
             // Pass user to done callback

@@ -2,11 +2,13 @@ import { Request, Response } from 'express';
 import AuthService from '../services/auth.service';
 import BaseController from './base.controller';
 import {
-  changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
   signupSchema,
 } from '../validation/auth.schema';
+
+const accessCookie = process.env.ACCESS_COOKIE_NAME!;
+const resetCookie = process.env.PASSWORD_COOKIE_NAME!;
 
 export default class AuthController extends BaseController {
   private authService: AuthService;
@@ -40,17 +42,16 @@ export default class AuthController extends BaseController {
       req.body.password
     );
     if (user) {
-      res.cookie('__bpacetkn', token, { httpOnly: true });
-      console.log('The response cookie is ', res.cookie);
+      res.cookie(accessCookie, token, { httpOnly: true });
       return this.success(res, 'Login successful', 200, user);
     }
   }
 
   async forgotPassword(req: Request, res: Response): Promise<any> {
     this.validate(forgotPasswordSchema, req.body);
-    const token = await this.authService.forgotPassword(req.body);
+    const token = await this.authService.forgotPassword(req.body.email);
     if (token) {
-      res.cookie('__bpfgpwtkn', token, { httpOnly: true });
+      res.cookie(resetCookie, token, { httpOnly: true });
       this.success(res, 'Password reset link sent', 200);
     }
   }
@@ -67,16 +68,9 @@ export default class AuthController extends BaseController {
     this.success(res, 'OTP verified successfully', 200, user);
   }
 
-  async changePassword(req: Request, res: Response): Promise<any> {
-    this.validate(changePasswordSchema, req.body); // Validate password input
-    const { oldPassword, newPassword } = req.body;
-    const userId = (req as any).user.id; // Get user ID from request (e.g., JWT)
-    await this.authService.changePassword(userId, oldPassword, newPassword);
-    this.success(res, 'Password changed successfully', 200);
-  }
-
   async logout(req: Request, res: Response): Promise<any> {
-    res.clearCookie('__bpacetkn');
+    res.clearCookie(accessCookie);
+    res.clearCookie(resetCookie);
     this.success(res, 'Logged out successfully', 200);
   }
 }

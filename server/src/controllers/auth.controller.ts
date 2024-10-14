@@ -18,7 +18,11 @@ export default class AuthController extends BaseController {
 
   async getUser(req: Request, res: Response): Promise<any> {
     const user = await this.authService.getUserById((req as any).user.id);
-    this.success(res, 'Successfully retrieved User', 200, user);
+    if (user) {
+      this.success(res, 'Successfully retrieved User', 200, user);
+    } else {
+      this.error(res, 'User not found', 404);
+    }
   }
 
   async register(req: Request, res: Response): Promise<any> {

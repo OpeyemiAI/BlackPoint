@@ -24,7 +24,7 @@ export default class AuthService {
     return null;
   }
 
-  async createUser(payload: IUser) {
+  async createUser(payload: any) {
     const userExists = await this.getUserByEmail(payload.email);
     if (userExists) throw new Error('User already exists');
 
@@ -34,10 +34,6 @@ export default class AuthService {
     }
     const currentDate = new Date();
 
-    // const user = await UserModel.create({
-    //   ...payload,
-    //   subscription:
-    // });
     const user = await UserModel.create(payload);
 
     const freeTrialSubscription = await SubscriptionModel.create({
@@ -46,7 +42,6 @@ export default class AuthService {
       startedAt: currentDate.toISOString(), // Set the start date
       endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
     });
-    console.log('Free subscription created ', freeTrialSubscription);
 
     user.subscription = freeTrialSubscription._id as ObjectId;
 

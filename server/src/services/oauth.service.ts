@@ -4,10 +4,14 @@ import { generateToken } from '../utils';
 import { IUser } from '../interfaces';
 import { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
+import AuthService from './auth.service';
 
 class OAuthService {
+  private authService: AuthService;
+
   constructor() {
     this.initGoogleStrategy();
+    this.authService = new AuthService();
   }
 
   // Initialize Google OAuth Strategy
@@ -27,20 +31,17 @@ class OAuthService {
             if (!user) {
               user = await UserModel.findOne({ email: profile.emails[0].value });
 
-              if (!user) {
-                // If the user does not exist, create a new one
-                user = await UserModel.create({
-                  name: profile.displayName,
-                  email: profile.emails[0].value,
-                  profilePicture: profile.photos[0].value,
-                  isGoogleUser: true,
-                  password: '',
-                });
-              } else {
-                user.googleId = profile.id;
-                user.isGoogleUser = true;
-                await user.save();
-              }
+              // If the user does not exist, create a new one
+              const payload = {
+                firstName: profile.name.givenName,
+                lastName: profile.name.familyName,
+                email: profile.emails[0].value,
+                profilePicture: profile.photos[0].value,
+                isGoogleUser: true,
+                password: '',
+                isVerified: true,
+              };
+              user = await this.authService.createUser(payload);
             }
 
             // Pass user to done callback
@@ -64,19 +65,15 @@ class OAuthService {
       'google',
       { session: false },
       (err: any, user: IUser | null) => {
-        console.log('User is ', user);
-        console.log('Error is ', err);
         if (err || !user) {
           return res.status(400).json({ message: 'Authentication failed' });
         }
 
         // Generate JWT token for authenticated user
         const token = generateToken({ id: user.id, email: user.email });
-        res.json({
-          success: true,
-          message: 'Login successful',
-          user: { token, user: user.toJSON() },
-        });
+
+        res.cookie('__bpacetkn', token, { httpOnly: true });
+        res.redirect(`${process.env.FRONTEND_URL}/dashboard`);
       }
     )(req, res, next);
   }

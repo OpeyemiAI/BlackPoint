@@ -22,14 +22,33 @@ import Loader from './pages/Loader';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
 import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+
+import Layout from './pages/Layout';
+import Contact from './pages/Contact';
+import About from './pages/About';
+import Legal from './pages/dashboard/Legal';
+import MainAdminLayout from './pages/admin/MainLayout';
+import AdminHome from '@/pages/admin/Home';
+import Users from './pages/admin/Users';
+import Currencies from './pages/admin/Currencies';
+import Trades from './pages/admin/Trades';
+import Payments from './pages/admin/Payments';
+import Reports from './pages/admin/Reports';
+import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
+
 
 function App() {
   return (
     <Router>
       <Suspense fallback={<Loader />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route element={<Layout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/legal" element={<Legal />} />
+          </Route>
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -48,6 +67,18 @@ function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/chats" element={<Messages />} />
               <Route path="/subscription" element={<Subscription />} />
+            </Route>
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<MainAdminLayout />}>
+              <Route path="/admin/overview" element={<AdminHome />} />
+              <Route path="/admin/users" element={<Users />} />
+              <Route path="/admin/trades" element={<Trades />} />
+              <Route path="/admin/currencies" element={<Currencies />} />
+              <Route path="/admin/review" element={<UserReview />} />
+              <Route path="/admin/payments" element={<Payments />} />
+              <Route path="/admin/reports" element={<Reports />} />
             </Route>
           </Route>
 

@@ -2,6 +2,7 @@ import { Rating } from 'primereact/rating';
 import React from 'react';
 import { HeartIcon } from '@/assets/svg';
 import { Trade } from '@/types';
+import PremiumIcon from '@/assets/svg/diamond.svg';
 
 interface TradeListItemProps {
   trade: Trade;
@@ -31,7 +32,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       <span className="flex-center mt-auto gap-1 text-sm text-gray-500">
         {trade.postedBy.subscription?.active && (
           <>
-            <img src="./assets/diamond.svg" alt="premium" className="h-6 w-6" />
+            <img src={PremiumIcon} alt="premium" className="h-6 w-6" />
             Premium Account
           </>
         )}

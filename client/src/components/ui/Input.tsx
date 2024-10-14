@@ -2,6 +2,7 @@ import React from 'react';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   placeholder?: string;
+
   icon?: string;
   type: React.HTMLInputTypeAttribute;
   isDisabled?: boolean;

@@ -51,7 +51,13 @@ export default class AuthController extends BaseController {
     }
   }
 
-  async verifyOtp(req: Request, res: Response): Promise<any> {
+  async resetPassword(req: Request, res: Response): Promise<any> {
+    const { token, password } = req.body;
+    await this.authService.resetPassword(token, password);
+    this.success(res, 'Password reset successfully', 200);
+  }
+
+  async verifyEmail(req: Request, res: Response): Promise<any> {
     const { token, otp } = req.body;
     const user = await this.authService.verifyEmailToken(token, otp);
     this.success(res, 'OTP verified successfully', 200, user);

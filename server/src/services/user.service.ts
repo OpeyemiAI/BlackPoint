@@ -1,9 +1,9 @@
-import { IUser } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
+import { TradeModel } from '../models/trades';
 import { UserModel } from '../models/users';
-import { comparePassword, generateToken, hashPassword } from '../utils';
+import { comparePassword, hashPassword } from '../utils';
 
-export default class AuthService {
+export default class UserService {
   async getUserById(userId: string) {
     const user = await UserModel.findById(userId);
     if (user) return user;
@@ -16,82 +16,107 @@ export default class AuthService {
     return null;
   }
 
-  async createUser(payload: IUser) {
-    const userExists = await UserModel.findOne({ email: payload.email });
-    if (userExists) throw new Error('User already exists');
+  async getUserTrades(
+    filter: any = {},
+    search: string = '',
+    page: number = 1,
+    limit: number = 10
+  ) {
+    filter = {
+      ...filter,
+      status: filter.status || 'published',
+    };
 
-    const hashedPassword = await hashPassword(payload.password!);
+    if (search) {
+      filter = {
+        ...filter,
+        $or: [
+          { title: { $regex: search, $options: 'i' } },
+          { description: { $regex: search, $options: 'i' } },
+        ],
+      };
+    }
 
-    // Create a free trial subscription for the new user
-    const currentDate = new Date();
+    const trades = await TradeModel.find(filter)
+      .populate('postedBy')
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .exec();
 
-    const user = await UserModel.create({
-      ...payload,
-      password: hashedPassword,
-      subscription: {
-        type: 'free-trial',
-        active: true,
-        startedAt: currentDate.toISOString(), // Set the start date
-        endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
-      },
-    });
-    console.log('User is ', user);
-    // user.subscription = freeTrialSubscription;
-    // await user.save();
+    const count = await TradeModel.countDocuments(filter);
+
+    return {
+      trades,
+      total: count,
+      page,
+      pages: Math.ceil(count / limit),
+    };
+  }
+
+  async getUserTrade(userId: string, tradeId: string) {
+    const trade = await TradeModel.findOne({ _id: tradeId, user: userId });
+    return trade;
+  }
+
+  async publishTrade(userId: string, tradeId: string, payload: any) {
+    const trade = await TradeModel.findOne({ _id: tradeId, postedBy: userId });
+    if (!trade) {
+      throw new HttpError('Trade not found', 404);
+    }
+
+    if (trade.status === 'published') {
+      throw new HttpError('This trade is already published', 400);
+    }
+
+    trade.status = 'published';
+
+    // Check if any of the payload changes
+    if (payload.title) trade.title = payload.title;
+    if (payload.currency) trade.currency = payload.currency;
+    if (payload.rate) trade.rate = payload.rate;
+    if (payload.paymentMode) trade.paymentMode = payload.paymentMode;
+    if (payload.description) trade.description = payload.description;
+
+    await trade.save();
+    return trade;
+  }
+
+  async uploadProfilePicture(userId: string, file: any) {
+    const user = await this.getUserById(userId);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    user.profilePicture = file.path; // Assuming the file.path is the path to the uploaded file
+    await user.save();
     return user;
   }
 
-  async updateUser(user: IUser) {
-    // Implementation
-  }
-
-  async deleteUser(userId: string) {
-    // Implementation
-  }
-
-  async login(email: string, password: string) {
-    console.log('Info ', email, password);
-    const user = await this.getUserByEmail(email);
-    console.log('The user is ', user);
-    if (!user) throw new HttpError('User not found', 404);
-
-    if (!user.password) throw new HttpError('Oauth User', 400);
-
-    const isValidPassword = await comparePassword(password, user.password);
-    if (!isValidPassword) throw new HttpError('Invalid login credentials');
-
-    // Generate token
-    const token = generateToken({ id: user.id, email: user.email });
-
-    // Update lastLoggedIn field to the current date and time
-    // user.lastLoggedIn = new Date();
-    await user.save();
-
-    return { token, user: user.toJSON() };
-  }
-
-  async logout(userId: string) {
-    // Implementation
-  }
-
-  async forgotPassword(email: string) {
-    // Implementation
-  }
-
-  async resetPassword(userId: string, password: string) {
-    // Implementation
+  async updateUser(userId: string, payload: any) {
+    const user = await UserModel.findByIdAndUpdate(userId, payload, { new: true });
+    return user;
   }
 
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
-    // Implementation
+    const user = await this.getUserById(userId);
+    if (!user || !user.password) throw new HttpError('User not found', 404);
+
+    const isValidPassword = await comparePassword(oldPassword, user.password);
+    if (!isValidPassword) throw new HttpError('Incorrect password', 403);
+
+    const hashedPassword = await hashPassword(newPassword);
+
+    const updatedUser = await UserModel.findOneAndUpdate(
+      { _id: userId },
+      { password: hashedPassword },
+      { new: true }
+    );
+
+    return updatedUser && true;
   }
 
-  async verifyEmail(userId: string) {
-    // Implementation
-  }
-
-  async resendVerificationEmail(email: string) {
-    // Implementation
+  async deleteTrade(userId: string, tradeId: string) {
+    const trade = await TradeModel.findOneAndDelete({ _id: tradeId, user: userId });
+    return trade;
   }
 
   async subscribe(userId: string, subscriptionType: string) {

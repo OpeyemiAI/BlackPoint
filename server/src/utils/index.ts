@@ -49,7 +49,7 @@ export const verifyToken = (token: string): any => {
   }
 };
 
-// Function to generate 6 digit OTP code
+// Function to generate 4 digit OTP code
 export const generateOTP = () => {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return Math.floor(1000 + Math.random() * 9000).toString();
 };

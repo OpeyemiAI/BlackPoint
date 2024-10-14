@@ -2,6 +2,7 @@ import { Trade } from '@/types';
 import React from 'react';
 import Button from '../ui/Button';
 import { useNavigate } from 'react-router-dom';
+import { formatDistanceToNow } from 'date-fns';
 
 interface TradeProps {
   trades: Trade[];
@@ -39,7 +40,9 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                         {trade.title}
                       </span>
                       <span className="text-[10px] font-light lowercase text-accent">
-                        {trade.posted_at}
+                        {formatDistanceToNow(new Date(trade.posted_at), {
+                          addSuffix: true,
+                        })}
                       </span>
                     </div>
                   </div>

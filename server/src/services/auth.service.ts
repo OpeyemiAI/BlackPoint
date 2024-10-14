@@ -50,7 +50,6 @@ export default class AuthService {
 
     user.subscription = freeTrialSubscription._id as ObjectId;
 
-    console.log('Updated user ', user);
     await user.save();
     return user;
   }
@@ -147,8 +146,5 @@ export default class AuthService {
     // Set the user's verification flag to true
     await user.updateOne({ isVerified: true });
     return user;
-  }
-  async subscribe(userId: string, subscriptionType: string) {
-    // Implementation
   }
 }

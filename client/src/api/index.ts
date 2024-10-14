@@ -12,6 +12,7 @@ export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 // };
 
 interface TradeData {
+  title: string;
   currency: string;
   rate: string;
   paymentMode: string;
@@ -39,6 +40,24 @@ export const createTrade = async (tradeData: TradeData) => {
 export const publishTrade = async (tradeData: TradeData) => {
   try {
     const response = await fetch(`${baseUrl}/trades/create`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ ...tradeData, status: 'published' }),
+    });
+    if (!response.ok) {
+      throw new Error('Failed to create trade');
+    }
+    return await response.json();
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) => {
+  try {
+    const response = await fetch(`${baseUrl}/user/trades/${tradeId}/publish`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',

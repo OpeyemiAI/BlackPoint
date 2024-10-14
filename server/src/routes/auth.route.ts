@@ -36,6 +36,11 @@ class AuthRoutes {
     );
 
     this.router.post(
+      `${this.path}/verify-email`,
+      useWrapper(this.AuthController.verifyEmail.bind(this.AuthController))
+    );
+
+    this.router.post(
       `${this.path}/forgot-password`,
       useWrapper(this.AuthController.register.bind(this.AuthController))
     );

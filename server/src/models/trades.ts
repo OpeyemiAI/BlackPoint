@@ -2,7 +2,7 @@ import { model, Schema } from 'mongoose';
 import { ITrade } from '../interfaces';
 
 const tradeSchema = new Schema<ITrade>({
-  // title: { type: String, required: true },
+  title: { type: String, required: true },
   description: { type: String, required: true },
   posted_at: { type: Date, required: true, default: Date.now },
   status: { type: String, enum: ['draft', 'published', 'expired'], default: 'draft' },

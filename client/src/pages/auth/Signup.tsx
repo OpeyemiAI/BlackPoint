@@ -7,6 +7,7 @@ import EyeIcon from '@/assets/svg/eye.svg';
 import GoogleIcon from '@/assets/svg/google.svg';
 import { useAuth } from '@/context/useAuth';
 import Label from '@/components/ui/Label';
+import { signup } from '@/api/auth';
 
 export default function Signup() {
   const { googleLogin } = useAuth(); // Add signup and oauthLogin from context
@@ -40,12 +41,12 @@ export default function Signup() {
     }
 
     try {
-      // await signup({
-      //   firstName,
-      //   lastName,
-      //   email,
-      //   password,
-      // });
+      await signup({
+        firstName,
+        lastName,
+        email,
+        password,
+      });
       navigate('/dashboard'); // Redirect to the dashboard or another page after successful signup
     } catch (err) {
       setError(`Signup failed. Please try again. ${err}`);
@@ -71,7 +72,8 @@ export default function Signup() {
             <Label text="First Name" id="firstName" className="text-sm font-medium">
               <Input
                 id="firstName"
-                type="name"
+                name="firstName"
+                type="text"
                 placeholder="David"
                 value={formData.firstName}
                 onChange={handleChange}
@@ -81,7 +83,8 @@ export default function Signup() {
             <Label text="Last Name" id="lastName" className="text-sm font-medium">
               <Input
                 id="lastName"
-                type="name"
+                name="lastName"
+                type="text"
                 placeholder="Omitoyin"
                 value={formData.lastName}
                 onChange={handleChange}
@@ -91,6 +94,7 @@ export default function Signup() {
             <Label text="Email" id="email" className="text-sm font-medium">
               <Input
                 id="email"
+                name="email"
                 type="email"
                 placeholder="omitoyinayomide20@gmail.com"
                 value={formData.email}
@@ -101,6 +105,7 @@ export default function Signup() {
             <Label text="Password" id="password" className="text-sm font-medium">
               <Input
                 id="password"
+                name="password"
                 icon={EyeIcon}
                 type="password"
                 value={formData.password}

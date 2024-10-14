@@ -1,17 +1,18 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import TradeController from '../controllers/trade.controller';
+import userController from '../controllers/user.controller';
 import { isAuthenticated } from '../middlewares/auth';
 
 class UserRoutes {
   router: Router;
-  tradeController: TradeController;
+  userController: userController;
   path: string;
 
   constructor() {
     this.router = Router();
-    this.tradeController = new TradeController();
+    this.userController = new userController();
     this.path = '/user';
+    this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
@@ -19,27 +20,25 @@ class UserRoutes {
     // Get user trades with pagination, filter, and search
     this.router.get(
       `${this.path}/trades`,
-      useWrapper(this.tradeController.getTrades.bind(this.tradeController))
+      useWrapper(this.userController.getUserTrades.bind(this.userController))
     );
 
     // Get single trade by ID
     this.router.get(
       `${this.path}/trades/:id`,
-      useWrapper(this.tradeController.getTrade.bind(this.tradeController))
+      useWrapper(this.userController.getUserTrade.bind(this.userController))
     );
 
     // Update trade
-    this.router.put(
-      `${this.path}/trades/:id`,
-      isAuthenticated,
-      useWrapper(this.tradeController.updateTrade.bind(this.tradeController))
+    this.router.post(
+      `${this.path}/trades/:id/publish`,
+      useWrapper(this.userController.publishTrade.bind(this.userController))
     );
 
     // Delete trade
     this.router.delete(
       `${this.path}/trades/:id`,
-      isAuthenticated,
-      useWrapper(this.tradeController.deleteTrade.bind(this.tradeController))
+      useWrapper(this.userController.deleteTrade.bind(this.userController))
     );
   }
 }

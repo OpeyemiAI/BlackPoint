@@ -1,13 +1,10 @@
 import Joi from 'joi';
 
 export const tradeSchema = Joi.object({
-  title: Joi.string()
-    .required()
-    .messages({
-      'string.base': 'Title must be a string',
-      'string.empty': 'Title is required',
-    })
-    .optional(),
+  title: Joi.string().required().messages({
+    'string.base': 'Title must be a string',
+    'string.empty': 'Title is required',
+  }),
   description: Joi.string().required().messages({
     'string.base': 'Description must be a string',
     'string.empty': 'Description is required',

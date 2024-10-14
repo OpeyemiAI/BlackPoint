@@ -5,12 +5,13 @@ import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
-import { getTradeById, publishTrade, saveTrade } from '@/api';
+import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api';
 
 const CreateTrade = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const [currency, setCurrency] = useState('');
+  const [title, setTitle] = useState('');
   const [rate, setRate] = useState('');
   const [paymentMode, setPaymentMode] = useState('');
   const [description, setDescription] = useState('');
@@ -25,6 +26,7 @@ const CreateTrade = () => {
         const trade = await getTradeById(tradeId);
         console.log('The trade', trade);
         if (trade) {
+          setTitle(trade.title);
           setCurrency(trade.currency);
           setRate(trade.rate);
           setPaymentMode(trade.paymentMode);
@@ -41,7 +43,7 @@ const CreateTrade = () => {
   };
 
   const validateForm = () => {
-    if (!currency || !rate || !paymentMode || !description) {
+    if (!title || !currency || !rate || !paymentMode || !description) {
       setError('Please fill in all fields');
       return false;
     }
@@ -52,8 +54,14 @@ const CreateTrade = () => {
   const handleSave = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (validateForm()) {
-      console.log('Form saved', { currency, rate, paymentMode, description });
-      const response = await saveTrade({ currency, rate, paymentMode, description });
+      console.log('Form saved', { title, currency, rate, paymentMode, description });
+      const response = await saveTrade({
+        title,
+        currency,
+        rate,
+        paymentMode,
+        description,
+      });
       console.log(response);
     }
   };
@@ -61,9 +69,40 @@ const CreateTrade = () => {
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (validateForm()) {
-      console.log('Form submitted', { currency, rate, paymentMode, description });
-      const response = await publishTrade({ currency, rate, paymentMode, description });
-      console.log(response);
+      if (tradeId) {
+        console.log('Form submitted', {
+          tradeId,
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        const response = await publishDraftTrade(tradeId, {
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        console.log(response);
+      } else {
+        console.log('Form submitted', {
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        const response = await publishTrade({
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        console.log(response);
+      }
     }
   };
 
@@ -71,6 +110,16 @@ const CreateTrade = () => {
     <div className="inner-container overflow-y-auto">
       <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
+          <Label id="title" text="Title" htmlFor="title">
+            <Input
+              id="title"
+              type="text"
+              placeholder="Cheap Naira/US Dollar Trade"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </Label>
+
           <Label id="currency" text="Currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}

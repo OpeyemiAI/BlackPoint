@@ -30,7 +30,7 @@ const trader: User = {
 
 export const trades = [
   {
-    id: '1',
+    _id: '1',
     title: 'USD/NGN',
     posted_at: '2023-10-12T16:51:57.257Z',
     description:
@@ -43,7 +43,7 @@ export const trades = [
     postedBy: user,
   },
   {
-    id: '2',
+    _id: '2',
     title: 'USD/NGN',
     posted_at: '2024-10-12T16:41:57.257Z',
     description: 'Trade 3 description',
@@ -55,7 +55,7 @@ export const trades = [
     postedBy: trader,
   },
   {
-    id: '3',
+    _id: '3',
     title: 'USD/NGN',
     posted_at: '2024-10-12T16:21:57.257Z',
     description: 'Trade 3 description',

@@ -41,7 +41,7 @@ export default function Marketplace() {
       <Navbar />
 
       <div className="inner-container mx-auto max-w-7xl flex-1">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <MarketplaceListing trades={trades} />
         </div>
       </div>

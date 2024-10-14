@@ -1,6 +1,7 @@
 export interface User {
   id: string;
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   profilePicture: string;
   phone: string;
@@ -12,7 +13,7 @@ export interface User {
 }
 
 export interface Trade {
-  id: string;
+  _id: string;
   title: string;
   description: string;
   posted_at: string;

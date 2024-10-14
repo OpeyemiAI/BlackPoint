@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { navItems } from '@/constants';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 
 interface NavProps {
   showText?: boolean;
@@ -53,7 +53,7 @@ const Navigation = ({
           />
           <div className="flex flex-col *:leading-none max-lg:hidden">
             <span className="text-sm text-[#8B8B8B]">Welcome back</span>
-            <span className="font-medium">{user?.name}</span>
+            <span className="font-medium">{user?.firstName}</span>
           </div>
         </div>
       )}

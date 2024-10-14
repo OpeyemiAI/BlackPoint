@@ -2,7 +2,8 @@ import { User } from '@/types';
 
 export const user: User = {
   id: '1',
-  name: 'Julius Adedamola',
+  firstName: 'Julius',
+  lastName: 'Adedamola',
   email: 'jadedamola@gmail.com',
   phone: '08131234567',
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
@@ -15,7 +16,8 @@ export const user: User = {
 
 const trader: User = {
   id: '1',
-  name: 'Suniala John',
+  firstName: 'Suniala',
+  lastName: 'John',
   email: 'johndoe@mail.com',
   phone: '08131234568',
   profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',
@@ -30,7 +32,7 @@ export const trades = [
   {
     id: '1',
     title: 'USD/NGN',
-    posted_at: '20 mins ago',
+    posted_at: '2023-10-12T16:51:57.257Z',
     description:
       'Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam facilisis et eget mauris. Nunc egestas sagittis tempor purus nisl. Pharetra gravida risus. Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam facilisis et eget mauris. Nunc egestas sagittis tempor purus nisl. Pharetra gravida risus.',
     rate: 'NGN 3,000/$',
@@ -43,7 +45,7 @@ export const trades = [
   {
     id: '2',
     title: 'USD/NGN',
-    posted_at: '38 mins ago',
+    posted_at: '2024-10-12T16:41:57.257Z',
     description: 'Trade 3 description',
     rate: 'NGN 1,760/$',
     currency: 'USD/NGN',
@@ -55,7 +57,7 @@ export const trades = [
   {
     id: '3',
     title: 'USD/NGN',
-    posted_at: '20 mins ago',
+    posted_at: '2024-10-12T16:21:57.257Z',
     description: 'Trade 3 description',
     rate: 'NGN 3,000/$',
     currency: 'USD/NGN',

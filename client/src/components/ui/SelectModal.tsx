@@ -19,7 +19,8 @@ export const SelectModal: React.FC<SelectModalProps> = ({
 }) => {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
-  const handleSelect = (option: string) => {
+  const handleSelect = (e: React.MouseEvent<HTMLButtonElement>, option: string) => {
+    e.preventDefault();
     console.log('Selected option:', option);
     setSelectedOption(option);
     onSelect(option);
@@ -31,7 +32,7 @@ export const SelectModal: React.FC<SelectModalProps> = ({
       {options.map((option) => (
         <button
           key={option}
-          onClick={() => handleSelect(option)}
+          onClick={(e) => handleSelect(e, option)}
           className="flex w-full items-center justify-between rounded-md border border-transparent p-2 text-sm hover:border-b hover:border-border hover:bg-gray-200"
         >
           {option}

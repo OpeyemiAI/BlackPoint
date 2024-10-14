@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import HelpCenter from '@/components/main/profile/HelpCenter';
 import { LogoutModal } from '@/components/main/profile/LogoutModal';
 import Profile from '@/components/main/profile/Profile';

@@ -1,5 +1,6 @@
 import { Rating } from 'primereact/rating';
 import React from 'react';
+import { formatDistanceToNow } from 'date-fns';
 import { HeartIcon } from '@/assets/svg';
 import { Trade } from '@/types';
 import PremiumIcon from '@/assets/svg/diamond.svg';
@@ -19,9 +20,11 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             className="h-10 w-10 rounded-full object-cover"
           />
           <div className="ml-1 flex flex-col *:leading-none">
-            <span className="text-s font-medium">{trade.postedBy.name}</span>
+            <span className="text-s font-medium">
+              {trade.postedBy?.firstName + ' ' + trade.postedBy?.lastName}
+            </span>
             <span className="text-xs font-light lowercase text-accent">
-              {trade.posted_at}
+              {formatDistanceToNow(new Date(trade.posted_at), { addSuffix: true })}
             </span>
           </div>
         </div>

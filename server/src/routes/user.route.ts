@@ -1,0 +1,47 @@
+import { Router } from 'express';
+import useWrapper from '../utils/wrapper';
+import userController from '../controllers/user.controller';
+import { isAuthenticated } from '../middlewares/auth';
+
+class UserRoutes {
+  router: Router;
+  userController: userController;
+  path: string;
+
+  constructor() {
+    this.router = Router();
+    this.userController = new userController();
+    this.path = '/user';
+    this.router.use(isAuthenticated);
+    this.initializeRoutes();
+  }
+
+  initializeRoutes() {
+    // Get user trades with pagination, filter, and search
+    this.router.get(
+      `${this.path}/trades`,
+      useWrapper(this.userController.getUserTrades.bind(this.userController))
+    );
+
+    // Get single trade by ID
+    this.router.get(
+      `${this.path}/trades/:id`,
+      useWrapper(this.userController.getUserTrade.bind(this.userController))
+    );
+
+    // Update trade
+    this.router.post(
+      `${this.path}/trades/:id/publish`,
+      useWrapper(this.userController.publishTrade.bind(this.userController))
+    );
+
+    // Delete trade
+    this.router.delete(
+      `${this.path}/trades/:id`,
+      useWrapper(this.userController.deleteTrade.bind(this.userController))
+    );
+  }
+}
+
+const userRoutes = new UserRoutes();
+export default userRoutes;

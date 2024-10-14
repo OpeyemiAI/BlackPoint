@@ -1,8 +1,8 @@
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import { Navigate, Outlet } from 'react-router-dom';
 import Loader from './Loader';
 
-export function ProtectedRoute() {
+export default function ProtectedRoute() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {

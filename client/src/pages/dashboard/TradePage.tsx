@@ -1,23 +1,58 @@
 import Button from '@/components/ui/Button';
 import Tabs from '@/components/ui/Tabs';
 import Trades from '@/components/trade/Trades';
-import { trades } from '@/data';
 import { Link } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-
-const tabs = [
-  {
-    label: 'Drafts',
-    content: <Trades trades={trades} editable />,
-  },
-  {
-    label: 'Published',
-    content: <Trades trades={[]} />,
-  },
-];
+import { useAuth } from '@/context/useAuth';
+import { useEffect, useState } from 'react';
+import Loader from '../Loader';
+import { getUserDrafts, getUserTrades } from '@/api';
 
 export default function TradePage() {
   const { user } = useAuth();
+  const [draftTrades, setDraftTrades] = useState([]);
+  const [publishedTrades, setPublishedTrades] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Fetch the trades from the server on component mount
+    const fetchTrades = async () => {
+      try {
+        // Fetch both draft and published trades
+        const fetchedDrafts = await getUserDrafts();
+        const fetchedPublished = await getUserTrades();
+
+        setDraftTrades(fetchedDrafts.trades); // Assuming getTrades returns an object with 'trades'
+        setPublishedTrades(fetchedPublished.trades);
+        console.log('User draft trades are', fetchedDrafts);
+        setLoading(false);
+      } catch (err) {
+        setError(`Failed to load trades ${err}`);
+        setLoading(false);
+      }
+    };
+
+    fetchTrades();
+  }, []);
+
+  const tabs = [
+    {
+      label: 'Drafts',
+      content: <Trades trades={draftTrades} editable />,
+    },
+    {
+      label: 'Published',
+      content: <Trades trades={publishedTrades} />,
+    },
+  ];
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return;
+  }
 
   return (
     <div className="inner-container overflow-y-auto">

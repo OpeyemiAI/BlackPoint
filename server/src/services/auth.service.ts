@@ -1,51 +1,56 @@
+import { ObjectId } from 'mongoose';
 import { IUser } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
+import { SubscriptionModel } from '../models/subscriptions';
 import { UserModel } from '../models/users';
-import { comparePassword, generateToken, hashPassword, verifyToken } from '../utils';
+import {
+  comparePassword,
+  generateOTP,
+  generateToken,
+  hashPassword,
+  verifyToken,
+} from '../utils';
 
 export default class AuthService {
   async getUserById(userId: string) {
-    const user = await UserModel.findById(userId);
+    const user = await UserModel.findById(userId).populate('subscription');
     if (user) return user;
     return null;
   }
 
   async getUserByEmail(email: string) {
-    const user = await UserModel.findOne({ email });
+    const user = await UserModel.findOne({ email }).populate('subscription');
     if (user) return user;
     return null;
   }
 
   async createUser(payload: IUser) {
-    const userExists = await UserModel.findOne({ email: payload.email });
+    const userExists = await this.getUserByEmail(payload.email);
     if (userExists) throw new Error('User already exists');
 
     if (payload.password) {
       const hashedPassword = await hashPassword(payload.password);
       payload.password = hashedPassword;
     }
-
     const currentDate = new Date();
 
-    // payload.subscription = {
-    //   type: 'free-trial',
-    //   active: true,
-    //   startedAt: currentDate.toISOString(), // Set the start date
-    //   endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
-    // };
-    const user = await UserModel.create({
-      ...payload,
-      subscription: {
-        type: 'free-trial',
-        active: true,
-        startedAt: currentDate.toISOString(), // Set the start date
-        endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
-      },
+    // const user = await UserModel.create({
+    //   ...payload,
+    //   subscription:
+    // });
+    const user = await UserModel.create(payload);
+
+    const freeTrialSubscription = await SubscriptionModel.create({
+      type: 'free-trial',
+      active: true,
+      startedAt: currentDate.toISOString(), // Set the start date
+      endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
     });
+    console.log('Free subscription created ', freeTrialSubscription);
 
-    console.log('User is ', user);
+    user.subscription = freeTrialSubscription._id as ObjectId;
 
-    // const user = await UserModel.create(payload);
+    await user.save();
     return user;
   }
 
@@ -95,12 +100,14 @@ export default class AuthService {
   }
 
   async forgotPassword(email: string) {
-    // const user = await this.getUserByEmail(email);
-    // if (!user) throw new HttpError('User not found', 404);
-    // const token = generateToken({ id: user.id }, '5m');
-    // const resetLink = `/${token}`;
+    const user = await this.getUserByEmail(email);
+    if (!user) throw new HttpError('User not found', 404);
+    const code = generateOTP();
+    const token = generateToken({ id: user.id, code }, '5m');
+    const resetLink = `/${token}`;
     // // SEND PASSWORD RESET LINK TO USER MAIL
     // await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);
+    return token;
   }
 
   async resetPassword(token: string, newPassword: string) {
@@ -129,7 +136,7 @@ export default class AuthService {
     // );
   }
 
-  async verifyEmailToken(token: string) {
+  async verifyEmailToken(token: string, otp: string) {
     // Assuming user is fetched based on the token
     const payload = verifyToken(token);
     const user = await this.getUserById(payload.id);
@@ -139,8 +146,5 @@ export default class AuthService {
     // Set the user's verification flag to true
     await user.updateOne({ isVerified: true });
     return user;
-  }
-  async subscribe(userId: string, subscriptionType: string) {
-    // Implementation
   }
 }

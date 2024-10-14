@@ -1,19 +1,21 @@
+import { useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
-import React, { useEffect, useState } from 'react';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
-import { useParams } from 'react-router-dom';
-import { getTradeById } from '@/api';
+import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api';
 
 const CreateTrade = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState('');
+  const [currency, setCurrency] = useState('');
+  const [title, setTitle] = useState('');
   const [rate, setRate] = useState('');
   const [paymentMode, setPaymentMode] = useState('');
-  const [caption, setCaption] = useState('');
+  const [description, setDescription] = useState('');
+  const [error, setError] = useState('');
 
   const { tradeId } = useParams();
 
@@ -22,11 +24,13 @@ const CreateTrade = () => {
       const fetchTrade = async () => {
         console.log('Fetching trade with id:', tradeId);
         const trade = await getTradeById(tradeId);
+        console.log('The trade', trade);
         if (trade) {
-          setSelectedCurrency(trade.currency);
+          setTitle(trade.title);
+          setCurrency(trade.currency);
           setRate(trade.rate);
           setPaymentMode(trade.paymentMode);
-          setCaption(trade.description);
+          setDescription(trade.description);
         }
       };
       fetchTrade();
@@ -34,30 +38,94 @@ const CreateTrade = () => {
   }, [tradeId]);
 
   const handleSelect = (option: string) => {
-    setSelectedCurrency(option);
+    setCurrency(option);
     setIsSelectModalOpen(false);
   };
 
-  const handleSave = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    console.log('Form saved', { selectedCurrency, rate, paymentMode, caption });
+  const validateForm = () => {
+    if (!title || !currency || !rate || !paymentMode || !description) {
+      setError('Please fill in all fields');
+      return false;
+    }
+    setError('');
+    return true;
   };
 
-  const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSave = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    console.log('Form submitted', { selectedCurrency, rate, paymentMode, caption });
+    if (validateForm()) {
+      console.log('Form saved', { title, currency, rate, paymentMode, description });
+      const response = await saveTrade({
+        title,
+        currency,
+        rate,
+        paymentMode,
+        description,
+      });
+      console.log(response);
+    }
+  };
+
+  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (validateForm()) {
+      if (tradeId) {
+        console.log('Form submitted', {
+          tradeId,
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        const response = await publishDraftTrade(tradeId, {
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        console.log(response);
+      } else {
+        console.log('Form submitted', {
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        const response = await publishTrade({
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        console.log(response);
+      }
+    }
   };
 
   return (
     <div className="inner-container overflow-y-auto">
       <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
+          <Label id="title" text="Title" htmlFor="title">
+            <Input
+              id="title"
+              type="text"
+              placeholder="Cheap Naira/US Dollar Trade"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </Label>
+
           <Label id="currency" text="Currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}
-              className={`${selectedCurrency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
+              className={`${currency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
             >
-              {selectedCurrency || 'Select Currency'}
+              {currency || 'Select Currency'}
             </div>
             <SelectModal
               isOpen={isSelectModalOpen}
@@ -87,16 +155,23 @@ const CreateTrade = () => {
               onChange={(e) => setPaymentMode(e.target.value)}
             />
           </Label>
-          <Label id="caption" text="Caption" htmlFor="caption">
+          <Label id="description" text="Description" htmlFor="description">
             <textarea
-              id="caption"
+              id="description"
               rows={6}
-              placeholder="Add caption"
-              value={caption}
-              onChange={(e) => setCaption(e.target.value)}
+              placeholder="Add description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               className="w-full rounded-md border bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
             />
           </Label>
+
+          {error && (
+            <p className="text-sm text-red-500" role="alert">
+              {error}
+            </p>
+          )}
+
           <div className="flex-center gap-[10%]">
             <Button
               type="button"

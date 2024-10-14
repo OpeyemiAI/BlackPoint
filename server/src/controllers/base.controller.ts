@@ -12,7 +12,7 @@ export default class BaseController {
     return res.status(statusCode).json(response);
   }
 
-  success(res: Response, message: string, statusCode: number = 200, data: any) {
+  success(res: Response, message: string, statusCode: number = 200, data?: any) {
     const response = {
       success: true,
       message: message ?? 'Success',

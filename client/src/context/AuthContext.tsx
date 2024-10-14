@@ -1,4 +1,4 @@
-import { baseUrl } from '@/api';
+import { api, baseUrl } from '@/api';
 import { User } from '@/types';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
@@ -22,15 +22,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const checkAuthStatus = async () => {
     try {
-      const response = await fetch(`${baseUrl}/auth/me`, {
-        credentials: 'include',
-      });
-      if (response.ok) {
-        const data = await response.json();
-        setUser(data.data);
-      } else {
-        throw new Error('Token verification failed');
+      const response = await api.get('/auth/me');
+      if (!response.data.success) {
+        throw new Error('Login failed');
       }
+      const data = await response.data;
+      setUser(data.data);
     } catch (error) {
       console.error('Failed to verify token:', error);
       await logout();
@@ -40,16 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const googleLogin = async () => {
     try {
-      const response = await fetch(`${baseUrl}/auth/google`, { credentials: 'include' });
-      if (!response.ok) {
-        throw new Error('Google login failed');
-      }
-      const data = await response.json();
-      if (data.redirectUrl) {
-        window.location.href = data.redirectUrl;
-      } else {
-        throw new Error('No redirect URL returned');
-      }
+      window.location.href = `${baseUrl}/auth/google`;
     } catch (error) {
       console.error('Google login error:', error);
       throw error;
@@ -59,16 +47,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${baseUrl}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-        credentials: 'include',
-      });
-      if (!response.ok) {
+      const response = await api.post('/auth/login', { email, password });
+      if (!response.data.success) {
         throw new Error('Login failed');
       }
-      const data = await response.json();
+      const data = await response.data;
       setUser(data.data);
     } catch (error) {
       console.error('Login error:', error);
@@ -80,10 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      await fetch(`${baseUrl}/auth/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
+      await api.post('/auth/logout');
       setUser(null);
     } catch (error) {
       console.error('Logout error:', error);

@@ -1,15 +1,14 @@
-// import { Trade } from '@/types';
+import axios from 'axios';
 
 export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 
-// export const getTradeById = (id: string): Promise<Trade | null> => {
-//   return new Promise((resolve) => {
-//     setTimeout(() => {
-//       const trade = trades.find((trade) => trade.id === id);
-//       resolve(trade || null);
-//     });
-//   });
-// };
+export const api = axios.create({
+  baseURL: baseUrl,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  withCredentials: true,
+});
 
 interface TradeData {
   title: string;

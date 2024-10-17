@@ -4,15 +4,72 @@ import ArrowIcon from '@/assets/svg/arrow-horizontal.svg';
 import Button from '@/components/ui/Button';
 import { useState } from 'react';
 import { InputOtp } from 'primereact/inputotp';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { resendVerificationCode, verifyEmailOTP } from '@/api/auth';
+import { useAuth } from '@/context/useAuth';
 
 export default function Verify() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [proceed, setProceed] = useState(false);
   const [token, setToken] = useState<number | undefined>(undefined);
+  const [loading, setLoading] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const [canResend, setCanResend] = useState(true);
+
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) {
+      toast.error('Please enter the OTP code');
+      return;
+    }
+    setLoading(true);
+    try {
+      await verifyEmailOTP(user!.email, token.toString());
+      toast.success('Verification successful!');
+      // Redirect to dashboard after successful verification
+      navigate('/dashboard');
+    } catch (error) {
+      toast.error(`${error}`);
+    } finally {
+      setLoading(false);
+      setToken(undefined);
+    }
+  };
+
+  const handleResend = async () => {
+    try {
+      await resendVerificationCode(user!.email);
+      toast.success('Verification code sent to mail!');
+
+      setCanResend(false); // Disable resend link
+      setCountdown(120); // Set countdown to 2 minutes (120 seconds)
+
+      const countdownInterval = setInterval(() => {
+        setCountdown((prevCountdown) => {
+          if (prevCountdown === 1) {
+            clearInterval(countdownInterval); // Clear the interval when countdown reaches 0
+            setCanResend(true); // Enable resend link
+          }
+          return prevCountdown - 1;
+        });
+      }, 1000);
+    } catch (error) {
+      toast.error(`${error}`);
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds}`;
+  };
+
   return (
     <AuthLayout
       headerText="Verify your email"
-      subtitleText="We will need to verify your email to complete regristration "
+      subtitleText="We will need to verify your email to complete registration "
     >
       <main className="pb-6">
         {!proceed && (
@@ -29,7 +86,7 @@ export default function Verify() {
           </div>
         )}
         {proceed && (
-          <div className="w-full">
+          <form onSubmit={handleVerify} className="w-full">
             <div className="grid place-content-center">
               <InputOtp
                 value={token}
@@ -38,21 +95,32 @@ export default function Verify() {
               />
             </div>
 
-            <Button variant="primary" className="mt-12 w-full py-4">
+            <Button
+              variant="primary"
+              type="submit"
+              loading={loading}
+              className="mt-12 w-full py-4"
+            >
               Proceed
             </Button>
             <p className="my-6 cursor-default text-sm font-medium text-accent">
               Didn't receive code?{' '}
-              <span className="cursor-pointer text-primary">click here</span>
+              {canResend ? (
+                <span className="cursor-pointer text-primary" onClick={handleResend}>
+                  click here
+                </span>
+              ) : (
+                <span className="text-primary">Resend in {formatTime(countdown)}</span>
+              )}
             </p>
 
             <div className="flex cursor-pointer flex-row items-center justify-center gap-2 text-xs">
               <img src={ArrowIcon} />
-              <Link to={'/login'} className="text-muted-foreground">
+              <Link to={'/login'} className="">
                 Go back to login
               </Link>
             </div>
-          </div>
+          </form>
         )}
       </main>
     </AuthLayout>

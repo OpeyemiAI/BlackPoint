@@ -98,9 +98,11 @@ export default class UserService {
   }
 
   async updateUser(userId: string, payload: any) {
+    const allowedFields = ['firstName', 'lastName', 'phoneNumber', 'profilePicture'];
+
     // Filter out fields with null or empty values
     const filteredPayload = Object.keys(payload).reduce((acc, key) => {
-      if (payload[key] !== undefined && payload[key] !== null && payload[key] !== '') {
+      if (allowedFields.includes(key) && payload[key] !== undefined && payload[key] !== null && payload[key] !== '') {
         acc[key] = payload[key];
       }
       return acc;

@@ -102,7 +102,7 @@ export default function Login() {
           Google
         </Button>
 
-        <p className="cursor-default text-sm font-medium text-gray-500">
+        <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Don't have an account?{' '}
           <Link to={'/signup'} className="text-primary duration-150 hover:opacity-80">
             Register here

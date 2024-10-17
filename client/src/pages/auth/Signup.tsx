@@ -141,7 +141,7 @@ export default function Signup() {
           Google
         </Button>
 
-        <p className="cursor-default text-sm font-medium text-gray-500">
+        <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Already have an account?{' '}
           <Link to={'/login'} className="text-primary duration-150 hover:opacity-80">
             Sign in here

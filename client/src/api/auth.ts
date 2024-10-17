@@ -66,3 +66,38 @@ export const resetPassword = async (token: string, password: string) => {
   }
 
 }
+
+export const resendVerificationCode = async (email: string) => {
+  try {
+    const response = await api.post('/auth/resend-verification', JSON.stringify({ email }));
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+    return response.data.message;
+  } catch (error: any) {
+    if (error.response) {
+      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}
+
+
+export const verifyEmailOTP = async (email: string, otp: string) => {
+  try {
+    const response = await api.post('/auth/verify-otp', JSON.stringify({ email, otp }));
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+    return response.data.message;
+  } catch (error: any) {
+    if (error.response) {
+      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}

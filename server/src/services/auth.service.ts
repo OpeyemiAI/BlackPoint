@@ -54,20 +54,19 @@ export default class AuthService {
     const user = await this.getUserByEmail(email);
     if (!user) throw new HttpError('User not found', 404);
 
-    if (!user.isGoogleUser) {
-      const isValidPassword = await comparePassword(password, user.password!);
-      if (!isValidPassword) throw new HttpError('Invalid login credentials');
+    if (user.isGoogleUser) {
+      throw new HttpError('Sign in with Google', 400)
     }
+    const isValidPassword = await comparePassword(password, user.password!);
+    if (!isValidPassword) throw new HttpError('Invalid login credentials');
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
 
-    // Update lastLoggedIn field to the current date and time
-    // user.lastLoggedIn = new Date();
-    await user.save();
-
     return { token, user: user.toJSON() };
   }
+
+
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
     const user = await this.getUserById(userId);
     if (!user) throw new HttpError('User not found', 404);
@@ -106,7 +105,7 @@ export default class AuthService {
 
     const code = generateOTP();
     const token = generateToken({ id: user.id, code }, '5m');
-    const resetLink = `/${token}`;
+    const resetLink = `${process.env.FRONTEND_URL}/change-password?token=${token}`;
     // // SEND PASSWORD RESET LINK TO USER MAIL
     await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);
     return token;

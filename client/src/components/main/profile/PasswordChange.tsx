@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
+import { toast } from 'react-toastify';
+import { changePassword } from '@/api/user';
 
 interface PasswordChangeProps {
   onBack: () => void;
@@ -14,6 +16,7 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
   });
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
 
   // const handleInputChange = (field: keyof PasswordFields, value: string) => {
   //   setPasswords((prev) => ({ ...prev, [field]: value }));
@@ -33,7 +36,8 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
     setError(null);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    setLoading(true);
     // Basic validation
     if (passwords.newPassword !== passwords.confirmPassword) {
       setError('New password and confirm password do not match.');
@@ -41,12 +45,20 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
     }
 
     console.log('Saving password change:', passwords);
+    try {
+      await changePassword(
+        passwords.oldPassword,
+        passwords.newPassword,
+        passwords.confirmPassword
+      );
+      toast.success('Password changed successfully');
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (error) {
+      toast.error('Failed to change password');
+    } finally {
+      setLoading(false);
+    }
 
-    // Call your API or service to handle password change
-    // For example:
-    // await changePassword(passwords.oldPassword, passwords.newPassword);
-
-    // Reset state after saving
     closeModal();
   };
 
@@ -66,6 +78,7 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
           isOpen={isModalOpen}
           onClose={closeModal}
           onSave={handleSave}
+          loading={loading}
           editValue={passwords}
           setEditValue={setPasswords}
           fields={['oldPassword', 'newPassword', 'confirmPassword']}

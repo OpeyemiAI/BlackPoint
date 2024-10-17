@@ -1,10 +1,11 @@
+import React, { useState } from 'react';
 import { EditIcon } from '@/assets/svg';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
 import { useAuth } from '@/context/useAuth';
 import { User } from '@/types';
-
-import React, { useState } from 'react';
+import { toast } from 'react-toastify';
+import { updateUserInfo } from '@/api/user';
 
 type FieldType = 'name' | 'phone' | 'email';
 
@@ -14,6 +15,7 @@ interface ProfileDetailsProps {
 
 const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
   const { user } = useAuth();
+  const [loading, setLoading] = useState<boolean>(false);
 
   const [editField, setEditField] = useState<FieldType | null>(null);
   const [editValue, setEditValue] = useState<{ [key: string]: string }>({
@@ -43,20 +45,38 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
     setEditValue({ firstName: '', lastName: '', phone: '', email: '' });
   };
 
-  const handleSave = () => {
-    if (editField === 'name') {
-      setUserData((prevData) => ({
-        ...prevData,
-        firstName: editValue.firstName,
-        lastName: editValue.lastName,
-      }));
-    } else if (editField) {
-      setUserData((prevData) => ({
-        ...prevData,
-        [editField]: editValue[editField],
-      }));
+  const handleSave = async () => {
+    setLoading(false);
+    try {
+      if (editField === 'name') {
+        await updateUserInfo({
+          firstName: editValue.firstName,
+          lastName: editValue.lastName,
+        });
+        setUserData((prevData) => ({
+          ...prevData,
+          firstName: editValue.firstName,
+          lastName: editValue.lastName,
+        }));
+      } else if (editField === 'email') {
+        setUserData((prevData) => ({
+          ...prevData,
+          [editField]: editValue[editField],
+        }));
+        await updateUserInfo({
+          email: editValue.email,
+        });
+      } else if (editField === 'phone') {
+        await updateUserInfo({ phoneNumber: editValue.phone });
+      }
+      toast.success('Profile updated successfully');
+    } catch (error) {
+      toast.error(`${error}`);
+      toast.error('Failed to update profile');
+    } finally {
+      setLoading(true);
+      closeEditModal();
     }
-    closeEditModal();
   };
 
   return (
@@ -91,6 +111,7 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
       {editField && (
         <EditProfileModal
           isOpen={!!editField}
+          loading={loading}
           onClose={closeEditModal}
           onSave={handleSave}
           editValue={editValue}

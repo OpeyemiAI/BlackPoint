@@ -8,6 +8,7 @@ import GoogleIcon from '@/assets/svg/google.svg';
 import { useAuth } from '@/context/useAuth';
 import Label from '@/components/ui/Label';
 import { signup } from '@/api/auth';
+import { toast } from 'react-toastify';
 
 export default function Signup() {
   const { googleLogin } = useAuth(); // Add signup and oauthLogin from context
@@ -31,12 +32,17 @@ export default function Signup() {
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    setError('');
     e.preventDefault();
 
     const { firstName, lastName, email, password } = formData;
 
     if (!firstName || !lastName || !email || !password) {
       setError('All fields are required');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters');
       return;
     }
 
@@ -47,9 +53,9 @@ export default function Signup() {
         email,
         password,
       });
-      navigate('/dashboard'); // Redirect to the dashboard or another page after successful signup
+      navigate('/verify');
     } catch (err) {
-      setError(`Signup failed. Please try again. ${err}`);
+      toast.error(`${err}`);
     }
   };
 
@@ -66,7 +72,7 @@ export default function Signup() {
       headerText="Get Started with Blackpoint"
       subtitleText="Trade currencies easily starting from now!"
     >
-      <main className="pb-6">
+      <main className="mx-auto max-w-3xl pb-6">
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-2 text-start">
             <Label text="First Name" id="firstName" className="text-sm font-medium">

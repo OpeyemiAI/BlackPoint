@@ -45,6 +45,11 @@ class AuthRoutes {
       useWrapper(this.AuthController.forgotPassword.bind(this.AuthController))
     );
 
+    this.router.post(
+      `${this.path}/reset-password`,
+      useWrapper(this.AuthController.resetPassword.bind(this.AuthController))
+    );
+
     this.router.get(
       `${this.path}/me`,
       isAuthenticated,

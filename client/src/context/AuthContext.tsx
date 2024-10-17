@@ -1,6 +1,6 @@
 import { api, baseUrl } from '@/api';
 import { User } from '@/types';
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useEffect } from 'react';
 
 interface AuthContextType {
   user: User | null;
@@ -18,6 +18,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     checkAuthStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const checkAuthStatus = async () => {
@@ -49,13 +50,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await api.post('/auth/login', { email, password });
       if (!response.data.success) {
-        throw new Error('Login failed');
+        throw new Error(response.data.message);
       }
       const data = await response.data;
       setUser(data.data);
-    } catch (error) {
-      console.error('Login error:', error);
-      throw error;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      if (error.response) {
+        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+        throw new Error(error.response.data.message || 'An error occurred.');
+      } else {
+        throw new Error('Something went wrong.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -76,12 +82,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 }

@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import UserService from '../services/user.service';
 import { tradeSchema } from '../validation/trade.schema';
+import { manageUserSchema } from '../validation/user.schema';
 
 export default class UserController extends BaseController {
   private userService: UserService;
@@ -35,6 +36,25 @@ export default class UserController extends BaseController {
       Number(limit)
     );
     this.success(res, 'Successfully retrieved trades', 200, trades);
+  }
+
+  async getUsers(req: Request, res: Response): Promise<any> {
+    const { page = 1, limit = 10, search = '' } = req.query;
+    const users = await this.userService.getUsers(
+      {},
+      String(search),
+      Number(page),
+      Number(limit)
+    );
+    this.success(res, 'Successfully retrieved users', 200, users);
+  }
+
+  async manageUser(req: Request, res: Response): Promise<any> {
+    this.validate(manageUserSchema, req.body);
+    const { id, action } = req.body;
+
+    const user = await this.userService.manageUser(id, action);
+    this.success(res, 'User managed successfully', 200, user);
   }
 
   async publishTrade(req: Request, res: Response): Promise<any> {

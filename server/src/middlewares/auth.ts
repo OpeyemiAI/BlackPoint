@@ -6,7 +6,9 @@ export const isAuthenticated = (req: Request, res: Response, next: NextFunction)
   let token = req.headers.authorization?.split(' ')[1];
 
   if (!token && req.cookies) {
-    token = req.cookies['__bpacetkn'];
+    // token = req.cookies['__bpacetkn'];
+    const cookieName = process.env.ACCESS_COOKIE_NAME as string;
+    token = req.cookies[cookieName];
   }
 
   if (!token) throw new HttpError('Unauthorized', 401);

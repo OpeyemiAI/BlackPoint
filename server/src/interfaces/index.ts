@@ -11,6 +11,7 @@ export interface IUser extends Document {
   isVerified: boolean;
   googleId: string;
   isGoogleUser: boolean;
+  status: 'active' | 'blocked' | 'restricted';
   subscription: Schema.Types.ObjectId;
 }
 
@@ -31,4 +32,11 @@ export interface ISubscription extends Document {
   active: boolean;
   startedAt: string;
   endsAt: string;
+}
+
+export interface ICurrency extends Document {
+  name: string;
+  symbol: string;
+  active: boolean;
+  rate: number;
 }

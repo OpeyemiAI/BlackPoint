@@ -6,6 +6,9 @@ import { Chart } from 'primereact/chart';
 import { useEffect, useState } from 'react';
 import RecentActivities from '@/components/admin/RecentActivities';
 import { DeleteIcon } from '@/assets/svg';
+import { Trade } from '@/types';
+import { getTrades } from '@/api/trade';
+import Loader from '../Loader';
 
 const data = [
   {
@@ -73,6 +76,9 @@ const Card = ({
 const Home = () => {
   const [chartData, setChartData] = useState({});
   const [chartOptions, setChartOptions] = useState({});
+  const [trades, setTrades] = useState<Trade[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const data = {
@@ -139,9 +145,32 @@ const Home = () => {
       },
     };
 
+    const fetchTrades = async () => {
+      try {
+        const trades = await getTrades();
+        console.log(trades);
+        setTrades(trades.trades);
+      } catch (err) {
+        setError(`Failed to load trades ${err}`);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTrades();
+
     setChartData(data);
     setChartOptions(options);
   }, []);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  // TODO: Render an error page ?
+  if (error) {
+    return;
+  }
 
   return (
     <main className="">
@@ -184,7 +213,7 @@ const Home = () => {
 
         <div>
           <DataTable value={data} tableStyle={{ minWidth: '50rem' }}>
-            <Column field="no" header="No"></Column>
+            <Column header="No" body={(_, options) => options.rowIndex + 1} />
             <Column field="id" header="ID"></Column>
             <Column field="name" header="Name"></Column>
             <Column field="currency" header="Currency"></Column>

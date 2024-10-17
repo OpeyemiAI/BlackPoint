@@ -21,7 +21,6 @@ export const SelectModal: React.FC<SelectModalProps> = ({
 
   const handleSelect = (e: React.MouseEvent<HTMLButtonElement>, option: string) => {
     e.preventDefault();
-    console.log('Selected option:', option);
     setSelectedOption(option);
     onSelect(option);
     onClose();

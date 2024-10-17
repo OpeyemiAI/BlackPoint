@@ -24,9 +24,7 @@ const CreateTrade = () => {
   useEffect(() => {
     if (tradeId) {
       const fetchTrade = async () => {
-        console.log('Fetching trade with id:', tradeId);
         const trade = await getTradeById(tradeId);
-        console.log('The trade', trade);
         if (trade) {
           setTitle(trade.title);
           setCurrency(trade.currency);
@@ -91,14 +89,6 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          console.log('Form submitted', {
-            tradeId,
-            title,
-            currency,
-            rate,
-            paymentMode,
-            description,
-          });
           await publishDraftTrade(tradeId, {
             title,
             currency,

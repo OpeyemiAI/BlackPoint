@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import UserService from '../services/user.service';
 import { tradeSchema } from '../validation/trade.schema';
+import { changePasswordSchema, updatedUserSchema } from '../validation/auth.schema';
 
 export default class UserController extends BaseController {
   private userService: UserService;
@@ -51,5 +52,27 @@ export default class UserController extends BaseController {
     const tradeId = req.params.id;
     await this.userService.deleteTrade(userId, tradeId);
     this.success(res, 'Trade deleted successfully', 204);
+  }
+
+  async changePassword(req: Request, res: Response): Promise<any> {
+    this.validate(changePasswordSchema, req.body)
+
+    const userId = (req as any).user.id;
+    await this.userService.changePassword(userId, req.body.oldPassword, req.body.newPassword);
+    this.success(res, 'Password changed successfully', 200);
+  }
+
+  async updateUserInfo(req: Request, res: Response): Promise<any> {
+    this.validate(updatedUserSchema, req.body)
+
+    const userId = (req as any).user.id;
+    const user = await this.userService.updateUser(userId, req.body);
+    this.success(res, 'User updated successfully', 200, user);
+  }
+
+  async uploadPicture(req: Request, res: Response): Promise<any> {
+    const userId = (req as any).user.id;
+    const user = await this.userService.uploadProfilePicture(userId, req.file?.path);
+    this.success(res, 'Profile picture upload successful', 200, user);
   }
 }

@@ -14,15 +14,12 @@ export const createTrade = async (tradeData: TradeData) => {
   try {
     const response = await api.post(`/trades/create`, JSON.stringify(tradeData));
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
     return data;
   } catch (error) {
-    console.log(error);
-    throw error;
+    return error;
   }
 };
 
@@ -30,15 +27,13 @@ export const publishTrade = async (tradeData: TradeData) => {
   try {
     const response = await api.post(`/trades/create`, JSON.stringify({ ...tradeData, status: 'published' }));
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
+
     return data;
   } catch (error) {
-    console.log(error);
-    throw error;
+    return error;
   }
 };
 
@@ -46,15 +41,12 @@ export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) =
   try {
     const response = await api.post(`/user/trades/${tradeId}/publish`, JSON.stringify({ ...tradeData, status: 'published' }));
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
     return data;
   } catch (error) {
-    console.log(error);
-    throw error;
+    return error;
   }
 };
 
@@ -80,11 +72,11 @@ export const getTrades = async () => {
   try {
     const response = await api.get('/trades');
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
+
     const data = await response.data.data;
-    console.log(data);
+
     return data;
   } catch (error: any) {
     if (error.response) {
@@ -100,15 +92,13 @@ export const getTradeById = async (id: string) => {
   try {
     const response = await api.get(`/trades/${id}`);
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
-    const data = await response.data.data;
-    console.log(data);
-    return data.data;
+    return response.data.data;
+
+
   } catch (error) {
-    console.log(error);
-    throw error;
+    return error;
   }
 };
 
@@ -116,11 +106,9 @@ export const getUserTrades = async () => {
   try {
     const response = await api.get('/user/trades?status=published');
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
     return data;
   } catch (error: any) {
     if (error.response) {
@@ -136,11 +124,11 @@ export const getUserDrafts = async () => {
   try {
     const response = await api.get('/user/trades?status=draft');
     if (!response.data.success) {
-      console.log(response.data.message)
+
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
+
     return data;
   } catch (error: any) {
     if (error.response) {
@@ -156,11 +144,11 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
   try {
     const response = await api.put(`/user/trades/${id}`, JSON.stringify(tradeData));
     if (!response.data.success) {
-      console.log(response.data.message)
+
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-    console.log(data);
+
     return data;
   } catch (error: any) {
     if (error.response) {

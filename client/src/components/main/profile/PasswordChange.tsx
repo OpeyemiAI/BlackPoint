@@ -44,22 +44,15 @@ const PasswordChange: React.FC<PasswordChangeProps> = ({ onBack }) => {
       return;
     }
 
-    console.log('Saving password change:', passwords);
     try {
-      await changePassword(
-        passwords.oldPassword,
-        passwords.newPassword,
-        passwords.confirmPassword
-      );
+      await changePassword(passwords.oldPassword, passwords.newPassword);
       toast.success('Password changed successfully');
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      toast.error('Failed to change password');
+      toast.error(`${error}` || 'Failed to change password');
     } finally {
       setLoading(false);
+      closeModal();
     }
-
-    closeModal();
   };
 
   return (

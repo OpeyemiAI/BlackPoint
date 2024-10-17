@@ -2,6 +2,10 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import userController from '../controllers/user.controller';
 import { isAuthenticated } from '../middlewares/auth';
+import multer from 'multer';
+
+
+const upload = multer({ dest: 'uploads/' })
 
 class UserRoutes {
   router: Router;
@@ -39,6 +43,25 @@ class UserRoutes {
     this.router.delete(
       `${this.path}/trades/:id`,
       useWrapper(this.userController.deleteTrade.bind(this.userController))
+    );
+
+    // Change password
+    this.router.patch(
+      `${this.path}/change-password`,
+      useWrapper(this.userController.changePassword.bind(this.userController))
+    );
+
+    // Update user info
+    this.router.patch(
+      `${this.path}/update`,
+      useWrapper(this.userController.updateUserInfo.bind(this.userController))
+    );
+
+    // Upload user profile picture
+    this.router.put(
+      `${this.path}/update-picture`,
+      upload.single('profilePicture'),
+      useWrapper(this.userController.uploadPicture.bind(this.userController))
     );
   }
 }

@@ -49,7 +49,7 @@ const Navigation = ({
           <img
             src={user?.profilePicture}
             alt="Profile Image"
-            className="h-12 w-12 rounded-full"
+            className="h-12 w-12 rounded-full object-cover"
           />
           <div className="flex flex-col *:leading-none max-lg:hidden">
             <span className="text-sm text-[#8B8B8B]">Welcome back</span>

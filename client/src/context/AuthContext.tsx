@@ -4,6 +4,7 @@ import React, { createContext, useState, useEffect } from 'react';
 
 interface AuthContextType {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   login: (email: string, password: string) => Promise<void>;
   googleLogin: () => void;
   logout: () => void;
@@ -78,7 +79,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, googleLogin, logout, isLoading }}>
+    <AuthContext.Provider
+      value={{ user, setUser, login, googleLogin, logout, isLoading }}
+    >
       {children}
     </AuthContext.Provider>
   );

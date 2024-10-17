@@ -58,7 +58,7 @@ export default class AuthService {
       throw new HttpError('Sign in with Google', 400)
     }
     const isValidPassword = await comparePassword(password, user.password!);
-    if (!isValidPassword) throw new HttpError('Invalid login credentials');
+    if (!isValidPassword) throw new HttpError('Invalid login credentials', 401);
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });

@@ -4,7 +4,7 @@ export interface User {
   lastName: string;
   email: string;
   profilePicture: string;
-  phone: string;
+  phoneNumber: string;
   rating: number;
   subscription: {
     type: string;

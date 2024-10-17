@@ -8,9 +8,9 @@ interface UserData {
   email: string;
 }
 
-export const changePassword = async (oldPassword: string, newPassword: string, confirmPassword: string) => {
+export const changePassword = async (oldPassword: string, newPassword: string) => {
   try {
-    const response = await api.post('/user/change-password', JSON.stringify({ oldPassword, newPassword, confirmPassword }));
+    const response = await api.patch('/user/change-password', JSON.stringify({ oldPassword, newPassword }));
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -31,7 +31,7 @@ export const uploadProfilePicture = async (file: File) => {
   formData.append('profilePicture', file);
 
   try {
-    const response = await api.post('/user/upload-profile-picture', formData, {
+    const response = await api.put('/user/update-picture', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -41,7 +41,7 @@ export const uploadProfilePicture = async (file: File) => {
       throw new Error(response.data.message);
     }
 
-    return response.data.message;
+    return response.data.data;
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -55,15 +55,14 @@ export const uploadProfilePicture = async (file: File) => {
 
 
 export const updateUserInfo = async (userInfo: Partial<UserData>) => {
-  console.log("User data", userInfo)
   try {
-    const response = await api.put('/user/update', userInfo);
+    const response = await api.patch('/user/update', userInfo);
 
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
 
-    return response.data.message;
+    return response.data.data;
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);

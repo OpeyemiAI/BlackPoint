@@ -1,13 +1,19 @@
 import Button from '@/components/ui/Button';
 import { useEffect, useRef, useState } from 'react';
 import ProfileWrapper from './ProfileWrapper';
+import { uploadProfilePicture } from '@/api/user';
+import { toast } from 'react-toastify';
 
 interface UploadPictureProps {
   onCancelClick?: () => void;
   onBack: () => void;
+  onProfilePictureUpdate: (newProfilePictureUrl: string) => void;
 }
 
-const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
+const UploadPicture: React.FC<UploadPictureProps> = ({
+  onBack,
+  onProfilePictureUpdate,
+}) => {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [cameraMode, setCameraMode] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -33,10 +39,18 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
   const handleUpload = async () => {
     if (selectedImage) {
       try {
-        // API call to upload and update the user's profile picture
-        // setSelectedImage(null);
+        const updatedUser = await uploadProfilePicture(selectedImage);
+        toast.success('Profile picture uploaded successfully');
+        setSelectedImage(null);
+
+        if (updatedUser.profilePicture) {
+          onProfilePictureUpdate(updatedUser.profilePicture);
+        }
+
+        // Return to the profile page
+        onBack();
       } catch (error) {
-        console.error('Error uploading profile picture:', error);
+        toast.error(`${error}` || 'Error uploading profile picture');
       }
     }
   };
@@ -65,6 +79,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
         canvas.width = videoRef.current.videoWidth;
         canvas.height = videoRef.current.videoHeight;
         context.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         canvas.toBlob((blob: any) => {
           if (blob) {
             const file = new File([blob], 'captured-photo.jpg', { type: 'image/jpeg' });

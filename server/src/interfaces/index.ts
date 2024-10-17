@@ -5,7 +5,7 @@ export interface IUser extends Document {
   lastName: string;
   email: string;
   password?: string;
-  phone: string;
+  phoneNumber: string;
   profilePicture: string;
   rating: number;
   isVerified: boolean;

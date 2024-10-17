@@ -46,7 +46,7 @@ export default function Home() {
             <img
               src={user?.profilePicture}
               alt="Profile Image"
-              className="h-12 w-12 rounded-full"
+              className="h-12 w-12 rounded-full object-cover"
             />
             <div className="flex flex-col *:leading-none">
               <span className="text-[12px] text-[#8B8B8B]">Welcome back</span>

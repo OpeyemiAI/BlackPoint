@@ -7,7 +7,7 @@ const userSchema = new Schema<IUser>(
     lastName: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String },
-    phone: { type: String },
+    phoneNumber: { type: String },
     profilePicture: {
       type: String,
       default: 'https://i.imgur.com/6VBx3io.png',

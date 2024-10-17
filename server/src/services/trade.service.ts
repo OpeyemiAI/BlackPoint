@@ -61,7 +61,6 @@ export default class TradeService {
       ...payload,
       postedBy: userId,
     });
-    console.log('Trade is ', trade);
     return trade;
   }
 

@@ -3,78 +3,68 @@ import { EditIcon } from '@/assets/svg';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
 import { useAuth } from '@/context/useAuth';
-import { User } from '@/types';
 import { toast } from 'react-toastify';
 import { updateUserInfo } from '@/api/user';
 
-type FieldType = 'name' | 'phone' | 'email';
+type FieldType = 'name' | 'phoneNumber' | 'email';
 
 interface ProfileDetailsProps {
   onBack: () => void;
 }
 
 const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const [loading, setLoading] = useState<boolean>(false);
 
   const [editField, setEditField] = useState<FieldType | null>(null);
   const [editValue, setEditValue] = useState<{ [key: string]: string }>({
     firstName: '',
     lastName: '',
-    phone: '',
+    phoneNumber: '',
     email: '',
   });
-  const [userData, setUserData] = useState<User>(user!);
 
   const openEditModal = (field: FieldType) => {
     if (field === 'name') {
       setEditField(field);
       setEditValue((prev) => ({
         ...prev,
-        firstName: userData.firstName || '',
-        lastName: userData.lastName || '',
+        firstName: user?.firstName || '',
+        lastName: user?.lastName || '',
       }));
     } else {
       setEditField(field);
-      setEditValue((prev) => ({ ...prev, [field]: userData[field] || '' }));
+      setEditValue((prev) => ({ ...prev, [field]: user![field] || '' }));
     }
   };
 
   const closeEditModal = () => {
     setEditField(null);
-    setEditValue({ firstName: '', lastName: '', phone: '', email: '' });
+    setEditValue({ firstName: '', lastName: '', phoneNumber: '', email: '' });
   };
 
   const handleSave = async () => {
-    setLoading(false);
+    setLoading(true);
     try {
+      let updatedData: { [key: string]: string } = {};
       if (editField === 'name') {
-        await updateUserInfo({
+        updatedData = {
           firstName: editValue.firstName,
           lastName: editValue.lastName,
-        });
-        setUserData((prevData) => ({
-          ...prevData,
-          firstName: editValue.firstName,
-          lastName: editValue.lastName,
-        }));
+        };
       } else if (editField === 'email') {
-        setUserData((prevData) => ({
-          ...prevData,
-          [editField]: editValue[editField],
-        }));
-        await updateUserInfo({
-          email: editValue.email,
-        });
-      } else if (editField === 'phone') {
-        await updateUserInfo({ phoneNumber: editValue.phone });
+        updatedData = { email: editValue.email };
+      } else if (editField === 'phoneNumber') {
+        updatedData = { phoneNumber: editValue.phoneNumber };
       }
+      const updatedUser = await updateUserInfo(updatedData);
+
+      setUser(updatedUser);
       toast.success('Profile updated successfully');
     } catch (error) {
-      toast.error(`${error}`);
-      toast.error('Failed to update profile');
+      toast.error(`${error}` || 'Failed to update profile');
     } finally {
-      setLoading(true);
+      setLoading(false);
       closeEditModal();
     }
   };
@@ -84,7 +74,7 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
       <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
         <div className="flex flex-col">
           <span className="font-medium">Account Name</span>
-          <span className="">{userData?.firstName + ' ' + userData?.lastName}</span>
+          <span className="">{user?.firstName + ' ' + user?.lastName}</span>
         </div>
         <button onClick={() => openEditModal('name')}>
           <EditIcon className="h-5 w-5" />
@@ -93,16 +83,16 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
       <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
         <div className="flex flex-col">
           <span className="font-medium">Phone Number</span>
-          <span className="">{userData.phone}</span>
+          <span className="">{user?.phoneNumber}</span>
         </div>
-        <button onClick={() => openEditModal('phone')}>
+        <button onClick={() => openEditModal('phoneNumber')}>
           <EditIcon className="h-5 w-5" />
         </button>
       </div>
       <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
         <div className="flex flex-col">
           <span className="font-medium">Email address</span>
-          <span className="">{userData.email}</span>
+          <span className="">{user?.email}</span>
         </div>
         <button onClick={() => openEditModal('email')}>
           <EditIcon className="h-5 w-5" />
@@ -119,7 +109,7 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
           fields={editField === 'name' ? ['firstName', 'lastName'] : [editField]}
           types={{
             ...(editField === 'email' && { email: 'email' }),
-            ...(editField === 'phone' && { phone: 'text' }),
+            ...(editField === 'phoneNumber' && { phoneNumber: 'text' }),
             ...(editField === 'name' && {
               firstName: 'text',
               lastName: 'text',

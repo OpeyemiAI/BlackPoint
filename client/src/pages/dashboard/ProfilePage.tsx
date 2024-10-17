@@ -9,12 +9,21 @@ import ProfileDetails from '@/components/main/profile/ProfileDetails';
 import UploadPicture from '@/components/main/profile/UploadPicture';
 
 const ProfilePage = () => {
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const [currentView, setCurrentView] = useState('profile'); // Initialize with default view
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   const handleViewChange = (view: string) => {
     setCurrentView(view);
+  };
+
+  const handleProfilePictureUpdate = (newProfilePictureUrl: string) => {
+    if (user) {
+      setUser({
+        ...user,
+        profilePicture: newProfilePictureUrl, // Update user state with new picture URL
+      });
+    }
   };
 
   return (
@@ -31,7 +40,10 @@ const ProfilePage = () => {
       )}
 
       {currentView === 'upload-picture' && (
-        <UploadPicture onBack={() => handleViewChange('profile')} />
+        <UploadPicture
+          onBack={() => handleViewChange('profile')}
+          onProfilePictureUpdate={handleProfilePictureUpdate}
+        />
       )}
 
       {currentView === 'profile-details' && (

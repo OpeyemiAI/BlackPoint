@@ -32,11 +32,9 @@ export const forgotPassword = async (email: string) => {
   try {
     const response = await api.post('/auth/forgot-password', JSON.stringify({ email }));
     if (!response.data.success) {
-      console.log(response.data.message)
       throw new Error(response.data.message);
     }
     const data = await response.data;
-    console.log(data);
     return data;
   } catch (error: any) {
     if (error.response) {

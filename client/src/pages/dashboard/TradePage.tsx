@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/useAuth';
 import { useEffect, useState } from 'react';
 import Loader from '../Loader';
-import { getUserDrafts, getUserTrades } from '@/api';
+import { getUserDrafts, getUserTrades } from '@/api/trade';
 
 export default function TradePage() {
   const { user } = useAuth();
@@ -15,7 +15,6 @@ export default function TradePage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Fetch the trades from the server on component mount
     const fetchTrades = async () => {
       try {
         // Fetch both draft and published trades
@@ -24,7 +23,6 @@ export default function TradePage() {
 
         setDraftTrades(fetchedDrafts.trades); // Assuming getTrades returns an object with 'trades'
         setPublishedTrades(fetchedPublished.trades);
-        console.log('User draft trades are', fetchedDrafts);
         setLoading(false);
       } catch (err) {
         setError(`Failed to load trades ${err}`);

@@ -1,4 +1,4 @@
-import { getTrades } from '@/api';
+import { getTrades } from '@/api/trade';
 import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';

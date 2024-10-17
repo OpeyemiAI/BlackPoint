@@ -5,7 +5,8 @@ import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
-import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api';
+import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api/trade';
+import { toast } from 'react-toastify';
 
 const CreateTrade = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
@@ -16,6 +17,7 @@ const CreateTrade = () => {
   const [paymentMode, setPaymentMode] = useState('');
   const [description, setDescription] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const { tradeId } = useParams();
 
@@ -51,58 +53,75 @@ const CreateTrade = () => {
     return true;
   };
 
+  const resetForm = () => {
+    setTitle('');
+    setCurrency('');
+    setRate('');
+    setPaymentMode('');
+    setDescription('');
+    setError('');
+  };
+
   const handleSave = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    if (validateForm()) {
-      console.log('Form saved', { title, currency, rate, paymentMode, description });
-      const response = await saveTrade({
-        title,
-        currency,
-        rate,
-        paymentMode,
-        description,
-      });
-      console.log(response);
+    setLoading(true);
+
+    try {
+      if (validateForm()) {
+        await saveTrade({
+          title,
+          currency,
+          rate,
+          paymentMode,
+          description,
+        });
+        toast.success('Trade saved as draft');
+        resetForm();
+      }
+    } catch (error) {
+      toast.error(`${error}` || 'Failed to save trade');
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    if (validateForm()) {
-      if (tradeId) {
-        console.log('Form submitted', {
-          tradeId,
-          title,
-          currency,
-          rate,
-          paymentMode,
-          description,
-        });
-        const response = await publishDraftTrade(tradeId, {
-          title,
-          currency,
-          rate,
-          paymentMode,
-          description,
-        });
-        console.log(response);
-      } else {
-        console.log('Form submitted', {
-          title,
-          currency,
-          rate,
-          paymentMode,
-          description,
-        });
-        const response = await publishTrade({
-          title,
-          currency,
-          rate,
-          paymentMode,
-          description,
-        });
-        console.log(response);
+    setLoading(true);
+    try {
+      if (validateForm()) {
+        if (tradeId) {
+          console.log('Form submitted', {
+            tradeId,
+            title,
+            currency,
+            rate,
+            paymentMode,
+            description,
+          });
+          await publishDraftTrade(tradeId, {
+            title,
+            currency,
+            rate,
+            paymentMode,
+            description,
+          });
+        } else {
+          await publishTrade({
+            title,
+            currency,
+            rate,
+            paymentMode,
+            description,
+          });
+        }
+        toast.success('Trade created successfully');
+        resetForm();
       }
+    } catch (error) {
+      toast.error(`${error}` || 'Failed to create trade');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -178,10 +197,16 @@ const CreateTrade = () => {
               className="w-full text-primary"
               variant="secondary"
               onClick={handleSave}
+              loading={loading}
             >
               Save as draft
             </Button>
-            <Button type="submit" className="w-full rounded-[4px]" onClick={handleSubmit}>
+            <Button
+              type="submit"
+              className="w-full rounded-[4px]"
+              onClick={handleSubmit}
+              loading={loading}
+            >
               Create Trade
             </Button>
           </div>

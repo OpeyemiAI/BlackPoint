@@ -1,4 +1,4 @@
-import { api, baseUrl } from '@/api';
+import { api, baseUrl } from '@/api/axiosApi';
 import { User } from '@/types';
 import React, { createContext, useState, useEffect } from 'react';
 

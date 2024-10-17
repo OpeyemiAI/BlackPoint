@@ -1,4 +1,4 @@
-import { getTrades } from '@/api';
+import { getTrades } from '@/api/trade';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import Footer from '@/components/ui/Footer';
 import Navbar from '@/components/ui/Navbar';

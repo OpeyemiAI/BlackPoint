@@ -1,4 +1,5 @@
-import { api } from '.';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { api } from './axiosApi';
 
 interface UserData {
   firstName: string;
@@ -15,7 +16,6 @@ export const signup = async (userData: UserData) => {
     }
     const data = await response.data;
     return data;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -38,7 +38,6 @@ export const forgotPassword = async (email: string) => {
     const data = await response.data;
     console.log(data);
     return data;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -59,7 +58,6 @@ export const resetPassword = async (token: string, password: string) => {
     }
     const data = await response.data;
     return data;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);

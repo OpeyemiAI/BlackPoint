@@ -77,8 +77,9 @@ export default class AuthService {
       await user[0].save({ session });
       await session.commitTransaction();
       session.endSession();
+      const token = generateToken({ id: user[0].id, email: user[0].email });
 
-      return user[0];
+      return { token, user: user[0].toJSON() };
     } catch (error) {
       await session.abortTransaction();
       session.endSession();
@@ -88,7 +89,7 @@ export default class AuthService {
 
   async login(email: string, password: string) {
     const user = await this.getUserByEmail(email);
-    if (!user) throw new HttpError('User not found', 404);
+    if (!user) throw new HttpError('Invalid email or password', 404);
 
     if (user.isGoogleUser) {
       throw new HttpError('Sign in with Google', 400)
@@ -99,7 +100,7 @@ export default class AuthService {
     // }
 
     const isValidPassword = await comparePassword(password, user.password!);
-    if (!isValidPassword) throw new HttpError('Invalid login credentials', 401);
+    if (!isValidPassword) throw new HttpError('Invalid email or password', 401);
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
@@ -110,7 +111,7 @@ export default class AuthService {
 
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
     const user = await this.getUserById(userId);
-    if (!user) throw new HttpError('User not found', 404);
+    if (!user) throw new HttpError('Account not found', 404);
 
     if (user.isGoogleUser) {
       throw new HttpError('Password change not allowed for Google users', 400);
@@ -173,9 +174,9 @@ export default class AuthService {
       throw new HttpError('Invalid or expired OTP')
     }
 
-    await UserModel.findOneAndUpdate({ email }, { isVerified: true }, { new: true })
+    const user = await UserModel.findOneAndUpdate({ email }, { isVerified: true }, { new: true })
     await OTPModel.deleteOne({ email })
 
-    return true;
+    return user;
   }
 }

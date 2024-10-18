@@ -63,7 +63,7 @@ export const saveTrade = async (tradeData: TradeData) => {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred during signup. Please try again later.');
     } else {
-      throw new Error('Signup failed');
+      throw new Error('Something went wrong.');
     }
   }
 };

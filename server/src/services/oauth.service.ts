@@ -44,7 +44,8 @@ class OAuthService {
                   password: '',
                   isVerified: true,
                 };
-                user = await this.authService.createUser(payload);
+                const { user: newUser, token } = await this.authService.createUser(payload);
+                user = newUser;
               } else {
                 // Update user's Google ID
                 user.googleId = profile.id;

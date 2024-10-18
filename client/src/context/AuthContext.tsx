@@ -3,9 +3,17 @@ import { api, baseUrl } from '@/api/axiosApi';
 import { User } from '@/types';
 import React, { createContext, useState, useEffect } from 'react';
 
+interface signupData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
+
 interface AuthContextType {
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
+  signup: (userData: signupData) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   googleLogin: () => void;
   logout: () => void;
@@ -37,6 +45,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await logout();
     }
     setIsLoading(false);
+  };
+
+  const signup = async (userData: signupData) => {
+    try {
+      const response = await api.post('/auth/signup', JSON.stringify(userData));
+      if (!response.data.success) {
+        throw new Error(response.data.message);
+      }
+      const data = await response.data;
+      setUser(data.data);
+    } catch (error: any) {
+      if (error.response) {
+        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+        throw new Error(
+          error.response.data.message ||
+            'An error occurred during signup. Please try again later.'
+        );
+      } else {
+        throw new Error('Something went wrong');
+      }
+    }
   };
 
   const googleLogin = async () => {
@@ -80,7 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, setUser, login, googleLogin, logout, isLoading }}
+      value={{ user, setUser, login, signup, googleLogin, logout, isLoading }}
     >
       {children}
     </AuthContext.Provider>

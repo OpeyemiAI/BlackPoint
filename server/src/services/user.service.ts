@@ -82,16 +82,16 @@ export default class UserService {
     return trade;
   }
 
-  async uploadProfilePicture(userId: string, imageFile: any) {
+  async uploadProfilePicture(userId: string, imageFilePath: string) {
     const user = await this.getUserById(userId);
     if (!user) {
       throw new HttpError('User not found', 404);
     }
 
-    if (!imageFile) {
+    if (!imageFilePath) {
       throw new HttpError('Image file can not be empty', 400);
     }
-    const profilePicture = await storageService.uploadImage(imageFile, user._id as string)
+    const profilePicture = await storageService.uploadImage(imageFilePath, user._id as string)
     user.profilePicture = profilePicture;
     await user.save();
     return user;

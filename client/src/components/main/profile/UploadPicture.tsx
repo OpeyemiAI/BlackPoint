@@ -19,6 +19,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Cleanup: Stop the video stream if the user navigates away or after the photo is taken
@@ -37,6 +38,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
   };
 
   const handleUpload = async () => {
+    setLoading(true);
     if (selectedImage) {
       try {
         const updatedUser = await uploadProfilePicture(selectedImage);
@@ -51,6 +53,8 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
         onBack();
       } catch (error) {
         toast.error(`${error}` || 'Error uploading profile picture');
+      } finally {
+        setLoading(false);
       }
     }
   };
@@ -70,6 +74,20 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
     }
   };
 
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => {
+        track.stop();
+      });
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.src = '';
+      videoRef.current.srcObject = null;
+    }
+  };
+
   const handleCapturePhoto = () => {
     if (videoRef.current && canvasRef.current) {
       const canvas = canvasRef.current;
@@ -84,10 +102,12 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
           if (blob) {
             const file = new File([blob], 'captured-photo.jpg', { type: 'image/jpeg' });
             setSelectedImage(file);
-            setCameraMode(false); // Exit camera mode after capturing
+            stopCamera();
+            setCameraMode(false);
 
             if (streamRef.current) {
               streamRef.current.getTracks().forEach((track) => track.stop());
+              streamRef.current = null;
             }
           }
         }, 'image/jpeg');
@@ -145,14 +165,21 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
         </Button>
       </div>
       {selectedImage && (
-        <div className="flex-center space-x-3">
-          <Button onClick={handleUpload}>Upload</Button>
-          <Button variant="secondary" onClick={() => setSelectedImage(null)}>
+        <div className="flex-center inner-container space-x-3">
+          <Button className="w-full" onClick={handleUpload} loading={loading}>
+            Upload
+          </Button>
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => setSelectedImage(null)}
+            disabled={loading}
+          >
             Cancel
           </Button>
         </div>
       )}
-      <canvas ref={canvasRef} className="hidden" />
+      {cameraMode && <canvas ref={canvasRef} className="hidden" />}
     </ProfileWrapper>
   );
 };

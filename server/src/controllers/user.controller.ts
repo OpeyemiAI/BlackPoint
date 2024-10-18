@@ -72,7 +72,7 @@ export default class UserController extends BaseController {
 
   async uploadPicture(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
-    const user = await this.userService.uploadProfilePicture(userId, req.file?.path);
+    const user = await this.userService.uploadProfilePicture(userId, req.file?.path as string);
     this.success(res, 'Profile picture upload successful', 200, user);
   }
 }

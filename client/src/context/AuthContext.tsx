@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api, baseUrl } from '@/api/axiosApi';
 import { User } from '@/types';
 import React, { createContext, useState, useEffect } from 'react';
@@ -15,6 +16,7 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -30,8 +32,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       const data = await response.data;
       setUser(data.data);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error('Failed to verify token:', error);
       await logout();
     }
     setIsLoading(false);
@@ -41,8 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       window.location.href = `${baseUrl}/auth/google`;
     } catch (error) {
-      console.error('Google login error:', error);
-      throw error;
+      return error;
     }
   };
 
@@ -55,7 +56,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       const data = await response.data;
       setUser(data.data);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       if (error.response) {
         // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);

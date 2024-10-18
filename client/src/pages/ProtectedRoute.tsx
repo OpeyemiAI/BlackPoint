@@ -9,5 +9,13 @@ export default function ProtectedRoute() {
     return <Loader />;
   }
 
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user && !user.isVerified) {
+    return <Navigate to="/verify" replace />;
+  }
+
+  return <Outlet />;
 }

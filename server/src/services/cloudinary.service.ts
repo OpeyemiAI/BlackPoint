@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary'
+import fs from 'fs/promises'
 
 class CloudinaryService {
     constructor() {
@@ -10,8 +11,8 @@ class CloudinaryService {
 
     }
 
-    async uploadImage(imageFile: any, userId: string) {
-        const result = await cloudinary.uploader.upload(imageFile, {
+    async uploadImage(imageFilePath: string, userId: string) {
+        const result = await cloudinary.uploader.upload(imageFilePath, {
             public_id: userId,
             folder: 'bpace',
             resource_type: 'image',
@@ -19,7 +20,16 @@ class CloudinaryService {
             unique_filename: false,
             overwrite: true
         })
+        this.cleanupImage(imageFilePath)
         return result.secure_url
+    }
+
+    async cleanupImage(imageFilePath: string) {
+        try {
+            await fs.unlink(imageFilePath);
+        } catch (error) {
+            console.error(`Error deleting file: ${imageFilePath}`, error);
+        }
     }
 }
 

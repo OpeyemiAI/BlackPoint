@@ -32,3 +32,9 @@ export interface ISubscription extends Document {
   startedAt: string;
   endsAt: string;
 }
+
+export interface IOTP extends Document {
+  email: string;
+  code: string;
+  createdAt: Date;
+}

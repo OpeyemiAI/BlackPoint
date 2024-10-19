@@ -32,7 +32,7 @@ export default class AuthController extends BaseController {
 
     const { user, token } = await this.authService.createUser(req.body);
     if (user) {
-      res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+      res.cookie(accessCookie, token, { httpOnly: true, secure: true, sameSite: 'none' });
       return this.success(res, 'User created', 201, user);
     }
   }
@@ -45,7 +45,7 @@ export default class AuthController extends BaseController {
       req.body.password
     );
     if (user) {
-      res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+      res.cookie(accessCookie, token, { httpOnly: true, secure: true, sameSite: 'none' });
       return this.success(res, 'Login successful', 200, user);
     }
   }
@@ -54,7 +54,7 @@ export default class AuthController extends BaseController {
     this.validate(emailSchema, req.body);
     const token = await this.authService.forgotPassword(req.body.email);
     if (token) {
-      res.cookie(resetCookie, token, { httpOnly: true, secure: true });
+      res.cookie(resetCookie, token, { httpOnly: true, secure: true, sameSite: 'none' });
       this.success(res, 'Password reset link sent', 200);
     }
   }

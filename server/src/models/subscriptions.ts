@@ -1,12 +1,15 @@
 import { model, Schema } from 'mongoose';
-import { ISubscription } from '../interfaces';
+import { ISubscription, SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '../interfaces';
 
 const subscriptionSchema = new Schema<ISubscription>(
   {
-    type: { type: String, required: true, default: 'free-trial' },
-    active: { type: Boolean, default: false },
-    startedAt: { type: String, required: true },
-    endsAt: { type: String, required: true },
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    status: { type: String, enum: Object.values(SUBSCRIPTION_STATUS), default: SUBSCRIPTION_STATUS.ACTIVE },
+
+    type: { type: String, enum: Object.values(SUBSCRIPTION_TYPE), required: true },
+    startDate: { type: Date, required: true },
+    endDate: { type: Date, required: true },
+    payment: { type: Schema.Types.ObjectId, ref: 'Payment' },
   },
   { timestamps: true }
 );

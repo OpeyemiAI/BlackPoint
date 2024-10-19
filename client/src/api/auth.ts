@@ -21,7 +21,7 @@ export const signup = async (userData: UserData) => {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred during signup. Please try again later.');
     } else {
-      throw new Error('Signup failed');
+      throw new Error('Something went wrong');
     }
   }
 
@@ -91,7 +91,7 @@ export const verifyEmailOTP = async (email: string, otp: string) => {
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
-    return response.data.message;
+    return response.data.data;
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);

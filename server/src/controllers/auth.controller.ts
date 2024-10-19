@@ -30,8 +30,11 @@ export default class AuthController extends BaseController {
   async register(req: Request, res: Response): Promise<any> {
     this.validate(signupSchema, req.body);
 
-    const user = await this.authService.createUser(req.body);
-    this.success(res, 'User created', 201, user);
+    const { user, token } = await this.authService.createUser(req.body);
+    if (user) {
+      res.cookie(accessCookie, token, { httpOnly: true });
+      return this.success(res, 'User created', 201, user);
+    }
   }
 
   async login(req: Request, res: Response): Promise<any> {

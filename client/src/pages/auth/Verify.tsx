@@ -10,7 +10,7 @@ import { resendVerificationCode, verifyEmailOTP } from '@/api/auth';
 import { useAuth } from '@/context/useAuth';
 
 export default function Verify() {
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [proceed, setProceed] = useState(false);
   const [token, setToken] = useState<number | undefined>(undefined);
@@ -26,8 +26,10 @@ export default function Verify() {
     }
     setLoading(true);
     try {
-      await verifyEmailOTP(user!.email, token.toString());
+      const updatedUser = await verifyEmailOTP(user!.email, token.toString());
+      setUser(updatedUser);
       toast.success('Verification successful!');
+
       // Redirect to dashboard after successful verification
       navigate('/dashboard');
     } catch (error) {
@@ -39,18 +41,18 @@ export default function Verify() {
   };
 
   const handleResend = async () => {
+    setCanResend(false);
     try {
       await resendVerificationCode(user!.email);
       toast.success('Verification code sent to mail!');
 
-      setCanResend(false); // Disable resend link
-      setCountdown(120); // Set countdown to 2 minutes (120 seconds)
+      setCountdown(120);
 
       const countdownInterval = setInterval(() => {
         setCountdown((prevCountdown) => {
           if (prevCountdown === 1) {
-            clearInterval(countdownInterval); // Clear the interval when countdown reaches 0
-            setCanResend(true); // Enable resend link
+            clearInterval(countdownInterval);
+            setCanResend(true);
           }
           return prevCountdown - 1;
         });

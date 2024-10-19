@@ -19,7 +19,7 @@ export const changePassword = async (oldPassword: string, newPassword: string) =
     if (error.response) {
       throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
     } else {
-      throw new Error('Signup failed');
+      throw new Error('Something went wrong');
     }
   }
 

@@ -172,9 +172,9 @@ var UserService = /** @class */ (function () {
             });
         });
     };
-    UserService.prototype.uploadProfilePicture = function (userId, imageFilePath) {
+    UserService.prototype.uploadProfilePicture = function (userId, file) {
         return __awaiter(this, void 0, void 0, function () {
-            var user, profilePicture;
+            var user, b64, imageFileBuffer, profilePicture;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.getUserById(userId)];
@@ -183,10 +183,12 @@ var UserService = /** @class */ (function () {
                         if (!user) {
                             throw new error_handler_1.HttpError('User not found', 404);
                         }
-                        if (!imageFilePath) {
+                        if (!file) {
                             throw new error_handler_1.HttpError('Image file can not be empty', 400);
                         }
-                        return [4 /*yield*/, cloudinary_service_1.default.uploadImage(imageFilePath, user._id)];
+                        b64 = Buffer.from(file.buffer).toString("base64");
+                        imageFileBuffer = "data:" + file.mimetype + ";base64," + b64;
+                        return [4 /*yield*/, cloudinary_service_1.default.uploadImage(imageFileBuffer, user._id)];
                     case 2:
                         profilePicture = _a.sent();
                         user.profilePicture = profilePicture;

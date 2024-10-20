@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import userController from '../controllers/user.controller';
+import UserController from '../controllers/user.controller';
 import { isAuthenticated } from '../middlewares/auth';
 import multer from 'multer';
 
@@ -9,12 +9,12 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 class UserRoutes {
   router: Router;
-  userController: userController;
+  userController: UserController;
   path: string;
 
   constructor() {
     this.router = Router();
-    this.userController = new userController();
+    this.userController = new UserController();
     this.path = '/user';
     this.router.use(isAuthenticated);
     this.initializeRoutes();

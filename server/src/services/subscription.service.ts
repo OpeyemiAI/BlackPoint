@@ -1,7 +1,17 @@
-import { SUBSCRIPTION_TYPE } from "../interfaces";
+import { PAYMENT_STATUS, SUBSCRIPTION_TYPE } from "../interfaces";
+import { HttpError } from "../middlewares/error.handler";
+import { PlanModel } from "../models/plans";
 import { SubscriptionModel } from "../models/subscriptions";
+import PaymentService from "./payment.service";
+import { Schema } from "mongoose";
 
 export default class SubscriptionService {
+    private paymentService: PaymentService;
+
+    constructor() {
+        this.paymentService = new PaymentService();
+    }
+
 
     async createFreeTrialSubscription(userId: string) {
         const startDate = new Date();
@@ -19,7 +29,7 @@ export default class SubscriptionService {
         return trialSubscription;
     }
 
-    async createPaidSubscription(userId: string, paymentId: string) {
+    async createPaidSubscription(userId: Schema.Types.ObjectId, paymentId: string) {
         const startDate = new Date();
         const endDate = new Date();
         // 1 month subscription
@@ -35,6 +45,29 @@ export default class SubscriptionService {
 
         await paidSubscription.save();
         return paidSubscription;
+    }
+
+    async initializeSubscriptionPayment(userId: string, planName: string, email: string, callback_url: string) {
+
+        const plan = await PlanModel.findOne({ name: planName });
+        if (!plan) {
+            throw new HttpError('Plan not found', 404);
+        }
+
+        const paymentResponse = await this.paymentService.initializePayment(email, plan.amount, callback_url);
+
+        this.paymentService.createPaymentRecord(userId, plan.amount, paymentResponse.data.data.reference);
+        return paymentResponse;
+    }
+
+    async verifySubscriptionPayment(reference: string) {
+        const payment = await this.paymentService.verifyAndUpdatePayment(reference);
+
+        if (payment.status === PAYMENT_STATUS.SUCCESS) {
+            const subscription = await this.createPaidSubscription(payment.user, payment._id as string);
+            return subscription;
+        }
+        throw new HttpError('Payment verification failed', 400);
     }
 
 }

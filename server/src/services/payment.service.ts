@@ -14,7 +14,7 @@ export default class PaymentService {
     }
 
 
-    async initializePayment(email: string, amount: string, callback_url: string) {
+    async initializePayment(email: string, amount: number, callback_url: string) {
         try {
             const response = await axios.post(`${this.paystackBaseURL}/transaction/initialize`, {
                 email,
@@ -44,25 +44,13 @@ export default class PaymentService {
     }
 
     async verifyPayment(reference: string) {
-        try {
-            const response = await axios.get(`${this.paystackBaseURL}/transaction/verify/${reference}`, {
-                headers: {
-                    Authorization: `Bearer ${this.paystackSecretKey}`,
-                },
-            });
+        const response = await axios.get(`${this.paystackBaseURL}/transaction/verify/${reference}`, {
+            headers: {
+                Authorization: `Bearer ${this.paystackSecretKey}`,
+            },
+        });
 
-            if (!response.data.status) {
-                throw new Error(response.data.message);
-            }
-
-            return response.data.data;
-        } catch (error: any) {
-            if (error.response) {
-                throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
-            } else {
-                throw new Error('Something went wrong');
-            }
-        }
+        return response.data;
     }
 
     async createPaymentRecord(userId: string, amount: number, reference: string) {

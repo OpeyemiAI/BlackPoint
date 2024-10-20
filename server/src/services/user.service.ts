@@ -82,16 +82,20 @@ export default class UserService {
     return trade;
   }
 
-  async uploadProfilePicture(userId: string, imageFilePath: string) {
+  async uploadProfilePicture(userId: string, file: Express.Multer.File) {
     const user = await this.getUserById(userId);
     if (!user) {
       throw new HttpError('User not found', 404);
     }
 
-    if (!imageFilePath) {
+    if (!file) {
       throw new HttpError('Image file can not be empty', 400);
     }
-    const profilePicture = await storageService.uploadImage(imageFilePath, user._id as string)
+
+    const b64 = Buffer.from(file.buffer).toString("base64");
+    const imageFileBuffer = "data:" + file.mimetype + ";base64," + b64;
+
+    const profilePicture = await storageService.uploadImage(imageFileBuffer, user._id as string)
     user.profilePicture = profilePicture;
     await user.save();
     return user;

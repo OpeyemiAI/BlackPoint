@@ -1,5 +1,4 @@
 import { v2 as cloudinary } from 'cloudinary'
-import fs from 'fs/promises'
 
 class CloudinaryService {
     constructor() {
@@ -20,17 +19,17 @@ class CloudinaryService {
             unique_filename: false,
             overwrite: true
         })
-        this.cleanupImage(imageFilePath)
+        // this.cleanupImage(imageFilePath)
         return result.secure_url
     }
 
-    async cleanupImage(imageFilePath: string) {
-        try {
-            await fs.unlink(imageFilePath);
-        } catch (error) {
-            console.error(`Error deleting file: ${imageFilePath}`, error);
-        }
-    }
+    // async cleanupImage(imageFilePath: string) {
+    //     try {
+    //         await fs.unlink(imageFilePath);
+    //     } catch (error) {
+    //         console.error(`Error deleting file: ${imageFilePath}`, error);
+    //     }
+    // }
 }
 
 const storageService = new CloudinaryService()

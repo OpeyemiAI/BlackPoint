@@ -5,7 +5,7 @@ import { isAuthenticated } from '../middlewares/auth';
 import multer from 'multer';
 
 
-const upload = multer({ dest: 'uploads/' })
+const upload = multer({ storage: multer.memoryStorage() });
 
 class UserRoutes {
   router: Router;

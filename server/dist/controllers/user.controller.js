@@ -178,14 +178,13 @@ var UserController = /** @class */ (function (_super) {
     UserController.prototype.uploadPicture = function (req, res) {
         return __awaiter(this, void 0, void 0, function () {
             var userId, user;
-            var _a;
-            return __generator(this, function (_b) {
-                switch (_b.label) {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
                     case 0:
                         userId = req.user.id;
-                        return [4 /*yield*/, this.userService.uploadProfilePicture(userId, (_a = req.file) === null || _a === void 0 ? void 0 : _a.path)];
+                        return [4 /*yield*/, this.userService.uploadProfilePicture(userId, req.file)];
                     case 1:
-                        user = _b.sent();
+                        user = _a.sent();
                         this.success(res, 'Profile picture upload successful', 200, user);
                         return [2 /*return*/];
                 }

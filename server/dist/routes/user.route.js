@@ -8,7 +8,7 @@ var wrapper_1 = __importDefault(require("../utils/wrapper"));
 var user_controller_1 = __importDefault(require("../controllers/user.controller"));
 var auth_1 = require("../middlewares/auth");
 var multer_1 = __importDefault(require("multer"));
-var upload = (0, multer_1.default)({ dest: 'uploads/' });
+var upload = (0, multer_1.default)({ storage: multer_1.default.memoryStorage() });
 var UserRoutes = /** @class */ (function () {
     function UserRoutes() {
         this.router = (0, express_1.Router)();

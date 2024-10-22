@@ -1,22 +1,25 @@
 import { BellIcon } from '@/assets/svg';
-import { user } from '@/data';
 import { useState } from 'react';
 import Notifications from '../Notifications';
+import { useAuth } from '@/context/AuthContext';
 
 const Header = () => {
   const [showNotifications, setShowNotifications] = useState(false);
+  const { user } = useAuth();
 
   return (
     <header className="flex w-full flex-row items-center justify-between border-b bg-white px-3 py-4">
       <div className="flex flex-row items-center gap-2">
         <img
-          src={user.profilePicture}
+          src={user?.profilePicture}
           className="w-14 rounded-full border border-gray-800 object-cover object-center"
-          alt="User's profile picture"
+          alt={`${user?.firstName}'s profile picture`}
         />
         <div>
-          <h3 className="">Omitoyin David</h3>
-          <p className="text-xs text-accent-foreground">Omitoyinayomide20@gmail.com</p>
+          <h3 className="">
+            {user?.firstName} {user?.lastName}
+          </h3>
+          <p className="text-xs text-accent-foreground">{user?.email}</p>
         </div>
       </div>
       <div

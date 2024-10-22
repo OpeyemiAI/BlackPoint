@@ -30,6 +30,12 @@ export default class SubscriptionService {
     }
 
     async createPaidSubscription(userId: Schema.Types.ObjectId, paymentId: string) {
+        // Check if the subscription has already been activated with the same details
+        const existingSubscription = await SubscriptionModel.findOne({ user: userId, payment: paymentId });
+        if (existingSubscription) {
+            return existingSubscription
+        }
+
         const startDate = new Date();
         const endDate = new Date();
         // 1 month subscription

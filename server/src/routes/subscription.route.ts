@@ -13,7 +13,7 @@ class SubscriptionRoutes {
   constructor() {
     this.router = Router();
     this.subscriptionController = new SubscriptionController();
-    this.path = '/subscription';
+    this.path = '/subscriptions';
     this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
@@ -22,12 +22,12 @@ class SubscriptionRoutes {
     // Initiate subscription payment
     this.router.post(
       `${this.path}/subscribe`,
-      useWrapper(this.subscriptionController.success.bind(this.subscriptionController))
+      useWrapper(this.subscriptionController.subscribe.bind(this.subscriptionController))
     );
 
     // Verify subscription and create subscription record
-    this.router.post(
-      `${this.path}/verify`,
+    this.router.get(
+      `${this.path}/verify/:reference`,
       useWrapper(this.subscriptionController.verifySubscription.bind(this.subscriptionController))
     );
 

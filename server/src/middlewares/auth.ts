@@ -16,6 +16,7 @@ export const isAuthenticated = (req: Request, res: Response, next: NextFunction)
 
     if (!req.user) req.user = {};
     (req as any).user.id = payload.id;
+    (req as any).user.email = payload.email;
     next();
   } catch (error) {
     next(error);

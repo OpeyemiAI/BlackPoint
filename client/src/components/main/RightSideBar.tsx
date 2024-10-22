@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import Notifications from '../Notifications';
 import { useState } from 'react';
 import { useAuth } from '@/context/useAuth';
+import { SUBSCRIPTION_TYPE } from '@/types';
 
 const RightSidebar = () => {
   const { user } = useAuth();
@@ -38,7 +39,7 @@ const RightSidebar = () => {
           )}
         </div>
         {!user?.subscription.active ||
-          (user.subscription.type === 'trial' && (
+          (user.subscription.type !== SUBSCRIPTION_TYPE.PAID && (
             <div className="rounded-lg border p-3">
               <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
               <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">

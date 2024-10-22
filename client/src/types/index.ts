@@ -25,3 +25,8 @@ export interface Trade {
   currency: string;
   postedBy: Partial<User>;
 }
+
+export enum SUBSCRIPTION_TYPE {
+  TRIAL = 'trial',
+  PAID = 'paid',
+}

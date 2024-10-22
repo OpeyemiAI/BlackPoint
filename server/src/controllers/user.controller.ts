@@ -57,6 +57,12 @@ export default class UserController extends BaseController {
     this.success(res, 'User managed successfully', 200, user);
   }
 
+  async deleteUser(req: Request, res: Response): Promise<any> {
+    const userId = req.params.id;
+    await this.userService.deleteUser(userId);
+    this.success(res, 'User deleted successfully', 204);
+  }
+
   async publishTrade(req: Request, res: Response): Promise<any> {
     this.validate(tradeSchema, req.body);
 

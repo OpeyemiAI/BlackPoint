@@ -4,11 +4,20 @@ export interface User {
   lastName: string;
   email: string;
   profilePicture: string;
-  phone: string;
   rating: number;
+  isVerified: boolean;
+  status: 'active' | 'blocked' | 'restricted';
+  isGoogleUser: boolean;
+  createdAt: string;
+  updatedAt: string;
   subscription: {
+    _id: string;
     type: string;
-    active: boolean;
+    active: true;
+    startedAt: string;
+    endsAt: string;
+    createdAt: string;
+    updatedAt: string;
   };
 }
 
@@ -23,4 +32,12 @@ export interface Trade {
   paymentMode: string;
   currency: string;
   postedBy: Partial<User>;
+}
+
+export interface Currency {
+  _id: string;
+  name: string;
+  symbol: string;
+  active: boolean;
+  rate: number;
 }

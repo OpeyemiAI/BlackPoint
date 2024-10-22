@@ -35,6 +35,11 @@ class UserRoutes {
       useWrapper(this.userController.getUsers.bind(this.userController))
     );
 
+    this.router.delete(
+      `${this.path}/users/:id`,
+      useWrapper(this.userController.deleteUser.bind(this.userController))
+    );
+
     this.router.patch(
       `${this.path}/manage`,
       useWrapper(this.userController.manageUser.bind(this.userController))

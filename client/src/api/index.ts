@@ -201,7 +201,97 @@ export const getUsers = async () => {
       credentials: 'include',
     });
     if (!response.ok) {
-      throw new Error('Failed to update trade');
+      throw new Error('Failed to load users');
+    }
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const deleteUser = async (id: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/user/users/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete user');
+    }
+    return;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const getCurrencies = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/currency`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to load currencies');
+    }
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const deleteCurrency = async (id: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/currency/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete currency');
+    }
+    return;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const manageCurrency = async (id: string, payload: {}) => {
+  try {
+    const response = await fetch(`${baseUrl}/currency/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to update currency');
+    }
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const createCurrency = async (payload: {}) => {
+  try {
+    const response = await fetch(`${baseUrl}/currency`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to create currency');
     }
     const data = await response.json();
     return data.data;

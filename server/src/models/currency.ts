@@ -8,4 +8,4 @@ const currencySchema = new Schema<ICurrency>({
   rate: { type: Number, required: true },
 });
 
-export const CurrencyeModel = model('Trade', currencySchema);
+export const CurrencyModel = model('Currency', currencySchema);

@@ -8,7 +8,7 @@ import {
 import { Dialog } from 'primereact/dialog';
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
-import { getUsers, manageUser } from '@/api';
+import { deleteUser, getUsers, manageUser } from '@/api';
 import { User } from '@/types';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { Toast } from 'primereact/toast';
@@ -28,6 +28,7 @@ const Users = () => {
   const manage = async (id: string, action: 'block' | 'restrict' | 'activate') => {
     try {
       const managedUser = await manageUser({ id, action });
+      setPopup(() => ({ data: undefined, visible: false }));
       setUsers((prev) => {
         return prev.map((user) => {
           if (user._id === id) {
@@ -40,6 +41,24 @@ const Users = () => {
         severity: 'success',
         summary: 'Success',
         detail: 'Successfully managed user.',
+      });
+    } catch (err) {
+      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      // setError(`Failed to load trades ${err}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const DeleteUser = async (id: string) => {
+    try {
+      await deleteUser(id);
+      setPopup(() => ({ data: undefined, visible: false }));
+      setUsers((prev) => prev.filter((user) => user._id !== id));
+      return toast.current?.show({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'Successfully deleted user.',
       });
     } catch (err) {
       toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
@@ -325,7 +344,20 @@ const Users = () => {
                 </article>
               </div>
 
-              <Button className="mt-12 !px-8 text-primary" variant="secondary">
+              <Button
+                onClick={(event) =>
+                  confirmPopup({
+                    target: event.currentTarget,
+                    message: 'Do you want to delete this user?',
+                    icon: 'pi pi-info-circle',
+                    defaultFocus: 'reject',
+                    acceptClassName: 'bg-green-500 text-white',
+                    accept: async () => popup.data && (await DeleteUser(popup.data._id)),
+                  })
+                }
+                className="mt-12 !px-8 text-primary"
+                variant="secondary"
+              >
                 Delete Account
               </Button>
             </div>
@@ -357,9 +389,35 @@ const Users = () => {
                 </article>
               </div>
 
-              <Button className="mt-12 !px-8" variant="primary">
-                Restrict Account
-              </Button>
+              {popup.data?.status === 'active' && (
+                <Button
+                  onClick={(e) => confirmRestrict(e, popup.data?._id)}
+                  className="mt-12 !px-8"
+                  variant="primary"
+                >
+                  Restrict Account
+                </Button>
+              )}
+
+              {popup.data?.status === 'restricted' && (
+                <Button
+                  onClick={(e) =>
+                    confirmPopup({
+                      target: e.currentTarget,
+                      message: 'Do you want to restrict this user?',
+                      icon: 'pi pi-info-circle',
+                      defaultFocus: 'reject',
+                      acceptClassName: 'bg-green-500 text-white',
+                      accept: async () =>
+                        popup.data && (await manage(popup.data?._id, 'activate')),
+                    })
+                  }
+                  className="mt-12 !px-8"
+                  variant="primary"
+                >
+                  Unrestrict Account
+                </Button>
+              )}
             </div>
           </div>
         </main>

@@ -143,6 +143,11 @@ export default class UserService {
     return user;
   }
 
+  async deleteUser(userId: string) {
+    const user = await UserModel.findOneAndDelete({ _id: userId });
+    return user;
+  }
+
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
     const user = await this.getUserById(userId);
     if (!user || !user.password) throw new HttpError('User not found', 404);

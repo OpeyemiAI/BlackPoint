@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import { tradeSchema } from '../validation/trade.schema';
+import CurrencyService from '../services/currency.service';
+import { currencySchema, currencySchemaPartial } from '../validation/currency.schema';
 
 export default class CurrencyController extends BaseController {
   private currencyService: CurrencyService;
@@ -35,26 +37,25 @@ export default class CurrencyController extends BaseController {
   }
 
   async createCurrency(req: Request, res: Response): Promise<any> {
-    // TODO
-    this.validate(tradeSchema, req.body);
+    this.validate(currencySchema, req.body);
 
-    const userId = (req as any).user.id;
-    const trade = await this.currencyService.createCurrency(req.body);
-    this.success(res, 'Currency created', 201, trade);
+    const currency = await this.currencyService.createCurrency(req.body);
+    this.success(res, 'Currency created', 201, currency);
   }
 
   async updateCurrency(req: Request, res: Response): Promise<any> {
-    // TODO
-    this.validate(tradeSchema, req.body);
+    const {
+      params: { id },
+    } = req;
+    this.validate(currencySchemaPartial, req.body);
 
-    const userId = (req as any).user.id;
-    const trade = await this.currencyService.createCurrency(req.body);
-    this.success(res, 'Currency created', 201, trade);
+    const currency = await this.currencyService.updateCurrency(id, req.body);
+    this.success(res, 'Currency updated', 200, currency);
   }
 
   async deleteCurrency(req: Request, res: Response): Promise<any> {
     const { id } = req.params;
     await this.currencyService.deleteCurrency(id);
-    this.success(res, 'Currency deleted successfully', 200);
+    this.success(res, 'Currency deleted successfully', 204);
   }
 }

@@ -3,6 +3,7 @@ import BaseController from './base.controller';
 import UserService from '../services/user.service';
 import { tradeSchema } from '../validation/trade.schema';
 import { changePasswordSchema, updatedUserSchema } from '../validation/auth.schema';
+import { manageUserSchema } from '../validation/user.schema';
 
 export default class UserController extends BaseController {
   private userService: UserService;
@@ -38,6 +39,31 @@ export default class UserController extends BaseController {
     this.success(res, 'Successfully retrieved trades', 200, trades);
   }
 
+  async getUsers(req: Request, res: Response): Promise<any> {
+    const { page = 1, limit = 10, search = '' } = req.query;
+    const users = await this.userService.getUsers(
+      {},
+      String(search),
+      Number(page),
+      Number(limit)
+    );
+    this.success(res, 'Successfully retrieved users', 200, users);
+  }
+
+  async manageUser(req: Request, res: Response): Promise<any> {
+    this.validate(manageUserSchema, req.body);
+    const { id, action } = req.body;
+
+    const user = await this.userService.manageUser(id, action);
+    this.success(res, 'User managed successfully', 200, user);
+  }
+
+  async deleteUser(req: Request, res: Response): Promise<any> {
+    const userId = req.params.id;
+    await this.userService.deleteUser(userId);
+    this.success(res, 'User deleted successfully', 204);
+  }
+
   async publishTrade(req: Request, res: Response): Promise<any> {
     this.validate(tradeSchema, req.body);
 
@@ -55,15 +81,19 @@ export default class UserController extends BaseController {
   }
 
   async changePassword(req: Request, res: Response): Promise<any> {
-    this.validate(changePasswordSchema, req.body)
+    this.validate(changePasswordSchema, req.body);
 
     const userId = (req as any).user.id;
-    await this.userService.changePassword(userId, req.body.oldPassword, req.body.newPassword);
+    await this.userService.changePassword(
+      userId,
+      req.body.oldPassword,
+      req.body.newPassword
+    );
     this.success(res, 'Password changed successfully', 200);
   }
 
   async updateUserInfo(req: Request, res: Response): Promise<any> {
-    this.validate(updatedUserSchema, req.body)
+    this.validate(updatedUserSchema, req.body);
 
     const userId = (req as any).user.id;
     const user = await this.userService.updateUser(userId, req.body);
@@ -73,7 +103,10 @@ export default class UserController extends BaseController {
   async uploadPicture(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
     // console.log("File path", req.file);
-    const user = await this.userService.uploadProfilePicture(userId, req.file as Express.Multer.File);
+    const user = await this.userService.uploadProfilePicture(
+      userId,
+      req.file as Express.Multer.File
+    );
     this.success(res, 'Profile picture upload successful', 200, user);
   }
 }

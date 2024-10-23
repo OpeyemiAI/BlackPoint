@@ -59,6 +59,53 @@ export default class UserService {
     return trade;
   }
 
+  async getUsers(
+    filter: any = {},
+    search: string = '',
+    page: number = 1,
+    limit: number = 10
+  ) {
+    if (search) {
+      filter = {
+        ...filter,
+        $or: [
+          { firstName: { $regex: search, $options: 'i' } },
+          { lastName: { $regex: search, $options: 'i' } },
+          { email: { $regex: search, $options: 'i' } },
+          { phone: { $regex: search, $options: 'i' } },
+        ],
+      };
+    }
+
+    const users = await UserModel.find(filter)
+      .populate('subscription')
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .exec();
+    const count = await UserModel.countDocuments(filter);
+
+    return {
+      users,
+      total: count,
+      page,
+      pages: Math.ceil(count / limit),
+    };
+  }
+
+  async manageUser(id: string, action: 'activate' | 'block' | 'restrict'): Promise<any> {
+    const values = {
+      activate: 'active',
+      block: 'blocked',
+      restrict: 'restricted',
+    };
+    const user = await UserModel.findOneAndUpdate(
+      { _id: id },
+      { status: values[action] },
+      { new: true }
+    );
+    return user;
+  }
+
   async publishTrade(userId: string, tradeId: string, payload: any) {
     const trade = await TradeModel.findOne({ _id: tradeId, postedBy: userId });
     if (!trade) {
@@ -117,6 +164,11 @@ export default class UserService {
     }
 
     const user = await UserModel.findByIdAndUpdate(userId, filteredPayload, { new: true });
+    return user;
+  }
+
+  async deleteUser(userId: string) {
+    const user = await UserModel.findOneAndDelete({ _id: userId });
     return user;
   }
 

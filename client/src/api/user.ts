@@ -10,21 +10,24 @@ interface UserData {
 
 export const changePassword = async (oldPassword: string, newPassword: string) => {
   try {
-    const response = await api.patch('/user/change-password', JSON.stringify({ oldPassword, newPassword }));
+    const response = await api.patch(
+      '/user/change-password',
+      JSON.stringify({ oldPassword, newPassword })
+    );
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
     return response.data.message;
   } catch (error: any) {
     if (error.response) {
-      throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
+      throw new Error(
+        error.response.data.message || 'An error occurred. Please try again later.'
+      );
     } else {
       throw new Error('Something went wrong');
     }
   }
-
 };
-
 
 export const uploadProfilePicture = async (file: File) => {
   const formData = new FormData();
@@ -50,9 +53,7 @@ export const uploadProfilePicture = async (file: File) => {
       throw new Error('Something went wrong.');
     }
   }
-
 };
-
 
 export const updateUserInfo = async (userInfo: Partial<UserData>) => {
   try {
@@ -71,5 +72,48 @@ export const updateUserInfo = async (userInfo: Partial<UserData>) => {
       throw new Error('Something went wrong.');
     }
   }
+};
 
-}
+export const getUsers = async () => {
+  try {
+    const response = await api.get('/user/users');
+
+    if (!response.data.success) {
+      throw new Error('Failed to load users');
+    }
+    return response.data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const deleteUser = async (id: string) => {
+  try {
+    const response = await api.delete(`/user/users/${id}`);
+    if (!response.data.success) {
+      throw new Error('Failed to delete user');
+    }
+    return;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const manageUser = async (userData: {
+  id: string;
+  action: 'activate' | 'block' | 'restrict';
+}) => {
+  try {
+    const response = await api.patch('/user/manage', userData);
+
+    if (!response.data.success) {
+      throw new Error('Failed to manage user');
+    }
+    return response.data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};

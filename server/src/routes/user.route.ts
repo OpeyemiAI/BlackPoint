@@ -33,6 +33,22 @@ class UserRoutes {
       useWrapper(this.userController.getUserTrade.bind(this.userController))
     );
 
+    // Get users with pagination, filter, and search
+    this.router.get(
+      `${this.path}/users`,
+      useWrapper(this.userController.getUsers.bind(this.userController))
+    );
+
+    this.router.delete(
+      `${this.path}/users/:id`,
+      useWrapper(this.userController.deleteUser.bind(this.userController))
+    );
+
+    this.router.patch(
+      `${this.path}/manage`,
+      useWrapper(this.userController.manageUser.bind(this.userController))
+    );
+
     // Update trade
     this.router.post(
       `${this.path}/trades/:id/publish`,

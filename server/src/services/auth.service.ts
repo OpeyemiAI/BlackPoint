@@ -15,22 +15,18 @@ import { SubscriptionModel } from '../models/subscriptions';
 
 export default class AuthService {
   private async generateAndSendOTP(user: IUser): Promise<void> {
-    const { email, firstName } = user
+    const { email, firstName } = user;
 
     // Delete any existing OTP code for the user
-    await OTPModel.deleteOne({ email })
+    await OTPModel.deleteOne({ email });
 
     // Generate new code and send the mail
-    const code = generateOTP()
+    const code = generateOTP();
     await OTPModel.create({
       email,
-      code
-    })
-    await mailService.sendVerificationCode(
-      email,
-      firstName,
-      code
-    );
+      code,
+    });
+    await mailService.sendVerificationCode(email, firstName, code);
   }
 
   async getUserById(userId: string): Promise<IUser | null> {
@@ -46,7 +42,6 @@ export default class AuthService {
   }
 
   async createUser(payload: any) {
-
     const userExists = await this.getUserByEmail(payload.email);
     if (userExists) throw new Error('User already exists');
 
@@ -54,24 +49,31 @@ export default class AuthService {
       payload.password = await hashPassword(payload.password);
     }
     const session = await startSession();
-    session.startTransaction()
+    session.startTransaction();
 
     try {
       const currentDate = new Date();
 
       const user = await UserModel.create([payload], { session });
 
-      const freeTrialSubscription = await SubscriptionModel.create([{
-        type: 'free-trial',
-        active: true,
-        startedAt: currentDate.toISOString(),
-        endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(),
-      }], { session });
+      const freeTrialSubscription = await SubscriptionModel.create(
+        [
+          {
+            type: 'free-trial',
+            active: true,
+            startedAt: currentDate.toISOString(),
+            endsAt: new Date(
+              currentDate.setMonth(currentDate.getMonth() + 1)
+            ).toISOString(),
+          },
+        ],
+        { session }
+      );
 
       user[0].subscription = freeTrialSubscription[0]._id as ObjectId;
 
       if (!user[0].isVerified) {
-        await this.generateAndSendOTP(user[0])
+        await this.generateAndSendOTP(user[0]);
       }
 
       await user[0].save({ session });
@@ -83,6 +85,7 @@ export default class AuthService {
     } catch (error) {
       await session.abortTransaction();
       session.endSession();
+      console.log(error);
       throw new HttpError('Failed to create user', 500);
     }
   }
@@ -92,7 +95,7 @@ export default class AuthService {
     if (!user) throw new HttpError('Invalid email or password', 404);
 
     if (user.isGoogleUser) {
-      throw new HttpError('Sign in with Google', 400)
+      throw new HttpError('Sign in with Google', 400);
     }
 
     // if (!user.isVerified) {
@@ -108,7 +111,6 @@ export default class AuthService {
     return { token, user: user.toJSON() };
   }
 
-
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
     const user = await this.getUserById(userId);
     if (!user) throw new HttpError('Account not found', 404);
@@ -123,7 +125,6 @@ export default class AuthService {
     await user.updateOne({ password: hashedPassword });
     return user;
   }
-
 
   async forgotPassword(email: string) {
     const user = await this.getUserByEmail(email);
@@ -161,21 +162,25 @@ export default class AuthService {
     // Check if the user is already verified
     if (!user.isVerified) {
       // Generate a new verification token, link and send to user's email address
-      await this.generateAndSendOTP(user)
+      await this.generateAndSendOTP(user);
     }
     return user.isVerified;
   }
 
   async verifyEmailOTP(email: string, otp: string) {
     // Assuming user is fetched based on the token
-    const savedOTP = await OTPModel.findOne({ email })
+    const savedOTP = await OTPModel.findOne({ email });
 
     if (!savedOTP || savedOTP.code !== otp) {
-      throw new HttpError('Invalid or expired OTP')
+      throw new HttpError('Invalid or expired OTP');
     }
 
-    const user = await UserModel.findOneAndUpdate({ email }, { isVerified: true }, { new: true })
-    await OTPModel.deleteOne({ email })
+    const user = await UserModel.findOneAndUpdate(
+      { email },
+      { isVerified: true },
+      { new: true }
+    );
+    await OTPModel.deleteOne({ email });
 
     return user;
   }

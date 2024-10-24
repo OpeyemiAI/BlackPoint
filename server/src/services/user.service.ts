@@ -139,10 +139,13 @@ export default class UserService {
       throw new HttpError('Image file can not be empty', 400);
     }
 
-    const b64 = Buffer.from(file.buffer).toString("base64");
-    const imageFileBuffer = "data:" + file.mimetype + ";base64," + b64;
+    const b64 = Buffer.from(file.buffer).toString('base64');
+    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
 
-    const profilePicture = await storageService.uploadImage(imageFileBuffer, user._id as string)
+    const profilePicture = await storageService.uploadImage(
+      imageFileBuffer,
+      user._id as string
+    );
     user.profilePicture = profilePicture;
     await user.save();
     return user;
@@ -153,7 +156,12 @@ export default class UserService {
 
     // Filter out fields with null or empty values
     const filteredPayload = Object.keys(payload).reduce((acc, key) => {
-      if (allowedFields.includes(key) && payload[key] !== undefined && payload[key] !== null && payload[key] !== '') {
+      if (
+        allowedFields.includes(key) &&
+        payload[key] !== undefined &&
+        payload[key] !== null &&
+        payload[key] !== ''
+      ) {
         acc[key] = payload[key];
       }
       return acc;
@@ -163,12 +171,9 @@ export default class UserService {
       throw new HttpError('No valid fields to update', 400);
     }
 
-    const user = await UserModel.findByIdAndUpdate(userId, filteredPayload, { new: true });
-    return user;
-  }
-
-  async deleteUser(userId: string) {
-    const user = await UserModel.findOneAndDelete({ _id: userId });
+    const user = await UserModel.findByIdAndUpdate(userId, filteredPayload, {
+      new: true,
+    });
     return user;
   }
 

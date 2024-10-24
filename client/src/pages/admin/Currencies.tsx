@@ -13,6 +13,11 @@ import { useEffect, useRef, useState } from 'react';
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<null | string>(null);
+  const [data, setData] = useState({
+    symbol: '',
+    name: '',
+    rate: 0,
+  });
   const [currencies, setCurrencies] = useState<Currency[]>([]);
   const toast = useRef<Toast>(null);
 
@@ -52,11 +57,7 @@ const Currencies = () => {
 
   const CreateCurrency = async () => {
     try {
-      const newCurrency = await createCurrency({
-        name: 'United Arab Emirates',
-        symbol: 'UAE',
-        rate: 1000,
-      });
+      const newCurrency = await createCurrency(data);
       // Closes the dialog overlay
       setIsVisible(false);
       setCurrencies((prev) => [...prev, newCurrency]);
@@ -149,7 +150,7 @@ const Currencies = () => {
                   onClick={(e) =>
                     confirmPopup({
                       target: e.currentTarget,
-                      message: 'Do you want to activate this currency?',
+                      message: `Are you sure you want to ${item.active ? 'deactivate' : 'activate'} this currency?`,
                       icon: 'pi pi-info-circle',
                       defaultFocus: 'reject',
                       acceptClassName: 'bg-green-500 text-white',
@@ -169,7 +170,7 @@ const Currencies = () => {
                   onClick={(e) =>
                     confirmPopup({
                       target: e.currentTarget,
-                      message: 'Do you want to delete this currency?',
+                      message: 'Are you sure you want to delete this currency?',
                       icon: 'pi pi-info-circle',
                       defaultFocus: 'reject',
                       acceptClassName: 'bg-green-500 text-white',
@@ -232,10 +233,7 @@ const Currencies = () => {
               placeholder="1500"
             />
           </article>
-          <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Rate</h6>
-            <Input type="number" className="py-2" placeholder="1500" />
-          </article>
+
           <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
             Add Currency
           </Button>

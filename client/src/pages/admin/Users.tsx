@@ -367,6 +367,7 @@ const Users = () => {
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Last Name:</label>
                   <p className="text-primary-foreground">{popup.data?.lastName}</p>
+                  <p className="text-primary-foreground">{popup.data?.lastName}</p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Username:</label>

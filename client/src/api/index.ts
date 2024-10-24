@@ -18,6 +18,11 @@ interface TradeData {
   description: string;
 }
 
+interface UserData {
+  id: string;
+  action: 'activate' | 'block' | 'restrict';
+}
+
 export const createTrade = async (tradeData: TradeData) => {
   try {
     const response = await fetch(`${baseUrl}/trades/create`, {
@@ -54,6 +59,24 @@ export const publishTrade = async (tradeData: TradeData) => {
   }
 };
 
+export const manageUser = async (userData: UserData) => {
+  try {
+    const response = await fetch(`${baseUrl}/user/manage`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ ...userData }),
+    });
+    if (!response.ok) {
+      throw new Error('Failed to manage user');
+    }
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
 export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) => {
   try {
     const response = await fetch(`${baseUrl}/user/trades/${tradeId}/publish`, {
@@ -164,6 +187,41 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
       throw new Error('Failed to update trade');
     }
     return await response.json();
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const getUsers = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/user/users`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to load users');
+    }
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const deleteUser = async (id: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/user/users/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete user');
+    }
+    return;
   } catch (error) {
     console.log(error);
     throw error;

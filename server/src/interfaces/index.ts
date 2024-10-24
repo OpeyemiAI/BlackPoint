@@ -82,3 +82,17 @@ export interface ICurrency extends Document {
   active: boolean;
   rate: number;
 }
+
+export interface ICurrency extends Document {
+  name: string;
+  symbol: string;
+  active: boolean;
+  rate: number;
+}
+
+export interface IReports extends Document {
+  title: string;
+  description: string;
+  proof?: string;
+  postedBy: Schema.Types.ObjectId;
+}

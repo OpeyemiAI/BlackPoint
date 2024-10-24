@@ -202,11 +202,35 @@ const Currencies = () => {
         <div className="h-full px-8">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Currency Name</h6>
-            <Input type="text" className="py-2" placeholder="Australian Dollar" />
+            <Input
+              value={data.name}
+              type="text"
+              onChange={(e) => setData((prev) => ({ ...prev, name: e.target.value }))}
+              className="py-2"
+              placeholder="Australian Dollar"
+            />
           </article>
           <article className="mt-3 flex flex-col items-start">
             <h6 className="text-sm font-medium">Currency Symbol</h6>
-            <Input type="text" className="py-2" placeholder="AUD" />
+            <Input
+              value={data.symbol}
+              onChange={(e) => setData((prev) => ({ ...prev, symbol: e.target.value }))}
+              type="text"
+              className="py-2"
+              placeholder="AUD"
+            />
+          </article>
+          <article className="mt-3 flex flex-col items-start">
+            <h6 className="text-sm font-medium">Rate</h6>
+            <Input
+              value={data.rate}
+              onChange={(e) =>
+                setData((prev) => ({ ...prev, rate: Number(e.target.value) }))
+              }
+              type="number"
+              className="py-2"
+              placeholder="1500"
+            />
           </article>
           <article className="mt-3 flex flex-col items-start">
             <h6 className="text-sm font-medium">Rate</h6>

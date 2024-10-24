@@ -6,6 +6,7 @@ import { useAuth } from '@/context/useAuth';
 import { useEffect, useState } from 'react';
 import Loader from '../Loader';
 import { getUserDrafts, getUserTrades } from '@/api/trade';
+import { SUBSCRIPTION_TYPE } from '@/types';
 
 export default function TradePage() {
   const { user } = useAuth();
@@ -66,7 +67,7 @@ export default function TradePage() {
             className="absolute right-0 top-0 rounded-sm border text-xs capitalize"
             onClick={() => {}}
           >
-            {user?.subscription.active ? (
+            {user?.subscription.type === SUBSCRIPTION_TYPE.PAID ? (
               <>{user.subscription.type}&nbsp;Plan</>
             ) : (
               <Link to="/subscription">Subscribe</Link>

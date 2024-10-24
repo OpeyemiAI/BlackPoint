@@ -8,20 +8,10 @@ export interface User {
   phoneNumber: string;
   rating: number;
   subscription: Subscription;
-  isVerified: boolean;
   status: 'active' | 'blocked' | 'restricted';
   isGoogleUser: boolean;
   createdAt: string;
   updatedAt: string;
-  subscription: {
-    _id: string;
-    type: string;
-    active: true;
-    startedAt: string;
-    endsAt: string;
-    createdAt: string;
-    updatedAt: string;
-  };
 }
 
 export interface Trade {

@@ -18,7 +18,6 @@ export default function Home() {
       try {
         // Fetch trades
         const fetchedTrades = await getTrades();
-
         setTrades(fetchedTrades.trades); // Assuming getTrades returns an object with 'trades'
         setLoading(false);
       } catch (err) {

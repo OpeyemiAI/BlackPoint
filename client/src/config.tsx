@@ -12,6 +12,10 @@ const TRANSITIONS = {
       exitActive: '!opacity-0 transition-opacity duration-150 ease-linear',
     },
   },
+  enterFromClass: 'opacity-0 scale-75',
+  enterActiveClass: 'transition-transform transition-opacity duration-150 ease-in',
+  leaveActiveClass: 'transition-opacity duration-150 ease-linear',
+  leaveToClass: 'opacity-0',
 };
 
 const PrimeReactConfig: any = {
@@ -28,6 +32,7 @@ const PrimeReactConfig: any = {
         'absolute flex items-center justify-center z-2'
       ),
     },
+
     loadingicon: 'w-8 h-8',
     wrapper: ({ props }: any) => ({
       className: classNames({
@@ -510,6 +515,23 @@ const PrimeReactConfig: any = {
   },
   avatargroup: {
     root: 'flex items-center',
+  },
+
+  confirmpopup: {
+    root: {
+      className: classNames(
+        'bg-white text-gray-700 border-accent-foreground rounded-md shadow-lg border',
+        'z-40 transform origin-center',
+        'mt-3 absolute left-0 top-0',
+        'before:absolute before:w-0 before:-top-3 before:right-0 before:h-0 before:border-transparent before:border-solid before:mr-6 before:border-x-[0.75rem] before:border-b-[0.75rem] before:border-t-0 before:border-b-white dark:before:border-b-violet-500'
+        // 'dark:border dark:border-blue-900/40 dark:bg-gray-900  dark:text-white/80'
+      ),
+    },
+    content: 'p-5 items-center flex',
+    icon: 'text-2xl',
+    message: 'ml-4',
+    footer: 'text-right px-5 py-5 pt-0 flex flex-row justify-end gap-3',
+    transition: TRANSITIONS.overlay,
   },
 };
 

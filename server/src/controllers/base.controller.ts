@@ -3,7 +3,7 @@ import Joi from 'joi';
 import { HttpError } from '../middlewares/error.handler';
 
 export default class BaseController {
-  error(res: Response, message: any, statusCode: number, data?: any) {
+  protected error(res: Response, message: any, statusCode: number, data?: any) {
     const response = {
       success: false,
       message: message ?? 'error',
@@ -12,7 +12,7 @@ export default class BaseController {
     return res.status(statusCode).json(response);
   }
 
-  success(res: Response, message: string, statusCode: number = 200, data?: any) {
+  protected success(res: Response, message: string, statusCode: number = 200, data?: any) {
     const response = {
       success: true,
       message: message ?? 'Success',

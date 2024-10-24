@@ -9,3 +9,22 @@ export const api = axios.create({
   },
   withCredentials: true,
 });
+
+
+// Interceptor to attach token to every request
+api.interceptors.request.use(
+  (config) => {
+    // Retrieve token from localStorage or any other storage
+    const token = localStorage.getItem('authToken');
+
+    // If token exists, attach it to headers
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);

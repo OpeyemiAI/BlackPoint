@@ -1,12 +1,36 @@
 import Logo from '@/assets/logo-icon.png';
 import CloseIcon from '@/assets/svg/close.svg';
 import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef } from 'react';
 
 const Notifications = ({
   showNotifications,
   setShowNotifications,
 }: NotificationProps) => {
+  const notificationRef = useRef<HTMLDivElement>(null);
+
+  // Handle clicks outside the notification panel
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target as Node)
+      ) {
+        setShowNotifications(false);
+      }
+    };
+
+    if (showNotifications) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showNotifications, setShowNotifications]);
+
   return (
     <div
       className={`absolute right-0 z-50 h-screen w-full rounded-md bg-background p-6 drop-shadow-md sm:h-fit sm:w-[450px] ${!showNotifications && 'hidden'}`}

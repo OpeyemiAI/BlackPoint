@@ -6,10 +6,12 @@ const paymentSchema = new Schema<IPayment>({
     amount: { type: Number, required: true },
     reference: { type: String, required: true, unique: true },
     status: { type: String, enum: Object.values(PAYMENT_STATUS), default: PAYMENT_STATUS.PENDING },
-    paymentMethod: { type: String, required: true },
-    currency: { type: String, required: true },
+    paymentMethod: { type: String },
+    currency: { type: String, },
     transactionDate: { type: Date, default: Date.now },
     metadata: { type: Schema.Types.Mixed },
+}, {
+    timestamps: true
 });
 
 export const PaymentModel = model<IPayment>('Payment', paymentSchema);

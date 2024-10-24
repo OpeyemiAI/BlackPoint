@@ -57,7 +57,6 @@ export enum PAYMENT_STATUS {
   PENDING = 'pending',
   SUCCESS = 'success',
   FAILED = 'failed',
-  CANCELLED = 'cancelled',
 }
 
 export interface IPayment extends Document {
@@ -76,11 +75,19 @@ export interface IPlan extends Document {
   amount: number;
   durationInMonths: number;
 }
-export interface ICurrency extends Document {
-  name: string;
-  symbol: string;
-  active: boolean;
-  rate: number;
+
+export interface IConversation extends Document {
+  participants: Schema.Types.ObjectId[];
+  messages: Schema.Types.ObjectId[];
+  lastMessage: Schema.Types.ObjectId;
+}
+
+
+export interface IMessage extends Document {
+  sender: Schema.Types.ObjectId;
+  receiver: Schema.Types.ObjectId;
+  content: string;
+  timestamp: Date;
 }
 
 export interface ICurrency extends Document {

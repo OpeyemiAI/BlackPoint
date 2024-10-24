@@ -28,7 +28,7 @@ const Navigation = ({
             <li key={item.href}>
               <Link
                 to={item.href}
-                className={`flex items-center md:py-3 ${isCompact ? 'justify-center' : 'md:px-4'} ${isMobile ? 'flex-col p-2' : ''} ${isActive ? 'text-secondary-foreground' : 'text-primary-foreground'}`}
+                className={`flex items-center hover:text-primary md:py-3 ${isCompact ? 'justify-center' : 'md:px-4'} ${isMobile ? 'flex-col p-2' : ''} ${isActive ? 'text-secondary-foreground' : 'text-primary-foreground'}`}
               >
                 {item.icon && (
                   <item.icon className="size-6 md:size-9 lg:mr-3 lg:h-10 lg:w-10" />

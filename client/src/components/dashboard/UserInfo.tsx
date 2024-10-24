@@ -1,5 +1,4 @@
 import Button from '@/components/ui/Button';
-import user from '@/assets/temp-user.png';
 import ChatIcon from '@/assets/svg/chat-icons/chat.svg';
 import TodoIcon from '@/assets/svg/chat-icons/todolist.svg';
 import InsightIcon from '@/assets/svg/chat-icons/insight.svg';
@@ -16,6 +15,7 @@ import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
+import { User } from '@/types';
 
 const Review = () => {
   const [value, setValue] = useState<number>(0);
@@ -70,7 +70,7 @@ const Report = () => {
   );
 };
 
-const UserInfo = ({ closeView }: UserInfoProps) => {
+const UserInfo = ({ closeView, userData }: UserInfoProps) => {
   const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
 
   return (
@@ -81,15 +81,13 @@ const UserInfo = ({ closeView }: UserInfoProps) => {
       </header>
       <section className="mt-12 grid place-items-center">
         <img
-          src={user}
+          src={userData.profilePicture}
           draggable={false}
           className="h-36 w-36 rounded-full object-cover"
           alt="User's profile picture"
         />
-        <h4 className="font-medium text-primary-foreground">Adewale Ayuba</h4>
-        <h5 className="text-xs font-medium text-accent">
-          Ayubafemolajbshbsje20@gmail.com
-        </h5>
+        <h4 className="font-medium text-primary-foreground">{`${userData.firstName} ${userData.lastName}`}</h4>
+        <h5 className="text-xs font-medium text-accent">{userData.email}</h5>
         <article>
           <img className="mr-1 inline" src={StarIcon} />
           <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
@@ -244,4 +242,5 @@ interface DialogProps {
 
 interface UserInfoProps {
   closeView: () => void;
+  userData: User;
 }

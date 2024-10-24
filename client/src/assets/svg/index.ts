@@ -6,6 +6,7 @@ import CandleIcon from './candle.svg?react';
 import ChatIcon from './chat.svg?react';
 import CheckIcon from './check.svg?react';
 import EditIcon from './edit.svg?react';
+import EllipsisIcon from './ellipsis.svg?react';
 import HeartIcon from './heart.svg?react';
 import HomeIcon from './home.svg?react';
 import HelpIcon from './note.svg?react';
@@ -26,10 +27,12 @@ import UsersIcon from './admin/Users.svg?react';
 import TradesIcon from './admin/Trades.svg?react';
 import CurrenciesIcon from './admin/currencies.svg?react';
 import PaymentIcon from './admin/payment.svg?react';
+import PhoneIcon from './phone_call.svg?react';
 import LogoutIcon from './admin/logout.svg?react';
 import DownloadIcon1 from './admin/downloadIcon.svg?react';
 import DownloadIcon2 from './admin/downloadIcon2.svg?react';
 import DeleteIcon from './delete.svg?react';
+import SendIcon from './send.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -42,6 +45,7 @@ export {
   ChatIcon,
   CheckIcon,
   EditIcon,
+  EllipsisIcon,
   FacebookIcon,
   HeartIcon,
   HomeIcon,
@@ -50,6 +54,7 @@ export {
   LegalIcon,
   LockIcon,
   MessageIcon,
+  PhoneIcon,
   ProfileIcon,
   TradeIcon,
   SearchIcon,
@@ -65,4 +70,5 @@ export {
   DownloadIcon1,
   DownloadIcon2,
   DeleteIcon,
+  SendIcon
 };

@@ -4,6 +4,7 @@ import tradesRoutes from './trades.route';
 import userRoutes from './user.route';
 import subscriptionRoutes from './subscription.route';
 import planRoutes from './plan.route';
+import messageRoutes from './message.route';
 
 export const routes: Router[] = [
   authRoutes.router,
@@ -11,4 +12,5 @@ export const routes: Router[] = [
   userRoutes.router,
   subscriptionRoutes.router,
   planRoutes.router,
+  messageRoutes.router
 ];

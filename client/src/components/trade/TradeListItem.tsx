@@ -2,14 +2,37 @@ import { Rating } from 'primereact/rating';
 import React from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { HeartIcon } from '@/assets/svg';
-import { Trade } from '@/types';
+import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import PremiumIcon from '@/assets/svg/diamond.svg';
+import { useAuth } from '@/context/useAuth';
+import { useChat } from '@/context/useChat';
+import { getConversationWithUser } from '@/api/messages';
+import { useNavigate } from 'react-router-dom';
 
 interface TradeListItemProps {
   trade: Trade;
 }
 
 const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { openChat, openProfile } = useChat();
+
+  const handleChatClick = async () => {
+    if (user && trade.postedBy?._id) {
+      const response = await getConversationWithUser(trade.postedBy._id);
+      // Open the chat using ChatContext
+      openChat(trade.postedBy, response);
+      navigate('/chats');
+    }
+  };
+
+  const handleProfileClick = () => {
+    // Open the profile using ChatContext
+    console.log('Opening profile for ', trade.postedBy);
+    openProfile(trade.postedBy);
+  };
+
   return (
     <div className="flex w-full flex-col items-start border-b-2 border-border bg-background px-2 pb-1 pt-4">
       <div className="flex w-full items-start justify-between">
@@ -17,7 +40,8 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           <img
             src={trade.postedBy?.profilePicture}
             alt="profile"
-            className="h-10 w-10 rounded-full object-cover"
+            className="h-10 w-10 cursor-pointer rounded-full object-cover"
+            onClick={handleProfileClick}
           />
           <div className="ml-1 flex flex-col *:leading-none">
             <span className="text-s font-medium">
@@ -32,15 +56,26 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       </div>
       <span className="font-medium">{trade.currency}</span>
       <p className="my-2 text-sm text-gray-500">{trade.description}</p>
-      <span className="flex-center mt-auto gap-1 text-sm text-gray-500">
-        {trade.postedBy.subscription?.active && (
-          <>
-            <img src={PremiumIcon} alt="premium" className="h-6 w-6" />
-            Premium Account
-          </>
+      <div className="flex-between w-full">
+        <span className="flex-center mt-auto gap-1 text-sm text-gray-500">
+          {trade.postedBy.subscription?.type === SUBSCRIPTION_TYPE.PAID &&
+            trade.postedBy.subscription?.status === SUBSCRIPTION_STATUS.ACTIVE && (
+              <>
+                <img src={PremiumIcon} alt="premium" className="h-6 w-6" />
+                Premium Account
+              </>
+            )}
+          <Rating value={trade.postedBy.rating} cancel={false} readOnly />
+        </span>
+        {trade.postedBy._id !== user?._id && (
+          <button
+            className="rounded-md bg-primary px-6 py-1 text-white"
+            onClick={handleChatClick}
+          >
+            Chat
+          </button>
         )}
-        <Rating value={trade.postedBy.rating} cancel={false} readOnly />
-      </span>
+      </div>
     </div>
   );
 };

@@ -4,12 +4,15 @@ import { PlanModel } from "../models/plans";
 import { SubscriptionModel } from "../models/subscriptions";
 import PaymentService from "./payment.service";
 import { Schema } from "mongoose";
+import UserService from "./user.service";
 
 export default class SubscriptionService {
     private paymentService: PaymentService;
+    private userService: UserService;
 
     constructor() {
         this.paymentService = new PaymentService();
+        this.userService = new UserService();
     }
 
 
@@ -71,7 +74,9 @@ export default class SubscriptionService {
 
         if (payment.status === PAYMENT_STATUS.SUCCESS) {
             const subscription = await this.createPaidSubscription(payment.user, payment._id as string);
-            return subscription;
+
+            const user = await this.userService.updateSubscription(payment.user as unknown as string, subscription._id as string);
+            return user;
         }
         throw new HttpError('Payment verification failed', 400);
     }

@@ -73,3 +73,22 @@ export const updateUserInfo = async (userInfo: Partial<UserData>) => {
   }
 
 }
+
+
+export const getUserDetails = async (userId: string) => {
+  try {
+    const response = await api.patch(`/users/${userId}`);
+
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}

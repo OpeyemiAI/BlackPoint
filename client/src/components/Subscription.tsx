@@ -1,31 +1,35 @@
 import { useState } from 'react';
 import PaystackPop from '@paystack/inline-js';
-import { payForSubscription } from '@/api/subscription';
+import { payForSubscription, verifySubscription } from '@/api/subscription';
 import { CheckIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
+import { toast } from 'react-toastify';
+import { useAuth } from '@/context/useAuth';
+import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '@/types';
 
 const Subscription = () => {
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [reference, setReference] = useState('');
+  const [isTransactionComplete, setIsTransactionComplete] = useState(false);
 
   const handleSubscription = async () => {
     setLoading(true);
     try {
-      const { access_code } = await payForSubscription({ plan: 'Basic' });
-      // console.log('The server response is ', response);
+      if (!isTransactionComplete) {
+        const { access_code, reference } = await payForSubscription({ plan: 'Basic' });
+        setReference(reference);
 
-      const popup = new PaystackPop();
-      popup.resumeTransaction(access_code);
-
-      // Assuming the response contains a payment URL or confirmation
-      // if (response.data.success) {
-      //   // Handle redirection to payment or confirmation page
-      //   window.location.href = response.data.paymentUrl;
-      // } else {
-      //   alert('Failed to subscribe, please try again.');
-      // }
+        const popup = new PaystackPop();
+        popup.resumeTransaction(access_code);
+        setIsTransactionComplete(true);
+      } else {
+        const { message } = await verifySubscription(reference);
+        toast.success(message);
+      }
+      // setReference('');
     } catch (error) {
       console.error('Subscription error:', error);
-      alert('An error occurred. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -39,13 +43,28 @@ const Subscription = () => {
             <h4 className="text-sm font-semibold">Monthly plan</h4>
             <p className="text-lg font-bold">NGN 30,000</p>
           </div>
-          <Button
-            className="w-full text-sm text-white"
-            onClick={handleSubscription}
-            loading={loading}
-          >
-            Get Started With Monthly Plan
-          </Button>
+          {user?.subscription.type === SUBSCRIPTION_TYPE.PAID &&
+          user.subscription.status === SUBSCRIPTION_STATUS.ACTIVE ? (
+            // Display when user is already subscribed
+            <div className="text-center">
+              <p className="text-sm font-semibold text-green-600">
+                You are currently subscribed to the Monthly Plan.
+              </p>
+              <Button className="w-full text-sm text-white" disabled>
+                Subscribed
+              </Button>
+            </div>
+          ) : (
+            // Display subscription button when user is not subscribed
+            <Button
+              className="w-full text-sm text-white"
+              onClick={handleSubscription}
+              loading={loading}
+            >
+              {isTransactionComplete ? 'Verify Payment' : 'Get Started With Monthly Plan'}
+            </Button>
+          )}
+
           <div className="flex-start gap-2 text-sm font-medium">
             <CheckIcon className="h-6 w-6" />
             <span className="font-sans">User Profile Management</span>

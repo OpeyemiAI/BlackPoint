@@ -18,7 +18,7 @@ export default class PaymentService {
         try {
             const response = await axios.post(`${this.paystackBaseURL}/transaction/initialize`, {
                 email,
-                amount,
+                amount: amount * 100,
                 callback_url
             }, {
                 headers: {

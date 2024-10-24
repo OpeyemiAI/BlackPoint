@@ -143,7 +143,16 @@ export default class UserService {
     return trade;
   }
 
-  async subscribe(userId: string, subscriptionType: string) {
-    // Implementation
+  async updateSubscription(userId: string, subscriptionId: string) {
+    const user = await this.getUserById(userId);
+    if (!user || !user.password) throw new HttpError('User not found', 404);
+
+    const updatedUser = await UserModel.findOneAndUpdate(
+      { _id: userId },
+      { subscription: subscriptionId },
+      { new: true }
+    ).populate('subscription');
+
+    return updatedUser;
   }
 }

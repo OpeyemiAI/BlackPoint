@@ -55,6 +55,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       const data = await response.data;
       setUser(data.data);
+
+      // Store token in localStorage
+      localStorage.setItem('authToken', data.token);
     } catch (error: any) {
       if (error.response) {
         // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -83,8 +86,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!response.data.success) {
         throw new Error(response.data.message);
       }
+      console.log('Login response ', response.data);
       const data = await response.data;
-      setUser(data.data);
+      setUser(data.data.user);
+
+      // Store token in localStorage
+      localStorage.setItem('authToken', data.data.token);
     } catch (error: any) {
       if (error.response) {
         // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -100,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     try {
       await api.post('/auth/logout');
+      localStorage.removeItem('authToken');
       setUser(null);
     } catch (error) {
       console.error('Logout error:', error);

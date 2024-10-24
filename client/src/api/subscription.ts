@@ -8,8 +8,7 @@ export const payForSubscription = async ({ plan }: { plan: string }) => {
         if (!response.data.success) {
             throw new Error(response.data.message);
         }
-        const data = await response.data.data;
-        return data;
+        return response.data.data;
     } catch (error) {
         return error;
     }
@@ -17,13 +16,11 @@ export const payForSubscription = async ({ plan }: { plan: string }) => {
 
 export const verifySubscription = async (reference: string) => {
     try {
-        const response = await api.get(`/subscriptions/verify/:${reference}`);
+        const response = await api.get(`/subscriptions/verify/${reference}`);
         if (!response.data.success) {
             throw new Error(response.data.message);
         }
-        const data = await response.data.data;
-
-        return data;
+        return response.data;
     } catch (error) {
         return error;
     }

@@ -1,5 +1,5 @@
 export interface User {
-  id: string;
+  _id: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -7,10 +7,7 @@ export interface User {
   isVerified: boolean;
   phoneNumber: string;
   rating: number;
-  subscription: {
-    type: string;
-    active: boolean;
-  };
+  subscription: Subscription;
 }
 
 export interface Trade {
@@ -23,10 +20,44 @@ export interface Trade {
   views: string;
   paymentMode: string;
   currency: string;
-  postedBy: Partial<User>;
+  postedBy: User;
+}
+
+
+export interface Subscription {
+  _id: string;
+  user: User;
+  status: SUBSCRIPTION_STATUS;
+  type: SUBSCRIPTION_TYPE;
+  startDate: Date;
+  endDate: Date;
+  payment?: [];
 }
 
 export enum SUBSCRIPTION_TYPE {
   TRIAL = 'trial',
   PAID = 'paid',
+}
+
+
+export enum SUBSCRIPTION_STATUS {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  CANCELLED = 'cancelled',
+}
+
+export interface Message {
+  _id: string;
+  sender: string;
+  receiver: string;
+  content: string;
+  timestamp: string;
+}
+
+
+export interface Conversation {
+  _id: string;
+  participants: User[]
+  messages: Message[]
+  lastMessage: Message
 }

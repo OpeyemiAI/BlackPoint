@@ -19,7 +19,7 @@ export default function AuthLayout({
   const { user } = useAuth();
 
   // If the user is logged in, redirect to the marketplace
-  if (user?.isVerified) {
+  if (user && user?.isVerified) {
     return <Navigate to="/home" replace />;
   }
   return (

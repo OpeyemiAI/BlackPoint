@@ -34,7 +34,7 @@ export default class AuthController extends BaseController {
     const { user, token } = await this.authService.createUser(req.body);
     if (user) {
       res.cookie(accessCookie, token, { httpOnly: true, secure: true });
-      return this.success(res, 'User created', 201, user);
+      return this.success(res, 'User created', 201, { token, user });
     }
   }
 
@@ -47,7 +47,7 @@ export default class AuthController extends BaseController {
     );
     if (user) {
       res.cookie(accessCookie, token, { httpOnly: true, secure: true });
-      return this.success(res, 'Login successful', 200, user);
+      return this.success(res, 'Login successful', 200, { token, user });
     }
   }
 

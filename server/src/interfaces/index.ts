@@ -74,3 +74,17 @@ export interface IPlan extends Document {
   amount: number;
   durationInMonths: number;
 }
+
+export interface IConversation extends Document {
+  participants: Schema.Types.ObjectId[];
+  messages: Schema.Types.ObjectId[];
+  lastMessage: Schema.Types.ObjectId;
+}
+
+
+export interface IMessage extends Document {
+  sender: Schema.Types.ObjectId;
+  receiver: Schema.Types.ObjectId;
+  content: string;
+  timestamp: Date;
+}

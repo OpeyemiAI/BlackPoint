@@ -7,6 +7,7 @@ import passport from 'passport';
 import { routes } from './routes';
 import { connectDB } from './config/db';
 import { errorHandler } from './middlewares/error.handler';
+import SocketIOService from './services/socketio.service';
 
 export class Application {
   private app: Express;
@@ -19,6 +20,8 @@ export class Application {
     this.server = http.createServer(this.app);
     this.initializeMiddlewares();
     this.initializeRoutes();
+
+    new SocketIOService(this.server)
   }
 
   private initializeMiddlewares(): void {

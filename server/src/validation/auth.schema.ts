@@ -17,6 +17,18 @@ export const changePasswordSchema = Joi.object({
   newPassword: Joi.string().min(6).required(),
 });
 
-export const forgotPasswordSchema = Joi.object({
+export const emailSchema = Joi.object({
   email: Joi.string().email().required(),
+});
+
+export const updatedUserSchema = Joi.object({
+  firstName: Joi.string().min(3).optional(),
+  lastName: Joi.string().min(3).optional(),
+  email: Joi.string().email().optional(),
+  phoneNumber: Joi.string().min(11).optional(),
+})
+
+export const otpSchema = Joi.object({
+  email: Joi.string().email().required(),
+  otp: Joi.string().length(4).required(),
 });

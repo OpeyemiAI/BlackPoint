@@ -4,6 +4,8 @@ export interface User {
   lastName: string;
   email: string;
   profilePicture: string;
+  isVerified: boolean;
+  phoneNumber: string;
   rating: number;
   isVerified: boolean;
   status: 'active' | 'blocked' | 'restricted';

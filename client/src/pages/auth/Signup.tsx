@@ -7,10 +7,10 @@ import EyeIcon from '@/assets/svg/eye.svg';
 import GoogleIcon from '@/assets/svg/google.svg';
 import { useAuth } from '@/context/useAuth';
 import Label from '@/components/ui/Label';
-import { signup } from '@/api/auth';
+import { toast } from 'react-toastify';
 
 export default function Signup() {
-  const { googleLogin } = useAuth(); // Add signup and oauthLogin from context
+  const { signup, googleLogin } = useAuth(); // Add signup and oauthLogin from context
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -21,6 +21,7 @@ export default function Signup() {
   });
 
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -31,6 +32,7 @@ export default function Signup() {
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    setError('');
     e.preventDefault();
 
     const { firstName, lastName, email, password } = formData;
@@ -39,6 +41,11 @@ export default function Signup() {
       setError('All fields are required');
       return;
     }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters');
+      return;
+    }
+    setLoading(true);
 
     try {
       await signup({
@@ -47,10 +54,11 @@ export default function Signup() {
         email,
         password,
       });
-      navigate('/dashboard'); // Redirect to the dashboard or another page after successful signup
+      navigate('/verify');
     } catch (err) {
-      setError(`Signup failed. Please try again. ${err}`);
+      toast.error(`${err}`);
     }
+    setLoading(false);
   };
 
   const handleGoogleLogin = async () => {
@@ -66,7 +74,7 @@ export default function Signup() {
       headerText="Get Started with Blackpoint"
       subtitleText="Trade currencies easily starting from now!"
     >
-      <main className="pb-6">
+      <main className="mx-auto max-w-3xl pb-6">
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-2 text-start">
             <Label text="First Name" id="firstName" className="text-sm font-medium">
@@ -116,7 +124,12 @@ export default function Signup() {
 
           {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
-          <Button variant="primary" type="submit" className="mt-12 w-full py-4">
+          <Button
+            variant="primary"
+            type="submit"
+            className="mt-12 w-full py-4"
+            loading={loading}
+          >
             Create account
           </Button>
         </form>
@@ -130,12 +143,13 @@ export default function Signup() {
           variant="secondary"
           onClick={handleGoogleLogin}
           className="flex-center w-full gap-2 font-medium"
+          disabled={loading}
         >
           <img src={GoogleIcon} />
           Google
         </Button>
 
-        <p className="cursor-default text-sm font-medium text-gray-500">
+        <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Already have an account?{' '}
           <Link to={'/login'} className="text-primary duration-150 hover:opacity-80">
             Sign in here

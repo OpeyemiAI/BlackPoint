@@ -3,12 +3,14 @@ import React from 'react';
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary';
   className?: string;
+  loading?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   className = '',
   children,
+  loading = false,
   ...props
 }) => {
   const baseStyles =
@@ -19,8 +21,18 @@ const Button: React.FC<ButtonProps> = ({
       : 'hover:bg-[#7C52F4]/10';
 
   return (
-    <button className={`${baseStyles} ${variantStyles} ${className}`} {...props}>
-      {children}
+    <button
+      className={`${baseStyles} ${variantStyles} ${className} ${
+        loading ? 'cursor-not-allowed opacity-50' : ''
+      }`}
+      disabled={loading || props.disabled}
+      {...props}
+    >
+      {loading ? (
+        <div className="mx-auto h-5 w-5 animate-spin rounded-full border-4 border-white border-t-transparent"></div>
+      ) : (
+        children
+      )}
     </button>
   );
 };

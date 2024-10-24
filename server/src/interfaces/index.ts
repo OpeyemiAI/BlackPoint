@@ -5,7 +5,7 @@ export interface IUser extends Document {
   lastName: string;
   email: string;
   password?: string;
-  phone: string;
+  phoneNumber: string;
   profilePicture: string;
   rating: number;
   isVerified: boolean;
@@ -27,11 +27,60 @@ export interface ITrade extends Document {
   postedBy: Partial<IUser>;
 }
 
+export enum SUBSCRIPTION_TYPE {
+  TRIAL = 'trial',
+  PAID = 'paid',
+}
+
+export enum SUBSCRIPTION_STATUS {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  CANCELLED = 'cancelled',
+}
+
 export interface ISubscription extends Document {
-  type: string;
+  user: Schema.Types.ObjectId;
+  status: SUBSCRIPTION_STATUS;
+  type: SUBSCRIPTION_TYPE;
+  startDate: Date;
+  endDate: Date;
+  payment?: Schema.Types.ObjectId;
+}
+
+export interface IOTP extends Document {
+  email: string;
+  code: string;
+  createdAt: Date;
+}
+
+export enum PAYMENT_STATUS {
+  PENDING = 'pending',
+  SUCCESS = 'success',
+  FAILED = 'failed',
+  CANCELLED = 'cancelled',
+}
+
+export interface IPayment extends Document {
+  user: Schema.Types.ObjectId;
+  amount: number;
+  reference: string;
+  status: PAYMENT_STATUS;
+  paymentMethod: string;
+  currency: string;
+  transactionDate: Date;
+  metadata?: any; // Extra metadata from paystack
+}
+
+export interface IPlan extends Document {
+  name: string;
+  amount: number;
+  durationInMonths: number;
+}
+export interface ICurrency extends Document {
+  name: string;
+  symbol: string;
   active: boolean;
-  startedAt: string;
-  endsAt: string;
+  rate: number;
 }
 
 export interface ICurrency extends Document {

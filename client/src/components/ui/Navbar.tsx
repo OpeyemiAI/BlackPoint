@@ -1,7 +1,46 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Button from './Button';
 import { homeNavItems } from '@/constants';
+
+interface MobileMenuProps {
+  isActive: (pathname: string) => boolean;
+}
+
+export const MobileMenu: React.FC<MobileMenuProps> = ({ isActive }) => {
+  return (
+    <div className="mt-4 md:hidden">
+      <ul className="flex flex-col space-y-4 font-medium text-primary-foreground">
+        {homeNavItems.map((item) => (
+          <li key={item.text}>
+            <Link
+              to={item.href}
+              className={`hover:text-primary ${isActive(item.href) ? 'text-primary' : ''}`}
+            >
+              {item.text}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex flex-col space-y-4">
+        <Link
+          to="/login"
+          //   className="rounded-sm bg-white px-6 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-300"
+        >
+          <Button variant="secondary" className="w-full py-2">
+            Sign In
+          </Button>
+        </Link>
+        <Link
+          to="/signup"
+          //   className="hover:bg-primary-dark rounded-md bg-primary px-6 py-2 text-center text-sm font-medium text-white"
+        >
+          <Button className="w-full py-2">Sign Up</Button>
+        </Link>
+      </div>
+    </div>
+  );
+};
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -67,38 +106,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      {isMenuOpen && (
-        <div className="mt-4 md:hidden">
-          <ul className="flex flex-col space-y-4 font-medium text-primary-foreground">
-            {homeNavItems.map((item) => (
-              <li key={item.text}>
-                <Link
-                  to={item.href}
-                  className={`hover:text-primary ${isActive(item.href) ? 'text-primary' : ''}`}
-                >
-                  {item.text}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 flex flex-col space-y-4">
-            <Link
-              to="/login"
-              //   className="rounded-sm bg-white px-6 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-300"
-            >
-              <Button variant="secondary" className="w-full py-2">
-                Sign In
-              </Button>
-            </Link>
-            <Link
-              to="/signup"
-              //   className="hover:bg-primary-dark rounded-md bg-primary px-6 py-2 text-center text-sm font-medium text-white"
-            >
-              <Button className="w-full py-2">Sign Up</Button>
-            </Link>
-          </div>
-        </div>
-      )}
+      {isMenuOpen && <MobileMenu isActive={isActive} />}
     </nav>
   );
 }

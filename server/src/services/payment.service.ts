@@ -1,0 +1,118 @@
+import axios from "axios";
+import { PaymentModel } from "../models/payment";
+import { PAYMENT_STATUS } from "../interfaces";
+import { HttpError } from "../middlewares/error.handler";
+
+
+export default class PaymentService {
+    private paystackSecretKey: string;
+    private paystackBaseURL: string;
+
+    constructor() {
+        this.paystackSecretKey = process.env.PAYSTACK_SECRET_KEY!;
+        this.paystackBaseURL = 'https://api.paystack.co';
+    }
+
+
+    async initializePayment(email: string, amount: string, callback_url: string) {
+        try {
+            const response = await axios.post(`${this.paystackBaseURL}/transaction/initialize`, {
+                email,
+                amount,
+                callback_url
+            }, {
+                headers: {
+                    Authorization: `Bearer ${this.paystackSecretKey}`,
+                },
+            });
+
+
+            if (!response.data.status) {
+                throw new Error(response.data.message);
+            }
+
+            return response;
+
+
+        } catch (error: any) {
+            if (error.response) {
+                throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
+            } else {
+                throw new Error('Something went wrong');
+            }
+        }
+    }
+
+    async verifyPayment(reference: string) {
+        try {
+            const response = await axios.get(`${this.paystackBaseURL}/transaction/verify/${reference}`, {
+                headers: {
+                    Authorization: `Bearer ${this.paystackSecretKey}`,
+                },
+            });
+
+            if (!response.data.status) {
+                throw new Error(response.data.message);
+            }
+
+            return response.data.data;
+        } catch (error: any) {
+            if (error.response) {
+                throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
+            } else {
+                throw new Error('Something went wrong');
+            }
+        }
+    }
+
+    async createPaymentRecord(userId: string, amount: number, reference: string) {
+        const payment = new PaymentModel({
+            user: userId,
+            amount,
+            reference,
+            status: PAYMENT_STATUS.PENDING
+        })
+        await payment.save()
+        return payment
+    }
+
+    async verifyAndUpdatePayment(reference: string) {
+        const payment = await PaymentModel.findOne({ reference });
+        if (!payment) {
+            throw new HttpError('Payment not found', 404)
+        }
+
+        const paystackResponse = await this.verifyPayment(reference)
+
+        payment.status = paystackResponse.data.status === 'success' ? PAYMENT_STATUS.SUCCESS : PAYMENT_STATUS.FAILED;
+        await payment.save();
+
+        return payment;
+    }
+
+
+    // async fetchTransactions() {
+    //     try {
+    //         const response = await axios.get(`${this.paystackBaseURL}/transaction`, {
+    //             headers: {
+    //                 Authorization: `Bearer ${this.paystackSecretKey}`,
+    //             },
+    //         });
+
+    //         if (!response.data.status) {
+    //             throw new Error(response.data.message);
+    //         }
+
+    //         return response.data.data;
+    //     } catch (error: any) {
+    //         if (error.response) {
+    //             throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
+    //         } else {
+    //             throw new Error('Something went wrong');
+    //         }
+    //     }
+    // }
+
+}
+
+

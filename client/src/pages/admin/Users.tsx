@@ -8,10 +8,10 @@ import {
 import { Dialog } from 'primereact/dialog';
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
-import { deleteUser, getUsers, manageUser } from '@/api';
 import { User } from '@/types';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { Toast } from 'primereact/toast';
+import { deleteUser, getUsers, manageUser } from '@/api/user';
 
 const Users = () => {
   const [selectedItems, setSelectedItems] = useState<DataTableValueArray>([]);
@@ -101,6 +101,7 @@ const Users = () => {
     const fetchUsers = async () => {
       try {
         const fetchedUsers = await getUsers();
+        console.log(fetchedUsers);
         setUsers(fetchedUsers.users);
       } catch (err) {
         setError(`Failed to load trades ${err}`);
@@ -366,6 +367,7 @@ const Users = () => {
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Last Name:</label>
                   <p className="text-primary-foreground">{popup.data?.lastName}</p>
+                  <p className="text-primary-foreground">{popup.data?.lastName}</p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Username:</label>
@@ -373,7 +375,7 @@ const Users = () => {
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Phone Number:</label>
-                  <p className="text-primary-foreground">{popup.data?.phone}</p>
+                  <p className="text-primary-foreground">{popup.data?.phoneNumber}</p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Reports:</label>

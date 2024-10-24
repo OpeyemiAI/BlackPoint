@@ -5,7 +5,8 @@ export const user: User = {
   firstName: 'Julius',
   lastName: 'Adedamola',
   email: 'jadedamola@gmail.com',
-  phone: '08131234567',
+  phoneNumber: '08131234567',
+  isVerified: true,
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
   rating: 4,
   subscription: {
@@ -19,7 +20,8 @@ const trader: User = {
   firstName: 'Suniala',
   lastName: 'John',
   email: 'johndoe@mail.com',
-  phone: '08131234568',
+  phoneNumber: '08131234568',
+  isVerified: false,
   profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',
   rating: 3.5,
   subscription: {

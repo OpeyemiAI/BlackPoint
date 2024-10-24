@@ -10,6 +10,7 @@ interface EditProfileModalProps {
   fields: string[];
   onClose: () => void;
   onSave: () => void;
+  loading?: boolean;
   types?: { [key: string]: 'text' | 'email' | 'password' };
 }
 
@@ -20,6 +21,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   fields,
   setEditValue,
   onClose,
+  loading,
   onSave,
   types = {},
 }) => {
@@ -49,10 +51,15 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
         ))}
       </div>
       <div className="flex-between mt-5 gap-[10%]">
-        <Button variant="secondary" onClick={onClose} className="w-full">
+        <Button
+          variant="secondary"
+          onClick={onClose}
+          loading={loading}
+          className="w-full"
+        >
           Cancel
         </Button>
-        <Button onClick={onSave} className="w-full">
+        <Button onClick={onSave} className="w-full" loading={loading}>
           Save
         </Button>
       </div>

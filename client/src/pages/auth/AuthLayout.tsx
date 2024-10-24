@@ -1,6 +1,7 @@
 import React from 'react';
 import AuthSlider from '@/components/AuthSlider';
-import HamburgerIcon from '@/assets/svg/hamburger.svg';
+import { useAuth } from '@/context/useAuth';
+import { Navigate } from 'react-router-dom';
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -15,19 +16,22 @@ export default function AuthLayout({
   subtitleText,
   showAuthSlider = true,
 }: AuthLayoutProps) {
+  const { user } = useAuth();
+
+  // If the user is logged in, redirect to the marketplace
+  if (user?.isVerified) {
+    return <Navigate to="/home" replace />;
+  }
   return (
-    <div className="mx-auto flex h-screen justify-center">
+    <div className="mx-auto flex h-[100dvh] justify-center">
       {/* Left side - Form content */}
-      <div className="flex w-full items-center justify-center overflow-y-auto px-2 py-4 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
+      <div className="flex w-full items-center justify-center overflow-y-auto px-2 py-8 sm:p-8 md:p-12 lg:w-1/2 lg:px-16">
         <div className="h-full w-full">
-          <div className="grid place-content-end md:hidden">
-            <img className="cursor-pointer" src={HamburgerIcon} />
-          </div>
           <div className="mb-8 text-center">
             <img
               src="./assets/logo.svg"
               alt="Logo"
-              className="mx-auto mb-8 h-6 sm:h-8 md:h-12"
+              className="mx-auto mb-4 h-6 sm:mb-8 sm:h-8 md:h-12"
             />
             <h2 className="text-xl font-semibold sm:text-3xl xl:text-4xl">
               {headerText}

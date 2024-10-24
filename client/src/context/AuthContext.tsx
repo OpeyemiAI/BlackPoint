@@ -1,9 +1,19 @@
-import { api, baseUrl } from '@/api';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { api, baseUrl } from '@/api/axiosApi';
 import { User } from '@/types';
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useEffect } from 'react';
+
+interface signupData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
 
 interface AuthContextType {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+  signup: (userData: signupData) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   googleLogin: () => void;
   logout: () => void;
@@ -14,10 +24,12 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     checkAuthStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const checkAuthStatus = async () => {
@@ -28,19 +40,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       const data = await response.data;
       setUser(data.data);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error('Failed to verify token:', error);
       await logout();
     }
     setIsLoading(false);
+  };
+
+  const signup = async (userData: signupData) => {
+    try {
+      const response = await api.post('/auth/signup', JSON.stringify(userData));
+      if (!response.data.success) {
+        throw new Error(response.data.message);
+      }
+      const data = await response.data;
+      setUser(data.data);
+    } catch (error: any) {
+      if (error.response) {
+        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+        throw new Error(
+          error.response.data.message ||
+            'An error occurred during signup. Please try again later.'
+        );
+      } else {
+        throw new Error('Something went wrong');
+      }
+    }
   };
 
   const googleLogin = async () => {
     try {
       window.location.href = `${baseUrl}/auth/google`;
     } catch (error) {
-      console.error('Google login error:', error);
-      throw error;
+      return error;
     }
   };
 
@@ -49,13 +81,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await api.post('/auth/login', { email, password });
       if (!response.data.success) {
-        throw new Error('Login failed');
+        throw new Error(response.data.message);
       }
       const data = await response.data;
       setUser(data.data);
-    } catch (error) {
-      console.error('Login error:', error);
-      throw error;
+    } catch (error: any) {
+      if (error.response) {
+        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
+        throw new Error(error.response.data.message || 'An error occurred.');
+      } else {
+        throw new Error('Something went wrong.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -72,16 +108,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, googleLogin, logout, isLoading }}>
+    <AuthContext.Provider
+      value={{ user, setUser, login, signup, googleLogin, logout, isLoading }}
+    >
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 }

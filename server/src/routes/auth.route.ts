@@ -36,13 +36,23 @@ class AuthRoutes {
     );
 
     this.router.post(
-      `${this.path}/verify-email`,
+      `${this.path}/verify-otp`,
       useWrapper(this.AuthController.verifyEmail.bind(this.AuthController))
+    );
+
+    this.router.post(
+      `${this.path}/resend-verification`,
+      useWrapper(this.AuthController.resendEmailOTP.bind(this.AuthController))
     );
 
     this.router.post(
       `${this.path}/forgot-password`,
       useWrapper(this.AuthController.forgotPassword.bind(this.AuthController))
+    );
+
+    this.router.post(
+      `${this.path}/reset-password`,
+      useWrapper(this.AuthController.resetPassword.bind(this.AuthController))
     );
 
     this.router.get(

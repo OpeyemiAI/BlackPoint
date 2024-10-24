@@ -14,6 +14,11 @@ const Currencies = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<null | string>(null);
   const [currencies, setCurrencies] = useState<Currency[]>([]);
+  const [data, setData] = useState({
+    name: '',
+    symbol: '',
+    rate: 0,
+  });
   const toast = useRef<Toast>(null);
 
   useEffect(() => {
@@ -52,11 +57,11 @@ const Currencies = () => {
 
   const CreateCurrency = async () => {
     try {
-      const newCurrency = await createCurrency({
-        name: 'United Arab Emirates',
-        symbol: 'UAE',
-        rate: 1000,
-      });
+      if (!data) {
+        console.error('Invalid data passed to createCurrency');
+        return;
+      }
+      const newCurrency = await createCurrency(data);
       // Closes the dialog overlay
       setIsVisible(false);
       setCurrencies((prev) => [...prev, newCurrency]);
@@ -202,15 +207,35 @@ const Currencies = () => {
         <div className="h-full px-8">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Currency Name</h6>
-            <Input type="text" className="py-2" placeholder="Australian Dollar" />
+            <Input
+              value={data.name}
+              type="text"
+              onChange={(e) => setData((prev) => ({ ...prev, name: e.target.value }))}
+              className="py-2"
+              placeholder="Australian Dollar"
+            />
           </article>
           <article className="mt-3 flex flex-col items-start">
             <h6 className="text-sm font-medium">Currency Symbol</h6>
-            <Input type="text" className="py-2" placeholder="AUD" />
+            <Input
+              value={data.symbol}
+              onChange={(e) => setData((prev) => ({ ...prev, symbol: e.target.value }))}
+              type="text"
+              className="py-2"
+              placeholder="AUD"
+            />
           </article>
           <article className="mt-3 flex flex-col items-start">
             <h6 className="text-sm font-medium">Rate</h6>
-            <Input type="number" className="py-2" placeholder="1500" />
+            <Input
+              value={data.rate}
+              onChange={(e) =>
+                setData((prev) => ({ ...prev, rate: Number(e.target.value) }))
+              }
+              type="number"
+              className="py-2"
+              placeholder="1500"
+            />
           </article>
           <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
             Add Currency

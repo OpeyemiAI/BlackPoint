@@ -54,10 +54,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error(response.data.message);
       }
       const data = await response.data;
-      setUser(data.data);
+      setUser(data.data.user);
 
       // Store token in localStorage
-      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('authToken', data.data.token);
     } catch (error: any) {
       if (error.response) {
         // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);

@@ -52,7 +52,7 @@ export default class SocketIOService {
                 const newMessage = await this.messageService.saveMessage(sender, receiver, content);
                 console.log("From SERVER: new message", newMessage)
 
-                this.io.to(chatId).emit('receive_message', newMessage);
+                socket.to(chatId).emit('receive_message', newMessage);
             });
 
             // Handle reconnection

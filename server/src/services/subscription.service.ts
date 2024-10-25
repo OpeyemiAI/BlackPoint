@@ -16,7 +16,7 @@ export default class SubscriptionService {
     }
 
 
-    async createFreeTrialSubscription(userId: string) {
+    async createFreeTrialSubscription(userId: string, session: any) {
         const startDate = new Date();
         const endDate = new Date();
         endDate.setDate(startDate.getDate() + 7); // 7 day free trial
@@ -28,7 +28,7 @@ export default class SubscriptionService {
             endDate
         })
 
-        await trialSubscription.save();
+        await trialSubscription.save({ session });
         return trialSubscription;
     }
 

@@ -11,11 +11,11 @@ import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
 import { Rating } from 'primereact/rating';
 import UploadIcon from '@/assets/svg/upload.svg';
-import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
 import { User } from '@/types';
+import { ArrowLeft } from '@/assets/svg';
 
 const Review = () => {
   const [value, setValue] = useState<number>(0);
@@ -75,8 +75,8 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
 
   return (
     <aside className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
-      <header className="flex flex-row gap-1 py-4 md:hidden">
-        <img src={ArrowIcon} onClick={closeView} alt="Go back" />
+      <header className="flex flex-row gap-1 py-4">
+        <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
       </header>
       <section className="mt-12 grid place-items-center">

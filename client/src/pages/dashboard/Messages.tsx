@@ -25,7 +25,6 @@ const Messages = () => {
   useEffect(() => {
     async function fetchConversations() {
       const response = await getConversations();
-      console.log('Response from convo fetch', response.data);
       setConversations(response.data);
     }
 

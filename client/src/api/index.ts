@@ -36,7 +36,6 @@ export const createTrade = async (tradeData: TradeData) => {
     }
     return await response.json();
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -54,7 +53,6 @@ export const publishTrade = async (tradeData: TradeData) => {
     }
     return await response.json();
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -73,7 +71,6 @@ export const manageUser = async (userData: UserData) => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -90,7 +87,6 @@ export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) =
     }
     return await response.json();
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -108,7 +104,6 @@ export const saveTrade = async (tradeData: TradeData) => {
     }
     return await response.json();
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -122,7 +117,6 @@ export const getTrades = async () => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -138,7 +132,6 @@ export const getTradeById = async (id: string) => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -154,7 +147,6 @@ export const getUserTrades = async () => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -170,7 +162,6 @@ export const getUserDrafts = async () => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -188,7 +179,6 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
     }
     return await response.json();
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -206,7 +196,6 @@ export const getUsers = async () => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -223,7 +212,6 @@ export const deleteUser = async (id: string) => {
     }
     return;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -241,7 +229,6 @@ export const getCurrencies = async () => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -258,7 +245,6 @@ export const deleteCurrency = async (id: string) => {
     }
     return;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -277,7 +263,6 @@ export const manageCurrency = async (id: string, payload: {}) => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
@@ -296,7 +281,6 @@ export const createCurrency = async (payload: {}) => {
     const data = await response.json();
     return data.data;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };

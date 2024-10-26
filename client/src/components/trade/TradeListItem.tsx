@@ -1,5 +1,5 @@
 import { Rating } from 'primereact/rating';
-import React from 'react';
+import React, { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { HeartIcon } from '@/assets/svg';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
@@ -9,6 +9,7 @@ import { useChat } from '@/hooks/useChat';
 import { getConversationWithUser } from '@/api/messages';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { ProfileModal } from '../ui/ProfileModal';
 
 interface TradeListItemProps {
   trade: Trade;
@@ -18,6 +19,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { openChat } = useChat();
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const handleChatClick = async () => {
     if (user && trade.postedBy?._id) {
@@ -31,15 +33,6 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     }
   };
 
-  const handleProfileClick = () => {
-    if (user) {
-      console.log('Opening profile for ', trade.postedBy);
-      toast('Complete this profile modal, boy');
-    } else {
-      toast.error('Complete this profile modal');
-    }
-  };
-
   return (
     <div className="flex w-full flex-col items-start border-b-2 border-border bg-background px-2 pb-1 pt-4">
       <div className="flex w-full items-start justify-between">
@@ -48,7 +41,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             src={trade.postedBy?.profilePicture}
             alt="profile"
             className="h-10 w-10 cursor-pointer rounded-full object-cover"
-            onClick={handleProfileClick}
+            onClick={() => setIsProfileModalOpen(true)}
           />
           <div className="ml-1 flex flex-col *:leading-none">
             <span className="text-s font-medium">
@@ -83,6 +76,13 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           </button>
         )}
       </div>
+      {isProfileModalOpen && (
+        <ProfileModal
+          isOpen={isProfileModalOpen}
+          onClose={() => setIsProfileModalOpen(false)}
+          userData={trade.postedBy}
+        />
+      )}
     </div>
   );
 };

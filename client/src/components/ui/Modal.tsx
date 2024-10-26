@@ -4,7 +4,7 @@ import { XIcon } from '@/assets/svg';
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  title: string;
+  title?: string;
   titleCenter?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;

@@ -4,7 +4,7 @@ import { payForSubscription, verifySubscription } from '@/api/subscription';
 import { CheckIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
 import { toast } from 'react-toastify';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '@/types';
 
 const Subscription = () => {

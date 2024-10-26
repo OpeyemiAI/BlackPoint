@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { navItems } from '@/constants';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 interface NavProps {
   showText?: boolean;

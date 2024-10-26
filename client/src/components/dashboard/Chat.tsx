@@ -1,13 +1,13 @@
+import { useEffect, useRef, useState } from 'react';
+import { format } from 'date-fns';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
-import { useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { Conversation, Message } from '@/types';
 import { getConversation } from '@/api/messages';
-import { useChat } from '@/context/useChat';
+import { useChat } from '@/hooks/useChat';
 import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
-import { socket } from '@/utils/socket';
-import { format } from 'date-fns';
+import { useSocket } from '@/hooks/useSocket';
 
 interface ChatProps {
   closeView: () => void;
@@ -33,43 +33,28 @@ const MessageBubble = ({ message, isSentByUser }: MessageBubbleProps) => {
       <p
         className={`mt-1 text-xs ${isSentByUser ? 'text-end text-accent' : 'text-accent'}`}
       >
-        {format(new Date(message.timestamp!), 'dd-MM-yy HH:mmaa')}
+        {format(new Date(message.timestamp!), 'dd-MM-yy hh:mmaa')}
       </p>
     </div>
   );
 };
 
 const Chat = ({ conversation, closeView }: ChatProps) => {
-  // const socket = useSocket();
   const { user } = useAuth();
-  const { selectedParticipant: receiver, conversations, setConversations } = useChat();
+  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived } = useSocket();
+  const {
+    selectedParticipant: receiver,
+    conversations,
+    setConversations,
+    openProfile,
+  } = useChat();
   const [messageText, setMessageText] = useState<string>('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [isConnected, setIsConnected] = useState(socket.connected);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // LocalStorage Key for the message queue
-  const messageQueueKey = `messageQueue_${conversation._id}`;
-
-  // Load queued messages from localStorage
   useEffect(() => {
-    const savedQueue = localStorage.getItem(messageQueueKey);
-    if (savedQueue) {
-      const queuedMessages = JSON.parse(savedQueue);
-      queuedMessages.forEach((message: Message) => {
-        setMessages((prevMessages) => [...prevMessages, message]);
-      });
-    }
-  }, [conversation._id, messageQueueKey]);
-
-  useEffect(() => {
-    // Connect the socket if not already connected
-    if (!socket.connected) {
-      socket.connect();
-    }
-
     async function fetchMessages() {
       if (conversation) {
         try {
@@ -86,59 +71,36 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     if (conversation) {
       setLoading(true);
       fetchMessages();
-      socket.emit('join_chat', conversation._id);
+      joinChat(conversation._id);
     }
 
     return () => {
-      socket.disconnect();
+      leaveChat(conversation._id);
     };
-  }, [conversation]);
+  }, [conversation, joinChat, leaveChat]);
 
-  // Listen for incoming messages and disconnections/reconnections
   useEffect(() => {
-    socket.on('connect', () => {
-      setIsConnected(true);
-      console.log('Socket connected');
-
-      // Send queued messages after reconnect
-      const savedQueue = localStorage.getItem(messageQueueKey);
-      if (savedQueue) {
-        const queuedMessages = JSON.parse(savedQueue);
-        queuedMessages.forEach((message: Message) => {
-          socket.emit('send_message', { chatId: conversation._id, ...message });
-        });
-        // Clear the queue after sending
-        localStorage.removeItem(messageQueueKey);
-      }
-    });
-
-    socket.on('receive_message', (newMessage) => {
+    const handleMessageReceive = (newMessage: Message) => {
       setMessages((prevMessages) => [...prevMessages, newMessage]);
-    });
+      setConversations(
+        conversations.map((conv) =>
+          conv._id === conversation._id ? { ...conv, lastMessage: newMessage } : conv
+        )
+      );
+    };
 
-    socket.on('disconnect', () => {
-      setIsConnected(false);
-    });
-
-    // Listen for reconnection
-    socket.on('reconnect', () => {
-      if (conversation) {
-        socket.emit('join_chat', conversation._id);
-      }
-    });
+    onMessageReceived(handleMessageReceive);
 
     return () => {
-      socket.off('connect');
-      socket.off('receive_message');
-      socket.off('disconnect');
-      socket.off('reconnect');
+      socket?.off('receive_message', handleMessageReceive);
     };
-  }, [conversation, messageQueueKey]);
+  }, [setConversations, conversations, conversation._id, onMessageReceived, socket]);
 
   useEffect(() => {
     if (lastMessageRef.current) {
       lastMessageRef.current.focus();
     }
+    inputRef.current?.focus();
   }, [messages]);
 
   const handleSendMessage = () => {
@@ -154,16 +116,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
 
     console.log('Sending message:', newMessage);
 
-    if (isConnected) {
-      // If connected, send the message immediately
-      socket.emit('send_message', { chatId: conversation._id, ...newMessage });
-    } else {
-      // If disconnected, queue the message for later
-      const currentQueue = JSON.parse(localStorage.getItem(messageQueueKey) || '[]');
-      currentQueue.push(newMessage);
-      localStorage.setItem(messageQueueKey, JSON.stringify(currentQueue));
-      console.warn('Message queued due to disconnection');
-    }
+    sendMessage(conversation._id, newMessage);
 
     setMessages((prevMessages) => [...prevMessages, newMessage]);
 
@@ -174,7 +127,6 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     );
 
     setMessageText('');
-    inputRef.current?.focus();
   };
 
   return (
@@ -195,7 +147,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
                 src={receiver?.profilePicture}
                 alt="User's profile picture"
                 className="h-8 w-8 cursor-pointer rounded-full border-2 border-accent object-cover hover:border-secondary-foreground"
-                // onClick={}
+                onClick={() => openProfile(receiver!)}
               />
               <div className="flex flex-col">
                 <h3 className="font-medium text-primary-foreground">
@@ -206,7 +158,9 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             </div>
 
             <div className="flex flex-row gap-4">
-              <PhoneIcon className="h-6" />
+              <a href={`tel:${receiver?.phoneNumber}`}>
+                <PhoneIcon className="h-6" />
+              </a>
               <EllipsisIcon className="h-6" />
             </div>
           </section>

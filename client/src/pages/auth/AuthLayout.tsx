@@ -1,6 +1,6 @@
 import React from 'react';
 import AuthSlider from '@/components/AuthSlider';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
 
 interface AuthLayoutProps {

@@ -1,14 +1,7 @@
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { useSocket } from '@/context/useSocket';
 import { api } from '@/api/axiosApi';
-
-interface Notification {
-  _id: string;
-  type: string;
-  message: string;
-  read: boolean;
-  createdAt: string;
-}
+import { Notification } from '@/types';
+import { useSocket } from '@/hooks/useSocket';
 
 interface NotificationContextProps {
   notifications: Notification[];
@@ -21,13 +14,12 @@ export const NotificationContext = createContext<NotificationContextProps | unde
 );
 
 export const NotificationProvider = ({ children }: { children: ReactNode }) => {
+  const { socket } = useSocket();
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const socket = useSocket();
-
   useEffect(() => {
     const fetchNotifications = async () => {
-      const response = await api.get('/api/notifications');
-      setNotifications(response.data);
+      const response = await api.get('/user/notifications');
+      setNotifications(response.data.data);
     };
     fetchNotifications();
   }, []);

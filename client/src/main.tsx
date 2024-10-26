@@ -11,16 +11,22 @@ import { AuthProvider } from './context/AuthContext.tsx';
 import { ChatProvider } from './context/ChatContext.tsx';
 // import Tailwind from 'primereact/passthrough/tailwind';
 import 'primereact/resources/themes/mdc-light-deeppurple/theme.css';
+import { NotificationProvider } from './context/NotificationContext.tsx';
+import { SocketProvider } from './context/SocketContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
-      <ChatProvider>
-        <PrimeReactProvider value={{ unstyled: true, pt: PrimeReactConfig }}>
-          <App />
-          <ToastContainer autoClose={3000} pauseOnFocusLoss={false} />
-        </PrimeReactProvider>
-      </ChatProvider>
+      <SocketProvider>
+        <NotificationProvider>
+          <ChatProvider>
+            <PrimeReactProvider value={{ unstyled: true, pt: PrimeReactConfig }}>
+              <App />
+              <ToastContainer autoClose={3000} pauseOnFocusLoss={false} />
+            </PrimeReactProvider>
+          </ChatProvider>
+        </NotificationProvider>
+      </SocketProvider>
     </AuthProvider>
   </StrictMode>
 );

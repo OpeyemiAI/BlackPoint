@@ -79,6 +79,18 @@ class UserRoutes {
       upload.single('profilePicture'),
       useWrapper(this.userController.uploadPicture.bind(this.userController))
     );
+
+    // Get User Notifications
+    this.router.get(
+      `${this.path}/notifications`,
+      useWrapper(this.userController.getUserNotifications.bind(this.userController))
+    );
+
+    // Mark notification as read
+    this.router.patch(
+      `${this.path}/notifications/:id`,
+      useWrapper(this.userController.markNotificationAsRead.bind(this.userController))
+    );
   }
 }
 

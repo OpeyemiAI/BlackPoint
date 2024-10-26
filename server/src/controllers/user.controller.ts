@@ -4,13 +4,16 @@ import UserService from '../services/user.service';
 import { tradeSchema } from '../validation/trade.schema';
 import { changePasswordSchema, updatedUserSchema } from '../validation/auth.schema';
 import { manageUserSchema } from '../validation/user.schema';
+import NotificationService from '../services/notification.service';
 
 export default class UserController extends BaseController {
   private userService: UserService;
+  private notificationService: NotificationService;
 
   constructor() {
     super();
     this.userService = new UserService();
+    this.notificationService = new NotificationService();
   }
 
   async getUserTrade(req: Request, res: Response): Promise<any> {
@@ -108,5 +111,20 @@ export default class UserController extends BaseController {
       req.file as Express.Multer.File
     );
     this.success(res, 'Profile picture upload successful', 200, user);
+  }
+
+  async getUserNotifications(req: Request, res: Response) {
+    const userId = (req as any).user.id;
+    const notifications = await this.notificationService.getUserNotifications(userId);
+    this.success(res, 'Notifications fetched successfully', 200, notifications);
+  }
+
+  async markNotificationAsRead(req: Request, res: Response) {
+    const { notificationId } = req.params;
+    const notification = await this.notificationService.markNotificationAsRead(notificationId);
+    if (!notification) {
+      return this.error(res, 'Notification not found', 404);
+    }
+    this.success(res, 'Notification marked as read', 200, notification);
   }
 }

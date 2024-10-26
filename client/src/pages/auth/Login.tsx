@@ -4,7 +4,7 @@ import AuthLayout from './AuthLayout';
 import Input from '@/components/ui/Input';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -107,7 +107,7 @@ export default function Login() {
           variant="secondary"
           onClick={handleGoogleLogin}
           className="flex-center w-full gap-2 font-medium"
-          loading={loading}
+          disabled={loading}
           // className="mb-4 flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border-2 border-muted-foreground py-3 text-muted-foreground duration-300 hover:border-primary hover:text-primary"
         >
           <img src={GoogleIcon} />

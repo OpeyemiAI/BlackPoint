@@ -5,6 +5,7 @@ import CallIcon from './call.svg?react';
 import CandleIcon from './candle.svg?react';
 import ChatIcon from './chat.svg?react';
 import CheckIcon from './check.svg?react';
+import CloseIcon from './close.svg?react';
 import EditIcon from './edit.svg?react';
 import EllipsisIcon from './ellipsis.svg?react';
 import HeartIcon from './heart.svg?react';
@@ -33,6 +34,10 @@ import DownloadIcon1 from './admin/downloadIcon.svg?react';
 import DownloadIcon2 from './admin/downloadIcon2.svg?react';
 import DeleteIcon from './delete.svg?react';
 import SendIcon from './send.svg?react';
+import TodoIcon from './todolist.svg?react';
+import StarChatIcon from './starchat.svg?react';
+import StarIcon from './star.svg?react';
+import InsightIcon from './insight.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -44,6 +49,7 @@ export {
   CandleIcon,
   ChatIcon,
   CheckIcon,
+  CloseIcon,
   EditIcon,
   EllipsisIcon,
   FacebookIcon,
@@ -51,6 +57,9 @@ export {
   HomeIcon,
   HelpIcon,
   InstagramIcon,
+  InsightIcon,
+  StarChatIcon,
+  StarIcon,
   LegalIcon,
   LockIcon,
   MessageIcon,
@@ -70,5 +79,6 @@ export {
   DownloadIcon1,
   DownloadIcon2,
   DeleteIcon,
-  SendIcon
+  SendIcon,
+  TodoIcon
 };

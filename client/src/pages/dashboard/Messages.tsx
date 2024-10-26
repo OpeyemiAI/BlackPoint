@@ -4,8 +4,8 @@ import Chat from '@/components/dashboard/Chat';
 import { useEffect, useState } from 'react';
 import SearchInput from '@/components/ui/SearchInput';
 import { CandleIcon, SearchIcon } from '@/assets/svg';
-import { useAuth } from '@/context/useAuth';
-import { useChat } from '@/context/useChat';
+import { useAuth } from '@/hooks/useAuth';
+import { useChat } from '@/hooks/useChat';
 import { getConversations } from '@/api/messages';
 import { format } from 'date-fns';
 
@@ -70,7 +70,7 @@ const Messages = () => {
                         lastMessage={conversation.lastMessage.content}
                         time={format(
                           new Date(conversation.lastMessage.timestamp!),
-                          'HH:mm aa'
+                          'hh:mm aa'
                         )}
                         profile_picture={participant.profilePicture}
                         onProfileClick={() => openProfile(participant)}

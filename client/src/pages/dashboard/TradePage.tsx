@@ -2,7 +2,7 @@ import Button from '@/components/ui/Button';
 import Tabs from '@/components/ui/Tabs';
 import Trades from '@/components/trade/Trades';
 import { Link } from 'react-router-dom';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { useEffect, useState } from 'react';
 import Loader from '../Loader';
 import { getUserDrafts, getUserTrades } from '@/api/trade';

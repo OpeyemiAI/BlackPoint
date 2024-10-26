@@ -4,22 +4,28 @@ import Chat from '@/components/dashboard/Chat';
 import { useEffect, useState } from 'react';
 import SearchInput from '@/components/ui/SearchInput';
 import { CandleIcon, SearchIcon } from '@/assets/svg';
+import { useAuth } from '@/hooks/useAuth';
+import { useChat } from '@/hooks/useChat';
 import { getConversations } from '@/api/messages';
-import { Conversation } from '@/types';
-import { useAuth } from '@/context/useAuth';
-import { useChat } from '@/context/useChat';
+import { format } from 'date-fns';
 
 const Messages = () => {
   const { user } = useAuth();
-  const { selectedConversation, selectedParticipant, openProfile, openChat, closeChat } =
-    useChat();
-  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const {
+    selectedConversation,
+    selectedParticipant,
+    conversations,
+    setConversations,
+    openProfile,
+    openChat,
+    closeChat,
+  } = useChat();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     async function fetchConversations() {
       const response = await getConversations();
-      setConversations(response.data || []);
+      setConversations(response.data);
     }
 
     fetchConversations();
@@ -28,10 +34,10 @@ const Messages = () => {
       setIsMobile(window.innerWidth < 768);
     };
 
-    handleResize(); // Set initial state
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [setConversations]);
 
   return (
     <div className="flex h-screen flex-row">
@@ -62,7 +68,10 @@ const Messages = () => {
                         key={conversation._id}
                         name={participant.firstName}
                         lastMessage={conversation.lastMessage.content}
-                        time={conversation.lastMessage.timestamp}
+                        time={format(
+                          new Date(conversation.lastMessage.timestamp!),
+                          'hh:mm aa'
+                        )}
                         profile_picture={participant.profilePicture}
                         onProfileClick={() => openProfile(participant)}
                         onMessageClick={() => openChat(participant, conversation)}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { EditIcon } from '@/assets/svg';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
 import { updateUserInfo } from '@/api/user';
 

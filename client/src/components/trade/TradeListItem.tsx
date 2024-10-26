@@ -4,10 +4,11 @@ import { formatDistanceToNow } from 'date-fns';
 import { HeartIcon } from '@/assets/svg';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import PremiumIcon from '@/assets/svg/diamond.svg';
-import { useAuth } from '@/context/useAuth';
-import { useChat } from '@/context/useChat';
+import { useAuth } from '@/hooks/useAuth';
+import { useChat } from '@/hooks/useChat';
 import { getConversationWithUser } from '@/api/messages';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 interface TradeListItemProps {
   trade: Trade;
@@ -16,7 +17,7 @@ interface TradeListItemProps {
 const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { openChat, openProfile } = useChat();
+  const { openChat } = useChat();
 
   const handleChatClick = async () => {
     if (user && trade.postedBy?._id) {
@@ -24,13 +25,19 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       // Open the chat using ChatContext
       openChat(trade.postedBy, response);
       navigate('/chats');
+    } else {
+      toast('Sign in to continue');
+      navigate('/login');
     }
   };
 
   const handleProfileClick = () => {
-    // Open the profile using ChatContext
-    console.log('Opening profile for ', trade.postedBy);
-    openProfile(trade.postedBy);
+    if (user) {
+      console.log('Opening profile for ', trade.postedBy);
+      toast('Complete this profile modal, boy');
+    } else {
+      toast.error('Complete this profile modal');
+    }
   };
 
   return (

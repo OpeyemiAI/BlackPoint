@@ -5,7 +5,7 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import EyeIcon from '@/assets/svg/eye.svg';
 import GoogleIcon from '@/assets/svg/google.svg';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import Label from '@/components/ui/Label';
 import { toast } from 'react-toastify';
 

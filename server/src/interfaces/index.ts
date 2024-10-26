@@ -103,3 +103,19 @@ export interface IReports extends Document {
   proof?: string;
   postedBy: Schema.Types.ObjectId;
 }
+
+
+export enum NOTIFICATION_TYPE {
+  TRADE = 'trade',
+  MESSAGE = 'message',
+  WARNING = 'warning',
+  INFO = 'info',
+}
+export interface INotification extends Document {
+  user: Schema.Types.ObjectId;
+  title: string;
+  type: NOTIFICATION_TYPE;
+  message: string;
+  isRead: boolean;
+  date: Date;
+}

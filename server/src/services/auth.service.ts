@@ -11,9 +11,17 @@ import {
 } from '../utils';
 import mailService from './mail.service';
 import { OTPModel } from '../models/OTP';
-import { SubscriptionModel } from '../models/subscriptions';
+import SubscriptionService from './subscription.service';
+
+
 
 export default class AuthService {
+  private subscriptionService: SubscriptionService
+
+  constructor() {
+    this.subscriptionService = new SubscriptionService()
+  }
+
   private async generateAndSendOTP(user: IUser): Promise<void> {
     const { email, firstName } = user;
 
@@ -52,25 +60,11 @@ export default class AuthService {
     session.startTransaction();
 
     try {
-      const currentDate = new Date();
-
       const user = await UserModel.create([payload], { session });
 
-      const freeTrialSubscription = await SubscriptionModel.create(
-        [
-          {
-            type: 'free-trial',
-            active: true,
-            startedAt: currentDate.toISOString(),
-            endsAt: new Date(
-              currentDate.setMonth(currentDate.getMonth() + 1)
-            ).toISOString(),
-          },
-        ],
-        { session }
-      );
+      const freeTrialSubscription = await this.subscriptionService.createFreeTrialSubscription(user[0]._id as string, session)
 
-      user[0].subscription = freeTrialSubscription[0]._id as ObjectId;
+      user[0].subscription = freeTrialSubscription._id as ObjectId;
 
       if (!user[0].isVerified) {
         await this.generateAndSendOTP(user[0]);
@@ -97,10 +91,6 @@ export default class AuthService {
     if (user.isGoogleUser) {
       throw new HttpError('Sign in with Google', 400);
     }
-
-    // if (!user.isVerified) {
-    //   throw new HttpError('Email not verified', 400)
-    // }
 
     const isValidPassword = await comparePassword(password, user.password!);
     if (!isValidPassword) throw new HttpError('Invalid email or password', 401);

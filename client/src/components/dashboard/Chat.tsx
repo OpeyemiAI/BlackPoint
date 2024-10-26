@@ -1,12 +1,13 @@
+import { useEffect, useRef, useState } from 'react';
+import { format } from 'date-fns';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
-import { useSocket } from '@/context/useSocket';
-import { useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { Conversation, Message } from '@/types';
 import { getConversation } from '@/api/messages';
-import { useChat } from '@/context/useChat';
+import { useChat } from '@/hooks/useChat';
 import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
+import { useSocket } from '@/hooks/useSocket';
 
 interface ChatProps {
   closeView: () => void;
@@ -32,20 +33,26 @@ const MessageBubble = ({ message, isSentByUser }: MessageBubbleProps) => {
       <p
         className={`mt-1 text-xs ${isSentByUser ? 'text-end text-accent' : 'text-accent'}`}
       >
-        {message.timestamp}
+        {format(new Date(message.timestamp!), 'dd-MM-yy hh:mmaa')}
       </p>
     </div>
   );
 };
 
 const Chat = ({ conversation, closeView }: ChatProps) => {
-  const socket = useSocket();
   const { user } = useAuth();
-  const { selectedParticipant: receiver } = useChat();
+  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived } = useSocket();
+  const {
+    selectedParticipant: receiver,
+    conversations,
+    setConversations,
+    openProfile,
+  } = useChat();
   const [messageText, setMessageText] = useState<string>('');
   const [messages, setMessages] = useState<Message[]>([]);
-  const lastMessageRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     async function fetchMessages() {
@@ -64,50 +71,43 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     if (conversation) {
       setLoading(true);
       fetchMessages();
-      socket?.emit('join_chat', conversation._id);
+      joinChat(conversation._id);
     }
-  }, [conversation, socket]);
 
-  // Listen for incoming messages via socket
-  useEffect(() => {
-    if (!socket) return;
-
-    socket.on('receive_message', (newMessage) => {
-      console.log('New message received:', newMessage);
-      setMessages((prevMessages) => [...prevMessages, newMessage]);
-    });
-
-    socket.on('disconnect', () => {
-      console.warn('Socket disconnected');
-    });
-
-    // Listen for reconnection
-    socket.on('reconnect', () => {
-      console.log('Socket reconnected');
-      // Optionally, rejoin the conversation room
-      if (conversation) {
-        socket.emit('join_chat', conversation._id);
-      }
-    });
-
-    // Clean up event listener on unmount
     return () => {
-      socket.off('receive_message');
-      socket.off('disconnect');
-      socket.off('reconnect');
+      leaveChat(conversation._id);
     };
-  }, [socket, conversation]);
+  }, [conversation, joinChat, leaveChat]);
+
+  useEffect(() => {
+    const handleMessageReceive = (newMessage: Message) => {
+      setMessages((prevMessages) => [...prevMessages, newMessage]);
+      setConversations(
+        conversations.map((conv) =>
+          conv._id === conversation._id ? { ...conv, lastMessage: newMessage } : conv
+        )
+      );
+    };
+
+    onMessageReceived(handleMessageReceive);
+
+    return () => {
+      socket?.off('receive_message', handleMessageReceive);
+    };
+  }, [setConversations, conversations, conversation._id, onMessageReceived, socket]);
 
   useEffect(() => {
     if (lastMessageRef.current) {
       lastMessageRef.current.focus();
     }
+    inputRef.current?.focus();
   }, [messages]);
 
   const handleSendMessage = () => {
     if (!messageText.trim() || !receiver) return;
 
     const newMessage = {
+      _id: new Date().toISOString(),
       sender: user!._id,
       receiver: receiver?._id,
       content: messageText,
@@ -115,7 +115,16 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     } as Message;
 
     console.log('Sending message:', newMessage);
-    socket?.emit('send_message', { chatId: conversation._id, ...newMessage });
+
+    sendMessage(conversation._id, newMessage);
+
+    setMessages((prevMessages) => [...prevMessages, newMessage]);
+
+    setConversations(
+      conversations.map((conv) =>
+        conv._id === conversation._id ? { ...conv, lastMessage: newMessage } : conv
+      )
+    );
 
     setMessageText('');
   };
@@ -123,7 +132,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   return (
     <aside className="relative h-full w-full flex-1 border-l border-transparent pb-16 md:border-accent-foreground">
       <header className="sticky -top-2 flex flex-row gap-1 border-b bg-background px-4 py-4 shadow-md">
-        <ArrowLeft className="h-6" onClick={closeView} />
+        <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
       </header>
       {loading ? (
@@ -138,7 +147,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
                 src={receiver?.profilePicture}
                 alt="User's profile picture"
                 className="h-8 w-8 cursor-pointer rounded-full border-2 border-accent object-cover hover:border-secondary-foreground"
-                // onClick={}
+                onClick={() => openProfile(receiver!)}
               />
               <div className="flex flex-col">
                 <h3 className="font-medium text-primary-foreground">
@@ -149,12 +158,14 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             </div>
 
             <div className="flex flex-row gap-4">
-              <PhoneIcon className="h-6" />
+              <a href={`tel:${receiver?.phoneNumber}`}>
+                <PhoneIcon className="h-6" />
+              </a>
               <EllipsisIcon className="h-6" />
             </div>
           </section>
 
-          <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 pb-16 md:border-none">
+          <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 md:border-none">
             {messages.length === 0 ? (
               <p className="text-center text-accent">No messages yet...</p>
             ) : (
@@ -171,6 +182,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
 
           <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pb-3 pt-1.5">
             <Input
+              ref={inputRef}
               placeholder="Type here"
               type="text"
               value={messageText}

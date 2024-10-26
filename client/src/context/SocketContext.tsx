@@ -1,41 +1,91 @@
-import { createContext, useEffect, useState, ReactNode } from 'react';
-import { io, Socket } from 'socket.io-client';
+import { createContext, ReactNode, useEffect, useState } from 'react';
+import { Socket } from 'socket.io-client';
+import { socket } from '@/utils/socket';
+import { useAuth } from '@/hooks/useAuth';
+import { Message } from '@/types';
 
-// Create the context with a default value of null
-export const SocketContext = createContext<Socket | null>(null);
-
-// Define the props for the SocketProvider component
-interface SocketProviderProps {
-  children: ReactNode;
+interface SocketContextProps {
+  socket: Socket | null;
+  isConnected: boolean;
+  sendMessage: (chatId: string, message: Partial<Message>) => void;
+  joinChat: (chatId: string) => void;
+  leaveChat: (chatId: string) => void;
+  onMessageReceived: (callback: (message: Message) => void) => void;
 }
 
-export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
-  const [socket, setSocket] = useState<Socket | null>(null);
+export const SocketContext = createContext<SocketContextProps | undefined>(undefined);
+
+export const SocketProvider = ({ children }: { children: ReactNode }) => {
+  const { user } = useAuth();
+  const [isConnected, setIsConnected] = useState(socket.connected);
+  const [messageQueue, setMessageQueue] = useState<Record<string, Message[]>>({});
 
   useEffect(() => {
-    const token = localStorage.getItem('authToken');
-    if (token) {
-      const newSocket = io(import.meta.env.VITE_API_URL as string, {
-        auth: { token },
-        reconnection: true,
-        reconnectionAttempts: 10,
-        reconnectionDelay: 1000,
-      });
+    if (user) {
+      if (!socket.connected) {
+        socket.connect();
+      }
 
-      // Log socket events for debugging
-      newSocket.on('connect', () => console.log('Socket connected:', newSocket.id));
-      newSocket.on('disconnect', () => console.log('Socket disconnected'));
+      const handleConnect = () => {
+        setIsConnected(true);
 
-      setSocket(newSocket);
+        // Send queued messages on reconnect
+        Object.entries(messageQueue).forEach(([conversationId, queuedMessages]) => {
+          queuedMessages.forEach((message) => {
+            console.log('Sending from queue');
+            socket.emit('send_message', { conversationId, message });
+          });
+        });
 
-      // Cleanup on unmount
+        // Clear the message queue
+        setMessageQueue({});
+      };
+      const handleDisconnect = () => setIsConnected(false);
+
+      socket.on('connect', handleConnect);
+      socket.on('disconnect', handleDisconnect);
+
       return () => {
-        newSocket.close();
+        socket.off('connect', handleConnect);
+        socket.off('disconnect', handleDisconnect);
       };
     } else {
-      console.error('No auth token found');
+      if (socket.connected) {
+        socket.disconnect();
+      }
     }
-  }, []);
+  }, [user, messageQueue]);
 
-  return <SocketContext.Provider value={socket}>{children}</SocketContext.Provider>;
+  const sendMessage = (chatId: string, message: Partial<Message>) => {
+    if (isConnected) {
+      socket.emit('send_message', { chatId, ...message });
+    } else {
+      console.log('Saving to queue');
+      // Queue the message if not connected
+      setMessageQueue((prevQueue) => ({
+        ...prevQueue,
+        [chatId]: [...(prevQueue[chatId] || []), message as Message],
+      }));
+    }
+  };
+
+  const joinChat = (chatId: string) => {
+    socket.emit('join_chat', chatId);
+  };
+
+  const leaveChat = (chatId: string) => {
+    socket.emit('leave_chat', chatId);
+  };
+
+  const onMessageReceived = (callback: (message: Message) => void) => {
+    socket.on('receive_message', callback);
+  };
+
+  return (
+    <SocketContext.Provider
+      value={{ socket, isConnected, sendMessage, joinChat, leaveChat, onMessageReceived }}
+    >
+      {children}
+    </SocketContext.Provider>
+  );
 };

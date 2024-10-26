@@ -7,7 +7,7 @@ import { InputOtp } from 'primereact/inputotp';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { resendVerificationCode, verifyEmailOTP } from '@/api/auth';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Verify() {
   const { user, setUser } = useAuth();

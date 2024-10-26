@@ -2,10 +2,13 @@ import { Server } from "socket.io";
 import { verifyToken } from "../utils";
 import { UserModel } from "../models/users";
 import MessageService from "./message.service";
+import NotificationService from "./notification.service";
+import { NOTIFICATION_TYPE } from "../interfaces";
 
 export default class SocketIOService {
     private io: Server;
     private messageService: MessageService;
+    private notificationService: NotificationService;
 
     constructor(server: any) {
         this.io = new Server(server, {
@@ -14,6 +17,7 @@ export default class SocketIOService {
             },
         });
         this.messageService = new MessageService();
+        this.notificationService = new NotificationService();
         this.initializeSocketEvents();
     }
 
@@ -40,6 +44,11 @@ export default class SocketIOService {
             console.log(`User connected: ${user.id}`);
 
 
+            // Emit previous notifications to the user on connection
+            this.notificationService.getUserNotifications(user.id).then((notifications) => {
+                socket.emit('previous_notifications', notifications);
+            });
+
             // Handle user join a chat
             socket.on('join_chat', (chatId) => {
                 socket.join(chatId);
@@ -52,7 +61,16 @@ export default class SocketIOService {
                 const newMessage = await this.messageService.saveMessage(sender, receiver, content);
                 console.log("From SERVER: new message", newMessage)
 
-                this.io.to(chatId).emit('receive_message', newMessage);
+                socket.to(chatId).emit('receive_message', newMessage);
+
+                const notification = await this.notificationService.createNotification(
+                    receiver,
+                    'New Message',
+                    `You have received a new message from ${newMessage.sender}`,
+                    NOTIFICATION_TYPE.MESSAGE
+                );
+
+                socket.to(receiver).emit('new_notification', notification);
             });
 
             // Handle reconnection

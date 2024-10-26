@@ -1,4 +1,10 @@
-import { User } from '@/types';
+import {
+  Notification,
+  SUBSCRIPTION_STATUS,
+  SUBSCRIPTION_TYPE,
+  User,
+  NOTIFICATION_TYPE,
+} from '@/types';
 
 export const user: User = {
   id: '1',
@@ -25,8 +31,8 @@ const trader: User = {
   profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',
   rating: 3.5,
   subscription: {
-    type: 'free trial',
-    active: false,
+    type: SUBSCRIPTION_TYPE.TRIAL,
+    status: SUBSCRIPTION_STATUS.ACTIVE,
   },
 };
 
@@ -67,5 +73,17 @@ export const trades = [
     views: '200',
     paymentMode: 'All payment mode',
     postedBy: user,
+  },
+];
+
+export const notifications: Notification[] = [
+  {
+    _id: '1',
+    title: 'Restriction',
+    message:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tristique ex vel neque bibendum, id ultricies neque finibus.',
+    date: 'Sep 21, 2024 | 12:34',
+    isRead: false,
+    type: NOTIFICATION_TYPE.ALERT,
   },
 ];

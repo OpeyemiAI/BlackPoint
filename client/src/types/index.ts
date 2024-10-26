@@ -73,3 +73,19 @@ export interface Currency {
   active: boolean;
   rate: number;
 }
+
+export enum NOTIFICATION_TYPE {
+  TRADE = 'trade',
+  MESSAGE = 'message',
+  WARNING = 'warning',
+  INFO = 'info',
+}
+
+export interface Notification {
+  _id: string;
+  title: string;
+  message: string;
+  type: NOTIFICATION_TYPE;
+  isRead: boolean;
+  date: string;
+}

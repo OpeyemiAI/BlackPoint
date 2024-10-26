@@ -24,7 +24,6 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -54,13 +53,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error(response.data.message);
       }
       const data = await response.data;
-      setUser(data.data);
+      setUser(data.data.user);
 
       // Store token in localStorage
-      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('authToken', data.data.token);
     } catch (error: any) {
       if (error.response) {
-        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
         throw new Error(
           error.response.data.message ||
             'An error occurred during signup. Please try again later.'
@@ -94,7 +92,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('authToken', data.data.token);
     } catch (error: any) {
       if (error.response) {
-        // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
         throw new Error(error.response.data.message || 'An error occurred.');
       } else {
         throw new Error('Something went wrong.');

@@ -14,23 +14,23 @@ export const api = axios.create({
 const refreshAccessToken = async () => {
   try {
     const refreshToken = localStorage.getItem('refreshToken');
-    const response = await axios.post(`${baseUrl}/auth/refresh-token`, { token: refreshToken });
-    const { accessToken } = response.data;
+    const response = await axios.post(`${baseUrl}/auth/refresh-token`, { refreshToken });
+    const { token } = response.data.data;
 
     // Store the new access token in localStorage
-    localStorage.setItem('authToken', accessToken);
+    localStorage.setItem('authToken', token);
 
-    return accessToken;
+    return token;
   } catch (error) {
-    console.error('Failed to refresh access token', error);
-    throw error;
+    console.error('Failed to authorize', error);
+    // throw error;
+    console.clear();
   }
 };
 
 // Interceptor to attach token to every request
 api.interceptors.request.use(
   (config) => {
-    // Retrieve token from localStorage or any other storage
     const token = localStorage.getItem('authToken');
 
     // If token exists, attach it to headers
@@ -47,19 +47,16 @@ api.interceptors.request.use(
 
 // Response interceptor to handle 401 errors and refresh the token
 api.interceptors.response.use(
-  (response) => response, // If the response is successful, just return it
+  (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    // Check if the error is due to an expired token (401) and refreshToken is available
     if (error.response?.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true; // Avoid infinite loops in case of multiple 401 errors
+      originalRequest._retry = true;
 
       try {
-        // Request a new access token using the refresh token
         const newAccessToken = await refreshAccessToken();
 
-        // Update the original request's Authorization header with the new access token
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
         // Retry the original request with the new token
@@ -70,8 +67,10 @@ api.interceptors.response.use(
         localStorage.removeItem('authToken');
         localStorage.removeItem('refreshToken');
       }
+    } else if (error.response?.status === 500) {
+      return Promise.reject('Can\'t connect to our server. Try again later')
     }
 
-    return Promise.reject(error); // If it is not 401, return the error
+    return Promise.reject(error);
   }
 );

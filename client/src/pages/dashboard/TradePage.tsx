@@ -22,7 +22,7 @@ export default function TradePage() {
         const fetchedDrafts = await getUserDrafts();
         const fetchedPublished = await getUserTrades();
 
-        setDraftTrades(fetchedDrafts.trades); // Assuming getTrades returns an object with 'trades'
+        setDraftTrades(fetchedDrafts.trades);
         setPublishedTrades(fetchedPublished.trades);
         setLoading(false);
       } catch (err) {
@@ -54,7 +54,7 @@ export default function TradePage() {
   }
 
   return (
-    <div className="inner-container overflow-y-auto">
+    <div className="inner-container h-full overflow-y-auto">
       <div className="mx-auto flex h-40 w-full rounded-xl bg-primary p-4">
         <div className="flex-center flex-1 border-r border-white">
           <div className="flex flex-col text-center text-white">
@@ -63,10 +63,7 @@ export default function TradePage() {
           </div>
         </div>
         <div className="relative flex-1">
-          <Button
-            className="absolute right-0 top-0 rounded-sm border text-xs capitalize"
-            onClick={() => {}}
-          >
+          <Button className="absolute right-0 top-0 rounded-sm border-white text-xs capitalize">
             {user?.subscription.type === SUBSCRIPTION_TYPE.PAID ? (
               <>{user.subscription.type}&nbsp;Plan</>
             ) : (

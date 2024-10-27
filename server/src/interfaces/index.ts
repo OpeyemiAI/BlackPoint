@@ -119,3 +119,9 @@ export interface INotification extends Document {
   isRead: boolean;
   date: Date;
 }
+
+export interface IRefreshToken extends Document {
+  user: Schema.Types.ObjectId;
+  token: string;
+  expiryDate: Date;
+}

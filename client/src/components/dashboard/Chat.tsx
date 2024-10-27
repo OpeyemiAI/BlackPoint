@@ -130,7 +130,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   };
 
   return (
-    <aside className="relative h-full w-full flex-1 border-l border-transparent pb-16 md:border-accent-foreground">
+    <aside className="h-full w-full flex-1 border-l border-transparent sm:pb-16 md:border-accent-foreground">
       <header className="sticky -top-2 flex flex-row gap-1 border-b bg-background px-4 py-4 shadow-md">
         <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
@@ -140,7 +140,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
           <p>Loading chat...</p>
         </div>
       ) : (
-        <>
+        <div className="sm:relative">
           <section className="flex w-full flex-row items-center justify-between border-l bg-[#E2E2E2] p-4 md:border-none">
             <div className="flex flex-row items-center gap-1">
               <img
@@ -165,7 +165,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             </div>
           </section>
 
-          <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 md:border-none">
+          <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 pb-12 md:border-none">
             {messages.length === 0 ? (
               <p className="text-center text-accent">No messages yet...</p>
             ) : (
@@ -180,7 +180,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             <div ref={lastMessageRef} tabIndex={-1} />
           </section>
 
-          <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pb-3 pt-1.5">
+          <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:bottom-0">
             <Input
               ref={inputRef}
               placeholder="Type here"
@@ -194,7 +194,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               Send
             </Button>
           </section>
-        </>
+        </div>
       )}
     </aside>
   );

@@ -57,6 +57,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
+      localStorage.setItem('refreshToken', data.data.refreshToken);
     } catch (error: any) {
       if (error.response) {
         throw new Error(
@@ -90,6 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
+      localStorage.setItem('refreshToken', data.data.refreshToken);
     } catch (error: any) {
       if (error.response) {
         throw new Error(error.response.data.message || 'An error occurred.');
@@ -105,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await api.post('/auth/logout');
       localStorage.removeItem('authToken');
+      localStorage.removeItem('refreshToken');
       setUser(null);
     } catch (error) {
       console.error('Logout error:', error);

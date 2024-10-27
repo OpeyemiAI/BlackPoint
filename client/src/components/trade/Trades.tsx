@@ -23,11 +23,11 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
   return (
     <>
       {trades.length > 0 ? (
-        <div>
+        <div className="flex flex-1 flex-col">
           {trades.map((trade) => (
             <div
               key={trade._id}
-              className="flex w-full flex-1 items-center justify-between border-b border-border pb-1 pt-4"
+              className="flex w-full items-center justify-between border-b border-border pb-1 pt-4"
             >
               <div className="flex w-full flex-col items-start">
                 <div className="flex w-full items-start justify-between">
@@ -68,7 +68,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center">
-          <img src="./assets/no-trade.svg" alt="No trade" className="my-14 h-40 w-40" />
+          <img src="./assets/no-trade.svg" alt="No trade" className="h-40 w-40" />
           <p className="mt-4 text-sm">No trades yet</p>
         </div>
       )}

@@ -5,6 +5,7 @@ import { UserModel } from '../models/users';
 import {
   comparePassword,
   generateOTP,
+  generateRefreshToken,
   generateToken,
   hashPassword,
   verifyToken,
@@ -12,6 +13,7 @@ import {
 import mailService from './mail.service';
 import { OTPModel } from '../models/OTP';
 import SubscriptionService from './subscription.service';
+import { RefreshTokenModel } from '../models/refreshToken';
 
 
 
@@ -35,6 +37,24 @@ export default class AuthService {
       code,
     });
     await mailService.sendVerificationCode(email, firstName, code);
+  }
+
+  private async saveRefreshToken(userId: string, token: string, expiryDate: Date) {
+    // Check if the user already has a refresh token
+    const existingToken = await RefreshTokenModel.findOne({ user: userId });
+
+    if (existingToken) {
+      // Update the existing token and expiry date
+      existingToken.token = token;
+      existingToken.expiryDate = expiryDate;
+      await existingToken.save();
+      return existingToken;
+    }
+
+    // If no existing token, create a new one
+    const refreshToken = new RefreshTokenModel({ user: userId, token, expiryDate });
+    await refreshToken.save();
+    return refreshToken;
   }
 
   async getUserById(userId: string): Promise<IUser | null> {
@@ -75,7 +95,10 @@ export default class AuthService {
       session.endSession();
       const token = generateToken({ id: user[0].id, email: user[0].email });
 
-      return { token, user: user[0].toJSON() };
+      const { refreshToken, expiryDate } = generateRefreshToken(user[0].id)
+      await this.saveRefreshToken(user[0].id, refreshToken, expiryDate);
+
+      return { token, refreshToken, user: user[0].toJSON() };
     } catch (error) {
       await session.abortTransaction();
       session.endSession();
@@ -88,7 +111,7 @@ export default class AuthService {
     const user = await this.getUserByEmail(email);
     if (!user) throw new HttpError('Invalid email or password', 404);
 
-    if (user.isGoogleUser) {
+    if (user.isGoogleUser && !user.password) {
       throw new HttpError('Sign in with Google', 400);
     }
 
@@ -97,8 +120,25 @@ export default class AuthService {
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
+    const { refreshToken, expiryDate } = generateRefreshToken(user.id)
+    await this.saveRefreshToken(user.id, refreshToken, expiryDate);
 
-    return { token, user: user.toJSON() };
+    return { token, refreshToken, user: user.toJSON() };
+  }
+
+  async refreshAccessToken(refreshToken: string) {
+    const payload = verifyToken(refreshToken, true)
+    const savedToken = await RefreshTokenModel.findOne({ user: payload.id, token: refreshToken });
+
+    if (!savedToken || savedToken.expiryDate < new Date()) {
+      throw new HttpError('Invalid or expired refresh token', 403);
+    }
+
+    const user = await this.getUserById(payload.id);
+    if (!user) throw new HttpError('Account not found', 404);
+
+    const token = generateToken({ id: user.id, email: user.email });
+    return token;
   }
 
   async changePassword(userId: string, oldPassword: string, newPassword: string) {

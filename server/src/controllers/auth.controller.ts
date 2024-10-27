@@ -31,23 +31,39 @@ export default class AuthController extends BaseController {
   async register(req: Request, res: Response): Promise<any> {
     this.validate(signupSchema, req.body);
 
-    const { user, token } = await this.authService.createUser(req.body);
+    const { user, token, refreshToken } = await this.authService.createUser(req.body);
     if (user) {
       res.cookie(accessCookie, token, { httpOnly: true, secure: true });
-      return this.success(res, 'User created', 201, { token, user });
+      return this.success(res, 'User created', 201, { token, refreshToken, user });
     }
   }
 
   async login(req: Request, res: Response): Promise<any> {
     this.validate(loginSchema, req.body);
 
-    const { user, token } = await this.authService.login(
+    const { user, token, refreshToken } = await this.authService.login(
       req.body.email,
       req.body.password
     );
     if (user) {
       res.cookie(accessCookie, token, { httpOnly: true, secure: true });
-      return this.success(res, 'Login successful', 200, { token, user });
+      return this.success(res, 'Login successful', 200, { token, refreshToken, user });
+    }
+  }
+
+  async refreshAccessToken(req: Request, res: Response): Promise<any> {
+    let refreshToken = req.cookies.refreshToken || req.body.refreshToken;
+    console.log({ refreshToken, body: req.body });
+
+    if (!refreshToken) return this.error(res, 'Refresh token required', 401);
+
+    try {
+
+      const token = await this.authService.refreshAccessToken(refreshToken)
+      res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+      return this.success(res, 'Access token refreshed', 200, { token });
+    } catch (error) {
+      return this.error(res, 'Invalid or expired refresh token', 403);
     }
   }
 

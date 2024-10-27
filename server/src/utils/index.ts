@@ -1,11 +1,13 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { addDays } from 'date-fns';
 import { HttpError } from '../middlewares/error.handler';
 
 const secretKey = process.env.JWT_SECRET;
+const refreshKey = process.env.REFRESH_TOKEN_SECRET;
 
-if (!secretKey) {
-  throw new Error('JWT_SECRET is not defined in the environment variables');
+if (!secretKey || !refreshKey) {
+  throw new Error('JWT_SECRET or REFRESH_TOKEN_SECRET is not defined in the environment variables');
 }
 
 //Function to generate a random id
@@ -37,12 +39,21 @@ export const comparePassword = async (
 
 // Function to generate a JWT token
 export const generateToken = (payload: object, expiresIn: string = '1hr'): string => {
-  return jwt.sign(payload, secretKey, { expiresIn: expiresIn }); // Token expires in 1 hour
+  return jwt.sign(payload, secretKey, { expiresIn: expiresIn }); // Token expires in 1 hour by default
 };
 
+export const generateRefreshToken = (userId: string) => {
+  const refreshToken = jwt.sign({ id: userId }, refreshKey, { expiresIn: '7d' });
+  return { refreshToken, expiryDate: addDays(new Date(), 7) };
+}
+
+
 // Function to verify a JWT token
-export const verifyToken = (token: string): any => {
+export const verifyToken = (token: string, refresh: boolean = false): any => {
   try {
+    if (refresh) {
+      return jwt.verify(token, refreshKey);
+    }
     return jwt.verify(token, secretKey);
   } catch (error) {
     throw new HttpError('Invalid token', 403);

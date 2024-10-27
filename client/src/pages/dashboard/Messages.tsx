@@ -40,21 +40,21 @@ const Messages = () => {
   }, [setConversations]);
 
   return (
-    <div className="flex h-screen flex-row">
+    <div className="flex h-full flex-row">
       {/* For large screens, show both conversation list and chat/profile */}
       {!isMobile || (!selectedConversation && !selectedParticipant) ? (
         <aside
-          className={`min-w-64 flex-1 flex-col overflow-y-auto border-r md:block ${selectedConversation || selectedParticipant ? 'hidden md:flex' : ''}`}
+          className={`min-w-60 flex-1 flex-col overflow-y-auto border-r md:block ${selectedConversation || selectedParticipant ? 'hidden md:flex' : ''}`}
         >
           <header className="p-4">
-            <h3 className="mb-3 text-lg font-semibold">All Messages</h3>
+            <h3 className="mb-2 text-lg font-semibold">All Messages</h3>
             <SearchInput
               leftIcon={SearchIcon}
               placeholder="Search messages"
               rightIcon={CandleIcon}
             />
           </header>
-          <section className="mt-6">
+          <section className="mt-2">
             {conversations.length === 0 ? (
               <p className="mx-auto text-center font-light">No conversations yet...</p>
             ) : (

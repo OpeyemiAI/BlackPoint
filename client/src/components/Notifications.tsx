@@ -16,8 +16,6 @@ const Notifications = ({
   const notificationRef = useRef<HTMLDivElement>(null);
   const { notifications } = useNotification();
 
-  console.log({ notifications });
-
   // Handle clicks outside the notification panel
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

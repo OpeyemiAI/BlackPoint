@@ -58,11 +58,14 @@ var base_controller_1 = __importDefault(require("./base.controller"));
 var user_service_1 = __importDefault(require("../services/user.service"));
 var trade_schema_1 = require("../validation/trade.schema");
 var auth_schema_1 = require("../validation/auth.schema");
+var user_schema_1 = require("../validation/user.schema");
+var notification_service_1 = __importDefault(require("../services/notification.service"));
 var UserController = /** @class */ (function (_super) {
     __extends(UserController, _super);
     function UserController() {
         var _this = _super.call(this) || this;
         _this.userService = new user_service_1.default();
+        _this.notificationService = new notification_service_1.default();
         return _this;
     }
     UserController.prototype.getUserTrade = function (req, res) {
@@ -101,6 +104,55 @@ var UserController = /** @class */ (function (_super) {
                     case 1:
                         trades = _e.sent();
                         this.success(res, 'Successfully retrieved trades', 200, trades);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    UserController.prototype.getUsers = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, _b, page, _c, limit, _d, search, users;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        _a = req.query, _b = _a.page, page = _b === void 0 ? 1 : _b, _c = _a.limit, limit = _c === void 0 ? 10 : _c, _d = _a.search, search = _d === void 0 ? '' : _d;
+                        return [4 /*yield*/, this.userService.getUsers({}, String(search), Number(page), Number(limit))];
+                    case 1:
+                        users = _e.sent();
+                        this.success(res, 'Successfully retrieved users', 200, users);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    UserController.prototype.manageUser = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, id, action, user;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        this.validate(user_schema_1.manageUserSchema, req.body);
+                        _a = req.body, id = _a.id, action = _a.action;
+                        return [4 /*yield*/, this.userService.manageUser(id, action)];
+                    case 1:
+                        user = _b.sent();
+                        this.success(res, 'User managed successfully', 200, user);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    UserController.prototype.deleteUser = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var userId;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        userId = req.params.id;
+                        return [4 /*yield*/, this.userService.deleteUser(userId)];
+                    case 1:
+                        _a.sent();
+                        this.success(res, 'User deleted successfully', 204);
                         return [2 /*return*/];
                 }
             });
@@ -186,6 +238,41 @@ var UserController = /** @class */ (function (_super) {
                     case 1:
                         user = _a.sent();
                         this.success(res, 'Profile picture upload successful', 200, user);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    UserController.prototype.getUserNotifications = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var userId, notifications;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        userId = req.user.id;
+                        return [4 /*yield*/, this.notificationService.getUserNotifications(userId)];
+                    case 1:
+                        notifications = _a.sent();
+                        this.success(res, 'Notifications fetched successfully', 200, notifications);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    UserController.prototype.markNotificationAsRead = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var notificationId, notification;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        notificationId = req.params.notificationId;
+                        return [4 /*yield*/, this.notificationService.markNotificationAsRead(notificationId)];
+                    case 1:
+                        notification = _a.sent();
+                        if (!notification) {
+                            return [2 /*return*/, this.error(res, 'Notification not found', 404)];
+                        }
+                        this.success(res, 'Notification marked as read', 200, notification);
                         return [2 /*return*/];
                 }
             });

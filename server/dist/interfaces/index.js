@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PAYMENT_STATUS = exports.SUBSCRIPTION_STATUS = exports.SUBSCRIPTION_TYPE = void 0;
+exports.NOTIFICATION_TYPE = exports.PAYMENT_STATUS = exports.SUBSCRIPTION_STATUS = exports.SUBSCRIPTION_TYPE = void 0;
 var SUBSCRIPTION_TYPE;
 (function (SUBSCRIPTION_TYPE) {
     SUBSCRIPTION_TYPE["TRIAL"] = "trial";
@@ -17,5 +17,11 @@ var PAYMENT_STATUS;
     PAYMENT_STATUS["PENDING"] = "pending";
     PAYMENT_STATUS["SUCCESS"] = "success";
     PAYMENT_STATUS["FAILED"] = "failed";
-    PAYMENT_STATUS["CANCELLED"] = "cancelled";
 })(PAYMENT_STATUS || (exports.PAYMENT_STATUS = PAYMENT_STATUS = {}));
+var NOTIFICATION_TYPE;
+(function (NOTIFICATION_TYPE) {
+    NOTIFICATION_TYPE["TRADE"] = "trade";
+    NOTIFICATION_TYPE["MESSAGE"] = "message";
+    NOTIFICATION_TYPE["WARNING"] = "warning";
+    NOTIFICATION_TYPE["INFO"] = "info";
+})(NOTIFICATION_TYPE || (exports.NOTIFICATION_TYPE = NOTIFICATION_TYPE = {}));

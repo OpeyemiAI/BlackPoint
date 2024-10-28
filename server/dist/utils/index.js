@@ -39,13 +39,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.generateOTP = exports.verifyToken = exports.generateToken = exports.comparePassword = exports.hashPassword = exports.generateId = void 0;
+exports.generateOTP = exports.verifyToken = exports.generateRefreshToken = exports.generateToken = exports.comparePassword = exports.hashPassword = exports.generateId = void 0;
 var bcryptjs_1 = __importDefault(require("bcryptjs"));
 var jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
+var date_fns_1 = require("date-fns");
 var error_handler_1 = require("../middlewares/error.handler");
 var secretKey = process.env.JWT_SECRET;
-if (!secretKey) {
-    throw new Error('JWT_SECRET is not defined in the environment variables');
+var refreshKey = process.env.REFRESH_TOKEN_SECRET;
+if (!secretKey || !refreshKey) {
+    throw new Error('JWT_SECRET or REFRESH_TOKEN_SECRET is not defined in the environment variables');
 }
 //Function to generate a random id
 var generateId = function (length) {
@@ -86,12 +88,21 @@ exports.comparePassword = comparePassword;
 // Function to generate a JWT token
 var generateToken = function (payload, expiresIn) {
     if (expiresIn === void 0) { expiresIn = '1hr'; }
-    return jsonwebtoken_1.default.sign(payload, secretKey, { expiresIn: expiresIn }); // Token expires in 1 hour
+    return jsonwebtoken_1.default.sign(payload, secretKey, { expiresIn: expiresIn }); // Token expires in 1 hour by default
 };
 exports.generateToken = generateToken;
+var generateRefreshToken = function (userId) {
+    var refreshToken = jsonwebtoken_1.default.sign({ id: userId }, refreshKey, { expiresIn: '7d' });
+    return { refreshToken: refreshToken, expiryDate: (0, date_fns_1.addDays)(new Date(), 7) };
+};
+exports.generateRefreshToken = generateRefreshToken;
 // Function to verify a JWT token
-var verifyToken = function (token) {
+var verifyToken = function (token, refresh) {
+    if (refresh === void 0) { refresh = false; }
     try {
+        if (refresh) {
+            return jsonwebtoken_1.default.verify(token, refreshKey);
+        }
         return jsonwebtoken_1.default.verify(token, secretKey);
     }
     catch (error) {

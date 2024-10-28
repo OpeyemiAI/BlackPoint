@@ -138,6 +138,63 @@ var UserService = /** @class */ (function () {
             });
         });
     };
+    UserService.prototype.getUsers = function () {
+        return __awaiter(this, arguments, void 0, function (filter, search, page, limit) {
+            var users, count;
+            if (filter === void 0) { filter = {}; }
+            if (search === void 0) { search = ''; }
+            if (page === void 0) { page = 1; }
+            if (limit === void 0) { limit = 10; }
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (search) {
+                            filter = __assign(__assign({}, filter), { $or: [
+                                    { firstName: { $regex: search, $options: 'i' } },
+                                    { lastName: { $regex: search, $options: 'i' } },
+                                    { email: { $regex: search, $options: 'i' } },
+                                    { phone: { $regex: search, $options: 'i' } },
+                                ] });
+                        }
+                        return [4 /*yield*/, users_1.UserModel.find(filter)
+                                .populate('subscription')
+                                .skip((page - 1) * limit)
+                                .limit(limit)
+                                .exec()];
+                    case 1:
+                        users = _a.sent();
+                        return [4 /*yield*/, users_1.UserModel.countDocuments(filter)];
+                    case 2:
+                        count = _a.sent();
+                        return [2 /*return*/, {
+                                users: users,
+                                total: count,
+                                page: page,
+                                pages: Math.ceil(count / limit),
+                            }];
+                }
+            });
+        });
+    };
+    UserService.prototype.manageUser = function (id, action) {
+        return __awaiter(this, void 0, void 0, function () {
+            var values, user;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        values = {
+                            activate: 'active',
+                            block: 'blocked',
+                            restrict: 'restricted',
+                        };
+                        return [4 /*yield*/, users_1.UserModel.findOneAndUpdate({ _id: id }, { status: values[action] }, { new: true })];
+                    case 1:
+                        user = _a.sent();
+                        return [2 /*return*/, user];
+                }
+            });
+        });
+    };
     UserService.prototype.publishTrade = function (userId, tradeId, payload) {
         return __awaiter(this, void 0, void 0, function () {
             var trade;
@@ -186,8 +243,8 @@ var UserService = /** @class */ (function () {
                         if (!file) {
                             throw new error_handler_1.HttpError('Image file can not be empty', 400);
                         }
-                        b64 = Buffer.from(file.buffer).toString("base64");
-                        imageFileBuffer = "data:" + file.mimetype + ";base64," + b64;
+                        b64 = Buffer.from(file.buffer).toString('base64');
+                        imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
                         return [4 /*yield*/, cloudinary_service_1.default.uploadImage(imageFileBuffer, user._id)];
                     case 2:
                         profilePicture = _a.sent();
@@ -208,7 +265,10 @@ var UserService = /** @class */ (function () {
                     case 0:
                         allowedFields = ['firstName', 'lastName', 'phoneNumber', 'profilePicture'];
                         filteredPayload = Object.keys(payload).reduce(function (acc, key) {
-                            if (allowedFields.includes(key) && payload[key] !== undefined && payload[key] !== null && payload[key] !== '') {
+                            if (allowedFields.includes(key) &&
+                                payload[key] !== undefined &&
+                                payload[key] !== null &&
+                                payload[key] !== '') {
                                 acc[key] = payload[key];
                             }
                             return acc;
@@ -216,7 +276,22 @@ var UserService = /** @class */ (function () {
                         if (Object.keys(filteredPayload).length === 0) {
                             throw new error_handler_1.HttpError('No valid fields to update', 400);
                         }
-                        return [4 /*yield*/, users_1.UserModel.findByIdAndUpdate(userId, filteredPayload, { new: true })];
+                        return [4 /*yield*/, users_1.UserModel.findByIdAndUpdate(userId, filteredPayload, {
+                                new: true,
+                            })];
+                    case 1:
+                        user = _a.sent();
+                        return [2 /*return*/, user];
+                }
+            });
+        });
+    };
+    UserService.prototype.deleteUser = function (userId) {
+        return __awaiter(this, void 0, void 0, function () {
+            var user;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, users_1.UserModel.findOneAndDelete({ _id: userId })];
                     case 1:
                         user = _a.sent();
                         return [2 /*return*/, user];
@@ -263,10 +338,21 @@ var UserService = /** @class */ (function () {
             });
         });
     };
-    UserService.prototype.subscribe = function (userId, subscriptionType) {
+    UserService.prototype.updateSubscription = function (userId, subscriptionId) {
         return __awaiter(this, void 0, void 0, function () {
+            var user, updatedUser;
             return __generator(this, function (_a) {
-                return [2 /*return*/];
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getUserById(userId)];
+                    case 1:
+                        user = _a.sent();
+                        if (!user || !user.password)
+                            throw new error_handler_1.HttpError('User not found', 404);
+                        return [4 /*yield*/, users_1.UserModel.findOneAndUpdate({ _id: userId }, { subscription: subscriptionId }, { new: true }).populate('subscription')];
+                    case 2:
+                        updatedUser = _a.sent();
+                        return [2 /*return*/, updatedUser];
+                }
             });
         });
     };

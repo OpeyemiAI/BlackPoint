@@ -45,6 +45,7 @@ var users_1 = require("../models/users");
 var utils_1 = require("../utils");
 var passport_1 = __importDefault(require("passport"));
 var auth_service_1 = __importDefault(require("./auth.service"));
+var domain = process.env.DOMAIN;
 var OAuthService = /** @class */ (function () {
     function OAuthService() {
         this.initGoogleStrategy();
@@ -58,22 +59,22 @@ var OAuthService = /** @class */ (function () {
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
             callbackURL: process.env.GOOGLE_CALLBACK_URL,
         }, function (accessToken, refreshToken, profile, done) { return __awaiter(_this, void 0, void 0, function () {
-            var user, payload, _a, newUser, token, err_1;
-            return __generator(this, function (_b) {
-                switch (_b.label) {
+            var user, payload, newUser, err_1;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
                     case 0:
-                        _b.trys.push([0, 8, , 9]);
+                        _a.trys.push([0, 8, , 9]);
                         return [4 /*yield*/, users_1.UserModel.findOne({ googleId: profile.id })];
                     case 1:
-                        user = _b.sent();
+                        user = _a.sent();
                         if (!!user) return [3 /*break*/, 7];
                         return [4 /*yield*/, users_1.UserModel.findOne({ email: profile.emails[0].value })];
                     case 2:
-                        user = _b.sent();
+                        user = _a.sent();
                         if (!!user) return [3 /*break*/, 5];
                         return [4 /*yield*/, users_1.UserModel.findOne({ email: profile.emails[0].value })];
                     case 3:
-                        user = _b.sent();
+                        user = _a.sent();
                         payload = {
                             firstName: profile.name.givenName,
                             lastName: profile.name.familyName,
@@ -85,7 +86,7 @@ var OAuthService = /** @class */ (function () {
                         };
                         return [4 /*yield*/, this.authService.createUser(payload)];
                     case 4:
-                        _a = _b.sent(), newUser = _a.user, token = _a.token;
+                        newUser = (_a.sent()).user;
                         user = newUser;
                         return [3 /*break*/, 7];
                     case 5:
@@ -94,14 +95,14 @@ var OAuthService = /** @class */ (function () {
                         user.isGoogleUser = true;
                         return [4 /*yield*/, user.save()];
                     case 6:
-                        _b.sent();
-                        _b.label = 7;
+                        _a.sent();
+                        _a.label = 7;
                     case 7:
                         // Pass user to done callback
                         done(null, user);
                         return [3 /*break*/, 9];
                     case 8:
-                        err_1 = _b.sent();
+                        err_1 = _a.sent();
                         done(err_1, null);
                         return [3 /*break*/, 9];
                     case 9: return [2 /*return*/];
@@ -121,7 +122,7 @@ var OAuthService = /** @class */ (function () {
             }
             // Generate JWT token for authenticated user
             var token = (0, utils_1.generateToken)({ id: user.id, email: user.email });
-            res.cookie(process.env.ACCESS_COOKIE_NAME, token, { httpOnly: true, secure: true, sameSite: 'none' });
+            res.cookie(process.env.ACCESS_COOKIE_NAME, token, { httpOnly: true, secure: true });
             res.redirect("".concat(process.env.FRONTEND_URL, "/dashboard"));
         })(req, res, next);
     };

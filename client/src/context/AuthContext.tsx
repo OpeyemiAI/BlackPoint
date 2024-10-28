@@ -41,7 +41,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(data.data);
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      await logout();
+      // await logout();
+      console.log('User not logged in');
     }
     setIsLoading(false);
   };

@@ -28,6 +28,7 @@ var AuthRoutes = /** @class */ (function () {
         this.router.post("".concat(this.path, "/resend-verification"), (0, wrapper_1.default)(this.AuthController.resendEmailOTP.bind(this.AuthController)));
         this.router.post("".concat(this.path, "/forgot-password"), (0, wrapper_1.default)(this.AuthController.forgotPassword.bind(this.AuthController)));
         this.router.post("".concat(this.path, "/reset-password"), (0, wrapper_1.default)(this.AuthController.resetPassword.bind(this.AuthController)));
+        this.router.post("".concat(this.path, "/refresh-token"), (0, wrapper_1.default)(this.AuthController.refreshAccessToken.bind(this.AuthController)));
         this.router.get("".concat(this.path, "/me"), auth_1.isAuthenticated, (0, wrapper_1.default)(this.AuthController.getUser.bind(this.AuthController)));
         this.router.post("".concat(this.path, "/logout"), (0, wrapper_1.default)(this.AuthController.logout.bind(this.AuthController)));
     };

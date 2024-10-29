@@ -19,15 +19,27 @@ class PlanRoutes {
   }
 
   initializeRoutes() {
+    // Get all plans
+    this.router.get(
+      `${this.path}`,
+      useWrapper(this.planController.getPlans.bind(this.planController))
+    );
+
     // Create a plan
     this.router.post(
       `${this.path}/create`,
       useWrapper(this.planController.create.bind(this.planController))
     );
 
+    // Get plan by ID
+    this.router.get(
+      `${this.path}/:planId`,
+      useWrapper(this.planController.getPlan.bind(this.planController))
+    );
+
     // Update a plan
     this.router.patch(
-      `${this.path}/update`,
+      `${this.path}/:planId`,
       useWrapper(this.planController.update.bind(this.planController))
     );
 

@@ -35,13 +35,22 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
     }
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 var interfaces_1 = require("../interfaces");
+var error_handler_1 = require("../middlewares/error.handler");
+var plans_1 = require("../models/plans");
 var subscriptions_1 = require("../models/subscriptions");
+var payment_service_1 = __importDefault(require("./payment.service"));
+var user_service_1 = __importDefault(require("./user.service"));
 var SubscriptionService = /** @class */ (function () {
     function SubscriptionService() {
+        this.paymentService = new payment_service_1.default();
+        this.userService = new user_service_1.default();
     }
-    SubscriptionService.prototype.createFreeTrialSubscription = function (userId) {
+    SubscriptionService.prototype.createFreeTrialSubscription = function (userId, session) {
         return __awaiter(this, void 0, void 0, function () {
             var startDate, endDate, trialSubscription;
             return __generator(this, function (_a) {
@@ -56,7 +65,7 @@ var SubscriptionService = /** @class */ (function () {
                             startDate: startDate,
                             endDate: endDate
                         });
-                        return [4 /*yield*/, trialSubscription.save()];
+                        return [4 /*yield*/, trialSubscription.save({ session: session })];
                     case 1:
                         _a.sent();
                         return [2 /*return*/, trialSubscription];
@@ -66,10 +75,15 @@ var SubscriptionService = /** @class */ (function () {
     };
     SubscriptionService.prototype.createPaidSubscription = function (userId, paymentId) {
         return __awaiter(this, void 0, void 0, function () {
-            var startDate, endDate, paidSubscription;
+            var existingSubscription, startDate, endDate, paidSubscription;
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0:
+                    case 0: return [4 /*yield*/, subscriptions_1.SubscriptionModel.findOne({ user: userId, payment: paymentId })];
+                    case 1:
+                        existingSubscription = _a.sent();
+                        if (existingSubscription) {
+                            return [2 /*return*/, existingSubscription];
+                        }
                         startDate = new Date();
                         endDate = new Date();
                         // 1 month subscription
@@ -82,9 +96,50 @@ var SubscriptionService = /** @class */ (function () {
                             payment: paymentId
                         });
                         return [4 /*yield*/, paidSubscription.save()];
-                    case 1:
+                    case 2:
                         _a.sent();
                         return [2 /*return*/, paidSubscription];
+                }
+            });
+        });
+    };
+    SubscriptionService.prototype.initializeSubscriptionPayment = function (userId, planName, email, callback_url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var plan, paymentResponse;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, plans_1.PlanModel.findOne({ name: planName })];
+                    case 1:
+                        plan = _a.sent();
+                        if (!plan) {
+                            throw new error_handler_1.HttpError('Plan not found', 404);
+                        }
+                        return [4 /*yield*/, this.paymentService.initializePayment(email, plan.amount, callback_url)];
+                    case 2:
+                        paymentResponse = _a.sent();
+                        this.paymentService.createPaymentRecord(userId, plan.amount, paymentResponse.data.data.reference);
+                        return [2 /*return*/, paymentResponse];
+                }
+            });
+        });
+    };
+    SubscriptionService.prototype.verifySubscriptionPayment = function (reference) {
+        return __awaiter(this, void 0, void 0, function () {
+            var payment, subscription, user;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.paymentService.verifyAndUpdatePayment(reference)];
+                    case 1:
+                        payment = _a.sent();
+                        if (!(payment.status === interfaces_1.PAYMENT_STATUS.SUCCESS)) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.createPaidSubscription(payment.user, payment._id)];
+                    case 2:
+                        subscription = _a.sent();
+                        return [4 /*yield*/, this.userService.updateSubscription(payment.user, subscription._id)];
+                    case 3:
+                        user = _a.sent();
+                        return [2 /*return*/, user];
+                    case 4: throw new error_handler_1.HttpError('Payment verification failed', 400);
                 }
             });
         });

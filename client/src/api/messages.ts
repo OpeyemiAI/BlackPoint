@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "./axiosApi";
 
 export const getMessages = async (messageId: string) => {
@@ -44,7 +43,7 @@ export const getConversationWithUser = async (receiverId: string) => {
         if (!response.data.success) {
             throw new Error(response.data.message);
         }
-        console.log("Response from getConversationWithUser", response.data.data)
+
         return response.data.data;
     } catch (error) {
         return error;

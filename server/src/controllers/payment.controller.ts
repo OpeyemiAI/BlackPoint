@@ -31,7 +31,6 @@ export default class PaymentController extends BaseController {
         amount,
         'http://localhost:5173/success'
       );
-      console.log('Payment response', paymentResponse.data);
 
       this.success(
         res,

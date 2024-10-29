@@ -22,6 +22,10 @@ var UserRoutes = /** @class */ (function () {
         this.router.get("".concat(this.path, "/trades"), (0, wrapper_1.default)(this.userController.getUserTrades.bind(this.userController)));
         // Get single trade by ID
         this.router.get("".concat(this.path, "/trades/:id"), (0, wrapper_1.default)(this.userController.getUserTrade.bind(this.userController)));
+        // Get users with pagination, filter, and search
+        this.router.get("".concat(this.path, "/users"), (0, wrapper_1.default)(this.userController.getUsers.bind(this.userController)));
+        this.router.delete("".concat(this.path, "/users/:id"), (0, wrapper_1.default)(this.userController.deleteUser.bind(this.userController)));
+        this.router.patch("".concat(this.path, "/manage"), (0, wrapper_1.default)(this.userController.manageUser.bind(this.userController)));
         // Update trade
         this.router.post("".concat(this.path, "/trades/:id/publish"), (0, wrapper_1.default)(this.userController.publishTrade.bind(this.userController)));
         // Delete trade
@@ -32,6 +36,10 @@ var UserRoutes = /** @class */ (function () {
         this.router.patch("".concat(this.path, "/update"), (0, wrapper_1.default)(this.userController.updateUserInfo.bind(this.userController)));
         // Upload user profile picture
         this.router.put("".concat(this.path, "/update-picture"), upload.single('profilePicture'), (0, wrapper_1.default)(this.userController.uploadPicture.bind(this.userController)));
+        // Get User Notifications
+        this.router.get("".concat(this.path, "/notifications"), (0, wrapper_1.default)(this.userController.getUserNotifications.bind(this.userController)));
+        // Mark notification as read
+        this.router.patch("".concat(this.path, "/notifications/:id"), (0, wrapper_1.default)(this.userController.markNotificationAsRead.bind(this.userController)));
     };
     return UserRoutes;
 }());

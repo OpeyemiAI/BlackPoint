@@ -28,7 +28,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     checkAuthStatus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const checkAuthStatus = async () => {
@@ -41,7 +40,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(data.data);
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      await logout();
+      // await logout();
+      console.log('User not logged in');
     }
     setIsLoading(false);
   };
@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!response.data.success) {
         throw new Error(response.data.message);
       }
-      console.log('Login response ', response.data);
+
       const data = await response.data;
       setUser(data.data.user);
 

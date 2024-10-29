@@ -114,8 +114,6 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
       timestamp: new Date().toISOString(),
     } as Message;
 
-    console.log('Sending message:', newMessage);
-
     sendMessage(conversation._id, newMessage);
 
     setMessages((prevMessages) => [...prevMessages, newMessage]);

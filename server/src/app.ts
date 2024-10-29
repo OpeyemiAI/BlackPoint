@@ -5,9 +5,10 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import passport from 'passport';
 import { routes } from './routes';
-import { connectDB } from './config/db';
+import { connectDB } from './config/database';
 import { errorHandler } from './middlewares/error.handler';
 import SocketIOService from './services/socketio.service';
+import config from './config';
 
 export class Application {
   private app: Express;
@@ -26,7 +27,7 @@ export class Application {
 
   private initializeMiddlewares(): void {
     const corsOptions = {
-      origin: process.env.FRONTEND_URL,
+      origin: config.frontendUrl,
       credentials: true,
       optionsSuccessStatus: 200,
     };

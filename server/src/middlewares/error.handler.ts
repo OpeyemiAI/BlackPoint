@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import config from '../config';
 
 // export function errorHandler(err: any, req: Request, res: Response, next: NextFunction) {
 //   const statusCode = err.code || 500;
@@ -28,7 +29,7 @@ export const errorHandler = (
   next: NextFunction
 ) => {
   // if the environment is not production, then log the error stack
-  if (process.env.NODE_ENV !== 'production') {
+  if (config.nodeEnv !== 'production') {
     console.log(err.stack);
   }
 

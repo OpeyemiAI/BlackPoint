@@ -49,6 +49,7 @@ var passport_1 = __importDefault(require("passport"));
 var routes_1 = require("./routes");
 var db_1 = require("./config/db");
 var error_handler_1 = require("./middlewares/error.handler");
+var socketio_service_1 = __importDefault(require("./services/socketio.service"));
 var Application = /** @class */ (function () {
     function Application(port) {
         this.app = (0, express_1.default)();
@@ -56,6 +57,7 @@ var Application = /** @class */ (function () {
         this.server = http_1.default.createServer(this.app);
         this.initializeMiddlewares();
         this.initializeRoutes();
+        new socketio_service_1.default(this.server);
     }
     Application.prototype.initializeMiddlewares = function () {
         var corsOptions = {

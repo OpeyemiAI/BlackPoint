@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!response.data.success) {
         throw new Error(response.data.message);
       }
-      console.log('Login response ', response.data);
+
       const data = await response.data;
       setUser(data.data.user);
 

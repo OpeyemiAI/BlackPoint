@@ -103,7 +103,6 @@ export default class AuthService {
     } catch (error) {
       await session.abortTransaction();
       session.endSession();
-      console.log(error);
       throw new HttpError('Failed to create user', 500);
     }
   }

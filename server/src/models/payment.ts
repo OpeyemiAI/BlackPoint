@@ -10,8 +10,8 @@ const paymentSchema = new Schema<IPayment>({
     enum: Object.values(PAYMENT_STATUS),
     default: PAYMENT_STATUS.PENDING,
   },
-  paymentMethod: { type: String, required: true },
-  currency: { type: String, required: true },
+  paymentMethod: { type: String },
+  currency: { type: String },
   transactionDate: { type: Date, default: Date.now },
   metadata: { type: Schema.Types.Mixed },
 });

@@ -58,11 +58,9 @@ export default class MessageService {
 
     async getConversationBetweenUsers(senderId: string, receiverId: string) {
         try {
-            console.log({ senderId, receiverId })
             const sender = await UserModel.findById(senderId);
             const receiver = await UserModel.findById(receiverId);
 
-            console.log({ sender, receiver })
 
             if (!sender || !receiver) {
                 throw new HttpError("Both users must exist to start a conversation", 400);
@@ -89,7 +87,6 @@ export default class MessageService {
             }
             return conversation;
         } catch (error: any) {
-            console.log(error)
             throw new Error(error)
         }
     }

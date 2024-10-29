@@ -20,7 +20,6 @@ const Subscription = () => {
     const fetchPlans = async () => {
       try {
         const { data: fetchedPlans } = await getAllPlans();
-        console.log({ fetchedPlans });
         setPlans(fetchedPlans);
       } catch (error) {
         console.error('Error fetching plans:', error);
@@ -31,7 +30,6 @@ const Subscription = () => {
   }, []);
 
   const handleSubscription = async (planId: string) => {
-    console.log('Plan ID:', planId);
     setLoading(true);
     try {
       if (!isTransactionComplete) {

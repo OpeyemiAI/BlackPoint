@@ -14,7 +14,6 @@ export default class PlanController extends BaseController {
     async getPlan(req: Request, res: Response) {
         try {
             const { planId } = req.params
-            console.log({ planId })
             const plan = await this.planService.getPlanById(planId);
             this.success(res, "Plan retrieved successfully", 200, plan);
         } catch (error: any) {

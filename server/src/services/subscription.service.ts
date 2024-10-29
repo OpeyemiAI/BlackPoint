@@ -62,9 +62,7 @@ export default class SubscriptionService {
         if (!plan) {
             throw new HttpError('Plan not found', 404);
         }
-        console.log({ plan })
         const paymentResponse = await this.paymentService.initializePayment(email, plan.amount, callback_url);
-        console.log({ paymentResponse })
 
         this.paymentService.createPaymentRecord(userId, plan.amount, paymentResponse.data.data.reference);
         return paymentResponse;

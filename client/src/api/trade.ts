@@ -78,16 +78,14 @@ export const saveTrade = async (tradeData: TradeData) => {
 
 export const getTrades = async (query: string) => {
   try {
-    const response = await fetch(`${baseUrl}/trades${query ? `?${query}` : ''}`, {
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to fetch trades');
+    const response = await api.get('/trades');
+    if (!response.data.success) {
+      throw new Error(response.data.message);
     }
 
-    const data = await response.json();
+    const data = await response.data.data;
 
-    return data.data;
+    return data;
   } catch (error: any) {
     if (error.response) {
       // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
@@ -163,22 +161,5 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
     } else {
       throw new Error('Something went wrong.');
     }
-  }
-};
-
-export const deleteTrade = async (tradeId: string) => {
-  try {
-    const response = await fetch(`${baseUrl}/trades/admin/${tradeId}`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to delete trade');
-    }
-    return;
-  } catch (error) {
-    console.log(error);
-    throw error;
   }
 };

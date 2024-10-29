@@ -49,7 +49,7 @@ export const homeNavItems: NavItem[] = [
 ];
 
 export const adminNavItems: NavItem[] = [
-  { icon: OverviewIcon, text: 'Overview', href: '/admin/overview' },
+  { icon: OverviewIcon, text: 'Overview', href: '/admin' },
   { icon: UsersIcon, text: 'Users', href: '/admin/users' },
   { icon: TradesIcon, text: 'Trades', href: '/admin/trades' },
   { icon: CurrenciesIcon, text: 'Currencies', href: '/admin/currencies' },

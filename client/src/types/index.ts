@@ -3,6 +3,7 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
+  phone: string;
   profilePicture: string;
   rating: number;
   isVerified: boolean;
@@ -40,4 +41,26 @@ export interface Currency {
   symbol: string;
   active: boolean;
   rate: number;
+}
+
+export interface Report {
+  _id: string;
+  title: string;
+  description: string;
+  proof: string;
+  postedBy: {
+    _id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    profilePicture: string;
+    rating: number;
+    isVerified: boolean;
+    status: 'active' | 'blocked' | 'restricted';
+    isGoogleUser: boolean;
+    createdAt: string;
+    updatedAt: string;
+  };
+  createdAt: string;
+  updatedAt: string;
 }

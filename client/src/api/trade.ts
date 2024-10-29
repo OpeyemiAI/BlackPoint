@@ -91,9 +91,11 @@ export const saveTrade = async (tradeData: TradeData) => {
   }
 };
 
-export const getTrades = async () => {
+export const getTrades = async (query: string) => {
   try {
-    const response = await fetch(`${baseUrl}/trades`, { credentials: 'include' });
+    const response = await fetch(`${baseUrl}/trades${query && `?${query}`}`, {
+      credentials: 'include',
+    });
     if (!response.ok) {
       throw new Error('Failed to fetch trades');
     }
@@ -165,6 +167,23 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
       throw new Error('Failed to update trade');
     }
     return await response.json();
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
+export const deleteTrade = async (tradeId: string) => {
+  try {
+    const response = await fetch(`${baseUrl}/trades/admin/${tradeId}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete trade');
+    }
+    return;
   } catch (error) {
     console.log(error);
     throw error;

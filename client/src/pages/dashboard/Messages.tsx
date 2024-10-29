@@ -10,7 +10,7 @@ const Messages = () => {
   const [view, setView] = useState<'PROFILE' | 'MESSAGE' | undefined>(undefined);
 
   return (
-    <div className="flex flex-row justify-between gap-4">
+    <div className="flex flex-row justify-between gap-4 overflow-hidden">
       <main
         className={`mt-4 h-screen min-w-64 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-24 ${view != undefined && 'hidden md:block'}`}
       >

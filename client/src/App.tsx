@@ -37,7 +37,6 @@ import Reports from './pages/admin/Reports';
 import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
 
-
 function App() {
   return (
     <Router>
@@ -72,7 +71,7 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/admin" element={<MainAdminLayout />}>
-              <Route path="/admin/overview" element={<AdminHome />} />
+              <Route path="/admin" element={<AdminHome />} />
               <Route path="/admin/users" element={<Users />} />
               <Route path="/admin/trades" element={<Trades />} />
               <Route path="/admin/currencies" element={<Currencies />} />

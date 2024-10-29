@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { api } from "./axiosApi";
-
+import { api } from './axiosApi';
+export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 
 interface TradeData {
   title: string;
@@ -25,7 +25,10 @@ export const createTrade = async (tradeData: TradeData) => {
 
 export const publishTrade = async (tradeData: TradeData) => {
   try {
-    const response = await api.post(`/trades/create`, JSON.stringify({ ...tradeData, status: 'published' }));
+    const response = await api.post(
+      `/trades/create`,
+      JSON.stringify({ ...tradeData, status: 'published' })
+    );
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -39,7 +42,10 @@ export const publishTrade = async (tradeData: TradeData) => {
 
 export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) => {
   try {
-    const response = await api.post(`/user/trades/${tradeId}/publish`, JSON.stringify({ ...tradeData, status: 'published' }));
+    const response = await api.post(
+      `/user/trades/${tradeId}/publish`,
+      JSON.stringify({ ...tradeData, status: 'published' })
+    );
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -52,8 +58,7 @@ export const publishDraftTrade = async (tradeId: string, tradeData: TradeData) =
 
 export const saveTrade = async (tradeData: TradeData) => {
   try {
-    const response = await api.post(`/trades/create`, JSON.stringify(tradeData),
-    );
+    const response = await api.post(`/trades/create`, JSON.stringify(tradeData));
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -68,7 +73,7 @@ export const saveTrade = async (tradeData: TradeData) => {
   }
 };
 
-export const getTrades = async () => {
+export const getTrades = async (query: string) => {
   try {
     const response = await api.get('/trades');
     if (!response.data.success) {
@@ -95,8 +100,6 @@ export const getTradeById = async (id: string) => {
       throw new Error(response.data.message);
     }
     return response.data.data;
-
-
   } catch (error) {
     return error;
   }
@@ -124,7 +127,6 @@ export const getUserDrafts = async () => {
   try {
     const response = await api.get('/user/trades?status=draft');
     if (!response.data.success) {
-
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
@@ -144,7 +146,6 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
   try {
     const response = await api.put(`/user/trades/${id}`, JSON.stringify(tradeData));
     if (!response.data.success) {
-
       throw new Error(response.data.message);
     }
     const data = await response.data.data;

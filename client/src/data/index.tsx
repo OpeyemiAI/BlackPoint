@@ -21,7 +21,7 @@ export const user: User = {
   },
 };
 
-const trader: User = {
+const trader = {
   id: '1',
   firstName: 'Suniala',
   lastName: 'John',

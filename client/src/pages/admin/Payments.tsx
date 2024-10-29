@@ -1,8 +1,40 @@
+import { getPayments } from '@/api/payment';
 import { ArrowRight } from '@/assets/svg';
 import RecentActivities from '@/components/admin/RecentActivities';
 import Button from '@/components/ui/Button';
+import { useEffect, useState } from 'react';
+import Loader from '../Loader';
+import { Payment } from '@/types';
 
 const Payments = () => {
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchPayments = async () => {
+      try {
+        const fetchedPayments = await getPayments();
+        setPayments(fetchedPayments.payments);
+        console.log(fetchedPayments);
+      } catch (err) {
+        setError(`Failed to load reports ${err}`);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPayments();
+  }, []);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
   return (
     <div className="flex w-full flex-row gap-4">
       <div className="mt-4 flex-1">

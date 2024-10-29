@@ -16,7 +16,7 @@ export default function Marketplace() {
     // Fetch trades from the server on component mount
     const fetchTrades = async () => {
       try {
-        const { trades } = await getTrades();
+        const { trades } = await getTrades('');
         setTrades(trades);
         setLoading(false);
       } catch (err) {

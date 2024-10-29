@@ -3,47 +3,15 @@ import UptrendIcon from '@/assets/svg/admin/uptrend.svg';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { Chart } from 'primereact/chart';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import RecentActivities from '@/components/admin/RecentActivities';
 import { DeleteIcon } from '@/assets/svg';
 import { Trade } from '@/types';
 import { getTrades } from '@/api/trade';
 import Loader from '../Loader';
-
-const data = [
-  {
-    no: 1,
-    id: '#12345',
-    name: 'Adewale Ayuba',
-    currency: 'USD/NGN',
-    rate: '1700/$',
-    status: 'active',
-  },
-  {
-    no: 2,
-    id: '#12345',
-    name: 'Adewale Ayuba',
-    currency: 'USD/NGN',
-    rate: '1700/$',
-    status: 'active',
-  },
-  {
-    no: 3,
-    id: '#12345',
-    name: 'Adewale Ayuba',
-    currency: 'USD/NGN',
-    rate: '1700/$',
-    status: 'active',
-  },
-  {
-    no: 4,
-    id: '#12345',
-    name: 'Adewale Ayuba',
-    currency: 'USD/NGN',
-    rate: '1700/$',
-    status: 'active',
-  },
-];
+import { Toast } from 'primereact/toast';
+import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
+import { deleteTrade } from '@/api/trade';
 
 const Card = ({
   icon,
@@ -79,6 +47,7 @@ const Home = () => {
   const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const toast = useRef<Toast>(null);
 
   useEffect(() => {
     const data = {
@@ -147,9 +116,8 @@ const Home = () => {
 
     const fetchTrades = async () => {
       try {
-        const trades = await getTrades();
-        console.log(trades);
-        setTrades(trades.trades);
+        const fetchedTrades = await getTrades('limit=5');
+        setTrades(fetchedTrades.trades);
       } catch (err) {
         setError(`Failed to load trades ${err}`);
       } finally {
@@ -163,6 +131,24 @@ const Home = () => {
     setChartOptions(options);
   }, []);
 
+  const DeleteTrade = async (id: string) => {
+    try {
+      await deleteTrade(id);
+      setTrades((prev) => prev.filter((trade) => trade._id !== id));
+      return toast.current?.show({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'Successfully deleted trade.',
+      });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      // setError(`Failed to load trades ${err}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (loading) {
     return <Loader />;
   }
@@ -174,13 +160,15 @@ const Home = () => {
 
   return (
     <main className="">
+      <Toast ref={toast} />
+      <ConfirmPopup />
       <div className="flex w-full flex-row gap-4">
         <div className="flex-1">
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">
-            <Card icon={UserIcon} title="New Users" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="New Users" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="New Users" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="New Users" chartIcon={UptrendIcon} />
+            <Card icon={UserIcon} title="Total Users" chartIcon={UptrendIcon} />
+            <Card icon={UserIcon} title="Total Revenue" chartIcon={UptrendIcon} />
+            <Card icon={UserIcon} title="Total Trades" chartIcon={UptrendIcon} />
+            <Card icon={UserIcon} title="Total Currencies" chartIcon={UptrendIcon} />
           </div>
           <div className="mt-4 flex flex-row gap-3">
             <div className="flex-1 rounded-md border p-2">
@@ -212,27 +200,39 @@ const Home = () => {
         <h3 className="text-xl font-semibold">Trade List</h3>
 
         <div>
-          <DataTable value={data} tableStyle={{ minWidth: '50rem' }}>
+          <DataTable value={trades} tableStyle={{ minWidth: '50rem' }}>
             <Column header="No" body={(_, options) => options.rowIndex + 1} />
-            <Column field="id" header="ID"></Column>
-            <Column field="name" header="Name"></Column>
+            {/* <Column field="_id" header="ID"></Column> */}
+            <Column field="title" header="Title"></Column>
             <Column field="currency" header="Currency"></Column>
             <Column field="rate" header="Rate"></Column>
             <Column
               field="status"
               header="Status"
-              body={() => (
+              body={(val) => (
                 <div className="mx-auto flex w-fit flex-row items-center gap-1 rounded-full bg-[#00FF7926] px-3 py-1 text-xs text-green-700">
                   <div className="h-1 w-1 rounded-full bg-green-700"></div>
-                  <p>Active</p>
+                  <p className="capitalize">{val.status}</p>
                 </div>
               )}
             ></Column>
             <Column
               field="activity"
               header="Activity"
-              body={() => (
-                <div className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent">
+              body={(val) => (
+                <div
+                  onClick={(e) =>
+                    confirmPopup({
+                      target: e.currentTarget,
+                      message: 'Do you want to delete this trade?',
+                      icon: 'pi pi-info-circle',
+                      defaultFocus: 'reject',
+                      acceptClassName: 'bg-green-500 text-white',
+                      accept: async () => await DeleteTrade(val._id),
+                    })
+                  }
+                  className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent"
+                >
                   <DeleteIcon className="h-2.5 w-2.5" />
                   Delete
                 </div>

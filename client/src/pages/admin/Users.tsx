@@ -43,7 +43,11 @@ const Users = () => {
         detail: 'Successfully managed user.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -61,7 +65,7 @@ const Users = () => {
         detail: 'Successfully deleted user.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({ severity: 'error', summary: 'Error', detail: (err as Error).message });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -69,7 +73,9 @@ const Users = () => {
   };
 
   const confirmRestrict = (
-    event: MouseEvent<HTMLDivElement, globalThis.MouseEvent>,
+    event:
+      | MouseEvent<HTMLDivElement, globalThis.MouseEvent>
+      | MouseEvent<HTMLButtonElement, globalThis.MouseEvent>,
     id: string
   ) => {
     confirmPopup({
@@ -393,7 +399,7 @@ const Users = () => {
 
               {popup.data?.status === 'active' && (
                 <Button
-                  onClick={(e) => confirmRestrict(e, popup.data?._id)}
+                  onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
                   className="mt-12 !px-8"
                   variant="primary"
                 >

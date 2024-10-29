@@ -3,8 +3,8 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
+  phone: string;
   profilePicture: string;
-  isVerified: boolean;
   phoneNumber: string;
   rating: number;
   subscription: Subscription;
@@ -88,4 +88,30 @@ export interface Notification {
   type: NOTIFICATION_TYPE;
   isRead: boolean;
   date: string;
+}
+
+export interface Payment {
+  _id: string;
+}
+
+export interface Report {
+  _id: string;
+  title: string;
+  description: string;
+  proof: string;
+  postedBy: {
+    _id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    profilePicture: string;
+    rating: number;
+    isVerified: boolean;
+    status: 'active' | 'blocked' | 'restricted';
+    isGoogleUser: boolean;
+    createdAt: string;
+    updatedAt: string;
+  };
+  createdAt: string;
+  updatedAt: string;
 }

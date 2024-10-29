@@ -29,6 +29,11 @@
 //       useWrapper(this.paymentController.verifyPayment.bind(this.paymentController))
 //     );
 
+//     this.router.get(
+//       `${this.path}/`,
+//       isAuthenticated,
+//       useWrapper(this.paymentController.getPayments.bind(this.paymentController))
+//     );
 //   }
 // }
 

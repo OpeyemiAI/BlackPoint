@@ -9,6 +9,7 @@ import { DataTable } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import { useEffect, useRef, useState } from 'react';
+import Loader from '../Loader';
 
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
@@ -48,7 +49,11 @@ const Currencies = () => {
         detail: 'Successfully deleted currency.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -67,7 +72,11 @@ const Currencies = () => {
         detail: 'Successfully created currency.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -92,7 +101,11 @@ const Currencies = () => {
         detail: `Successfully ${status === 'ACTIVATE' ? 'activated' : 'deactivated'} currency.`,
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -100,6 +113,14 @@ const Currencies = () => {
   };
 
   const [isVisible, setIsVisible] = useState(false);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return;
+  }
 
   return (
     <div className="">

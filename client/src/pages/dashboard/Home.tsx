@@ -21,7 +21,7 @@ export default function Home() {
     const fetchTrades = async () => {
       try {
         // Fetch trades
-        const fetchedTrades = await getTrades();
+        const fetchedTrades = await getTrades('');
         setTrades(fetchedTrades.trades);
         setLoading(false);
       } catch (err) {

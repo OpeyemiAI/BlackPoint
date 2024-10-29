@@ -1,10 +1,4 @@
 import Button from '@/components/ui/Button';
-import user from '@/assets/temp-user.png';
-import ChatIcon from '@/assets/svg/chat-icons/chat.svg';
-import TodoIcon from '@/assets/svg/chat-icons/todolist.svg';
-import InsightIcon from '@/assets/svg/chat-icons/insight.svg';
-import StarChatIcon from '@/assets/svg/chat-icons/star.svg';
-import StarIcon from '@/assets/svg/star.svg';
 import LocationIcon from '@/assets/svg/location.svg';
 import UserIcon from '@/assets/svg/user.svg';
 import EyeIcon from '@/assets/svg/eye-opened.svg';
@@ -12,10 +6,18 @@ import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
 import { Rating } from 'primereact/rating';
 import UploadIcon from '@/assets/svg/upload.svg';
-import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
+import { User } from '@/types';
+import {
+  ArrowLeft,
+  ChatIcon,
+  InsightIcon,
+  StarChatIcon,
+  StarIcon,
+  TodoIcon,
+} from '@/assets/svg';
 
 const Review = () => {
   const [value, setValue] = useState<number>(0);
@@ -70,56 +72,57 @@ const Report = () => {
   );
 };
 
-const UserInfo = ({ closeView }: UserInfoProps) => {
+const UserInfo = ({ closeView, userData }: UserInfoProps) => {
   const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
 
   return (
     <aside className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
-      <header className="flex flex-row gap-1 py-4 md:hidden">
-        <img src={ArrowIcon} onClick={closeView} alt="Go back" />
+      <header className="flex flex-row gap-1 py-4">
+        <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
       </header>
       <section className="mt-12 grid place-items-center">
         <img
-          src={user}
+          src={userData.profilePicture}
           draggable={false}
           className="h-36 w-36 rounded-full object-cover"
           alt="User's profile picture"
         />
-        <h4 className="font-medium text-primary-foreground">Adewale Ayuba</h4>
-        <h5 className="text-xs font-medium text-accent">
-          Ayubafemolajbshbsje20@gmail.com
-        </h5>
-        <article>
-          <img className="mr-1 inline" src={StarIcon} />
+        <h4 className="font-medium text-primary-foreground">{`${userData.firstName} ${userData.lastName}`}</h4>
+        <h5 className="text-xs font-medium text-accent">{userData.email}</h5>
+        <div>
+          <StarIcon className="mr-1 inline size-4" />
+          {/* <img className="mr-1 inline" src={StarIcon} /> */}
           <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
-        </article>
+        </div>
       </section>
 
       <section className="my-8 flex flex-row justify-between sm:px-8">
         <div className="flex flex-col items-center gap-6">
-          <img className="h-12 w-12" src={TodoIcon} />
+          <TodoIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">743+</p>
             <p className="text-xs font-medium text-accent">Ads</p>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
-          <img className="h-12 w-12" src={InsightIcon} />
+          <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">13+</p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
-          <img className="h-12 w-12" src={StarChatIcon} />
+          <StarChatIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
             <p className="text-xs font-medium">4.5</p>
             <p className="text-xs font-medium text-accent">Ratings</p>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
-          <img className="h-12 w-12" src={ChatIcon} />
+          <span className="rounded-full bg-[#E5DCFD] p-3">
+            <ChatIcon className="h-6 w-6 text-primary" />
+          </span>
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">5302</p>
             <p className="text-xs font-medium text-accent">Reviews</p>
@@ -244,4 +247,5 @@ interface DialogProps {
 
 interface UserInfoProps {
   closeView: () => void;
+  userData: User;
 }

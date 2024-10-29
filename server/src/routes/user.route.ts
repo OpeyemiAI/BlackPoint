@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import userController from '../controllers/user.controller';
+import UserController from '../controllers/user.controller';
 import { isAuthenticated } from '../middlewares/auth';
 import multer from 'multer';
 
@@ -9,12 +9,12 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 class UserRoutes {
   router: Router;
-  userController: userController;
+  userController: UserController;
   path: string;
 
   constructor() {
     this.router = Router();
-    this.userController = new userController();
+    this.userController = new UserController();
     this.path = '/user';
     this.router.use(isAuthenticated);
     this.initializeRoutes();
@@ -78,6 +78,18 @@ class UserRoutes {
       `${this.path}/update-picture`,
       upload.single('profilePicture'),
       useWrapper(this.userController.uploadPicture.bind(this.userController))
+    );
+
+    // Get User Notifications
+    this.router.get(
+      `${this.path}/notifications`,
+      useWrapper(this.userController.getUserNotifications.bind(this.userController))
+    );
+
+    // Mark notification as read
+    this.router.patch(
+      `${this.path}/notifications/:id`,
+      useWrapper(this.userController.markNotificationAsRead.bind(this.userController))
     );
   }
 }

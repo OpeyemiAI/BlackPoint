@@ -1,7 +1,7 @@
 import { BellIcon } from '@/assets/svg';
 import { useState } from 'react';
 import Notifications from '../Notifications';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 const Header = () => {
   const [showNotifications, setShowNotifications] = useState(false);

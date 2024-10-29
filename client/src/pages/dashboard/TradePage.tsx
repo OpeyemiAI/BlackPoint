@@ -2,10 +2,11 @@ import Button from '@/components/ui/Button';
 import Tabs from '@/components/ui/Tabs';
 import Trades from '@/components/trade/Trades';
 import { Link } from 'react-router-dom';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { useEffect, useState } from 'react';
 import Loader from '../Loader';
 import { getUserDrafts, getUserTrades } from '@/api/trade';
+import { SUBSCRIPTION_TYPE } from '@/types';
 
 export default function TradePage() {
   const { user } = useAuth();
@@ -21,7 +22,7 @@ export default function TradePage() {
         const fetchedDrafts = await getUserDrafts();
         const fetchedPublished = await getUserTrades();
 
-        setDraftTrades(fetchedDrafts.trades); // Assuming getTrades returns an object with 'trades'
+        setDraftTrades(fetchedDrafts.trades);
         setPublishedTrades(fetchedPublished.trades);
         setLoading(false);
       } catch (err) {
@@ -53,7 +54,7 @@ export default function TradePage() {
   }
 
   return (
-    <div className="inner-container overflow-y-auto">
+    <div className="inner-container h-full overflow-y-auto">
       <div className="mx-auto flex h-40 w-full rounded-xl bg-primary p-4">
         <div className="flex-center flex-1 border-r border-white">
           <div className="flex flex-col text-center text-white">
@@ -62,11 +63,8 @@ export default function TradePage() {
           </div>
         </div>
         <div className="relative flex-1">
-          <Button
-            className="absolute right-0 top-0 rounded-sm border text-xs capitalize"
-            onClick={() => {}}
-          >
-            {user?.subscription.active ? (
+          <Button className="absolute right-0 top-0 rounded-sm border-white text-xs capitalize">
+            {user?.subscription.type === SUBSCRIPTION_TYPE.PAID ? (
               <>{user.subscription.type}&nbsp;Plan</>
             ) : (
               <Link to="/subscription">Subscribe</Link>

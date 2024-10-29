@@ -18,7 +18,6 @@ export const signup = async (userData: UserData) => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred during signup. Please try again later.');
     } else {
       throw new Error('Something went wrong');
@@ -38,7 +37,6 @@ export const forgotPassword = async (email: string) => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -58,7 +56,6 @@ export const resetPassword = async (token: string, password: string) => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -76,7 +73,6 @@ export const resendVerificationCode = async (email: string) => {
     return response.data.message;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -94,7 +90,6 @@ export const verifyEmailOTP = async (email: string, otp: string) => {
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');

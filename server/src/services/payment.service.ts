@@ -1,16 +1,20 @@
-import axios from 'axios';
-import { PaymentModel } from '../models/payment';
-import { PAYMENT_STATUS } from '../interfaces';
-import { HttpError } from '../middlewares/error.handler';
+import axios from "axios";
+import { PaymentModel } from "../models/payment";
+import { PAYMENT_STATUS } from "../interfaces";
+import { HttpError } from "../middlewares/error.handler";
+import config from "../config";
+
+
 
 export default class PaymentService {
   private paystackSecretKey: string;
   private paystackBaseURL: string;
 
   constructor() {
-    this.paystackSecretKey = process.env.PAYSTACK_SECRET_KEY!;
+    this.paystackSecretKey = config.paystackSecretKey;
     this.paystackBaseURL = 'https://api.paystack.co';
   }
+
 
   async getPayments(
     startDate: any,
@@ -60,13 +64,13 @@ export default class PaymentService {
     };
   }
 
-  async initializePayment(email: string, amount: string, callback_url: string) {
+  async initializePayment(email: string, amount: number, callback_url: string) {
     try {
       const response = await axios.post(
         `${this.paystackBaseURL}/transaction/initialize`,
         {
           email,
-          amount,
+          amount: amount * 100,
           callback_url,
         },
         {
@@ -82,6 +86,7 @@ export default class PaymentService {
 
       return response;
     } catch (error: any) {
+
       if (error.response) {
         throw new Error(
           error.response.data.message || 'An error occurred. Please try again later.'
@@ -138,34 +143,16 @@ export default class PaymentService {
 
     const paystackResponse = await this.verifyPayment(reference);
 
+
     payment.status =
       paystackResponse.data.status === 'success'
         ? PAYMENT_STATUS.SUCCESS
         : PAYMENT_STATUS.FAILED;
+    payment.paymentMethod = paystackResponse.data.channel;
+    payment.currency = paystackResponse.data.currency;
     await payment.save();
 
     return payment;
   }
 
-  // async fetchTransactions() {
-  //     try {
-  //         const response = await axios.get(`${this.paystackBaseURL}/transaction`, {
-  //             headers: {
-  //                 Authorization: `Bearer ${this.paystackSecretKey}`,
-  //             },
-  //         });
-
-  //         if (!response.data.status) {
-  //             throw new Error(response.data.message);
-  //         }
-
-  //         return response.data.data;
-  //     } catch (error: any) {
-  //         if (error.response) {
-  //             throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
-  //         } else {
-  //             throw new Error('Something went wrong');
-  //         }
-  //     }
-  // }
 }

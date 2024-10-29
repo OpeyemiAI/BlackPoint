@@ -65,7 +65,6 @@ export const saveTrade = async (tradeData: TradeData) => {
     return await response.data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(
         error.response.data.message ||
           'An error occurred during signup. Please try again later.'
@@ -78,7 +77,7 @@ export const saveTrade = async (tradeData: TradeData) => {
 
 export const getTrades = async (query: string) => {
   try {
-    const response = await api.get('/trades');
+    const response = await api.get(`/trades${query ? `?${query}` : ''}`);
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -88,7 +87,6 @@ export const getTrades = async (query: string) => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -118,7 +116,6 @@ export const getUserTrades = async () => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -137,7 +134,6 @@ export const getUserDrafts = async () => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -156,10 +152,21 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
     return data;
   } catch (error: any) {
     if (error.response) {
-      // console.error(`Server responded with error: ${error.response.status} - ${error.response.data.message || error.response.statusText}`);
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
     }
+  }
+};
+
+export const deleteTrade = async (id: string) => {
+  try {
+    const response = await api.delete(`trades/admin/${id}`);
+    if (!response.data.success) {
+      throw new Error('Failed to delete currency');
+    }
+    return;
+  } catch (error) {
+    throw error;
   }
 };

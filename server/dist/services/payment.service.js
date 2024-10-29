@@ -57,7 +57,7 @@ var PaymentService = /** @class */ (function () {
                         _a.trys.push([0, 2, , 3]);
                         return [4 /*yield*/, axios_1.default.post("".concat(this.paystackBaseURL, "/transaction/initialize"), {
                                 email: email,
-                                amount: amount,
+                                amount: amount * 100,
                                 callback_url: callback_url
                             }, {
                                 headers: {
@@ -86,32 +86,17 @@ var PaymentService = /** @class */ (function () {
     };
     PaymentService.prototype.verifyPayment = function (reference) {
         return __awaiter(this, void 0, void 0, function () {
-            var response, error_2;
+            var response;
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0:
-                        _a.trys.push([0, 2, , 3]);
-                        return [4 /*yield*/, axios_1.default.get("".concat(this.paystackBaseURL, "/transaction/verify/").concat(reference), {
-                                headers: {
-                                    Authorization: "Bearer ".concat(this.paystackSecretKey),
-                                },
-                            })];
+                    case 0: return [4 /*yield*/, axios_1.default.get("".concat(this.paystackBaseURL, "/transaction/verify/").concat(reference), {
+                            headers: {
+                                Authorization: "Bearer ".concat(this.paystackSecretKey),
+                            },
+                        })];
                     case 1:
                         response = _a.sent();
-                        if (!response.data.status) {
-                            throw new Error(response.data.message);
-                        }
-                        return [2 /*return*/, response.data.data];
-                    case 2:
-                        error_2 = _a.sent();
-                        if (error_2.response) {
-                            throw new Error(error_2.response.data.message || 'An error occurred. Please try again later.');
-                        }
-                        else {
-                            throw new Error('Something went wrong');
-                        }
-                        return [3 /*break*/, 3];
-                    case 3: return [2 /*return*/];
+                        return [2 /*return*/, response.data];
                 }
             });
         });

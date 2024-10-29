@@ -15,6 +15,11 @@ var userSchema = new mongoose_1.Schema({
     rating: { type: Number, default: 0 },
     isVerified: { type: Boolean, default: false },
     subscription: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Subscription' },
+    status: {
+        type: String,
+        default: 'active',
+        enum: ['active', 'blocked', 'restricted'],
+    },
     googleId: { type: String, unique: true, sparse: true },
     isGoogleUser: { type: Boolean, default: false },
 }, {

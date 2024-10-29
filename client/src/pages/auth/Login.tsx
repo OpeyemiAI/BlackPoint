@@ -4,7 +4,7 @@ import AuthLayout from './AuthLayout';
 import Input from '@/components/ui/Input';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -14,6 +14,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
     setError('');
@@ -27,21 +28,26 @@ export default function Login() {
       setError('Password must be at least 6 characters');
       return;
     }
-
+    setLoading(true);
     try {
       await login(email, password);
       navigate('/home');
     } catch (err) {
       toast.error(`${err}`);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
+    setLoading(true);
     try {
       await googleLogin();
     } catch (err) {
       toast.error(`${err}`);
       // setError(`Google login failed. Please try again. ${err}`);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -82,7 +88,12 @@ export default function Login() {
 
           {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
-          <Button variant="primary" className="mt-6 w-full py-4" onClick={handleLogin}>
+          <Button
+            variant="primary"
+            className="mt-6 w-full py-4"
+            onClick={handleLogin}
+            loading={loading}
+          >
             Sign In
           </Button>
         </form>
@@ -96,6 +107,7 @@ export default function Login() {
           variant="secondary"
           onClick={handleGoogleLogin}
           className="flex-center w-full gap-2 font-medium"
+          disabled={loading}
           // className="mb-4 flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border-2 border-muted-foreground py-3 text-muted-foreground duration-300 hover:border-primary hover:text-primary"
         >
           <img src={GoogleIcon} />

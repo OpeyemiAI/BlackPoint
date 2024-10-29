@@ -27,6 +27,8 @@ const Payments = () => {
     fetchPayments();
   }, []);
 
+  console.log(payments);
+
   if (loading) {
     return <Loader />;
   }
@@ -74,7 +76,7 @@ const Payments = () => {
                 >
                   <path
                     d="M9.57 5.93018L3.5 12.0002L9.57 18.0702"
-                    stroke="#7C52F4"
+                    stroke="currentColor"
                     stroke-width="1.5"
                     stroke-miterlimit="10"
                     stroke-linecap="round"
@@ -82,7 +84,7 @@ const Payments = () => {
                   />
                   <path
                     d="M20.5 12H3.67001"
-                    stroke="#7C52F4"
+                    stroke="currentColor"
                     stroke-width="1.5"
                     stroke-miterlimit="10"
                     stroke-linecap="round"

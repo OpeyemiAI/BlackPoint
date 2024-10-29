@@ -5,15 +5,26 @@ import { UserModel } from '../models/users';
 import {
   comparePassword,
   generateOTP,
+  generateRefreshToken,
   generateToken,
   hashPassword,
   verifyToken,
 } from '../utils';
 import mailService from './mail.service';
 import { OTPModel } from '../models/OTP';
-import { SubscriptionModel } from '../models/subscriptions';
+import SubscriptionService from './subscription.service';
+import { RefreshTokenModel } from '../models/refreshToken';
+import config from '../config';
+
+
 
 export default class AuthService {
+  private subscriptionService: SubscriptionService
+
+  constructor() {
+    this.subscriptionService = new SubscriptionService()
+  }
+
   private async generateAndSendOTP(user: IUser): Promise<void> {
     const { email, firstName } = user;
 
@@ -27,6 +38,24 @@ export default class AuthService {
       code,
     });
     await mailService.sendVerificationCode(email, firstName, code);
+  }
+
+  private async saveRefreshToken(userId: string, token: string, expiryDate: Date) {
+    // Check if the user already has a refresh token
+    const existingToken = await RefreshTokenModel.findOne({ user: userId });
+
+    if (existingToken) {
+      // Update the existing token and expiry date
+      existingToken.token = token;
+      existingToken.expiryDate = expiryDate;
+      await existingToken.save();
+      return existingToken;
+    }
+
+    // If no existing token, create a new one
+    const refreshToken = new RefreshTokenModel({ user: userId, token, expiryDate });
+    await refreshToken.save();
+    return refreshToken;
   }
 
   async getUserById(userId: string): Promise<IUser | null> {
@@ -52,25 +81,11 @@ export default class AuthService {
     session.startTransaction();
 
     try {
-      const currentDate = new Date();
-
       const user = await UserModel.create([payload], { session });
 
-      const freeTrialSubscription = await SubscriptionModel.create(
-        [
-          {
-            type: 'free-trial',
-            active: true,
-            startedAt: currentDate.toISOString(),
-            endsAt: new Date(
-              currentDate.setMonth(currentDate.getMonth() + 1)
-            ).toISOString(),
-          },
-        ],
-        { session }
-      );
+      const freeTrialSubscription = await this.subscriptionService.createFreeTrialSubscription(user[0]._id as string, session)
 
-      user[0].subscription = freeTrialSubscription[0]._id as ObjectId;
+      user[0].subscription = freeTrialSubscription._id as ObjectId;
 
       if (!user[0].isVerified) {
         await this.generateAndSendOTP(user[0]);
@@ -81,11 +96,13 @@ export default class AuthService {
       session.endSession();
       const token = generateToken({ id: user[0].id, email: user[0].email });
 
-      return { token, user: user[0].toJSON() };
+      const { refreshToken, expiryDate } = generateRefreshToken(user[0].id)
+      await this.saveRefreshToken(user[0].id, refreshToken, expiryDate);
+
+      return { token, refreshToken, user: user[0].toJSON() };
     } catch (error) {
       await session.abortTransaction();
       session.endSession();
-      console.log(error);
       throw new HttpError('Failed to create user', 500);
     }
   }
@@ -94,21 +111,34 @@ export default class AuthService {
     const user = await this.getUserByEmail(email);
     if (!user) throw new HttpError('Invalid email or password', 404);
 
-    if (user.isGoogleUser) {
+    if (user.isGoogleUser && !user.password) {
       throw new HttpError('Sign in with Google', 400);
     }
-
-    // if (!user.isVerified) {
-    //   throw new HttpError('Email not verified', 400)
-    // }
 
     const isValidPassword = await comparePassword(password, user.password!);
     if (!isValidPassword) throw new HttpError('Invalid email or password', 401);
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
+    const { refreshToken, expiryDate } = generateRefreshToken(user.id)
+    await this.saveRefreshToken(user.id, refreshToken, expiryDate);
 
-    return { token, user: user.toJSON() };
+    return { token, refreshToken, user: user.toJSON() };
+  }
+
+  async refreshAccessToken(refreshToken: string) {
+    const payload = verifyToken(refreshToken, true)
+    const savedToken = await RefreshTokenModel.findOne({ user: payload.id, token: refreshToken });
+
+    if (!savedToken || savedToken.expiryDate < new Date()) {
+      throw new HttpError('Invalid or expired refresh token', 403);
+    }
+
+    const user = await this.getUserById(payload.id);
+    if (!user) throw new HttpError('Account not found', 404);
+
+    const token = generateToken({ id: user.id, email: user.email });
+    return token;
   }
 
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
@@ -137,7 +167,7 @@ export default class AuthService {
 
     const code = generateOTP();
     const token = generateToken({ id: user.id, code }, '5m');
-    const resetLink = `${process.env.FRONTEND_URL}/change-password?token=${token}`;
+    const resetLink = `${config.frontendUrl}/change-password?token=${token}`;
 
     // SEND PASSWORD RESET LINK TO USER MAIL
     await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);

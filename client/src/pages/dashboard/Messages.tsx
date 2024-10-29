@@ -1,47 +1,98 @@
-import user from '@/assets/temp-user.png';
 import MessageComponent from '@/components/dashboard/Message';
 import UserInfo from '@/components/dashboard/UserInfo';
 import Chat from '@/components/dashboard/Chat';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SearchInput from '@/components/ui/SearchInput';
 import { CandleIcon, SearchIcon } from '@/assets/svg';
+import { useAuth } from '@/hooks/useAuth';
+import { useChat } from '@/hooks/useChat';
+import { getConversations } from '@/api/messages';
+import { format } from 'date-fns';
 
 const Messages = () => {
-  const [view, setView] = useState<'PROFILE' | 'MESSAGE' | undefined>(undefined);
+  const { user } = useAuth();
+  const {
+    selectedConversation,
+    selectedParticipant,
+    conversations,
+    setConversations,
+    openProfile,
+    openChat,
+    closeChat,
+  } = useChat();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    async function fetchConversations() {
+      const response = await getConversations();
+      setConversations(response.data);
+    }
+
+    fetchConversations();
+
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [setConversations]);
 
   return (
-    <div className="flex flex-row justify-between gap-4 overflow-hidden">
-      <main
-        className={`mt-4 h-screen min-w-64 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-24 ${view != undefined && 'hidden md:block'}`}
-      >
-        <header>
-          <h3 className="mb-3 text-lg font-semibold">All Messages</h3>
+    <div className="flex h-full flex-row">
+      {/* For large screens, show both conversation list and chat/profile */}
+      {!isMobile || (!selectedConversation && !selectedParticipant) ? (
+        <aside
+          className={`min-w-60 flex-1 flex-col overflow-y-auto border-r md:block ${selectedConversation || selectedParticipant ? 'hidden md:flex' : ''}`}
+        >
+          <header className="p-4">
+            <h3 className="mb-2 text-lg font-semibold">All Messages</h3>
+            <SearchInput
+              leftIcon={SearchIcon}
+              placeholder="Search messages"
+              rightIcon={CandleIcon}
+            />
+          </header>
+          <section className="mt-2">
+            {conversations.length === 0 ? (
+              <p className="mx-auto text-center font-light">No conversations yet...</p>
+            ) : (
+              conversations
+                .filter((conversation) => conversation.lastMessage)
+                .map((conversation) =>
+                  conversation.participants
+                    .filter((participant) => participant._id !== user?._id)
+                    .map((participant) => (
+                      <MessageComponent
+                        key={conversation._id}
+                        name={participant.firstName}
+                        lastMessage={conversation.lastMessage.content}
+                        time={format(
+                          new Date(conversation.lastMessage.timestamp!),
+                          'hh:mm aa'
+                        )}
+                        profile_picture={participant.profilePicture}
+                        onProfileClick={() => openProfile(participant)}
+                        onMessageClick={() => openChat(participant, conversation)}
+                      />
+                    ))
+                )
+            )}
+          </section>
+        </aside>
+      ) : null}
 
-          <SearchInput
-            leftIcon={SearchIcon}
-            placeholder="Search messages"
-            rightIcon={CandleIcon}
-          />
-        </header>
-
-        <section className="mt-6">
-          {/* <p className="mx-auto w-full text-center font-light">Looks empty here...</p> */}
-          <MessageComponent
-            name="Ademidewa Falodunmi"
-            description="Hello can we talk more about the USD/NGN trade, i need............"
-            time="1hr"
-            profile_picture={user}
-            onProfileClick={() => setView('PROFILE')}
-            onMessageClick={() => setView('MESSAGE')}
-          />
-        </section>
-      </main>
-      {view === 'PROFILE' && <UserInfo closeView={() => setView(undefined)} />}
-      {view === 'MESSAGE' && (
-        <Chat
-          closeView={() => setView(undefined)}
-          onProfileClick={() => setView('PROFILE')}
-        />
+      {/* Chat/Profile on the right or switch to full screen on mobile */}
+      {selectedParticipant && !selectedConversation && (
+        <div className={`flex-1 ${isMobile ? 'block' : 'hidden md:flex'}`}>
+          <UserInfo userData={selectedParticipant} closeView={closeChat} />
+        </div>
+      )}
+      {selectedConversation && (
+        <div className={`flex-1 ${isMobile ? 'block' : 'hidden md:flex'}`}>
+          <Chat conversation={selectedConversation} closeView={closeChat} />
+        </div>
       )}
     </div>
   );

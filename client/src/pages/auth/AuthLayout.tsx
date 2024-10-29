@@ -1,6 +1,6 @@
 import React from 'react';
 import AuthSlider from '@/components/AuthSlider';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
 
 interface AuthLayoutProps {
@@ -19,7 +19,7 @@ export default function AuthLayout({
   const { user } = useAuth();
 
   // If the user is logged in, redirect to the marketplace
-  if (user?.isVerified) {
+  if (user && user?.isVerified) {
     return <Navigate to="/home" replace />;
   }
   return (

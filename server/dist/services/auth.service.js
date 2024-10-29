@@ -45,9 +45,11 @@ var users_1 = require("../models/users");
 var utils_1 = require("../utils");
 var mail_service_1 = __importDefault(require("./mail.service"));
 var OTP_1 = require("../models/OTP");
-var subscriptions_1 = require("../models/subscriptions");
+var subscription_service_1 = __importDefault(require("./subscription.service"));
+var refreshToken_1 = require("../models/refreshToken");
 var AuthService = /** @class */ (function () {
     function AuthService() {
+        this.subscriptionService = new subscription_service_1.default();
     }
     AuthService.prototype.generateAndSendOTP = function (user) {
         return __awaiter(this, void 0, void 0, function () {
@@ -57,16 +59,14 @@ var AuthService = /** @class */ (function () {
                     case 0:
                         email = user.email, firstName = user.firstName;
                         // Delete any existing OTP code for the user
-                        return [4 /*yield*/, OTP_1.OTPModel.deleteOne({ email: email })
-                            // Generate new code and send the mail
-                        ];
+                        return [4 /*yield*/, OTP_1.OTPModel.deleteOne({ email: email })];
                     case 1:
                         // Delete any existing OTP code for the user
                         _a.sent();
                         code = (0, utils_1.generateOTP)();
                         return [4 /*yield*/, OTP_1.OTPModel.create({
                                 email: email,
-                                code: code
+                                code: code,
                             })];
                     case 2:
                         _a.sent();
@@ -74,6 +74,32 @@ var AuthService = /** @class */ (function () {
                     case 3:
                         _a.sent();
                         return [2 /*return*/];
+                }
+            });
+        });
+    };
+    AuthService.prototype.saveRefreshToken = function (userId, token, expiryDate) {
+        return __awaiter(this, void 0, void 0, function () {
+            var existingToken, refreshToken;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, refreshToken_1.RefreshTokenModel.findOne({ user: userId })];
+                    case 1:
+                        existingToken = _a.sent();
+                        if (!existingToken) return [3 /*break*/, 3];
+                        // Update the existing token and expiry date
+                        existingToken.token = token;
+                        existingToken.expiryDate = expiryDate;
+                        return [4 /*yield*/, existingToken.save()];
+                    case 2:
+                        _a.sent();
+                        return [2 /*return*/, existingToken];
+                    case 3:
+                        refreshToken = new refreshToken_1.RefreshTokenModel({ user: userId, token: token, expiryDate: expiryDate });
+                        return [4 /*yield*/, refreshToken.save()];
+                    case 4:
+                        _a.sent();
+                        return [2 /*return*/, refreshToken];
                 }
             });
         });
@@ -110,86 +136,113 @@ var AuthService = /** @class */ (function () {
     };
     AuthService.prototype.createUser = function (payload) {
         return __awaiter(this, void 0, void 0, function () {
-            var userExists, _a, session, currentDate, user, freeTrialSubscription, token, error_1;
-            return __generator(this, function (_b) {
-                switch (_b.label) {
+            var userExists, _a, session, user, freeTrialSubscription, token, _b, refreshToken, expiryDate, error_1;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
                     case 0: return [4 /*yield*/, this.getUserByEmail(payload.email)];
                     case 1:
-                        userExists = _b.sent();
+                        userExists = _c.sent();
                         if (userExists)
                             throw new Error('User already exists');
                         if (!payload.password) return [3 /*break*/, 3];
                         _a = payload;
                         return [4 /*yield*/, (0, utils_1.hashPassword)(payload.password)];
                     case 2:
-                        _a.password = _b.sent();
-                        _b.label = 3;
+                        _a.password = _c.sent();
+                        _c.label = 3;
                     case 3: return [4 /*yield*/, (0, mongoose_1.startSession)()];
                     case 4:
-                        session = _b.sent();
+                        session = _c.sent();
                         session.startTransaction();
-                        _b.label = 5;
+                        _c.label = 5;
                     case 5:
-                        _b.trys.push([5, 12, , 14]);
-                        currentDate = new Date();
+                        _c.trys.push([5, 13, , 15]);
                         return [4 /*yield*/, users_1.UserModel.create([payload], { session: session })];
                     case 6:
-                        user = _b.sent();
-                        return [4 /*yield*/, subscriptions_1.SubscriptionModel.create([{
-                                    type: 'free-trial',
-                                    active: true,
-                                    startedAt: currentDate.toISOString(),
-                                    endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(),
-                                }], { session: session })];
+                        user = _c.sent();
+                        return [4 /*yield*/, this.subscriptionService.createFreeTrialSubscription(user[0]._id, session)];
                     case 7:
-                        freeTrialSubscription = _b.sent();
-                        user[0].subscription = freeTrialSubscription[0]._id;
+                        freeTrialSubscription = _c.sent();
+                        user[0].subscription = freeTrialSubscription._id;
                         if (!!user[0].isVerified) return [3 /*break*/, 9];
                         return [4 /*yield*/, this.generateAndSendOTP(user[0])];
                     case 8:
-                        _b.sent();
-                        _b.label = 9;
+                        _c.sent();
+                        _c.label = 9;
                     case 9: return [4 /*yield*/, user[0].save({ session: session })];
                     case 10:
-                        _b.sent();
+                        _c.sent();
                         return [4 /*yield*/, session.commitTransaction()];
                     case 11:
-                        _b.sent();
+                        _c.sent();
                         session.endSession();
                         token = (0, utils_1.generateToken)({ id: user[0].id, email: user[0].email });
-                        return [2 /*return*/, { token: token, user: user[0].toJSON() }];
+                        _b = (0, utils_1.generateRefreshToken)(user[0].id), refreshToken = _b.refreshToken, expiryDate = _b.expiryDate;
+                        return [4 /*yield*/, this.saveRefreshToken(user[0].id, refreshToken, expiryDate)];
                     case 12:
-                        error_1 = _b.sent();
-                        return [4 /*yield*/, session.abortTransaction()];
+                        _c.sent();
+                        return [2 /*return*/, { token: token, refreshToken: refreshToken, user: user[0].toJSON() }];
                     case 13:
-                        _b.sent();
+                        error_1 = _c.sent();
+                        return [4 /*yield*/, session.abortTransaction()];
+                    case 14:
+                        _c.sent();
                         session.endSession();
+                        console.log(error_1);
                         throw new error_handler_1.HttpError('Failed to create user', 500);
-                    case 14: return [2 /*return*/];
+                    case 15: return [2 /*return*/];
                 }
             });
         });
     };
     AuthService.prototype.login = function (email, password) {
         return __awaiter(this, void 0, void 0, function () {
-            var user, isValidPassword, token;
-            return __generator(this, function (_a) {
-                switch (_a.label) {
+            var user, isValidPassword, token, _a, refreshToken, expiryDate;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
                     case 0: return [4 /*yield*/, this.getUserByEmail(email)];
                     case 1:
-                        user = _a.sent();
+                        user = _b.sent();
                         if (!user)
                             throw new error_handler_1.HttpError('Invalid email or password', 404);
-                        if (user.isGoogleUser) {
+                        if (user.isGoogleUser && !user.password) {
                             throw new error_handler_1.HttpError('Sign in with Google', 400);
                         }
                         return [4 /*yield*/, (0, utils_1.comparePassword)(password, user.password)];
                     case 2:
-                        isValidPassword = _a.sent();
+                        isValidPassword = _b.sent();
                         if (!isValidPassword)
                             throw new error_handler_1.HttpError('Invalid email or password', 401);
                         token = (0, utils_1.generateToken)({ id: user.id, email: user.email });
-                        return [2 /*return*/, { token: token, user: user.toJSON() }];
+                        _a = (0, utils_1.generateRefreshToken)(user.id), refreshToken = _a.refreshToken, expiryDate = _a.expiryDate;
+                        return [4 /*yield*/, this.saveRefreshToken(user.id, refreshToken, expiryDate)];
+                    case 3:
+                        _b.sent();
+                        return [2 /*return*/, { token: token, refreshToken: refreshToken, user: user.toJSON() }];
+                }
+            });
+        });
+    };
+    AuthService.prototype.refreshAccessToken = function (refreshToken) {
+        return __awaiter(this, void 0, void 0, function () {
+            var payload, savedToken, user, token;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        payload = (0, utils_1.verifyToken)(refreshToken, true);
+                        return [4 /*yield*/, refreshToken_1.RefreshTokenModel.findOne({ user: payload.id, token: refreshToken })];
+                    case 1:
+                        savedToken = _a.sent();
+                        if (!savedToken || savedToken.expiryDate < new Date()) {
+                            throw new error_handler_1.HttpError('Invalid or expired refresh token', 403);
+                        }
+                        return [4 /*yield*/, this.getUserById(payload.id)];
+                    case 2:
+                        user = _a.sent();
+                        if (!user)
+                            throw new error_handler_1.HttpError('Account not found', 404);
+                        token = (0, utils_1.generateToken)({ id: user.id, email: user.email });
+                        return [2 /*return*/, token];
                 }
             });
         });

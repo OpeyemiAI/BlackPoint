@@ -2,12 +2,12 @@ import AuthLayout from './AuthLayout';
 import VerifyIcon from '@/assets/svg/verify.svg';
 import ArrowIcon from '@/assets/svg/arrow-horizontal.svg';
 import Button from '@/components/ui/Button';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { InputOtp } from 'primereact/inputotp';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { resendVerificationCode, verifyEmailOTP } from '@/api/auth';
-import { useAuth } from '@/context/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Verify() {
   const { user, setUser } = useAuth();
@@ -17,6 +17,15 @@ export default function Verify() {
   const [loading, setLoading] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const [canResend, setCanResend] = useState(true);
+
+  useEffect(() => {
+    if (user?.isVerified) {
+      navigate('/dashboard');
+    }
+    if (!user?.email) {
+      navigate('/login');
+    }
+  }, [user, navigate]);
 
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();

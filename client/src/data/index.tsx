@@ -1,5 +1,13 @@
-export const user = {
-  id: '1',
+import {
+  Notification,
+  SUBSCRIPTION_STATUS,
+  SUBSCRIPTION_TYPE,
+  User,
+  NOTIFICATION_TYPE,
+} from '@/types';
+
+export const user: User = {
+  _id: '1',
   firstName: 'Julius',
   lastName: 'Adedamola',
   email: 'jadedamola@gmail.com',
@@ -7,10 +15,19 @@ export const user = {
   isVerified: true,
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
   rating: 4,
+  phone: '',
   subscription: {
-    type: 'monthly',
-    active: true,
+    type: SUBSCRIPTION_TYPE.TRIAL,
+    status: SUBSCRIPTION_STATUS.INACTIVE,
+    _id: '',
+    user: {},
+    startDate: new Date(),
+    endDate: new Date(),
   },
+  status: 'active',
+  isGoogleUser: false,
+  createdAt: '',
+  updatedAt: '',
 };
 
 const trader = {
@@ -23,8 +40,8 @@ const trader = {
   profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',
   rating: 3.5,
   subscription: {
-    type: 'free trial',
-    active: false,
+    type: SUBSCRIPTION_TYPE.TRIAL,
+    status: SUBSCRIPTION_STATUS.ACTIVE,
   },
 };
 
@@ -65,5 +82,17 @@ export const trades = [
     views: '200',
     paymentMode: 'All payment mode',
     postedBy: user,
+  },
+];
+
+export const notifications: Notification[] = [
+  {
+    _id: '1',
+    title: 'Restriction',
+    message:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tristique ex vel neque bibendum, id ultricies neque finibus.',
+    date: 'Sep 21, 2024 | 12:34',
+    isRead: false,
+    type: NOTIFICATION_TYPE.INFO,
   },
 ];

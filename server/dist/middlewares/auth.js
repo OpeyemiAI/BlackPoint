@@ -7,7 +7,9 @@ var isAuthenticated = function (req, res, next) {
     var _a;
     var token = (_a = req.headers.authorization) === null || _a === void 0 ? void 0 : _a.split(' ')[1];
     if (!token && req.cookies) {
-        token = req.cookies['__bpacetkn'];
+        // token = req.cookies['__bpacetkn'];
+        var cookieName = process.env.ACCESS_COOKIE_NAME;
+        token = req.cookies[cookieName];
     }
     if (!token)
         throw new error_handler_1.HttpError('Unauthorized', 401);
@@ -16,6 +18,7 @@ var isAuthenticated = function (req, res, next) {
         if (!req.user)
             req.user = {};
         req.user.id = payload.id;
+        req.user.email = payload.email;
         next();
     }
     catch (error) {

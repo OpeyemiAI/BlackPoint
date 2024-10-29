@@ -12,11 +12,6 @@ export default class PaymentController extends BaseController {
 
   async getPayments(req: Request, res: Response) {
     const { page = 1, limit = 10, startDate, endDate, range } = req.query;
-    const filter: any = {
-      startDate,
-      endDate,
-      range,
-    };
 
     const payments = await this.paymentService.getPayments(
       startDate,
@@ -36,7 +31,6 @@ export default class PaymentController extends BaseController {
         amount,
         'http://localhost:5173/success'
       );
-      console.log('Payment response', paymentResponse.data);
 
       this.success(
         res,

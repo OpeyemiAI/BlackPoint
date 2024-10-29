@@ -1,106 +1,201 @@
-import user from '@/assets/temp-user.png';
-import PhoneIcon from '@/assets/svg/chat-icons/phone_call.svg';
-import EllipsisIcon from '@/assets/svg/chat-icons/ellipsis.svg';
-import SendIcon from '@/assets/svg/chat-icons/send.svg';
+import { useEffect, useRef, useState } from 'react';
+import { format } from 'date-fns';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
-import ArrowIcon from '@/assets/svg/arrow-horizontal-big.svg';
+import { useAuth } from '@/hooks/useAuth';
+import { Conversation, Message } from '@/types';
+import { getConversation } from '@/api/messages';
+import { useChat } from '@/hooks/useChat';
+import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
+import { useSocket } from '@/hooks/useSocket';
 
-const Message = ({ content, time }: MessageProps) => {
+interface ChatProps {
+  closeView: () => void;
+  conversation: Conversation;
+}
+
+interface MessageBubbleProps {
+  message: Partial<Message>;
+  isSentByUser: boolean;
+}
+
+const MessageBubble = ({ message, isSentByUser }: MessageBubbleProps) => {
   return (
-    <div className="w-fit max-w-[500px] self-start">
-      <p className="rounded-md bg-white p-4 text-primary-foreground">{content}</p>
-      <span className="text-accent">{time}</span>
+    <div className={`w-fit max-w-[500px] ${isSentByUser ? 'self-end' : 'self-start'}`}>
+      <div
+        className={`rounded-md p-3 ${
+          isSentByUser ? 'bg-primary text-white' : 'bg-white text-primary-foreground'
+        } user-select-text`}
+        style={{ whiteSpace: 'pre-wrap' }}
+      >
+        {message.content}
+      </div>
+      <p
+        className={`mt-1 text-xs ${isSentByUser ? 'text-end text-accent' : 'text-accent'}`}
+      >
+        {format(new Date(message.timestamp!), 'dd-MM-yy hh:mmaa')}
+      </p>
     </div>
   );
 };
 
-const Reply = ({ content, time }: MessageProps) => {
-  return (
-    <div className="w-fit max-w-[500px] self-end">
-      <p className="rounded-md bg-primary p-4 text-white">{content}</p>
-      <p className="w-full text-end text-accent">{time}</p>
-    </div>
-  );
-};
+const Chat = ({ conversation, closeView }: ChatProps) => {
+  const { user } = useAuth();
+  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived } = useSocket();
+  const {
+    selectedParticipant: receiver,
+    conversations,
+    setConversations,
+    openProfile,
+  } = useChat();
+  const [messageText, setMessageText] = useState<string>('');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-const Chat = ({ onProfileClick, closeView }: ChatProps) => {
+  useEffect(() => {
+    async function fetchMessages() {
+      if (conversation) {
+        try {
+          const response = await getConversation(conversation._id);
+          setMessages(response.messages);
+        } catch (err) {
+          console.error('Failed to fetch messages:', err);
+        } finally {
+          setLoading(false);
+        }
+      }
+    }
+
+    if (conversation) {
+      setLoading(true);
+      fetchMessages();
+      joinChat(conversation._id);
+    }
+
+    return () => {
+      leaveChat(conversation._id);
+    };
+  }, [conversation, joinChat, leaveChat]);
+
+  useEffect(() => {
+    const handleMessageReceive = (newMessage: Message) => {
+      setMessages((prevMessages) => [...prevMessages, newMessage]);
+      setConversations(
+        conversations.map((conv) =>
+          conv._id === conversation._id ? { ...conv, lastMessage: newMessage } : conv
+        )
+      );
+    };
+
+    onMessageReceived(handleMessageReceive);
+
+    return () => {
+      socket?.off('receive_message', handleMessageReceive);
+    };
+  }, [setConversations, conversations, conversation._id, onMessageReceived, socket]);
+
+  useEffect(() => {
+    if (lastMessageRef.current) {
+      lastMessageRef.current.focus();
+    }
+    inputRef.current?.focus();
+  }, [messages]);
+
+  const handleSendMessage = () => {
+    if (!messageText.trim() || !receiver) return;
+
+    const newMessage = {
+      _id: new Date().toISOString(),
+      sender: user!._id,
+      receiver: receiver?._id,
+      content: messageText,
+      timestamp: new Date().toISOString(),
+    } as Message;
+
+    sendMessage(conversation._id, newMessage);
+
+    setMessages((prevMessages) => [...prevMessages, newMessage]);
+
+    setConversations(
+      conversations.map((conv) =>
+        conv._id === conversation._id ? { ...conv, lastMessage: newMessage } : conv
+      )
+    );
+
+    setMessageText('');
+  };
+
   return (
-    <aside className="relative h-full w-full border-l border-transparent pb-16 md:w-2/3 md:border-accent-foreground">
-      <header className="sticky -top-2 flex flex-row gap-1 border-b bg-background py-4 shadow-md md:hidden">
-        <img src={ArrowIcon} onClick={closeView} alt="Go back" />
+    <aside className="h-full w-full flex-1 border-l border-transparent sm:pb-16 md:border-accent-foreground">
+      <header className="sticky -top-2 flex flex-row gap-1 border-b bg-background px-4 py-4 shadow-md">
+        <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
       </header>
-      <section className="flex w-full flex-row items-center justify-between border-l bg-[#E2E2E2] p-4 md:border-none">
-        <div className="flex flex-row items-center gap-1">
-          <img
-            src={user}
-            alt="User's profile picture"
-            className="h-8 w-8 cursor-pointer rounded-full border-2 border-accent object-cover hover:border-secondary-foreground"
-            onClick={onProfileClick}
-          />
-          <div className="flex flex-col">
-            <h3 className="font-medium text-primary-foreground">Ajala Matthew</h3>
-            <span className="text-xs text-accent">ajala@matthiew</span>
-          </div>
+      {loading ? (
+        <div className="flex h-full items-center justify-center">
+          <p>Loading chat...</p>
         </div>
+      ) : (
+        <div className="sm:relative">
+          <section className="flex w-full flex-row items-center justify-between border-l bg-[#E2E2E2] p-4 md:border-none">
+            <div className="flex flex-row items-center gap-1">
+              <img
+                src={receiver?.profilePicture}
+                alt="User's profile picture"
+                className="h-8 w-8 cursor-pointer rounded-full border-2 border-accent object-cover hover:border-secondary-foreground"
+                onClick={() => openProfile(receiver!)}
+              />
+              <div className="flex flex-col">
+                <h3 className="font-medium text-primary-foreground">
+                  {receiver?.firstName + ' ' + receiver?.lastName}
+                </h3>
+                <span className="text-xs text-accent">{receiver?.email}</span>
+              </div>
+            </div>
 
-        <div className="flex flex-row gap-4">
-          <img className="h-6" src={PhoneIcon} alt="Call {user}" />
-          <img className="h-6" src={EllipsisIcon} alt="More info" />
+            <div className="flex flex-row gap-4">
+              <a href={`tel:${receiver?.phoneNumber}`}>
+                <PhoneIcon className="h-6" />
+              </a>
+              <EllipsisIcon className="h-6" />
+            </div>
+          </section>
+
+          <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 pb-12 md:border-none">
+            {messages.length === 0 ? (
+              <p className="text-center text-accent">No messages yet...</p>
+            ) : (
+              messages.map((message) => (
+                <MessageBubble
+                  key={message._id}
+                  message={message}
+                  isSentByUser={message.receiver !== user?._id}
+                />
+              ))
+            )}
+            <div ref={lastMessageRef} tabIndex={-1} />
+          </section>
+
+          <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:bottom-0">
+            <Input
+              ref={inputRef}
+              placeholder="Type here"
+              type="text"
+              value={messageText}
+              onChange={(e) => setMessageText(e.target.value)}
+              onKeyUp={(e) => e.key === 'Enter' && handleSendMessage()}
+            />
+            <Button className="flex-center">
+              <SendIcon className="h-6" />
+              Send
+            </Button>
+          </section>
         </div>
-      </section>
-
-      <section className="flex h-full flex-col gap-4 overflow-y-scroll border-l p-4 pb-44 md:border-none md:pb-24">
-        <Message
-          content="Hello, i saw your post about the USD/NGN trade are you available for it right now?"
-          time="11:23AM"
-        />
-        <Reply
-          content="Yes, I'd be happy to help! Please confirm my availability."
-          time="11:22AM"
-        />
-        <Reply
-          content="Yes, I'd be happy to help! Please confirm my availability."
-          time="11:22AM"
-        />{' '}
-        <Reply
-          content="Yes, I'd be happy to help! Please confirm my availability."
-          time="11:22AM"
-        />{' '}
-        <Reply
-          content="Yes, I'd be happy to help! Please confirm my availability."
-          time="11:22AM"
-        />{' '}
-        <Reply
-          content="Yes, I'd be happy to help! Please confirm my availability."
-          time="11:22AM"
-        />{' '}
-        <Message
-          content="Hello, i saw your post about the USD/NGN trade are you available for it right now?"
-          time="11:23AM"
-        />
-      </section>
-
-      <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 bg-background px-1 pb-3 md:gap-12 md:px-4">
-        <Input placeholder="Type here" type="text" />
-        <Button className="flex flex-row items-center py-0 pl-8 pr-12">
-          <img src={SendIcon} className="h-8" alt="Send Message" />
-          Send
-        </Button>
-      </section>
+      )}
     </aside>
   );
 };
 
 export default Chat;
-
-interface MessageProps {
-  content: string;
-  time: string;
-}
-
-interface ChatProps {
-  onProfileClick: () => void;
-  closeView: () => void;
-}

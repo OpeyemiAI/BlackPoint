@@ -57,7 +57,6 @@ export enum PAYMENT_STATUS {
   PENDING = 'pending',
   SUCCESS = 'success',
   FAILED = 'failed',
-  CANCELLED = 'cancelled',
 }
 
 export interface IPayment extends Document {
@@ -76,11 +75,18 @@ export interface IPlan extends Document {
   amount: number;
   durationInMonths: number;
 }
-export interface ICurrency extends Document {
-  name: string;
-  symbol: string;
-  active: boolean;
-  rate: number;
+
+export interface IConversation extends Document {
+  participants: Schema.Types.ObjectId[];
+  messages: Schema.Types.ObjectId[];
+  lastMessage: Schema.Types.ObjectId;
+}
+
+export interface IMessage extends Document {
+  sender: Schema.Types.ObjectId;
+  receiver: Schema.Types.ObjectId;
+  content: string;
+  timestamp: Date;
 }
 
 export interface IReports extends Document {
@@ -88,4 +94,32 @@ export interface IReports extends Document {
   description: string;
   proof?: Express.Multer.File;
   postedBy: Schema.Types.ObjectId;
+}
+
+export enum NOTIFICATION_TYPE {
+  TRADE = 'trade',
+  MESSAGE = 'message',
+  WARNING = 'warning',
+  INFO = 'info',
+}
+export interface INotification extends Document {
+  user: Schema.Types.ObjectId;
+  title: string;
+  type: NOTIFICATION_TYPE;
+  message: string;
+  isRead: boolean;
+  date: Date;
+}
+
+export interface IRefreshToken extends Document {
+  user: Schema.Types.ObjectId;
+  token: string;
+  expiryDate: Date;
+}
+
+export interface ICurrency extends Document {
+  name: string;
+  symbol: string;
+  active: boolean;
+  rate: number;
 }

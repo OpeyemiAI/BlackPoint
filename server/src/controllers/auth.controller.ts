@@ -6,10 +6,8 @@ import {
   otpSchema,
   signupSchema
 } from '../validation/auth.schema';
+import config from '../config';
 
-const accessCookie = process.env.ACCESS_COOKIE_NAME!;
-const resetCookie = process.env.PASSWORD_COOKIE_NAME!;
-const domain = process.env.DOMAIN!;
 
 export default class AuthController extends BaseController {
   private authService: AuthService;
@@ -31,23 +29,39 @@ export default class AuthController extends BaseController {
   async register(req: Request, res: Response): Promise<any> {
     this.validate(signupSchema, req.body);
 
-    const { user, token } = await this.authService.createUser(req.body);
+    const { user, token, refreshToken } = await this.authService.createUser(req.body);
     if (user) {
-      res.cookie(accessCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
-      return this.success(res, 'User created', 201, user);
+      res.cookie(config.accessCookie, token, { httpOnly: true, secure: true });
+      return this.success(res, 'User created', 201, { token, refreshToken, user });
     }
   }
 
   async login(req: Request, res: Response): Promise<any> {
     this.validate(loginSchema, req.body);
 
-    const { user, token } = await this.authService.login(
+    const { user, token, refreshToken } = await this.authService.login(
       req.body.email,
       req.body.password
     );
     if (user) {
-      res.cookie(accessCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
-      return this.success(res, 'Login successful', 200, user);
+      res.cookie(config.accessCookie, token, { httpOnly: true, secure: true });
+      return this.success(res, 'Login successful', 200, { token, refreshToken, user });
+    }
+  }
+
+  async refreshAccessToken(req: Request, res: Response): Promise<any> {
+    let refreshToken = req.cookies.refreshToken || req.body.refreshToken;
+    console.log({ refreshToken, body: req.body });
+
+    if (!refreshToken) return this.error(res, 'Refresh token required', 401);
+
+    try {
+
+      const token = await this.authService.refreshAccessToken(refreshToken)
+      res.cookie(config.accessCookie, token, { httpOnly: true, secure: true });
+      return this.success(res, 'Access token refreshed', 200, { token });
+    } catch (error) {
+      return this.error(res, 'Invalid or expired refresh token', 403);
     }
   }
 
@@ -55,7 +69,7 @@ export default class AuthController extends BaseController {
     this.validate(emailSchema, req.body);
     const token = await this.authService.forgotPassword(req.body.email);
     if (token) {
-      res.cookie(resetCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
+      res.cookie(config.resetCookie, token, { httpOnly: true, secure: true });
       this.success(res, 'Password reset link sent', 200);
     }
   }
@@ -87,8 +101,8 @@ export default class AuthController extends BaseController {
   }
 
   async logout(req: Request, res: Response): Promise<any> {
-    res.clearCookie(accessCookie);
-    res.clearCookie(resetCookie);
+    res.clearCookie(config.accessCookie);
+    res.clearCookie(config.resetCookie);
     this.success(res, 'Logged out successfully', 200);
   }
 }

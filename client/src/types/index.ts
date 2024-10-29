@@ -6,21 +6,13 @@ export interface User {
   phone: string;
   profilePicture: string;
   phoneNumber: string;
-  rating: number;
   isVerified: boolean;
+  rating: number;
+  subscription: Subscription;
   status: 'active' | 'blocked' | 'restricted';
   isGoogleUser: boolean;
   createdAt: string;
   updatedAt: string;
-  subscription: {
-    _id: string;
-    type: string;
-    active: true;
-    startedAt: string;
-    endsAt: string;
-    createdAt: string;
-    updatedAt: string;
-  };
 }
 
 export interface Trade {
@@ -33,7 +25,43 @@ export interface Trade {
   views: string;
   paymentMode: string;
   currency: string;
-  postedBy: Partial<User>;
+  postedBy: User;
+}
+
+export interface Subscription {
+  _id: string;
+  user: User;
+  status: SUBSCRIPTION_STATUS;
+  type: SUBSCRIPTION_TYPE;
+  startDate: Date;
+  endDate: Date;
+  payment?: [];
+}
+
+export enum SUBSCRIPTION_TYPE {
+  TRIAL = 'trial',
+  PAID = 'paid',
+}
+
+export enum SUBSCRIPTION_STATUS {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  CANCELLED = 'cancelled',
+}
+
+export interface Message {
+  _id: string;
+  sender: string;
+  receiver: string;
+  content: string;
+  timestamp: string;
+}
+
+export interface Conversation {
+  _id: string;
+  participants: User[];
+  messages: Message[];
+  lastMessage: Message;
 }
 
 export interface Currency {
@@ -44,6 +72,28 @@ export interface Currency {
   rate: number;
 }
 
+export enum NOTIFICATION_TYPE {
+  TRADE = 'trade',
+  MESSAGE = 'message',
+  WARNING = 'warning',
+  INFO = 'info',
+}
+
+export interface Notification {
+  _id: string;
+  title: string;
+  message: string;
+  type: NOTIFICATION_TYPE;
+  isRead: boolean;
+  date: string;
+}
+
+export interface Plan {
+  _id: string;
+  name: string;
+  amount: number;
+  durationInMonths: number;
+}
 export interface Payment {
   _id: string;
 }

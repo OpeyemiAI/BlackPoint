@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import ReportService from '../services/report.service';
 
-export default class CurrencyController extends BaseController {
+export default class ReportController extends BaseController {
   private reportService: ReportService;
 
   constructor() {
@@ -36,7 +36,7 @@ export default class CurrencyController extends BaseController {
   async createReport(req: Request, res: Response): Promise<any> {
     // this.validate(currencySchema, req.body);
 
-    const report = await this.reportService.createReport(req.body);
+    const report = await this.reportService.createReport((req as any).user.id, req.body);
     this.success(res, 'Report created', 201, report);
   }
 

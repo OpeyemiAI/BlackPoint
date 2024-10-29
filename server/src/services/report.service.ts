@@ -23,6 +23,7 @@ export default class ReportService {
     }
 
     const reports = await ReportModel.find(filter)
+      .populate('postedBy')
       .skip((page - 1) * limit)
       .limit(limit)
       .exec();
@@ -37,10 +38,11 @@ export default class ReportService {
     };
   }
 
-  async createReport(payload: IReports) {
-    // Upload the documents first
+  async createReport(userId: string, payload: IReports) {
+    // TODO: Upload the documents first
     const report = await ReportModel.create({
       ...payload,
+      postedBy: userId,
     });
 
     return report;

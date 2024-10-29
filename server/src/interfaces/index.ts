@@ -47,3 +47,11 @@ export interface IReports extends Document {
   proof?: string;
   postedBy: Schema.Types.ObjectId;
 }
+
+export interface IPayment extends Document {
+  amount: number;
+  method: string;
+  status: string;
+  transaction_id: string;
+  user: Schema.Types.ObjectId;
+}

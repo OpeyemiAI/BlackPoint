@@ -65,4 +65,10 @@ export default class TradeController extends BaseController {
     await this.tradeService.deleteTrade(userId, tradeId);
     this.success(res, 'Trade deleted successfully', 200);
   }
+
+  async deleteTradeAdmin(req: Request, res: Response): Promise<any> {
+    const tradeId = req.params.id;
+    await this.tradeService.deleteTradeAdmin(tradeId);
+    this.success(res, 'Trade deleted successfully', 200);
+  }
 }

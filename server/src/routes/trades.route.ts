@@ -48,6 +48,12 @@ class TradesRoutes {
       isAuthenticated,
       useWrapper(this.tradeController.deleteTrade.bind(this.tradeController))
     );
+
+    this.router.delete(
+      `${this.path}/admin/:id`,
+      isAuthenticated,
+      useWrapper(this.tradeController.deleteTradeAdmin.bind(this.tradeController))
+    );
   }
 }
 

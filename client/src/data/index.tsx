@@ -7,7 +7,7 @@ import {
 } from '@/types';
 
 export const user: User = {
-  id: '1',
+  _id: '1',
   firstName: 'Julius',
   lastName: 'Adedamola',
   email: 'jadedamola@gmail.com',
@@ -15,13 +15,22 @@ export const user: User = {
   isVerified: true,
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
   rating: 4,
+  phone: '',
   subscription: {
-    type: 'monthly',
-    active: true,
+    type: SUBSCRIPTION_TYPE.TRIAL,
+    status: SUBSCRIPTION_STATUS.INACTIVE,
+    _id: '',
+    user: {},
+    startDate: new Date(),
+    endDate: new Date(),
   },
+  status: 'active',
+  isGoogleUser: false,
+  createdAt: '',
+  updatedAt: '',
 };
 
-const trader: User = {
+const trader = {
   id: '1',
   firstName: 'Suniala',
   lastName: 'John',
@@ -84,6 +93,6 @@ export const notifications: Notification[] = [
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tristique ex vel neque bibendum, id ultricies neque finibus.',
     date: 'Sep 21, 2024 | 12:34',
     isRead: false,
-    type: NOTIFICATION_TYPE.ALERT,
+    type: NOTIFICATION_TYPE.INFO,
   },
 ];

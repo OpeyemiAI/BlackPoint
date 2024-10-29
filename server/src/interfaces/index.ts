@@ -82,7 +82,6 @@ export interface IConversation extends Document {
   lastMessage: Schema.Types.ObjectId;
 }
 
-
 export interface IMessage extends Document {
   sender: Schema.Types.ObjectId;
   receiver: Schema.Types.ObjectId;
@@ -90,20 +89,12 @@ export interface IMessage extends Document {
   timestamp: Date;
 }
 
-export interface ICurrency extends Document {
-  name: string;
-  symbol: string;
-  active: boolean;
-  rate: number;
-}
-
 export interface IReports extends Document {
   title: string;
   description: string;
-  proof?: string;
+  proof?: Express.Multer.File;
   postedBy: Schema.Types.ObjectId;
 }
-
 
 export enum NOTIFICATION_TYPE {
   TRADE = 'trade',
@@ -124,4 +115,11 @@ export interface IRefreshToken extends Document {
   user: Schema.Types.ObjectId;
   token: string;
   expiryDate: Date;
+}
+
+export interface ICurrency extends Document {
+  name: string;
+  symbol: string;
+  active: boolean;
+  rate: number;
 }

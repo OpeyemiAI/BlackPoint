@@ -3,9 +3,10 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
+  phone: string;
   profilePicture: string;
-  isVerified: boolean;
   phoneNumber: string;
+  isVerified: boolean;
   rating: number;
   subscription: Subscription;
   status: 'active' | 'blocked' | 'restricted';
@@ -27,7 +28,6 @@ export interface Trade {
   postedBy: User;
 }
 
-
 export interface Subscription {
   _id: string;
   user: User;
@@ -43,7 +43,6 @@ export enum SUBSCRIPTION_TYPE {
   PAID = 'paid',
 }
 
-
 export enum SUBSCRIPTION_STATUS {
   ACTIVE = 'active',
   INACTIVE = 'inactive',
@@ -58,12 +57,11 @@ export interface Message {
   timestamp: string;
 }
 
-
 export interface Conversation {
   _id: string;
-  participants: User[]
-  messages: Message[]
-  lastMessage: Message
+  participants: User[];
+  messages: Message[];
+  lastMessage: Message;
 }
 
 export interface Currency {
@@ -95,4 +93,29 @@ export interface Plan {
   name: string;
   amount: number;
   durationInMonths: number;
+}
+export interface Payment {
+  _id: string;
+}
+
+export interface Report {
+  _id: string;
+  title: string;
+  description: string;
+  proof: string;
+  postedBy: {
+    _id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    profilePicture: string;
+    rating: number;
+    isVerified: boolean;
+    status: 'active' | 'blocked' | 'restricted';
+    isGoogleUser: boolean;
+    createdAt: string;
+    updatedAt: string;
+  };
+  createdAt: string;
+  updatedAt: string;
 }

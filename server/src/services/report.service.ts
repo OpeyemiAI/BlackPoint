@@ -1,6 +1,7 @@
 import { IReports } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
 import { ReportModel } from '../models/reports';
+import storageService from './cloudinary.service';
 
 export default class ReportService {
   async getReportById(reportId: string) {
@@ -23,6 +24,7 @@ export default class ReportService {
     }
 
     const reports = await ReportModel.find(filter)
+      .populate('postedBy')
       .skip((page - 1) * limit)
       .limit(limit)
       .exec();
@@ -37,13 +39,27 @@ export default class ReportService {
     };
   }
 
-  async createReport(payload: IReports) {
-    // Upload the documents first
+  async createReport(userId: string, payload: IReports) {
     const report = await ReportModel.create({
       ...payload,
+      proof: payload.proof ? await this.uploadReport(userId, payload.proof) : undefined,
+      postedBy: userId,
     });
 
     return report;
+  }
+
+  async uploadReport(userId: string, file: Express.Multer.File) {
+    if (!file) {
+      throw new HttpError('Image file can not be empty', 400);
+    }
+
+    const b64 = Buffer.from(file.buffer).toString('base64');
+    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
+
+    const uploadedImage = await storageService.uploadImage(imageFileBuffer, userId);
+
+    return uploadedImage;
   }
 
   async updateReport(reportId: string, payload: Partial<IReports>) {

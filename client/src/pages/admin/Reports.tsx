@@ -3,6 +3,7 @@ import { DownloadIcon1, DownloadIcon2 } from '@/assets/svg';
 import RecentActivities from '@/components/admin/RecentActivities';
 import { Report } from '@/types';
 import { useEffect, useState } from 'react';
+import Loader from '../Loader';
 
 const Reports = () => {
   const [reports, setReports] = useState<Report[]>([]);
@@ -10,7 +11,6 @@ const Reports = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Fetch the trades from the server on component mount
     const fetchReports = async () => {
       try {
         const fetchedReports = await getReports();
@@ -26,10 +26,16 @@ const Reports = () => {
     fetchReports();
   }, []);
 
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
   return (
     <div className="flex h-screen flex-row gap-4">
-      {loading && <p>Loading...</p>}
-      {error && error}
       <div className="h-full flex-1 border-r-2 px-1">
         <h2 className="mt-8 font-semibold">Reports</h2>
 

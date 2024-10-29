@@ -5,6 +5,7 @@ export interface User {
   email: string;
   phone: string;
   profilePicture: string;
+  phoneNumber: string;
   rating: number;
   isVerified: boolean;
   status: 'active' | 'blocked' | 'restricted';
@@ -41,6 +42,10 @@ export interface Currency {
   symbol: string;
   active: boolean;
   rate: number;
+}
+
+export interface Payment {
+  _id: string;
 }
 
 export interface Report {

@@ -2,13 +2,14 @@ import { Request, Response } from 'express';
 import AuthService from '../services/auth.service';
 import BaseController from './base.controller';
 import {
-  forgotPasswordSchema,
-  loginSchema,
-  signupSchema,
+  emailSchema, loginSchema,
+  otpSchema,
+  signupSchema
 } from '../validation/auth.schema';
 
 const accessCookie = process.env.ACCESS_COOKIE_NAME!;
 const resetCookie = process.env.PASSWORD_COOKIE_NAME!;
+const domain = process.env.DOMAIN!;
 
 export default class AuthController extends BaseController {
   private authService: AuthService;
@@ -30,8 +31,11 @@ export default class AuthController extends BaseController {
   async register(req: Request, res: Response): Promise<any> {
     this.validate(signupSchema, req.body);
 
-    const user = await this.authService.createUser(req.body);
-    this.success(res, 'User created', 201, user);
+    const { user, token } = await this.authService.createUser(req.body);
+    if (user) {
+      res.cookie(accessCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
+      return this.success(res, 'User created', 201, user);
+    }
   }
 
   async login(req: Request, res: Response): Promise<any> {
@@ -42,16 +46,16 @@ export default class AuthController extends BaseController {
       req.body.password
     );
     if (user) {
-      res.cookie(accessCookie, token, { httpOnly: true });
+      res.cookie(accessCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
       return this.success(res, 'Login successful', 200, user);
     }
   }
 
   async forgotPassword(req: Request, res: Response): Promise<any> {
-    this.validate(forgotPasswordSchema, req.body);
+    this.validate(emailSchema, req.body);
     const token = await this.authService.forgotPassword(req.body.email);
     if (token) {
-      res.cookie(resetCookie, token, { httpOnly: true });
+      res.cookie(resetCookie, token, { domain: domain, httpOnly: true, secure: true, sameSite: 'none' });
       this.success(res, 'Password reset link sent', 200);
     }
   }
@@ -63,9 +67,23 @@ export default class AuthController extends BaseController {
   }
 
   async verifyEmail(req: Request, res: Response): Promise<any> {
-    const { token, otp } = req.body;
-    const user = await this.authService.verifyEmailToken(token, otp);
+    this.validate(otpSchema, req.body)
+
+    const { email, otp } = req.body;
+    const user = await this.authService.verifyEmailOTP(email, otp);
     this.success(res, 'OTP verified successfully', 200, user);
+  }
+
+  async resendEmailOTP(req: Request, res: Response): Promise<any> {
+    this.validate(emailSchema, req.body)
+
+    const isVerified = await this.authService.resendVerificationCode(req.body.email);
+    if (isVerified) {
+      return this.success(res, 'OTP verified successfully', 200);
+    } else {
+      return this.success(res, 'OTP resent successfully', 200);
+    }
+
   }
 
   async logout(req: Request, res: Response): Promise<any> {

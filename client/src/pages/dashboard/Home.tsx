@@ -1,4 +1,4 @@
-import { getTrades } from '@/api';
+import { getTrades } from '@/api/trade';
 import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
@@ -17,7 +17,7 @@ export default function Home() {
     const fetchTrades = async () => {
       try {
         // Fetch trades
-        const fetchedTrades = await getTrades();
+        const fetchedTrades = await getTrades('');
         setTrades(fetchedTrades.trades); // Assuming getTrades returns an object with 'trades'
         setLoading(false);
       } catch (err) {
@@ -45,7 +45,7 @@ export default function Home() {
             <img
               src={user?.profilePicture}
               alt="Profile Image"
-              className="h-12 w-12 rounded-full"
+              className="h-12 w-12 rounded-full object-cover"
             />
             <div className="flex flex-col *:leading-none">
               <span className="text-[12px] text-[#8B8B8B]">Welcome back</span>

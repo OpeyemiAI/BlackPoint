@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import { isAuthenticated } from '../middlewares/auth';
 import PaymentController from '../controllers/payment.controller';
+import { isAuthenticated } from '../middlewares/auth';
 
 class PaymentRoutes {
   router: Router;
@@ -11,27 +11,27 @@ class PaymentRoutes {
   constructor() {
     this.router = Router();
     this.paymentController = new PaymentController();
-    this.path = '/reports';
+    this.path = '/payment';
     this.initializeRoutes();
   }
 
   initializeRoutes() {
-    // Create payment
+    // Initialize payment
     this.router.post(
-      `${this.path}/create`,
+      `${this.path}/initialize`,
       isAuthenticated,
-      useWrapper(this.paymentController.createPayment.bind(this.paymentController))
+      useWrapper(this.paymentController.initPayment.bind(this.paymentController))
     );
 
-    // Get single payment by transaction ID
+    // Verify payment
     this.router.get(
-      `${this.path}/:id`,
-      useWrapper(this.paymentController.getPayment.bind(this.paymentController))
+      `${this.path}/verify/:reference`,
+      useWrapper(this.paymentController.verifyPayment.bind(this.paymentController))
     );
 
-    // Get payments with pagination, filter, and search
     this.router.get(
-      this.path,
+      `${this.path}/`,
+      isAuthenticated,
       useWrapper(this.paymentController.getPayments.bind(this.paymentController))
     );
   }

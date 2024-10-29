@@ -27,7 +27,6 @@ const connectDB = async (): Promise<void> => {
     console.log('🚀 Connected to MongoDB');
   } catch (error) {
     console.error('❌Failed to connect to MongoDB');
-    console.log(error);
     process.exit(1);
   }
 };

@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
 import { useAuth } from '@/context/useAuth';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -15,13 +16,23 @@ export default function Login() {
   const [error, setError] = useState('');
 
   const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    setError('');
     e.preventDefault();
+
+    if (!email || !password) {
+      setError('All fields are required');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters');
+      return;
+    }
+
     try {
-      setError('');
       await login(email, password);
       navigate('/home');
     } catch (err) {
-      setError(`Login failed. Please check your credentials, ${err}`);
+      toast.error(`${err}`);
     }
   };
 
@@ -29,7 +40,8 @@ export default function Login() {
     try {
       await googleLogin();
     } catch (err) {
-      setError(`Google login failed. Please try again. ${err}`);
+      toast.error(`${err}`);
+      // setError(`Google login failed. Please try again. ${err}`);
     }
   };
 
@@ -90,7 +102,7 @@ export default function Login() {
           Google
         </Button>
 
-        <p className="cursor-default text-sm font-medium text-gray-500">
+        <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Don't have an account?{' '}
           <Link to={'/signup'} className="text-primary duration-150 hover:opacity-80">
             Register here

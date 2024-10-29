@@ -1,7 +1,6 @@
-import { ObjectId } from 'mongoose';
+import { ObjectId, startSession } from 'mongoose';
 import { IUser } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
-import { SubscriptionModel } from '../models/subscriptions';
 import { UserModel } from '../models/users';
 import {
   comparePassword,
@@ -11,15 +10,32 @@ import {
   verifyToken,
 } from '../utils';
 import mailService from './mail.service';
+import { OTPModel } from '../models/OTP';
+import { SubscriptionModel } from '../models/subscriptions';
 
 export default class AuthService {
-  async getUserById(userId: string) {
+  private async generateAndSendOTP(user: IUser): Promise<void> {
+    const { email, firstName } = user;
+
+    // Delete any existing OTP code for the user
+    await OTPModel.deleteOne({ email });
+
+    // Generate new code and send the mail
+    const code = generateOTP();
+    await OTPModel.create({
+      email,
+      code,
+    });
+    await mailService.sendVerificationCode(email, firstName, code);
+  }
+
+  async getUserById(userId: string): Promise<IUser | null> {
     const user = await UserModel.findById(userId).populate('subscription');
     if (user) return user;
     return null;
   }
 
-  async getUserByEmail(email: string) {
+  async getUserByEmail(email: string): Promise<IUser | null> {
     const user = await UserModel.findOne({ email }).populate('subscription');
     if (user) return user;
     return null;
@@ -30,47 +46,74 @@ export default class AuthService {
     if (userExists) throw new Error('User already exists');
 
     if (payload.password) {
-      const hashedPassword = await hashPassword(payload.password);
-      payload.password = hashedPassword;
+      payload.password = await hashPassword(payload.password);
     }
-    const currentDate = new Date();
+    const session = await startSession();
+    session.startTransaction();
 
-    const user = await UserModel.create(payload);
+    try {
+      const currentDate = new Date();
 
-    const freeTrialSubscription = await SubscriptionModel.create({
-      type: 'free-trial',
-      active: true,
-      startedAt: currentDate.toISOString(), // Set the start date
-      endsAt: new Date(currentDate.setMonth(currentDate.getMonth() + 1)).toISOString(), // Set the end date to one month later
-    });
+      const user = await UserModel.create([payload], { session });
 
-    user.subscription = freeTrialSubscription._id as ObjectId;
+      const freeTrialSubscription = await SubscriptionModel.create(
+        [
+          {
+            type: 'free-trial',
+            active: true,
+            startedAt: currentDate.toISOString(),
+            endsAt: new Date(
+              currentDate.setMonth(currentDate.getMonth() + 1)
+            ).toISOString(),
+          },
+        ],
+        { session }
+      );
 
-    await user.save();
-    return user;
+      user[0].subscription = freeTrialSubscription[0]._id as ObjectId;
+
+      if (!user[0].isVerified) {
+        await this.generateAndSendOTP(user[0]);
+      }
+
+      await user[0].save({ session });
+      await session.commitTransaction();
+      session.endSession();
+      const token = generateToken({ id: user[0].id, email: user[0].email });
+
+      return { token, user: user[0].toJSON() };
+    } catch (error) {
+      await session.abortTransaction();
+      session.endSession();
+      console.log(error);
+      throw new HttpError('Failed to create user', 500);
+    }
   }
 
   async login(email: string, password: string) {
     const user = await this.getUserByEmail(email);
-    if (!user) throw new HttpError('User not found', 404);
+    if (!user) throw new HttpError('Invalid email or password', 404);
 
-    if (!user.isGoogleUser) {
-      const isValidPassword = await comparePassword(password, user.password!);
-      if (!isValidPassword) throw new HttpError('Invalid login credentials');
+    if (user.isGoogleUser) {
+      throw new HttpError('Sign in with Google', 400);
     }
+
+    // if (!user.isVerified) {
+    //   throw new HttpError('Email not verified', 400)
+    // }
+
+    const isValidPassword = await comparePassword(password, user.password!);
+    if (!isValidPassword) throw new HttpError('Invalid email or password', 401);
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
 
-    // Update lastLoggedIn field to the current date and time
-    // user.lastLoggedIn = new Date();
-    await user.save();
-
     return { token, user: user.toJSON() };
   }
+
   async changePassword(userId: string, oldPassword: string, newPassword: string) {
     const user = await this.getUserById(userId);
-    if (!user) throw new HttpError('User not found', 404);
+    if (!user) throw new HttpError('Account not found', 404);
 
     if (user.isGoogleUser) {
       throw new HttpError('Password change not allowed for Google users', 400);
@@ -80,18 +123,6 @@ export default class AuthService {
 
     const hashedPassword = await hashPassword(newPassword);
     await user.updateOne({ password: hashedPassword });
-    return user;
-  }
-
-  async updateUser(id: string, payload: IUser) {
-    const user = await this.getUserById(id);
-    if (!user) throw new HttpError('User not found', 404);
-
-    if (payload.password) {
-      payload.password = await hashPassword(payload.password);
-    }
-
-    await user.updateOne(payload);
     return user;
   }
 
@@ -106,8 +137,9 @@ export default class AuthService {
 
     const code = generateOTP();
     const token = generateToken({ id: user.id, code }, '5m');
-    const resetLink = `/${token}`;
-    // // SEND PASSWORD RESET LINK TO USER MAIL
+    const resetLink = `${process.env.FRONTEND_URL}/change-password?token=${token}`;
+
+    // SEND PASSWORD RESET LINK TO USER MAIL
     await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);
     return token;
   }
@@ -122,31 +154,34 @@ export default class AuthService {
     await user.updateOne({ password: hashedPassword });
   }
 
-  async resendVerificationEmail(email: string) {
+  async resendVerificationCode(email: string) {
     // Fetch user by email
-    // const user = await this.getUserByEmail(email);
-    // if (!user) throw new ResourceNotFound('User not found');
-    // // Check if the user is already verified
-    // if (user.isVerified) return user;
-    // // Generate a new verification token, link and send to user's email address
-    // const verificationToken = generateToken({ id: user.id }, '5m');
-    // const verifyLink = `${FRONTEND_URL}/verify/${verificationToken}`;
-    // await mailService.sendVerificationMail(
-    //   user.email,
-    //   user.firstName,
-    //   verifyLink
-    // );
+    const user = await this.getUserByEmail(email);
+    if (!user) throw new HttpError('Account not found', 404);
+
+    // Check if the user is already verified
+    if (!user.isVerified) {
+      // Generate a new verification token, link and send to user's email address
+      await this.generateAndSendOTP(user);
+    }
+    return user.isVerified;
   }
 
-  async verifyEmailToken(token: string, otp: string) {
+  async verifyEmailOTP(email: string, otp: string) {
     // Assuming user is fetched based on the token
-    const payload = verifyToken(token);
-    const user = await this.getUserById(payload.id);
+    const savedOTP = await OTPModel.findOne({ email });
 
-    if (!user) throw new HttpError('User not found', 404);
+    if (!savedOTP || savedOTP.code !== otp) {
+      throw new HttpError('Invalid or expired OTP');
+    }
 
-    // Set the user's verification flag to true
-    await user.updateOne({ isVerified: true });
+    const user = await UserModel.findOneAndUpdate(
+      { email },
+      { isVerified: true },
+      { new: true }
+    );
+    await OTPModel.deleteOne({ email });
+
     return user;
   }
 }

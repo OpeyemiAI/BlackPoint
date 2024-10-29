@@ -1,24 +1,53 @@
-import { HttpError } from '../middlewares/error.handler';
+import axios from 'axios';
 import { PaymentModel } from '../models/payment';
+import { PAYMENT_STATUS } from '../interfaces';
+import { HttpError } from '../middlewares/error.handler';
 
 export default class PaymentService {
-  private baseUrl: string;
+  private paystackSecretKey: string;
+  private paystackBaseURL: string;
 
   constructor() {
-    this.baseUrl = 'https://api.paystack.co';
+    this.paystackSecretKey = process.env.PAYSTACK_SECRET_KEY!;
+    this.paystackBaseURL = 'https://api.paystack.co';
   }
 
-  async getPaymentById(paymentId: string) {
-    const payment = await PaymentModel.findOne({ transaction_id: paymentId });
-    if (payment) return payment;
-    return null;
-  }
+  async getPayments(
+    startDate: any,
+    endDate: any,
+    range: any,
+    page: number = 1,
+    limit: number = 10
+  ) {
+    let filter: any = {};
+    // Date Filters
+    const now = new Date();
+    if (range === 'today') {
+      // Filter for today's date
+      filter.transactionDate = {
+        $gte: new Date(now.setHours(0, 0, 0, 0)), // Start of today
+        $lt: new Date(now.setHours(23, 59, 59, 999)), // End of today
+      };
+    } else if (range === 'last7days') {
+      // Filter for the last 7 days
+      filter.transactionDate = {
+        $gte: new Date(now.setDate(now.getDate() - 7)),
+        $lt: new Date(), // Current date/time
+      };
+    } else if (startDate && endDate) {
+      // Custom date range
+      filter.transactionDate = {
+        $gte: new Date(startDate as string),
+        $lte: new Date(endDate as string),
+      };
+    }
 
-  async getPayments(filter: any = undefined, page: number = 1, limit: number = 10) {
-    const payments = await PaymentModel.find(filter)
-      .populate('postedBy')
+    const query = PaymentModel.find(filter);
+
+    const payments = await query
       .skip((page - 1) * limit)
       .limit(limit)
+      .sort({ transactionDate: -1 }) // Sort by most recent
       .exec();
 
     const count = await PaymentModel.countDocuments(filter);
@@ -31,29 +60,112 @@ export default class PaymentService {
     };
   }
 
-  async initializePayment(planId: string, userId: string) {
-    const plan = {
-      id: 'string',
-      amount: 5000,
-    };
-
-    // Make sure the plan exists
-    if (!plan) throw new HttpError('Invalid plan_id', 400);
-
-    const response = await axios.post(
-      `${this.baseUrl}/transaction/initialize`,
-      {
-        userId,
-        amount: Math.round(plan.amount * 100),
-        metadata: { planId, userId },
-      }, // According to DOCS we multiply the amount by the base unit which is 100 kobo
-      {
-        headers: {
-          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+  async initializePayment(email: string, amount: string, callback_url: string) {
+    try {
+      const response = await axios.post(
+        `${this.paystackBaseURL}/transaction/initialize`,
+        {
+          email,
+          amount,
+          callback_url,
         },
-      }
-    );
+        {
+          headers: {
+            Authorization: `Bearer ${this.paystackSecretKey}`,
+          },
+        }
+      );
 
-    return response.data;
+      if (!response.data.status) {
+        throw new Error(response.data.message);
+      }
+
+      return response;
+    } catch (error: any) {
+      if (error.response) {
+        throw new Error(
+          error.response.data.message || 'An error occurred. Please try again later.'
+        );
+      } else {
+        throw new Error('Something went wrong');
+      }
+    }
   }
+
+  async verifyPayment(reference: string) {
+    try {
+      const response = await axios.get(
+        `${this.paystackBaseURL}/transaction/verify/${reference}`,
+        {
+          headers: {
+            Authorization: `Bearer ${this.paystackSecretKey}`,
+          },
+        }
+      );
+
+      if (!response.data.status) {
+        throw new Error(response.data.message);
+      }
+
+      return response.data.data;
+    } catch (error: any) {
+      if (error.response) {
+        throw new Error(
+          error.response.data.message || 'An error occurred. Please try again later.'
+        );
+      } else {
+        throw new Error('Something went wrong');
+      }
+    }
+  }
+
+  async createPaymentRecord(userId: string, amount: number, reference: string) {
+    const payment = new PaymentModel({
+      user: userId,
+      amount,
+      reference,
+      status: PAYMENT_STATUS.PENDING,
+    });
+    await payment.save();
+    return payment;
+  }
+
+  async verifyAndUpdatePayment(reference: string) {
+    const payment = await PaymentModel.findOne({ reference });
+    if (!payment) {
+      throw new HttpError('Payment not found', 404);
+    }
+
+    const paystackResponse = await this.verifyPayment(reference);
+
+    payment.status =
+      paystackResponse.data.status === 'success'
+        ? PAYMENT_STATUS.SUCCESS
+        : PAYMENT_STATUS.FAILED;
+    await payment.save();
+
+    return payment;
+  }
+
+  // async fetchTransactions() {
+  //     try {
+  //         const response = await axios.get(`${this.paystackBaseURL}/transaction`, {
+  //             headers: {
+  //                 Authorization: `Bearer ${this.paystackSecretKey}`,
+  //             },
+  //         });
+
+  //         if (!response.data.status) {
+  //             throw new Error(response.data.message);
+  //         }
+
+  //         return response.data.data;
+  //     } catch (error: any) {
+  //         if (error.response) {
+  //             throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
+  //         } else {
+  //             throw new Error('Something went wrong');
+  //         }
+  //     }
+  // }
 }

@@ -1,4 +1,4 @@
-import { getTrades } from '@/api';
+import { getTrades } from '@/api/trade';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import Footer from '@/components/ui/Footer';
 import Navbar from '@/components/ui/Navbar';
@@ -16,7 +16,7 @@ export default function Marketplace() {
     // Fetch trades from the server on component mount
     const fetchTrades = async () => {
       try {
-        const { trades } = await getTrades();
+        const { trades } = await getTrades('');
         setTrades(trades);
         setLoading(false);
       } catch (err) {

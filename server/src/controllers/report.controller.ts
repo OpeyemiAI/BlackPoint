@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import ReportService from '../services/report.service';
+import { reportSchema, reportSchemaPartial } from '../validation/report.schema';
 
 export default class ReportController extends BaseController {
   private reportService: ReportService;
@@ -34,9 +35,12 @@ export default class ReportController extends BaseController {
   }
 
   async createReport(req: Request, res: Response): Promise<any> {
-    // this.validate(currencySchema, req.body);
+    this.validate(reportSchema, req.body);
 
-    const report = await this.reportService.createReport((req as any).user.id, req.body);
+    const report = await this.reportService.createReport((req as any).user.id, {
+      ...req.body,
+      proof: req.file,
+    });
     this.success(res, 'Report created', 201, report);
   }
 
@@ -44,7 +48,7 @@ export default class ReportController extends BaseController {
     const {
       params: { id },
     } = req;
-    // this.validate(currencySchemaPartial, req.body);
+    this.validate(reportSchemaPartial, req.body);
 
     const report = await this.reportService.updateReport(id, req.body);
     this.success(res, 'Report updated', 200, report);

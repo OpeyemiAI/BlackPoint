@@ -9,16 +9,17 @@ import { DataTable } from 'primereact/datatable';
 import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import { useEffect, useRef, useState } from 'react';
+import Loader from '../Loader';
 
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<null | string>(null);
-  const [currencies, setCurrencies] = useState<Currency[]>([]);
   const [data, setData] = useState({
-    name: '',
     symbol: '',
+    name: '',
     rate: 0,
   });
+  const [currencies, setCurrencies] = useState<Currency[]>([]);
   const toast = useRef<Toast>(null);
 
   useEffect(() => {
@@ -48,7 +49,11 @@ const Currencies = () => {
         detail: 'Successfully deleted currency.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -57,10 +62,6 @@ const Currencies = () => {
 
   const CreateCurrency = async () => {
     try {
-      if (!data) {
-        console.error('Invalid data passed to createCurrency');
-        return;
-      }
       const newCurrency = await createCurrency(data);
       // Closes the dialog overlay
       setIsVisible(false);
@@ -71,7 +72,11 @@ const Currencies = () => {
         detail: 'Successfully created currency.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -96,7 +101,11 @@ const Currencies = () => {
         detail: `Successfully ${status === 'ACTIVATE' ? 'activated' : 'deactivated'} currency.`,
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: err.message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -104,6 +113,14 @@ const Currencies = () => {
   };
 
   const [isVisible, setIsVisible] = useState(false);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return;
+  }
 
   return (
     <div className="">
@@ -154,7 +171,7 @@ const Currencies = () => {
                   onClick={(e) =>
                     confirmPopup({
                       target: e.currentTarget,
-                      message: 'Do you want to activate this currency?',
+                      message: `Are you sure you want to ${item.active ? 'deactivate' : 'activate'} this currency?`,
                       icon: 'pi pi-info-circle',
                       defaultFocus: 'reject',
                       acceptClassName: 'bg-green-500 text-white',
@@ -174,7 +191,7 @@ const Currencies = () => {
                   onClick={(e) =>
                     confirmPopup({
                       target: e.currentTarget,
-                      message: 'Do you want to delete this currency?',
+                      message: 'Are you sure you want to delete this currency?',
                       icon: 'pi pi-info-circle',
                       defaultFocus: 'reject',
                       acceptClassName: 'bg-green-500 text-white',
@@ -237,6 +254,7 @@ const Currencies = () => {
               placeholder="1500"
             />
           </article>
+
           <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
             Add Currency
           </Button>

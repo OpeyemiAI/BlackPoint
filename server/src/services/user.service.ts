@@ -2,6 +2,7 @@ import { HttpError } from '../middlewares/error.handler';
 import { TradeModel } from '../models/trades';
 import { UserModel } from '../models/users';
 import { comparePassword, hashPassword } from '../utils';
+import storageService from './cloudinary.service';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -128,18 +129,51 @@ export default class UserService {
     return trade;
   }
 
-  async uploadProfilePicture(userId: string, file: any) {
+  async uploadProfilePicture(userId: string, file: Express.Multer.File) {
     const user = await this.getUserById(userId);
     if (!user) {
-      throw new Error('User not found');
+      throw new HttpError('User not found', 404);
     }
-    user.profilePicture = file.path; // Assuming the file.path is the path to the uploaded file
+
+    if (!file) {
+      throw new HttpError('Image file can not be empty', 400);
+    }
+
+    const b64 = Buffer.from(file.buffer).toString('base64');
+    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
+
+    const profilePicture = await storageService.uploadImage(
+      imageFileBuffer,
+      user._id as string
+    );
+    user.profilePicture = profilePicture;
     await user.save();
     return user;
   }
 
   async updateUser(userId: string, payload: any) {
-    const user = await UserModel.findByIdAndUpdate(userId, payload, { new: true });
+    const allowedFields = ['firstName', 'lastName', 'phoneNumber', 'profilePicture'];
+
+    // Filter out fields with null or empty values
+    const filteredPayload = Object.keys(payload).reduce((acc, key) => {
+      if (
+        allowedFields.includes(key) &&
+        payload[key] !== undefined &&
+        payload[key] !== null &&
+        payload[key] !== ''
+      ) {
+        acc[key] = payload[key];
+      }
+      return acc;
+    }, {} as Record<string, any>);
+
+    if (Object.keys(filteredPayload).length === 0) {
+      throw new HttpError('No valid fields to update', 400);
+    }
+
+    const user = await UserModel.findByIdAndUpdate(userId, filteredPayload, {
+      new: true,
+    });
     return user;
   }
 
@@ -153,7 +187,7 @@ export default class UserService {
     if (!user || !user.password) throw new HttpError('User not found', 404);
 
     const isValidPassword = await comparePassword(oldPassword, user.password);
-    if (!isValidPassword) throw new HttpError('Incorrect password', 403);
+    if (!isValidPassword) throw new HttpError('Incorrect old password', 403);
 
     const hashedPassword = await hashPassword(newPassword);
 

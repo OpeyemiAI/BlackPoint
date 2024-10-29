@@ -1,0 +1,21 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PAYMENT_STATUS = exports.SUBSCRIPTION_STATUS = exports.SUBSCRIPTION_TYPE = void 0;
+var SUBSCRIPTION_TYPE;
+(function (SUBSCRIPTION_TYPE) {
+    SUBSCRIPTION_TYPE["TRIAL"] = "trial";
+    SUBSCRIPTION_TYPE["PAID"] = "paid";
+})(SUBSCRIPTION_TYPE || (exports.SUBSCRIPTION_TYPE = SUBSCRIPTION_TYPE = {}));
+var SUBSCRIPTION_STATUS;
+(function (SUBSCRIPTION_STATUS) {
+    SUBSCRIPTION_STATUS["ACTIVE"] = "active";
+    SUBSCRIPTION_STATUS["INACTIVE"] = "inactive";
+    SUBSCRIPTION_STATUS["CANCELLED"] = "cancelled";
+})(SUBSCRIPTION_STATUS || (exports.SUBSCRIPTION_STATUS = SUBSCRIPTION_STATUS = {}));
+var PAYMENT_STATUS;
+(function (PAYMENT_STATUS) {
+    PAYMENT_STATUS["PENDING"] = "pending";
+    PAYMENT_STATUS["SUCCESS"] = "success";
+    PAYMENT_STATUS["FAILED"] = "failed";
+    PAYMENT_STATUS["CANCELLED"] = "cancelled";
+})(PAYMENT_STATUS || (exports.PAYMENT_STATUS = PAYMENT_STATUS = {}));

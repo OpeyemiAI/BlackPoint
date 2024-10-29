@@ -8,3 +8,8 @@ export const planSchema = Joi.object({
     amount: Joi.number().min(10000).required(),
     durationInMonths: Joi.number().min(1).max(12).optional(),
 });
+
+export const updatePlanSchema = Joi.object({
+    amount: Joi.number().min(10000).required(),
+    durationInMonths: Joi.number().min(1).max(12).optional(),
+});

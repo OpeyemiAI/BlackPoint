@@ -56,14 +56,15 @@ export default class SubscriptionService {
         return paidSubscription;
     }
 
-    async initializeSubscriptionPayment(userId: string, planName: string, email: string, callback_url: string) {
+    async initializeSubscriptionPayment(userId: string, planId: string, email: string, callback_url: string) {
 
-        const plan = await PlanModel.findOne({ name: planName });
+        const plan = await PlanModel.findById(planId);
         if (!plan) {
             throw new HttpError('Plan not found', 404);
         }
-
+        console.log({ plan })
         const paymentResponse = await this.paymentService.initializePayment(email, plan.amount, callback_url);
+        console.log({ paymentResponse })
 
         this.paymentService.createPaymentRecord(userId, plan.amount, paymentResponse.data.data.reference);
         return paymentResponse;

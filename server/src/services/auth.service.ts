@@ -14,6 +14,7 @@ import mailService from './mail.service';
 import { OTPModel } from '../models/OTP';
 import SubscriptionService from './subscription.service';
 import { RefreshTokenModel } from '../models/refreshToken';
+import config from '../config';
 
 
 
@@ -167,7 +168,7 @@ export default class AuthService {
 
     const code = generateOTP();
     const token = generateToken({ id: user.id, code }, '5m');
-    const resetLink = `${process.env.FRONTEND_URL}/change-password?token=${token}`;
+    const resetLink = `${config.frontendUrl}/change-password?token=${token}`;
 
     // SEND PASSWORD RESET LINK TO USER MAIL
     await mailService.sendResetPasswordMail(user.email, user.firstName, resetLink);

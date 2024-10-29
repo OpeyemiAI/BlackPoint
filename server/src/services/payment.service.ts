@@ -2,6 +2,8 @@ import axios from "axios";
 import { PaymentModel } from "../models/payment";
 import { PAYMENT_STATUS } from "../interfaces";
 import { HttpError } from "../middlewares/error.handler";
+import config from "../config";
+
 
 
 export default class PaymentService {
@@ -9,7 +11,7 @@ export default class PaymentService {
     private paystackBaseURL: string;
 
     constructor() {
-        this.paystackSecretKey = process.env.PAYSTACK_SECRET_KEY!;
+        this.paystackSecretKey = config.paystackSecretKey;
         this.paystackBaseURL = 'https://api.paystack.co';
     }
 
@@ -35,6 +37,7 @@ export default class PaymentService {
 
 
         } catch (error: any) {
+            console.log("Payment error", error)
             if (error.response) {
                 throw new Error(error.response.data.message || 'An error occurred. Please try again later.');
             } else {

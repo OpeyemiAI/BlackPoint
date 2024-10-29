@@ -89,3 +89,10 @@ export interface Notification {
   isRead: boolean;
   date: string;
 }
+
+export interface Plan {
+  _id: string;
+  name: string;
+  amount: number;
+  durationInMonths: number;
+}

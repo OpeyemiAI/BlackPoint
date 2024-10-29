@@ -27,6 +27,8 @@ const Payments = () => {
     fetchPayments();
   }, []);
 
+  console.log(payments);
+
   if (loading) {
     return <Loader />;
   }

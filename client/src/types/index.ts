@@ -6,6 +6,7 @@ export interface User {
   phone: string;
   profilePicture: string;
   phoneNumber: string;
+  isVerified: boolean;
   rating: number;
   subscription: Subscription;
   status: 'active' | 'blocked' | 'restricted';
@@ -27,7 +28,6 @@ export interface Trade {
   postedBy: User;
 }
 
-
 export interface Subscription {
   _id: string;
   user: User;
@@ -43,7 +43,6 @@ export enum SUBSCRIPTION_TYPE {
   PAID = 'paid',
 }
 
-
 export enum SUBSCRIPTION_STATUS {
   ACTIVE = 'active',
   INACTIVE = 'inactive',
@@ -58,12 +57,11 @@ export interface Message {
   timestamp: string;
 }
 
-
 export interface Conversation {
   _id: string;
-  participants: User[]
-  messages: Message[]
-  lastMessage: Message
+  participants: User[];
+  messages: Message[];
+  lastMessage: Message;
 }
 
 export interface Currency {

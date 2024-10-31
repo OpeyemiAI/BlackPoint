@@ -7,10 +7,12 @@ import { adminNavItems } from '@/constants';
 import { Dialog } from 'primereact/dialog';
 import Input from '../ui/Input';
 import { useState } from 'react';
+import { LogoutModal } from '../main/profile/LogoutModal';
 
 const Navigation = () => {
   const location = useLocation();
   const [isVisible, setIsVisible] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   return (
     <nav className="relative h-screen overflow-hidden">
@@ -50,6 +52,9 @@ const Navigation = () => {
         <Button
           variant="secondary"
           className="absolute bottom-10 flex w-full flex-row items-center gap-4 self-end rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
+          onClick={() => {
+            setIsLogoutModalOpen(true);
+          }}
         >
           <LogoutIcon />
           <p>Logout</p>
@@ -82,6 +87,13 @@ const Navigation = () => {
           </Button>
         </div>
       </Dialog>
+
+      {isLogoutModalOpen && (
+        <LogoutModal
+          isOpen={isLogoutModalOpen}
+          onClose={() => setIsLogoutModalOpen(false)}
+        />
+      )}
     </nav>
   );
 };

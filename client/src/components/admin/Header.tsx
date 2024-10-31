@@ -12,7 +12,7 @@ const Header = () => {
       <div className="flex flex-row items-center gap-2">
         <img
           src={user?.profilePicture}
-          className="w-14 rounded-full border border-gray-800 object-cover object-center"
+          className="w-14 h-14 rounded-full border border-gray-800 object-cover object-center"
           alt={`${user?.firstName}'s profile picture`}
         />
         <div>

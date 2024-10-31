@@ -47,6 +47,7 @@ var mail_service_1 = __importDefault(require("./mail.service"));
 var OTP_1 = require("../models/OTP");
 var subscription_service_1 = __importDefault(require("./subscription.service"));
 var refreshToken_1 = require("../models/refreshToken");
+var config_1 = __importDefault(require("../config"));
 var AuthService = /** @class */ (function () {
     function AuthService() {
         this.subscriptionService = new subscription_service_1.default();
@@ -188,7 +189,6 @@ var AuthService = /** @class */ (function () {
                     case 14:
                         _c.sent();
                         session.endSession();
-                        console.log(error_1);
                         throw new error_handler_1.HttpError('Failed to create user', 500);
                     case 15: return [2 /*return*/];
                 }
@@ -292,7 +292,7 @@ var AuthService = /** @class */ (function () {
                         }
                         code = (0, utils_1.generateOTP)();
                         token = (0, utils_1.generateToken)({ id: user.id, code: code }, '5m');
-                        resetLink = "".concat(process.env.FRONTEND_URL, "/change-password?token=").concat(token);
+                        resetLink = "".concat(config_1.default.frontendUrl, "/change-password?token=").concat(token);
                         // SEND PASSWORD RESET LINK TO USER MAIL
                         return [4 /*yield*/, mail_service_1.default.sendResetPasswordMail(user.email, user.firstName, resetLink)];
                     case 2:

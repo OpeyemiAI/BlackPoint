@@ -35,14 +35,19 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
     }
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 var cloudinary_1 = require("cloudinary");
+var config_1 = __importDefault(require("../config"));
+var cloudinaryApiKey = config_1.default.cloudinaryApiKey, cloudinaryApiSecret = config_1.default.cloudinaryApiSecret, cloudinaryCloudName = config_1.default.cloudinaryCloudName;
 var CloudinaryService = /** @class */ (function () {
     function CloudinaryService() {
         cloudinary_1.v2.config({
-            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-            api_key: process.env.CLOUDINARY_API_KEY,
-            api_secret: process.env.CLOUDINARY_API_SECRET,
+            cloud_name: cloudinaryCloudName,
+            api_key: cloudinaryApiKey,
+            api_secret: cloudinaryApiSecret,
         });
     }
     CloudinaryService.prototype.uploadImage = function (imageFilePath, userId) {

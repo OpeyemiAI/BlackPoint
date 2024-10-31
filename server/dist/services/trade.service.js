@@ -67,14 +67,6 @@ var TradeService = /** @class */ (function () {
             });
         });
     };
-    // async getTrades(filter: any, page: number, limit: number) {
-    //   const trades = await TradeModel.find(filter)
-    //     .skip((page - 1) * limit)
-    //     .limit(limit)
-    //     .exec();
-    //   const count = await TradeModel.countDocuments(filter);
-    //   return { trades, total: count, page, pages: Math.ceil(count / limit) };
-    // }
     TradeService.prototype.getTrades = function () {
         return __awaiter(this, arguments, void 0, function (filter, search, page, limit) {
             var trades, count;
@@ -86,7 +78,9 @@ var TradeService = /** @class */ (function () {
                 switch (_a.label) {
                     case 0:
                         // Fetch published trades is no query is supplied.
-                        filter = __assign(__assign({}, filter), { status: filter.status || 'published' });
+                        filter = __assign({}, filter);
+                        if (filter.status)
+                            filter = __assign(__assign({}, filter), { status: filter.status });
                         if (search) {
                             filter = __assign(__assign({}, filter), { $or: [
                                     { title: { $regex: search, $options: 'i' } }, // Case-insensitive search
@@ -162,6 +156,24 @@ var TradeService = /** @class */ (function () {
                             throw new error_handler_1.HttpError('Trade not found', 404);
                         if (String(trade.postedBy) !== userId)
                             throw new error_handler_1.HttpError('Unauthorized', 401);
+                        return [4 /*yield*/, trade.deleteOne()];
+                    case 2:
+                        _a.sent();
+                        return [2 /*return*/, true];
+                }
+            });
+        });
+    };
+    TradeService.prototype.deleteTradeAdmin = function (tradeId) {
+        return __awaiter(this, void 0, void 0, function () {
+            var trade;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getTradeById(tradeId)];
+                    case 1:
+                        trade = _a.sent();
+                        if (!trade)
+                            throw new error_handler_1.HttpError('Trade not found', 404);
                         return [4 /*yield*/, trade.deleteOne()];
                     case 2:
                         _a.sent();

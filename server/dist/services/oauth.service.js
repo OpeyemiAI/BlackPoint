@@ -45,7 +45,8 @@ var users_1 = require("../models/users");
 var utils_1 = require("../utils");
 var passport_1 = __importDefault(require("passport"));
 var auth_service_1 = __importDefault(require("./auth.service"));
-var domain = process.env.DOMAIN;
+var config_1 = __importDefault(require("../config"));
+var accessCookie = config_1.default.accessCookie, frontendUrl = config_1.default.frontendUrl, googleCallbackUrl = config_1.default.googleCallbackUrl, googleClientId = config_1.default.googleClientId, googleClientSecret = config_1.default.googleClientSecret;
 var OAuthService = /** @class */ (function () {
     function OAuthService() {
         this.initGoogleStrategy();
@@ -55,9 +56,9 @@ var OAuthService = /** @class */ (function () {
     OAuthService.prototype.initGoogleStrategy = function () {
         var _this = this;
         passport_1.default.use(new passport_google_oauth20_1.Strategy({
-            clientID: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-            callbackURL: process.env.GOOGLE_CALLBACK_URL,
+            clientID: googleClientId,
+            clientSecret: googleClientSecret,
+            callbackURL: googleCallbackUrl,
         }, function (accessToken, refreshToken, profile, done) { return __awaiter(_this, void 0, void 0, function () {
             var user, payload, newUser, err_1;
             return __generator(this, function (_a) {
@@ -122,8 +123,8 @@ var OAuthService = /** @class */ (function () {
             }
             // Generate JWT token for authenticated user
             var token = (0, utils_1.generateToken)({ id: user.id, email: user.email });
-            res.cookie(process.env.ACCESS_COOKIE_NAME, token, { httpOnly: true, secure: true });
-            res.redirect("".concat(process.env.FRONTEND_URL, "/dashboard"));
+            res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+            res.redirect("".concat(frontendUrl, "/dashboard"));
         })(req, res, next);
     };
     // Serialize user

@@ -160,6 +160,22 @@ var TradeController = /** @class */ (function (_super) {
             });
         });
     };
+    TradeController.prototype.deleteTradeAdmin = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var tradeId;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        tradeId = req.params.id;
+                        return [4 /*yield*/, this.tradeService.deleteTradeAdmin(tradeId)];
+                    case 1:
+                        _a.sent();
+                        this.success(res, 'Trade deleted successfully', 200);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
     return TradeController;
 }(base_controller_1.default));
 exports.default = TradeController;

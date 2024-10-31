@@ -103,12 +103,12 @@ var SubscriptionService = /** @class */ (function () {
             });
         });
     };
-    SubscriptionService.prototype.initializeSubscriptionPayment = function (userId, planName, email, callback_url) {
+    SubscriptionService.prototype.initializeSubscriptionPayment = function (userId, planId, email, callback_url) {
         return __awaiter(this, void 0, void 0, function () {
             var plan, paymentResponse;
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0: return [4 /*yield*/, plans_1.PlanModel.findOne({ name: planName })];
+                    case 0: return [4 /*yield*/, plans_1.PlanModel.findById(planId)];
                     case 1:
                         plan = _a.sent();
                         if (!plan) {

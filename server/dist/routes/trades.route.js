@@ -25,6 +25,7 @@ var TradesRoutes = /** @class */ (function () {
         this.router.put("".concat(this.path, "/:id"), auth_1.isAuthenticated, (0, wrapper_1.default)(this.tradeController.updateTrade.bind(this.tradeController)));
         // Delete trade
         this.router.delete("".concat(this.path, "/:id"), auth_1.isAuthenticated, (0, wrapper_1.default)(this.tradeController.deleteTrade.bind(this.tradeController)));
+        this.router.delete("".concat(this.path, "/admin/:id"), auth_1.isAuthenticated, (0, wrapper_1.default)(this.tradeController.deleteTradeAdmin.bind(this.tradeController)));
     };
     return TradesRoutes;
 }());

@@ -43,11 +43,64 @@ var axios_1 = __importDefault(require("axios"));
 var payment_1 = require("../models/payment");
 var interfaces_1 = require("../interfaces");
 var error_handler_1 = require("../middlewares/error.handler");
+var config_1 = __importDefault(require("../config"));
 var PaymentService = /** @class */ (function () {
     function PaymentService() {
-        this.paystackSecretKey = process.env.PAYSTACK_SECRET_KEY;
+        this.paystackSecretKey = config_1.default.paystackSecretKey;
         this.paystackBaseURL = 'https://api.paystack.co';
     }
+    PaymentService.prototype.getPayments = function (startDate_1, endDate_1, range_1) {
+        return __awaiter(this, arguments, void 0, function (startDate, endDate, range, page, limit) {
+            var filter, now, query, payments, count;
+            if (page === void 0) { page = 1; }
+            if (limit === void 0) { limit = 10; }
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        filter = {};
+                        now = new Date();
+                        if (range === 'today') {
+                            // Filter for today's date
+                            filter.transactionDate = {
+                                $gte: new Date(now.setHours(0, 0, 0, 0)), // Start of today
+                                $lt: new Date(now.setHours(23, 59, 59, 999)), // End of today
+                            };
+                        }
+                        else if (range === 'last7days') {
+                            // Filter for the last 7 days
+                            filter.transactionDate = {
+                                $gte: new Date(now.setDate(now.getDate() - 7)),
+                                $lt: new Date(), // Current date/time
+                            };
+                        }
+                        else if (startDate && endDate) {
+                            // Custom date range
+                            filter.transactionDate = {
+                                $gte: new Date(startDate),
+                                $lte: new Date(endDate),
+                            };
+                        }
+                        query = payment_1.PaymentModel.find(filter);
+                        return [4 /*yield*/, query
+                                .skip((page - 1) * limit)
+                                .limit(limit)
+                                .sort({ transactionDate: -1 }) // Sort by most recent
+                                .exec()];
+                    case 1:
+                        payments = _a.sent();
+                        return [4 /*yield*/, payment_1.PaymentModel.countDocuments(filter)];
+                    case 2:
+                        count = _a.sent();
+                        return [2 /*return*/, {
+                                payments: payments,
+                                total: count,
+                                page: page,
+                                pages: Math.ceil(count / limit),
+                            }];
+                }
+            });
+        });
+    };
     PaymentService.prototype.initializePayment = function (email, amount, callback_url) {
         return __awaiter(this, void 0, void 0, function () {
             var response, error_1;
@@ -58,7 +111,7 @@ var PaymentService = /** @class */ (function () {
                         return [4 /*yield*/, axios_1.default.post("".concat(this.paystackBaseURL, "/transaction/initialize"), {
                                 email: email,
                                 amount: amount * 100,
-                                callback_url: callback_url
+                                callback_url: callback_url,
                             }, {
                                 headers: {
                                     Authorization: "Bearer ".concat(this.paystackSecretKey),
@@ -86,17 +139,32 @@ var PaymentService = /** @class */ (function () {
     };
     PaymentService.prototype.verifyPayment = function (reference) {
         return __awaiter(this, void 0, void 0, function () {
-            var response;
+            var response, error_2;
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0: return [4 /*yield*/, axios_1.default.get("".concat(this.paystackBaseURL, "/transaction/verify/").concat(reference), {
-                            headers: {
-                                Authorization: "Bearer ".concat(this.paystackSecretKey),
-                            },
-                        })];
+                    case 0:
+                        _a.trys.push([0, 2, , 3]);
+                        return [4 /*yield*/, axios_1.default.get("".concat(this.paystackBaseURL, "/transaction/verify/").concat(reference), {
+                                headers: {
+                                    Authorization: "Bearer ".concat(this.paystackSecretKey),
+                                },
+                            })];
                     case 1:
                         response = _a.sent();
-                        return [2 /*return*/, response.data];
+                        if (!response.data.status) {
+                            throw new Error(response.data.message);
+                        }
+                        return [2 /*return*/, response.data.data];
+                    case 2:
+                        error_2 = _a.sent();
+                        if (error_2.response) {
+                            throw new Error(error_2.response.data.message || 'An error occurred. Please try again later.');
+                        }
+                        else {
+                            throw new Error('Something went wrong');
+                        }
+                        return [3 /*break*/, 3];
+                    case 3: return [2 /*return*/];
                 }
             });
         });
@@ -111,7 +179,7 @@ var PaymentService = /** @class */ (function () {
                             user: userId,
                             amount: amount,
                             reference: reference,
-                            status: interfaces_1.PAYMENT_STATUS.PENDING
+                            status: interfaces_1.PAYMENT_STATUS.PENDING,
                         });
                         return [4 /*yield*/, payment.save()];
                     case 1:
@@ -135,7 +203,12 @@ var PaymentService = /** @class */ (function () {
                         return [4 /*yield*/, this.verifyPayment(reference)];
                     case 2:
                         paystackResponse = _a.sent();
-                        payment.status = paystackResponse.data.status === 'success' ? interfaces_1.PAYMENT_STATUS.SUCCESS : interfaces_1.PAYMENT_STATUS.FAILED;
+                        payment.status =
+                            paystackResponse.data.status === 'success'
+                                ? interfaces_1.PAYMENT_STATUS.SUCCESS
+                                : interfaces_1.PAYMENT_STATUS.FAILED;
+                        payment.paymentMethod = paystackResponse.data.channel;
+                        payment.currency = paystackResponse.data.currency;
                         return [4 /*yield*/, payment.save()];
                     case 3:
                         _a.sent();

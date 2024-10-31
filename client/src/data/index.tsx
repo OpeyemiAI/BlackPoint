@@ -4,9 +4,10 @@ import {
   SUBSCRIPTION_TYPE,
   User,
   NOTIFICATION_TYPE,
+  Subscription,
 } from '@/types';
 
-export const user: User = {
+export const trader: User = {
   _id: '1',
   firstName: 'Julius',
   lastName: 'Adedamola',
@@ -16,33 +17,37 @@ export const user: User = {
   profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
   rating: 4,
   phone: '',
-  subscription: {
-    type: SUBSCRIPTION_TYPE.TRIAL,
-    status: SUBSCRIPTION_STATUS.INACTIVE,
-    _id: '',
-    user: {},
-    startDate: new Date(),
-    endDate: new Date(),
-  },
+  subscription: {} as Subscription,
   status: 'active',
   isGoogleUser: false,
   createdAt: '',
   updatedAt: '',
 };
 
-const trader = {
-  id: '1',
-  firstName: 'Suniala',
-  lastName: 'John',
-  email: 'johndoe@mail.com',
-  phoneNumber: '08131234568',
-  isVerified: false,
-  profilePicture: 'https://randomuser.me/api/portraits/men/26.jpg',
-  rating: 3.5,
-  subscription: {
-    type: SUBSCRIPTION_TYPE.TRIAL,
-    status: SUBSCRIPTION_STATUS.ACTIVE,
-  },
+const mockSubscription = {
+  _id: '1',
+  user: trader,
+  type: SUBSCRIPTION_TYPE.TRIAL,
+  status: SUBSCRIPTION_STATUS.ACTIVE,
+  startDate: new Date(),
+  endDate: new Date(),
+};
+
+export const user: User = {
+  _id: '2',
+  firstName: 'Julius',
+  lastName: 'Adedamola',
+  email: 'jadedamola@gmail.com',
+  phoneNumber: '08131234567',
+  isVerified: true,
+  profilePicture: 'https://randomuser.me/api/portraits/men/77.jpg',
+  rating: 4,
+  phone: '',
+  subscription: mockSubscription,
+  status: 'active',
+  isGoogleUser: false,
+  createdAt: '',
+  updatedAt: '',
 };
 
 export const trades = [

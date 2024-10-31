@@ -51,17 +51,19 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var nodemailer_1 = __importDefault(require("nodemailer"));
+var config_1 = __importDefault(require("../config"));
+var mailFrom = config_1.default.mailFrom, mailHost = config_1.default.mailHost, mailPassword = config_1.default.mailPassword, mailUser = config_1.default.mailUser, frontendUrl = config_1.default.frontendUrl;
 var MailService = /** @class */ (function () {
     function MailService() {
-        this.mailFrom = process.env.MAIL_FROM;
-        this.frontendUrl = process.env.FRONTEND_URL;
+        this.mailFrom = mailFrom;
+        this.frontendUrl = frontendUrl;
         this.transporter = nodemailer_1.default.createTransport({
-            host: process.env.MAIL_HOST,
+            host: mailHost,
             port: 465,
             secure: true,
             auth: {
-                user: process.env.MAIL_USER,
-                pass: process.env.MAIL_PASSWORD,
+                user: mailUser,
+                pass: mailPassword,
             },
             tls: {
                 rejectUnauthorized: false,

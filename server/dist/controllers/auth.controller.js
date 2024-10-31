@@ -57,9 +57,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var auth_service_1 = __importDefault(require("../services/auth.service"));
 var base_controller_1 = __importDefault(require("./base.controller"));
 var auth_schema_1 = require("../validation/auth.schema");
-var accessCookie = process.env.ACCESS_COOKIE_NAME;
-var resetCookie = process.env.PASSWORD_COOKIE_NAME;
-var domain = process.env.DOMAIN;
+var config_1 = __importDefault(require("../config"));
 var AuthController = /** @class */ (function (_super) {
     __extends(AuthController, _super);
     function AuthController() {
@@ -97,7 +95,7 @@ var AuthController = /** @class */ (function (_super) {
                     case 1:
                         _a = _b.sent(), user = _a.user, token = _a.token, refreshToken = _a.refreshToken;
                         if (user) {
-                            res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+                            res.cookie(config_1.default.accessCookie, token, { httpOnly: true, secure: true });
                             return [2 /*return*/, this.success(res, 'User created', 201, { token: token, refreshToken: refreshToken, user: user })];
                         }
                         return [2 /*return*/];
@@ -116,7 +114,7 @@ var AuthController = /** @class */ (function (_super) {
                     case 1:
                         _a = _b.sent(), user = _a.user, token = _a.token, refreshToken = _a.refreshToken;
                         if (user) {
-                            res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+                            res.cookie(config_1.default.accessCookie, token, { httpOnly: true, secure: true });
                             return [2 /*return*/, this.success(res, 'Login successful', 200, { token: token, refreshToken: refreshToken, user: user })];
                         }
                         return [2 /*return*/];
@@ -131,7 +129,6 @@ var AuthController = /** @class */ (function (_super) {
                 switch (_a.label) {
                     case 0:
                         refreshToken = req.cookies.refreshToken || req.body.refreshToken;
-                        console.log({ refreshToken: refreshToken, body: req.body });
                         if (!refreshToken)
                             return [2 /*return*/, this.error(res, 'Refresh token required', 401)];
                         _a.label = 1;
@@ -140,7 +137,7 @@ var AuthController = /** @class */ (function (_super) {
                         return [4 /*yield*/, this.authService.refreshAccessToken(refreshToken)];
                     case 2:
                         token = _a.sent();
-                        res.cookie(accessCookie, token, { httpOnly: true, secure: true });
+                        res.cookie(config_1.default.accessCookie, token, { httpOnly: true, secure: true });
                         return [2 /*return*/, this.success(res, 'Access token refreshed', 200, { token: token })];
                     case 3:
                         error_1 = _a.sent();
@@ -161,7 +158,7 @@ var AuthController = /** @class */ (function (_super) {
                     case 1:
                         token = _a.sent();
                         if (token) {
-                            res.cookie(resetCookie, token, { httpOnly: true, secure: true });
+                            res.cookie(config_1.default.resetCookie, token, { httpOnly: true, secure: true });
                             this.success(res, 'Password reset link sent', 200);
                         }
                         return [2 /*return*/];
@@ -226,8 +223,8 @@ var AuthController = /** @class */ (function (_super) {
     AuthController.prototype.logout = function (req, res) {
         return __awaiter(this, void 0, void 0, function () {
             return __generator(this, function (_a) {
-                res.clearCookie(accessCookie);
-                res.clearCookie(resetCookie);
+                res.clearCookie(config_1.default.accessCookie);
+                res.clearCookie(config_1.default.resetCookie);
                 this.success(res, 'Logged out successfully', 200);
                 return [2 /*return*/];
             });

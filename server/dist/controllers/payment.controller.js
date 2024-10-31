@@ -63,6 +63,22 @@ var PaymentController = /** @class */ (function (_super) {
         _this.paymentService = new payment_service_1.default();
         return _this;
     }
+    PaymentController.prototype.getPayments = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, _b, page, _c, limit, startDate, endDate, range, payments;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        _a = req.query, _b = _a.page, page = _b === void 0 ? 1 : _b, _c = _a.limit, limit = _c === void 0 ? 10 : _c, startDate = _a.startDate, endDate = _a.endDate, range = _a.range;
+                        return [4 /*yield*/, this.paymentService.getPayments(startDate, endDate, range, Number(page), Number(limit))];
+                    case 1:
+                        payments = _d.sent();
+                        this.success(res, 'Successfully retrieved reports', 200, payments);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
     PaymentController.prototype.initPayment = function (req, res) {
         return __awaiter(this, void 0, void 0, function () {
             var _a, amount, email, paymentResponse, error_1;
@@ -74,7 +90,6 @@ var PaymentController = /** @class */ (function (_super) {
                         return [4 /*yield*/, this.paymentService.initializePayment(email, amount, 'http://localhost:5173/success')];
                     case 1:
                         paymentResponse = _b.sent();
-                        console.log("Payment response", paymentResponse.data);
                         this.success(res, paymentResponse.data.message, paymentResponse.status, paymentResponse.data.data);
                         return [3 /*break*/, 3];
                     case 2:

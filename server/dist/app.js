@@ -47,9 +47,10 @@ var cookie_parser_1 = __importDefault(require("cookie-parser"));
 var morgan_1 = __importDefault(require("morgan"));
 var passport_1 = __importDefault(require("passport"));
 var routes_1 = require("./routes");
-var db_1 = require("./config/db");
+var database_1 = require("./config/database");
 var error_handler_1 = require("./middlewares/error.handler");
 var socketio_service_1 = __importDefault(require("./services/socketio.service"));
+var config_1 = __importDefault(require("./config"));
 var Application = /** @class */ (function () {
     function Application(port) {
         this.app = (0, express_1.default)();
@@ -61,7 +62,7 @@ var Application = /** @class */ (function () {
     }
     Application.prototype.initializeMiddlewares = function () {
         var corsOptions = {
-            origin: process.env.FRONTEND_URL,
+            origin: config_1.default.frontendUrl,
             credentials: true,
             optionsSuccessStatus: 200,
         };
@@ -96,7 +97,7 @@ var Application = /** @class */ (function () {
         return __awaiter(this, void 0, void 0, function () {
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0: return [4 /*yield*/, (0, db_1.connectDB)()];
+                    case 0: return [4 /*yield*/, (0, database_1.connectDB)()];
                     case 1:
                         _a.sent();
                         this.listen();

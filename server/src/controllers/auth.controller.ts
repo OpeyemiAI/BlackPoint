@@ -51,7 +51,6 @@ export default class AuthController extends BaseController {
 
   async refreshAccessToken(req: Request, res: Response): Promise<any> {
     let refreshToken = req.cookies.refreshToken || req.body.refreshToken;
-    console.log({ refreshToken, body: req.body });
 
     if (!refreshToken) return this.error(res, 'Refresh token required', 401);
 

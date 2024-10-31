@@ -1,11 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Button from '@/components/ui/Button';
 import LocationIcon from '@/assets/svg/location.svg';
 import UserIcon from '@/assets/svg/user.svg';
 import EyeIcon from '@/assets/svg/eye-opened.svg';
-import { Dialog } from 'primereact/dialog';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Rating } from 'primereact/rating';
-import UploadIcon from '@/assets/svg/upload.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
@@ -17,71 +16,196 @@ import {
   StarChatIcon,
   StarIcon,
   TodoIcon,
+  UploadIcon,
 } from '@/assets/svg';
+import { Modal } from '../ui/Modal';
+import { toast } from 'react-toastify';
+import { reportUser, reviewUser } from '@/api/user';
 
-const Review = () => {
+interface UserModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  onSave: () => void;
+  setValues: React.Dispatch<React.SetStateAction<{ [key: string]: any }>>;
+  loading: boolean;
+}
+
+interface UserInfoProps {
+  closeView: () => void;
+  userData: User;
+}
+
+const ReviewModal: React.FC<UserModalProps> = ({
+  isOpen,
+  onClose,
+  loading,
+  onSave,
+  setValues,
+}) => {
   const [value, setValue] = useState<number>(0);
 
   return (
-    <div className="w-full">
-      {/* <div className="flex flex-col items-center">
-        <div className="h-1 w-16 rounded-full bg-accent-foreground md:hidden"></div>
-        <h2 className="w-full text-center font-semibold">Post Review</h2>
-      </div> */}
+    <Modal isOpen={isOpen} onClose={onClose} title={'Post Review'} titleCenter>
       <div>
         <h3 className="font-medium">Rate this user</h3>
         <Rating
           value={value}
           cancel={false}
-          onChange={(e) => setValue(Number(e.value))}
+          onChange={(e) => {
+            const rating = Number(e.value);
+            setValue(rating);
+            setValues((prev) => ({ ...prev, rating }));
+          }}
         />
       </div>
       <div className="mt-2">
         <h3 className="font-medium">Enter Review</h3>
         <textarea
-          className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
+          className="w-full rounded-md border border-accent-foreground px-2 py-3 text-sm outline-none"
           rows={8}
           placeholder="Add review"
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, description: e.target.value }))
+          }
         ></textarea>
       </div>
 
-      <Button className="mt-6 w-full">Post Review</Button>
-    </div>
+      <Button className="mt-6 w-full" loading={loading} onClick={onSave}>
+        Post Review
+      </Button>
+    </Modal>
   );
 };
 
-const Report = () => {
+const ReportModal: React.FC<UserModalProps> = ({
+  isOpen,
+  onClose,
+  loading,
+  onSave,
+  setValues,
+}) => {
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setValues((prev) => ({ ...prev, image: file }));
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
   return (
-    <div className="mb-16 h-full">
+    <Modal isOpen={isOpen} onClose={onClose} title={'Report'} titleCenter>
       <div>
         <h3 className="font-medium">Enter Report</h3>
         <textarea
-          className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
+          className="w-full rounded-md border border-accent-foreground bg-background p-3 text-sm outline-none"
           rows={8}
           placeholder="Add note"
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, description: e.target.value }))
+          }
         ></textarea>
       </div>
 
-      <div className="mt-3 grid w-full place-items-center rounded-md border-2 border-accent-foreground py-8 text-accent">
-        <img src={UploadIcon} className="h-6 w-6" />
-        <p className="font-medium">Upload proof here</p>
-      </div>
+      <label className="cursor-pointer">
+        <div className="mt-3 grid h-40 w-full place-items-center rounded-md border border-accent-foreground text-accent">
+          {imagePreview ? (
+            <img
+              src={imagePreview}
+              alt="Selected preview"
+              className="h-full max-h-40 w-full rounded-md object-cover"
+            />
+          ) : (
+            <div>
+              <UploadIcon className="mx-auto h-6 w-6" />
+              <p>Upload proof here</p>
+            </div>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleImageChange}
+          />
+        </div>
+      </label>
 
-      <Button className="mt-6 w-full">Send Report</Button>
-    </div>
+      <Button className="mt-6 w-full" loading={loading} onClick={onSave}>
+        Send Report
+      </Button>
+    </Modal>
   );
 };
 
 const UserInfo = ({ closeView, userData }: UserInfoProps) => {
-  const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
+  const [reviewFields, setReviewFields] = useState<{ [key: string]: any }>({
+    rating: 0,
+    description: '',
+  });
+  const [reportFields, setReportFields] = useState<{ [key: string]: any }>({
+    description: '',
+  });
+  const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const closeModals = () => {
+    setIsReportModalOpen(false);
+    setIsReviewModalOpen(false);
+  };
+
+  const handleReport = async () => {
+    if (!reportFields.description) {
+      return toast.error('Please describe the issue');
+    }
+    if (!reportFields.image) {
+      return toast.error('Please attach a screenshot');
+    }
+
+    setLoading(true);
+    try {
+      const { message } = await reportUser(
+        userData._id,
+        reportFields.description,
+        reportFields.image
+      );
+      toast.success(message);
+    } catch (error) {
+      toast.error(`${error}` || 'Something went wrong');
+    } finally {
+      setLoading(false);
+      closeModals();
+    }
+  };
+
+  const handleReview = async () => {
+    if (!reviewFields.description || !reviewFields.rating) {
+      return toast.error('Please fill out all fields');
+    }
+
+    setLoading(true);
+    try {
+      const { message } = await reviewUser(
+        userData._id,
+        reviewFields.description,
+        reviewFields.rating
+      );
+      toast.success(message);
+    } catch (error) {
+      toast.error(`${error}` || 'Something went wrong');
+    } finally {
+      setLoading(false);
+      closeModals();
+    }
+  };
 
   return (
-    <aside className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
-      <header className="flex flex-row gap-1 py-4">
+    <div className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
+      <div className="flex flex-row gap-1 py-4">
         <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
-      </header>
-      <section className="mt-12 grid place-items-center">
+      </div>
+      <div className="mt-12 grid place-items-center">
         <img
           src={userData.profilePicture}
           draggable={false}
@@ -95,9 +219,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           {/* <img className="mr-1 inline" src={StarIcon} /> */}
           <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
         </div>
-      </section>
+      </div>
 
-      <section className="my-8 flex flex-row justify-between sm:px-8">
+      <div className="my-8 flex flex-row justify-between sm:px-8">
         <div className="flex flex-col items-center gap-6">
           <TodoIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
@@ -128,9 +252,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
             <p className="text-xs font-medium text-accent">Reviews</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="mb-8 flex flex-col gap-6 px-8">
+      <div className="mb-8 flex flex-col gap-6 px-8">
         <div className="flex flex-row items-center gap-1">
           <img className="h-6 w-6" src={LocationIcon} alt="" />
           <div>
@@ -154,9 +278,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
             <p className="text-sm font-medium text-accent">Online</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="mx-4 rounded-md bg-white p-4">
+      <div className="mx-4 rounded-md bg-white p-4">
         <h4 className="mb-3 text-sm font-medium text-primary-foreground">Safety tips</h4>
         <ul className="list-inside list-disc">
           <li className="text-xs text-accent marker:text-primary">
@@ -172,80 +296,46 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
             Report any shady behavior immediately
           </li>
         </ul>
-      </section>
+      </div>
 
-      <section className="mt-8 flex flex-row justify-center gap-8 px-4">
+      <div className="mt-8 flex flex-row justify-center gap-8 px-4">
         <Button
           variant="secondary"
-          onClick={() => {
-            setDialog({
-              visible: true,
-              mode: 'REPORT',
-            });
-          }}
-          className="w-full border-2 text-primary"
+          onClick={() => setIsReportModalOpen(true)}
+          className="w-full border text-primary"
         >
           Report
         </Button>
         <Button
           className="w-full"
-          onClick={() => {
-            setDialog({
-              visible: true,
-              mode: 'REVIEW',
-            });
-          }}
+          onClick={() => setIsReviewModalOpen(true)}
           variant="primary"
         >
           Review
         </Button>
-      </section>
+      </div>
 
-      <Dialog
-        header={dialog.mode === 'REVIEW' ? 'Post Review' : 'Report'}
-        visible={dialog.visible}
-        style={{ width: '50vw' }}
-        dismissableMask
-        draggable={false}
-        resizable={false}
-        // content={() => {
-        //   return (
-        //     <div>
-        //       <div className="relative h-screen w-screen md:hidden">
-        //         <div className="fixed -bottom-10 h-[400px] w-screen overflow-y-scroll rounded-t-xl bg-white p-4">
-        //           {dialog.mode === 'REVIEW' && <Review />}
-        //           {dialog.mode === 'REPORT' && <Report />}
-        //         </div>
-        //       </div>
-        //       <div className="hidden h-80 place-content-center bg-transparent md:grid">
-        //         <div className="w-[25vw] overflow-y-scroll rounded-md bg-white p-4">
-        //           {dialog.mode === 'REVIEW' && <Review />}
-        //           {dialog.mode === 'REPORT' && <Report />}
-        //         </div>
-        //       </div>
-        //     </div>
-        //   );
-        // }}
-        onHide={() => {
-          if (!dialog.visible) return;
-          setDialog((prev) => ({ ...prev, visible: false }));
-        }}
-      >
-        {dialog.mode === 'REVIEW' && <Review />}
-        {dialog.mode === 'REPORT' && <Report />}
-      </Dialog>
-    </aside>
+      {isReviewModalOpen && (
+        <ReviewModal
+          isOpen={isReviewModalOpen}
+          onClose={() => setIsReviewModalOpen(false)}
+          loading={loading}
+          onSave={handleReview}
+          setValues={setReviewFields}
+        />
+      )}
+
+      {isReportModalOpen && (
+        <ReportModal
+          isOpen={isReportModalOpen}
+          onClose={() => setIsReportModalOpen(false)}
+          loading={loading}
+          onSave={handleReport}
+          setValues={setReportFields}
+        />
+      )}
+    </div>
   );
 };
 
 export default UserInfo;
-
-interface DialogProps {
-  visible: boolean;
-  mode?: 'REPORT' | 'REVIEW';
-}
-
-interface UserInfoProps {
-  closeView: () => void;
-  userData: User;
-}

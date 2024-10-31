@@ -1,13 +1,12 @@
-import { baseUrl } from '.';
+import { api } from './axiosApi';
 
 export const getPayments = async () => {
   try {
-    const response = await fetch(`${baseUrl}/payment`, { credentials: 'include' });
-    if (!response.ok) {
-      throw new Error('Failed to fetch payments');
+    const response = await api.get('/payments');
+    if (!response.data.success) {
+      throw new Error(response.data.message);
     }
-    const data = await response.json();
-    return data.data;
+    return response.data.data;
   } catch (error) {
     console.log(error);
     throw error;

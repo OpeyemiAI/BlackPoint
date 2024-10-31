@@ -7,6 +7,7 @@ import planRoutes from './plan.route';
 import messageRoutes from './message.route';
 import currencyRoutes from './currency.route';
 import reportsRoutes from './reports.route';
+import paymentRoutes from './payment.route';
 
 
 export const routes: Router[] = [
@@ -15,6 +16,7 @@ export const routes: Router[] = [
   userRoutes.router,
   subscriptionRoutes.router,
   planRoutes.router,
+  paymentRoutes.router,
   messageRoutes.router,
   currencyRoutes.router,
   reportsRoutes.router,

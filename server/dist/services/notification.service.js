@@ -35,50 +35,50 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
     }
 };
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.mongoose = exports.connectDB = void 0;
-var mongoose_1 = __importDefault(require("mongoose"));
-exports.mongoose = mongoose_1.default;
-// MongoDB connection URI based on environment
-var getMongoUri = function () {
-    switch (process.env.NODE_ENV) {
-        case 'production':
-            return process.env.PRODUCTION_MONGODB_URI;
-        case 'staging':
-            return process.env.STAGING_MONGODB_URI;
-        default:
-            return process.env.MONGODB_URI;
+var interfaces_1 = require("../interfaces");
+var notification_1 = require("../models/notification");
+var NotificationService = /** @class */ (function () {
+    function NotificationService() {
     }
-};
-// Connect to MongoDB
-var connectDB = function () { return __awaiter(void 0, void 0, void 0, function () {
-    var mongodbUri, error_1;
-    return __generator(this, function (_a) {
-        switch (_a.label) {
-            case 0:
-                mongodbUri = getMongoUri();
-                if (!mongodbUri) {
-                    console.error('MongoDB URI not found in environment variables');
-                    process.exit(1);
+    NotificationService.prototype.createNotification = function (userId, title, message, type) {
+        return __awaiter(this, void 0, void 0, function () {
+            var notification;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        notification = new notification_1.NotificationModel({
+                            user: userId,
+                            title: title,
+                            message: message,
+                            type: type || interfaces_1.NOTIFICATION_TYPE.INFO,
+                        });
+                        return [4 /*yield*/, notification.save()];
+                    case 1: return [2 /*return*/, _a.sent()];
                 }
-                _a.label = 1;
-            case 1:
-                _a.trys.push([1, 3, , 4]);
-                return [4 /*yield*/, mongoose_1.default.connect(mongodbUri)];
-            case 2:
-                _a.sent();
-                console.log('🚀 Connected to MongoDB');
-                return [3 /*break*/, 4];
-            case 3:
-                error_1 = _a.sent();
-                console.error('❌Failed to connect to MongoDB');
-                process.exit(1);
-                return [3 /*break*/, 4];
-            case 4: return [2 /*return*/];
-        }
-    });
-}); };
-exports.connectDB = connectDB;
+            });
+        });
+    };
+    NotificationService.prototype.getUserNotifications = function (userId) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, notification_1.NotificationModel.find({ user: userId }).sort({ createdAt: -1 }).exec()];
+                    case 1: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    NotificationService.prototype.markNotificationAsRead = function (notificationId) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, notification_1.NotificationModel.findByIdAndUpdate(notificationId, { isRead: true }, { new: true })];
+                    case 1: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    return NotificationService;
+}());
+exports.default = NotificationService;

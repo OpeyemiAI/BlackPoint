@@ -51,6 +51,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var error_handler_1 = require("../middlewares/error.handler");
+var ratings_1 = require("../models/ratings");
 var trades_1 = require("../models/trades");
 var users_1 = require("../models/users");
 var utils_1 = require("../utils");
@@ -352,6 +353,22 @@ var UserService = /** @class */ (function () {
                     case 2:
                         updatedUser = _a.sent();
                         return [2 /*return*/, updatedUser];
+                }
+            });
+        });
+    };
+    UserService.prototype.addRating = function (userId, rating, description) {
+        return __awaiter(this, void 0, void 0, function () {
+            var newRating;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, ratings_1.RatingModel.create({ user: userId, rating: rating })];
+                    case 1:
+                        newRating = _a.sent();
+                        return [4 /*yield*/, users_1.UserModel.updateRating(userId)];
+                    case 2:
+                        _a.sent();
+                        return [2 /*return*/, newRating];
                 }
             });
         });

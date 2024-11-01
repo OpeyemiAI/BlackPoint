@@ -278,6 +278,11 @@ var UserController = /** @class */ (function (_super) {
             });
         });
     };
+    UserController.prototype.addRating = function (req, res) {
+        return __awaiter(this, void 0, void 0, function () { return __generator(this, function (_a) {
+            return [2 /*return*/];
+        }); });
+    };
     return UserController;
 }(base_controller_1.default));
 exports.default = UserController;

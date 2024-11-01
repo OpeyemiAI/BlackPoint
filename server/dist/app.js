@@ -52,9 +52,8 @@ var error_handler_1 = require("./middlewares/error.handler");
 var socketio_service_1 = __importDefault(require("./services/socketio.service"));
 var config_1 = __importDefault(require("./config"));
 var Application = /** @class */ (function () {
-    function Application(port) {
+    function Application() {
         this.app = (0, express_1.default)();
-        this.port = port;
         this.server = http_1.default.createServer(this.app);
         this.initializeMiddlewares();
         this.initializeRoutes();
@@ -62,7 +61,7 @@ var Application = /** @class */ (function () {
     }
     Application.prototype.initializeMiddlewares = function () {
         var corsOptions = {
-            origin: config_1.default.frontendUrl,
+            origin: '*',
             credentials: true,
             optionsSuccessStatus: 200,
         };
@@ -84,9 +83,8 @@ var Application = /** @class */ (function () {
         });
     };
     Application.prototype.listen = function () {
-        var _this = this;
-        this.server.listen(this.port, function () {
-            console.log("Server started on port ".concat(_this.port));
+        this.server.listen(config_1.default.port, function () {
+            console.log("Server started on port ".concat(config_1.default.port));
         });
         this.server.on('error', function (error) {
             console.error("Error occurred: ".concat(error.message));

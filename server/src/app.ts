@@ -27,7 +27,7 @@ export class Application {
 
   private initializeMiddlewares(): void {
     const corsOptions = {
-      origin: config.frontendUrl,
+      origin: '*',
       credentials: true,
       optionsSuccessStatus: 200,
     };

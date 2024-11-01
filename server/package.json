@@ -4,7 +4,7 @@
   "description": "The server for blackpoint.",
   "main": "index.js",
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" nodemon --exec ts-node src/server.ts",
+    "dev": "NODE_OPTIONS=\"--max-old-space-size=4096\" nodemon --exec ts-node src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" nodemon src/server.ts"
   },

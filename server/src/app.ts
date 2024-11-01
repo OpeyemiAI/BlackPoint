@@ -24,8 +24,15 @@ export class Application {
   }
 
   private initializeMiddlewares(): void {
+    const allowedOrigins = [config.frontendUrl, 'http:localhost:5173']
     const corsOptions = {
-      origin: '*',
+      origin: function (origin: any, callback: any) {
+        if (allowedOrigins.indexOf(origin) !== -1) {
+          callback(null, true)
+        } else {
+          callback(new Error('Not allowed by CORS'))
+        }
+      },
       credentials: true,
       optionsSuccessStatus: 200,
     };

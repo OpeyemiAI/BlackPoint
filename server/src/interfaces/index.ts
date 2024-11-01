@@ -1,4 +1,4 @@
-import { Schema, Document } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
 
 export interface IUser extends Document {
   firstName: string;
@@ -13,6 +13,10 @@ export interface IUser extends Document {
   isGoogleUser: boolean;
   status: 'active' | 'blocked' | 'restricted';
   subscription: Schema.Types.ObjectId;
+}
+
+export interface IUserModel extends Model<IUser> {
+  updateRating(userId: Schema.Types.ObjectId): Promise<void>;
 }
 
 export interface ITrade extends Document {
@@ -122,4 +126,12 @@ export interface ICurrency extends Document {
   symbol: string;
   active: boolean;
   rate: number;
+}
+
+
+export interface IRating extends Document {
+  user: Schema.Types.ObjectId;
+  reviewer: Schema.Types.ObjectId;
+  rating: number;
+  review: string;
 }

@@ -21,6 +21,8 @@ import {
 import { Modal } from '../ui/Modal';
 import { toast } from 'react-toastify';
 import { reportUser, reviewUser } from '@/api/user';
+import { formatDistanceToNow } from 'date-fns';
+import { useSocket } from '@/hooks/useSocket';
 
 interface UserModalProps {
   isOpen: boolean;
@@ -141,6 +143,7 @@ const ReportModal: React.FC<UserModalProps> = ({
 };
 
 const UserInfo = ({ closeView, userData }: UserInfoProps) => {
+  const { onlineUsers } = useSocket();
   const [reviewFields, setReviewFields] = useState<{ [key: string]: any }>({
     rating: 0,
     description: '',
@@ -285,7 +288,10 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <img className="h-6 w-6" src={EyeIcon} alt="" />
           <div>
             <h6 className="text-xs text-accent-foreground">Last seen</h6>
-            <p className="text-sm font-medium text-accent">Online</p>
+            <p className="text-sm font-medium text-accent">
+              {onlineUsers[userData._id] ||
+                formatDistanceToNow(new Date(userData?.lastSeen), { addSuffix: true })}
+            </p>
           </div>
         </div>
       </div>

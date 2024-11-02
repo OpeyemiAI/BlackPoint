@@ -39,28 +39,41 @@ export default class ReportService {
     };
   }
 
-  async createReport(userId: string, payload: IReports) {
+  async createReport(
+    userId: string,
+    payload: { file: Express.Multer.File; description: string }
+  ) {
+    const { file, description } = payload;
+    const b64 = Buffer.from(file.buffer).toString('base64');
+    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
+
+    const uploadedImage = await storageService.uploadImage(
+      imageFileBuffer,
+      `${userId}-report_proof`
+    );
+
+    console.log(uploadedImage);
     const report = await ReportModel.create({
-      ...payload,
-      proof: payload.proof ? await this.uploadReport(userId, payload.proof) : undefined,
+      description,
+      proof: uploadedImage,
       postedBy: userId,
     });
 
     return report;
   }
 
-  async uploadReport(userId: string, file: Express.Multer.File) {
-    if (!file) {
-      throw new HttpError('Image file can not be empty', 400);
-    }
+  // async uploadReport(userId: string, file: Express.Multer.File) {
+  //   if (!file) {
+  //     throw new HttpError('Image file can not be empty', 400);
+  //   }
 
-    const b64 = Buffer.from(file.buffer).toString('base64');
-    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
+  //   const b64 = Buffer.from(file.buffer).toString('base64');
+  //   const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
 
-    const uploadedImage = await storageService.uploadImage(imageFileBuffer, userId);
+  //   const uploadedImage = await storageService.uploadImage(imageFileBuffer, userId);
 
-    return uploadedImage;
-  }
+  //   return uploadedImage;
+  // }
 
   async updateReport(reportId: string, payload: Partial<IReports>) {
     const report = await this.getReportById(reportId);

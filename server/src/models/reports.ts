@@ -3,10 +3,6 @@ import { IReports } from '../interfaces';
 
 const reportSchema = new Schema<IReports>(
   {
-    title: {
-      type: String,
-      required: true,
-    },
     description: {
       type: String,
       required: true,

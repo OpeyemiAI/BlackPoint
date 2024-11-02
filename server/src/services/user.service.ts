@@ -1,4 +1,6 @@
 import { HttpError } from '../middlewares/error.handler';
+import { CurrencyModel } from '../models/currency';
+import { PaymentModel } from '../models/payment';
 import { TradeModel } from '../models/trades';
 import { UserModel } from '../models/users';
 import { comparePassword, hashPassword } from '../utils';
@@ -15,6 +17,52 @@ export default class UserService {
     const user = await UserModel.findOne({ email });
     if (user) return user;
     return null;
+  }
+
+  async getAnalytics(startDate: Date | undefined) {
+    try {
+      // Set endDate to the current date
+      const endDate = new Date();
+
+      // Convert startDate to a Date object if it's provided; otherwise, use a default date (e.g., one week ago)
+      const start = startDate
+        ? new Date(startDate)
+        : new Date(endDate.setDate(endDate.getDate() - 7));
+
+      // Fetch total counts, filtering documents by the timeframe
+      const UsersCount = await UserModel.countDocuments({
+        createdAt: { $gte: start, $lte: endDate },
+      });
+      const Payments = await PaymentModel.find({
+        createdAt: { $gte: start, $lte: endDate },
+      });
+      const TradesCount = await TradeModel.countDocuments({
+        createdAt: { $gte: start, $lte: endDate },
+      });
+      const CurrenciesCount = await CurrencyModel.countDocuments({
+        createdAt: { $gte: start, $lte: endDate },
+      });
+
+      // Calculate total revenue within the timeframe
+      const totalRevenue = Payments.reduce((sum, payment) => sum + payment.amount, 0);
+
+      // Retrieve trade data for the chart within the timeframe
+      const Trades = await TradeModel.find({ createdAt: { $gte: start, $lte: endDate } });
+
+      return {
+        timeframe: {
+          start,
+          end: endDate,
+        },
+        UsersCount,
+        totalRevenue,
+        TradesCount,
+        CurrenciesCount,
+        Trades,
+      };
+    } catch (error) {
+      throw new HttpError('Error fetching analytics', 400);
+    }
   }
 
   async getUserTrades(

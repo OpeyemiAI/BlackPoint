@@ -37,7 +37,12 @@ export default class TradeService {
     }
 
     const trades = await TradeModel.find(filter)
-      .populate('postedBy')
+      .populate({
+        path: 'postedBy',
+        populate: {
+          path: 'subscription',
+        },
+      })
       .skip((page - 1) * limit)
       .limit(limit)
       .exec();

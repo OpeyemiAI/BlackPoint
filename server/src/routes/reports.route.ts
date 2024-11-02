@@ -2,6 +2,9 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import { isAuthenticated } from '../middlewares/auth';
 import ReportController from '../controllers/report.controller';
+import multer from 'multer';
+
+const upload = multer({ storage: multer.memoryStorage() });
 
 class ReportsRoutes {
   router: Router;
@@ -20,6 +23,7 @@ class ReportsRoutes {
     this.router.post(
       `${this.path}/create`,
       isAuthenticated,
+      upload.single('proof'),
       useWrapper(this.reportController.createReport.bind(this.reportController))
     );
 

@@ -117,6 +117,7 @@ const CreateTrade = () => {
 
   return (
     <div className="inner-container overflow-y-auto">
+      <h3 className="mb-2 text-lg font-semibold">Create Trade</h3>
       <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
           <Label id="title" text="Title" htmlFor="title">

@@ -1,5 +1,6 @@
 import { model, Schema } from 'mongoose';
-import { IUser } from '../interfaces';
+import { IUser, IUserModel } from '../interfaces';
+import { RatingModel } from './ratings';
 
 const userSchema = new Schema<IUser>(
   {
@@ -35,4 +36,23 @@ const userSchema = new Schema<IUser>(
   }
 );
 
-export const UserModel = model('User', userSchema);
+// Mehtod to calculate and update the ratings to a user
+
+userSchema.statics.updateRating = async function (userId: Schema.Types.ObjectId) {
+  const result = await RatingModel.aggregate([
+    { $match: { user: userId } },
+    {
+      $group: {
+        _id: '$user',
+        averageRating: { $avg: '$rating' },
+      },
+    },
+  ]);
+
+  const averageRating = result[0]?.averageRating || 0;
+
+  await this.findByIdAndUpdate(userId, { rating: averageRating });
+
+}
+
+export const UserModel = model<IUser, IUserModel>('User', userSchema);

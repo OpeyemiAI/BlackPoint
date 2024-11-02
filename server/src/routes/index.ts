@@ -15,6 +15,7 @@ export const routes: Router[] = [
   userRoutes.router,
   subscriptionRoutes.router,
   planRoutes.router,
+  paymentRoutes.router,
   messageRoutes.router,
   currencyRoutes.router,
   reportsRoutes.router,

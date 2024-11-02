@@ -98,10 +98,14 @@ export const getUsers = async () => {
       throw new Error('Failed to load users');
     }
     return response.data.data;
-  } catch (error) {
-    throw error;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
   }
-};
+}
 
 export const deleteUser = async (id: string) => {
   try {
@@ -110,10 +114,14 @@ export const deleteUser = async (id: string) => {
       throw new Error('Failed to delete user');
     }
     return;
-  } catch (error) {
-    throw error;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
   }
-};
+}
 
 export const manageUser = async (userData: {
   id: string;
@@ -126,20 +134,6 @@ export const manageUser = async (userData: {
       throw new Error('Failed to manage user');
     }
     return response.data.data;
-  } catch (error) {
-    throw error;
-  }
-};
-
-export const getAnalytics = async (startDate: string | undefined) => {
-  try {
-    const response = await api.get(`/analytics?${startDate ? startDate : ''}`);
-
-    if (!response.data.success) {
-      throw new Error(response.data.message);
-    }
-
-    return response.data.data;
   } catch (error: any) {
     if (error.response) {
       throw new Error(error.response.data.message || 'An error occurred.');
@@ -148,3 +142,71 @@ export const getAnalytics = async (startDate: string | undefined) => {
     }
   }
 };
+
+export const getAnalytics = async (startDate: string | undefined) => {
+  try {
+    const response = await api.get(`/analytics?${startDate ? startDate : ''}`);
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}
+
+
+
+
+export const reportUser = async (userId: string, description: string, file: File) => {
+  const formData = new FormData();
+  formData.append('profilePicture', file);
+  formData.append('description', description)
+  formData.append('userId', userId)
+
+  try {
+    const response = await api.put('/user/report', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+};
+
+
+export const reviewUser = async (userId: string, description: string, rating: string) => {
+  try {
+    const response = await api.put('/user/review', { userId, description, rating });
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}

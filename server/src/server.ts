@@ -3,7 +3,5 @@ dotenv.config();
 
 import { Application } from './app';
 
-const port = parseInt(process.env.PORT!);
-
-const app = new Application(port);
+const app = new Application();
 app.start();

@@ -1,4 +1,5 @@
 import nodemailer, { Transporter } from 'nodemailer';
+import config from '../config';
 
 interface MailOptions {
   to: string;
@@ -7,19 +8,21 @@ interface MailOptions {
   text?: string;
 }
 
+const { mailFrom, mailHost, mailPassword, mailUser, frontendUrl } = config
+
 class MailService {
   private transporter: Transporter;
-  private mailFrom: string = process.env.MAIL_FROM as string;
-  private frontendUrl: string = process.env.FRONTEND_URL as string;
+  private mailFrom: string = mailFrom;
+  private frontendUrl: string = frontendUrl;
 
   constructor() {
     this.transporter = nodemailer.createTransport({
-      host: process.env.MAIL_HOST,
+      host: mailHost,
       port: 465,
       secure: true,
       auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASSWORD,
+        user: mailUser,
+        pass: mailPassword,
       },
       tls: {
         rejectUnauthorized: false,

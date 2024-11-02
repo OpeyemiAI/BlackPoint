@@ -1,4 +1,5 @@
 import { HttpError } from '../middlewares/error.handler';
+import { RatingModel } from '../models/ratings';
 import { CurrencyModel } from '../models/currency';
 import { PaymentModel } from '../models/payment';
 import { TradeModel } from '../models/trades';
@@ -264,5 +265,13 @@ export default class UserService {
     ).populate('subscription');
 
     return updatedUser;
+  }
+
+  async addRating(userId: string, rating: number, description: string) {
+    const newRating = await RatingModel.create({ user: userId, rating });
+
+    await UserModel.updateRating(userId as any);
+
+    return newRating;
   }
 }

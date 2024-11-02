@@ -20,20 +20,14 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [messageQueue, setMessageQueue] = useState<Record<string, Message[]>>({});
 
-  console.log('The socket is ', socket);
-
   useEffect(() => {
     if (user) {
       if (!socket.connected) {
         socket.connect();
-        console.log('Connection ran?', socket);
       }
-
-      console.log('This ran?', socket);
 
       const handleConnect = () => {
         setIsConnected(true);
-        console.log('Socket connection', socket.connected);
 
         // Send queued messages on reconnect
         Object.entries(messageQueue).forEach(([conversationId, queuedMessages]) => {
@@ -58,7 +52,6 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     } else {
       if (socket.connected) {
         socket.disconnect();
-        console.log('Socket disconnection', socket.connected);
       }
     }
   }, [user, messageQueue]);

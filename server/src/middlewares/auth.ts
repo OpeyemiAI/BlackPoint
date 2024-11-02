@@ -1,14 +1,14 @@
 import { NextFunction, Request, Response } from 'express';
 import { HttpError } from './error.handler';
 import { verifyToken } from '../utils';
+import config from '../config';
 
 export const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
   let token = req.headers.authorization?.split(' ')[1];
 
   if (!token && req.cookies) {
     // token = req.cookies['__bpacetkn'];
-    const cookieName = process.env.ACCESS_COOKIE_NAME as string;
-    token = req.cookies[cookieName];
+    token = req.cookies[config.accessCookie];
   }
 
   if (!token) throw new HttpError('Unauthorized', 401);
@@ -26,8 +26,7 @@ export const isAuthenticated = (req: Request, res: Response, next: NextFunction)
 };
 
 export const isAuthUser = (req: Request, res: Response, next: NextFunction) => {
-  const cookieName = process.env.PASSWORD_COOKIE_NAME as string;
-  const token = req.cookies[cookieName];
+  const token = req.cookies[config.resetCookie];
 
   if (!token) throw new HttpError('Unauthorized', 401);
 

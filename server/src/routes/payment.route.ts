@@ -11,27 +11,15 @@ class PaymentRoutes {
   constructor() {
     this.router = Router();
     this.paymentController = new PaymentController();
-    this.path = '/payment';
+    this.path = '/payments';
+    this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
   initializeRoutes() {
-    // Initialize payment
-    // this.router.post(
-    //   `${this.path}/initialize`,
-    //   isAuthenticated,
-    //   useWrapper(this.paymentController.initPayment.bind(this.paymentController))
-    // );
-
-    // // Verify payment
-    // this.router.get(
-    //   `${this.path}/verify/:reference`,
-    //   useWrapper(this.paymentController.verifyPayment.bind(this.paymentController))
-    // );
-
+    // Get all payments
     this.router.get(
-      `${this.path}/`,
-      isAuthenticated,
+      `${this.path}`,
       useWrapper(this.paymentController.getPayments.bind(this.paymentController))
     );
   }

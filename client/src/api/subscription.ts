@@ -1,10 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "./axiosApi";
 
-export const payForSubscription = async ({ plan }: { plan: string }) => {
-    console.log('The plan is ', { plan });
+export const payForSubscription = async ({ planId }: { planId: string }) => {
     try {
-        const response = await api.post(`/subscriptions/subscribe`, JSON.stringify({ plan }));
+        const response = await api.post(`/subscriptions/subscribe`, JSON.stringify({ planId }));
         if (!response.data.success) {
             throw new Error(response.data.message);
         }

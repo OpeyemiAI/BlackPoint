@@ -88,6 +88,12 @@ export interface Notification {
   date: string;
 }
 
+export interface Plan {
+  _id: string;
+  name: string;
+  amount: number;
+  durationInMonths: number;
+}
 export interface Payment {
   _id: string;
   user: {

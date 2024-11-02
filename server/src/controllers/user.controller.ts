@@ -143,4 +143,6 @@ export default class UserController extends BaseController {
     }
     this.success(res, 'Notification marked as read', 200, notification);
   }
+
+  async addRating(req: Request, res: Response) { }
 }

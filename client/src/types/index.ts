@@ -11,6 +11,7 @@ export interface User {
   subscription: Subscription;
   status: 'active' | 'blocked' | 'restricted';
   isGoogleUser: boolean;
+  lastSeen: string;
   createdAt: string;
   updatedAt: string;
 }

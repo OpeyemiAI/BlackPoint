@@ -7,6 +7,7 @@ interface NotificationContextProps {
   notifications: Notification[];
   addNotification: (notification: Notification) => void;
   markAsRead: (notificationId: string) => void;
+  unreadNotificationsCount: number;
 }
 
 export const NotificationContext = createContext<NotificationContextProps | undefined>(
@@ -25,11 +26,13 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const addNotification = (notification: Notification) => {
-    setNotifications((prev) => [...prev, notification]);
+    setNotifications((prev) => [notification, ...prev]);
   };
 
+  const unreadNotificationsCount = notifications.filter((notif) => !notif.isRead).length;
+
   const markAsRead = async (notificationId: string) => {
-    await api.post(`/api/notifications/${notificationId}/mark-as-read`);
+    await api.patch(`/user/notifications/${notificationId}`);
     setNotifications((prev) =>
       prev.map((notif) =>
         notif._id === notificationId ? { ...notif, read: true } : notif
@@ -38,19 +41,23 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    console.log('Running the notification useEffect');
     if (socket) {
-      socket.on('notification', (notification: Notification) => {
+      socket.on('new_notification', (notification: Notification) => {
+        console.log('Received new notification:', notification);
         addNotification(notification);
       });
 
       return () => {
-        socket.off('notification');
+        socket.off('new_notification');
       };
     }
   }, [socket]);
 
   return (
-    <NotificationContext.Provider value={{ notifications, addNotification, markAsRead }}>
+    <NotificationContext.Provider
+      value={{ notifications, addNotification, markAsRead, unreadNotificationsCount }}
+    >
       {children}
     </NotificationContext.Provider>
   );

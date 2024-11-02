@@ -11,6 +11,8 @@ interface SocketContextProps {
   joinChat: (chatId: string) => void;
   leaveChat: (chatId: string) => void;
   onMessageReceived: (callback: (message: Message) => void) => void;
+  onNotificationReceived: (callback: (message: Message) => void) => void;
+  onlineUsers: { [userId: string]: boolean };
 }
 
 export const SocketContext = createContext<SocketContextProps | undefined>(undefined);
@@ -18,7 +20,36 @@ export const SocketContext = createContext<SocketContextProps | undefined>(undef
 export const SocketProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
   const [isConnected, setIsConnected] = useState(socket.connected);
-  const [messageQueue, setMessageQueue] = useState<Record<string, Message[]>>({});
+  const [onlineUsers, setOnlineUsers] = useState<{ [userId: string]: boolean }>({});
+  const [messageQueue, setMessageQueue] = useState<Record<string, Message[]>>(() => {
+    // Load message queue from localStorage on mount
+    const savedQueue = localStorage.getItem('messageQueue');
+    return savedQueue ? JSON.parse(savedQueue) : {};
+  });
+
+  // Save messageQueue to localStorage whenever it updates
+  useEffect(() => {
+    localStorage.setItem('messageQueue', JSON.stringify(messageQueue));
+  }, [messageQueue]);
+
+  // Listen for online status updates
+  useEffect(() => {
+    socket.on('current_online_users', (initialOnlineUsers) => {
+      setOnlineUsers(initialOnlineUsers);
+    });
+
+    socket.on('online_status', ({ userId, status }) => {
+      setOnlineUsers((prev) => ({
+        ...prev,
+        [userId]: status === 'online',
+      }));
+    });
+
+    return () => {
+      socket.off('current_online_users');
+      socket.off('online_status');
+    };
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -28,12 +59,13 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
       const handleConnect = () => {
         setIsConnected(true);
+        socket.emit('user_online', { userId: user._id });
 
         // Send queued messages on reconnect
         Object.entries(messageQueue).forEach(([conversationId, queuedMessages]) => {
+          console.log({ conversationId, queuedMessages });
           queuedMessages.forEach((message) => {
-            console.log('Sending from queue');
-            socket.emit('send_message', { conversationId, message });
+            socket.emit('send_message', { conversationId, ...message });
           });
         });
 
@@ -60,12 +92,14 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     if (isConnected) {
       socket.emit('send_message', { chatId, ...message });
     } else {
-      console.log('Saving to queue');
       // Queue the message if not connected
-      setMessageQueue((prevQueue) => ({
-        ...prevQueue,
-        [chatId]: [...(prevQueue[chatId] || []), message as Message],
-      }));
+      setMessageQueue((prevQueue) => {
+        const existingQueue = prevQueue[chatId] || [];
+        return {
+          ...prevQueue,
+          [chatId]: [...existingQueue, message as Message],
+        };
+      });
     }
   };
 
@@ -78,12 +112,27 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const onMessageReceived = (callback: (message: Message) => void) => {
+    console.log('This happened - New message');
     socket.on('receive_message', callback);
+  };
+
+  const onNotificationReceived = (callback: (message: Message) => void) => {
+    console.log('This happened - New notification');
+    socket.on('new_notification', callback);
   };
 
   return (
     <SocketContext.Provider
-      value={{ socket, isConnected, sendMessage, joinChat, leaveChat, onMessageReceived }}
+      value={{
+        socket,
+        isConnected,
+        onlineUsers,
+        sendMessage,
+        joinChat,
+        leaveChat,
+        onMessageReceived,
+        onNotificationReceived,
+      }}
     >
       {children}
     </SocketContext.Provider>

@@ -14,7 +14,7 @@ const Notifications = ({
   setShowNotifications,
 }: NotificationProps) => {
   const notificationRef = useRef<HTMLDivElement>(null);
-  const { notifications } = useNotification();
+  const { notifications, markAsRead } = useNotification();
 
   // Handle clicks outside the notification panel
   useEffect(() => {
@@ -79,9 +79,17 @@ const Notifications = ({
                 <p className="mt-2 border-b pb-4 text-sm leading-tight">
                   {notification.message}
                 </p>
-                <span className="text-xs font-medium text-accent-foreground">
-                  {format(new Date(notification.date), 'MMM dd, yyyy hh:mmaa')}
-                </span>
+                <div className="flex-between">
+                  <span className="text-xs font-medium text-accent-foreground">
+                    {format(new Date(notification.date), 'MMM dd, yyyy hh:mmaa')}
+                  </span>
+                  <span
+                    className="cursor-pointer text-xs text-primary"
+                    onClick={() => markAsRead(notification._id)}
+                  >
+                    Mark as read
+                  </span>
+                </div>
               </div>
             ))
           ) : (

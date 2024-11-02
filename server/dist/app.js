@@ -60,8 +60,16 @@ var Application = /** @class */ (function () {
         new socketio_service_1.default(this.server);
     }
     Application.prototype.initializeMiddlewares = function () {
+        var allowedOrigins = [config_1.default.frontendUrl, 'http:localhost:5173'];
         var corsOptions = {
-            origin: '*',
+            origin: function (origin, callback) {
+                if (allowedOrigins.indexOf(origin) !== -1) {
+                    callback(null, true);
+                }
+                else {
+                    callback(new Error('Not allowed by CORS'));
+                }
+            },
             credentials: true,
             optionsSuccessStatus: 200,
         };

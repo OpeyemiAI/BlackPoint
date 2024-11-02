@@ -8,9 +8,11 @@ import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
 import { getConversations } from '@/api/messages';
 import { format } from 'date-fns';
+import { useSocket } from '@/hooks/useSocket';
 
 const Messages = () => {
   const { user } = useAuth();
+  const { onlineUsers } = useSocket();
   const {
     selectedConversation,
     selectedParticipant,
@@ -75,6 +77,7 @@ const Messages = () => {
                         profile_picture={participant.profilePicture}
                         onProfileClick={() => openProfile(participant)}
                         onMessageClick={() => openChat(participant, conversation)}
+                        isOnline={onlineUsers[participant._id] || false}
                       />
                     ))
                 )

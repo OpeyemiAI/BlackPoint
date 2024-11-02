@@ -52,6 +52,7 @@ export default class PaymentService {
       .skip((page - 1) * limit)
       .limit(limit)
       .sort({ transactionDate: -1 }) // Sort by most recent
+      .populate('user', '_id firstName lastName')
       .exec();
 
     const count = await PaymentModel.countDocuments(filter);

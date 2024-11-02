@@ -47,7 +47,6 @@ export const uploadProfilePicture = async (file: File) => {
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -66,15 +65,12 @@ export const updateUserInfo = async (userInfo: Partial<UserData>) => {
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
     }
   }
 };
-
-
 
 export const getUserDetails = async (userId: string) => {
   try {
@@ -92,7 +88,7 @@ export const getUserDetails = async (userId: string) => {
       throw new Error('Something went wrong.');
     }
   }
-}
+};
 
 export const getUsers = async () => {
   try {
@@ -132,5 +128,23 @@ export const manageUser = async (userData: {
     return response.data.data;
   } catch (error) {
     throw error;
+  }
+};
+
+export const getAnalytics = async (startDate: string | undefined) => {
+  try {
+    const response = await api.get(`/analytics?${startDate ? startDate : ''}`);
+
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
   }
 };

@@ -59,7 +59,9 @@ export default function TradePage() {
         <div className="flex-center flex-1 border-r border-white">
           <div className="flex flex-col text-center text-white">
             <span className="text-sm font-light leading-none">Total Trade Campaigns</span>
-            <span className="leading-none">100</span>
+            <span className="leading-none">
+              {draftTrades.length + publishedTrades.length}
+            </span>
           </div>
         </div>
         <div className="relative flex-1">

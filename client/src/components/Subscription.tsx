@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import { Plan, SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '@/types';
 import { getAllPlans } from '@/api/plans';
+import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
   const { user } = useAuth();
@@ -28,6 +29,7 @@ const Subscription = () => {
 
     fetchPlans();
   }, []);
+  const navigate = useNavigate();
 
   const handleSubscription = async (planId: string) => {
     setLoading(true);
@@ -45,6 +47,12 @@ const Subscription = () => {
       } else {
         const { message } = await verifySubscription(reference);
         toast.success(message);
+        // Redirects the user after a successful subscription.
+        setTimeout(() => {
+          navigate('/dashboard', {
+            replace: true,
+          });
+        }, 1000);
       }
       // setReference('');
     } catch (error) {

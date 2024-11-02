@@ -26,6 +26,20 @@ export default class UserController extends BaseController {
     this.success(res, 'Successfully retrieved trade', 200, trade);
   }
 
+  async analytics(req: Request, res: Response): Promise<any> {
+    let dateObject: Date | undefined; // Declare dateObject outside the if block
+    const { startDate } = req.query;
+
+    if (typeof startDate === 'string') {
+      const [day, year] = startDate.split('/').map(Number);
+      dateObject = new Date(year, 0, day, 0, 0, 0, 0); // Assign to dateObject
+    }
+
+    // Now dateObject is available even if startDate is undefined
+    const analytics = await this.userService.getAnalytics(dateObject);
+    this.success(res, 'Successfully retrieved analytics', 200, analytics);
+  }
+
   async getUserTrades(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
     const { page = 1, limit = 10, search = '', status } = req.query;
@@ -121,7 +135,9 @@ export default class UserController extends BaseController {
 
   async markNotificationAsRead(req: Request, res: Response) {
     const { notificationId } = req.params;
-    const notification = await this.notificationService.markNotificationAsRead(notificationId);
+    const notification = await this.notificationService.markNotificationAsRead(
+      notificationId
+    );
     if (!notification) {
       return this.error(res, 'Notification not found', 404);
     }

@@ -100,6 +100,8 @@ const ReportModal: React.FC<UserModalProps> = ({
         <textarea
           className="w-full rounded-md border border-accent-foreground bg-background p-3 text-sm outline-none"
           rows={8}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
           placeholder="Add note"
           onChange={(e) =>
             setValues((prev) => ({ ...prev, description: e.target.value }))
@@ -217,7 +219,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div>
           <StarIcon className="mr-1 inline size-4" />
           {/* <img className="mr-1 inline" src={StarIcon} /> */}
-          <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
+          <h6 className="inline text-xs font-semibold text-accent">
+            {userData.rating}(7,302 Reviews)
+          </h6>
         </div>
       </div>
 
@@ -232,14 +236,14 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">13+</p>
+            <p className="text-xs font-semibold">{totalMonths}+</p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
           <StarChatIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-medium">4.5</p>
+            <p className="text-xs font-medium">{userData.rating}</p>
             <p className="text-xs font-medium text-accent">Ratings</p>
           </div>
         </div>
@@ -267,7 +271,12 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <img className="h-6 w-6" src={UserIcon} alt="" />
           <div>
             <h6 className="text-xs text-accent-foreground">Member since</h6>
-            <p className="text-sm font-medium text-accent">Feb 2022</p>
+            <p className="text-sm font-medium text-accent">
+              {new Date(userData.createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+              })}
+            </p>
           </div>
         </div>
 

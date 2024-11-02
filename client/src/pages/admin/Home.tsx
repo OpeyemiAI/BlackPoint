@@ -12,15 +12,23 @@ import Loader from '../Loader';
 import { Toast } from 'primereact/toast';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { deleteTrade } from '@/api/trade';
+import { getAnalytics } from '@/api/user';
 
 const Card = ({
   icon,
   title,
   chartIcon,
+  value,
+  timeframe,
 }: {
   icon: string;
   title: string;
   chartIcon: string;
+  value: number | string;
+  timeframe: {
+    startDate: string;
+    endDate: string;
+  };
 }) => {
   return (
     <div className="max-w-[300px] flex-1 overflow-hidden rounded-md border">
@@ -31,12 +39,23 @@ const Card = ({
         </div>
         <span className="flex flex-row items-center gap-1 rounded-md bg-[#009A4930] px-1 text-xs text-[#009A49]">
           <img src={chartIcon} alt="" className="h-2" />
-          33.8%
+          0%
         </span>
       </header>
-      <h6 className="my-2 px-2 text-2xl font-medium">1200</h6>
+      <h6 className="my-2 px-2 text-2xl font-medium">{value}</h6>
       <footer className="bg-[#F8F8F8] p-2 text-sm text-accent">
-        <p>From Jan 20 - Oct 01, 2024</p>
+        <p>
+          From{' '}
+          {new Date(timeframe.startDate).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+          })}{' '}
+          to{' '}
+          {new Date(timeframe.endDate).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+          })}
+        </p>
       </footer>
     </div>
   );
@@ -48,6 +67,17 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const toast = useRef<Toast>(null);
+  const [data, setData] = useState({
+    timeframe: {
+      start: '2024-10-26T07:18:51.911Z',
+      end: '2024-10-26T07:18:51.911Z',
+    },
+    UsersCount: 0,
+    totalRevenue: 0,
+    TradesCount: 0,
+    CurrenciesCount: 0,
+    Trades: [],
+  });
 
   useEffect(() => {
     const data = {
@@ -131,6 +161,22 @@ const Home = () => {
     setChartOptions(options);
   }, []);
 
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      try {
+        const fetchedAnalytics = await getAnalytics(undefined);
+        setData(fetchedAnalytics);
+        console.log(fetchedAnalytics);
+      } catch (err) {
+        setError(`Failed to load reports ${err}`);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAnalytics();
+  }, []);
+
   const DeleteTrade = async (id: string) => {
     try {
       await deleteTrade(id);
@@ -165,10 +211,34 @@ const Home = () => {
       <div className="flex w-full flex-row gap-4">
         <div className="flex-1">
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">
-            <Card icon={UserIcon} title="Total Users" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="Total Revenue" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="Total Trades" chartIcon={UptrendIcon} />
-            <Card icon={UserIcon} title="Total Currencies" chartIcon={UptrendIcon} />
+            <Card
+              value={data.UsersCount}
+              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              icon={UserIcon}
+              title="Total Users"
+              chartIcon={UptrendIcon}
+            />
+            <Card
+              value={data.totalRevenue}
+              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              icon={UserIcon}
+              title="Total Revenue"
+              chartIcon={UptrendIcon}
+            />
+            <Card
+              value={data.TradesCount}
+              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              icon={UserIcon}
+              title="Total Trades"
+              chartIcon={UptrendIcon}
+            />
+            <Card
+              value={data.CurrenciesCount}
+              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              icon={UserIcon}
+              title="Total Currencies"
+              chartIcon={UptrendIcon}
+            />
           </div>
           <div className="mt-4 flex flex-row gap-3">
             <div className="flex-1 rounded-md border p-2">

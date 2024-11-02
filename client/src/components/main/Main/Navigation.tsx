@@ -56,9 +56,7 @@ const Navigation = () => {
             </li>
           ))}
         </ul>
-        {user ? (
-          <>Welcome back {user.firstName}</>
-        ) : (
+        {!user && (
           <div className="hidden flex-row gap-4 text-nowrap md:flex">
             <Link to="/login">
               <Button variant="secondary" className="py-2 lg:px-8">
@@ -69,6 +67,11 @@ const Navigation = () => {
               <Button className="py-2 lg:px-8">Sign Up</Button>
             </Link>
           </div>
+        )}
+        {user && (
+          <Link to="/home">
+            <Button className="py-2 lg:px-8">Dashboard</Button>
+          </Link>
         )}
       </div>
 

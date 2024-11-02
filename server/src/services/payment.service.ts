@@ -49,6 +49,7 @@ export default class PaymentService {
     const query = PaymentModel.find(filter);
 
     const payments = await query
+      .populate('user')
       .skip((page - 1) * limit)
       .limit(limit)
       .sort({ transactionDate: -1 }) // Sort by most recent
@@ -145,7 +146,7 @@ export default class PaymentService {
 
 
     payment.status =
-      paystackResponse.data.status === 'success'
+      paystackResponse.status === 'success'
         ? PAYMENT_STATUS.SUCCESS
         : PAYMENT_STATUS.FAILED;
     payment.paymentMethod = paystackResponse.data.channel;

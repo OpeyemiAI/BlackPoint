@@ -1,20 +1,17 @@
+import { useEffect, useState } from 'react';
 import { getTrades } from '@/api/trade';
-import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
+import { CandleIcon, SearchIcon } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
 import { useAuth } from '@/hooks/useAuth';
-import { useEffect, useState } from 'react';
 import Loader from '../Loader';
-import Notifications from '@/components/Notifications';
-import { useNotification } from '@/hooks/useNotification';
+import NotificationBell from '@/components/ui/NotificationBell';
 
 export default function Home() {
   const { user } = useAuth();
   const [trades, setTrades] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [showNotifications, setShowNotifications] = useState<boolean>(false);
-  const { notifications } = useNotification();
 
   useEffect(() => {
     // Fetch the trades from the server on component mount
@@ -59,21 +56,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div
-            className="relative"
-            onClick={() =>
-              setShowNotifications((showNotifications) => !showNotifications)
-            }
-          >
-            <BellIcon className="size-8 rounded-full bg-white p-1 text-primary" />
-            {notifications.length > 0 && (
-              <span className="absolute right-2 top-1 inline-block h-2 w-2 rounded-full bg-red-600"></span>
-            )}
-          </div>
-          <Notifications
-            setShowNotifications={setShowNotifications}
-            showNotifications={showNotifications}
-          />
+          <NotificationBell />
         </div>
         <SearchInput
           leftIcon={SearchIcon}

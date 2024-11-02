@@ -23,6 +23,7 @@ const userSchema = new Schema<IUser>(
     },
     googleId: { type: String, unique: true, sparse: true },
     isGoogleUser: { type: Boolean, default: false },
+    lastSeen: { type: Date, default: Date.now() }
   },
   {
     timestamps: true,

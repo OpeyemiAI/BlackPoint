@@ -11,6 +11,8 @@ interface ChatContextProps {
   openProfile: (participant: User) => void;
   openChat: (participant: User, conversation: Conversation) => void;
   closeChat: () => void;
+
+  unreadMessages: { [chatId: string]: number };
 }
 
 export const ChatContext = createContext<ChatContextProps | undefined>(undefined);
@@ -21,6 +23,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   );
   const [selectedParticipant, setSelectedParticipant] = useState<User | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [unreadMessages, setUnreadMessages] = useState<{ [chatId: string]: number }>({});
 
   useEffect(() => {
     async function fetchConversations() {
@@ -42,21 +45,29 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
           conversation._id === newMessage.sender
             ? {
                 ...conversation,
-                lastMessage: newMessage, // Update last message in conversation
-                messages: [...conversation.messages, newMessage], // Append the new message to the conversation
+                lastMessage: newMessage,
+                messages: [...conversation.messages, newMessage],
               }
             : conversation
         )
       );
+
+      if (selectedConversation?._id !== newMessage._id) {
+        setUnreadMessages((prev) => ({
+          ...prev,
+          [newMessage._id]: (prev[newMessage._id] || 0) + 1,
+        }));
+      }
     });
 
     // Clean up WebSocket listeners when the component unmounts
     return () => {
       socket.off('receive_message');
     };
-  }, []);
+  }, [selectedConversation?._id]);
 
   const openChat = async (participant: User, conversation: Conversation) => {
+    setUnreadMessages((prev) => ({ ...prev, [conversation._id]: 0 }));
     const updatedConversation = await getConversation(conversation._id);
     setSelectedConversation(updatedConversation);
     setSelectedParticipant(participant);
@@ -82,6 +93,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         openProfile,
         openChat,
         closeChat,
+        unreadMessages,
       }}
     >
       {children}

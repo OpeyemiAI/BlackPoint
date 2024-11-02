@@ -1,10 +1,12 @@
 import Button from '@/components/ui/Button';
 import { homeNavItems } from '@/constants';
+import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user } = useAuth();
   const location = useLocation();
 
   const toggleMenu = () => {
@@ -54,16 +56,23 @@ const Navigation = () => {
             </li>
           ))}
         </ul>
-        <div className="hidden flex-row gap-4 text-nowrap md:flex">
-          <Link to="/login">
-            <Button variant="secondary" className="py-2 lg:px-8">
-              Sign In
-            </Button>
+        {!user && (
+          <div className="hidden flex-row gap-4 text-nowrap md:flex">
+            <Link to="/login">
+              <Button variant="secondary" className="py-2 lg:px-8">
+                Sign In
+              </Button>
+            </Link>
+            <Link to="/signup">
+              <Button className="py-2 lg:px-8">Sign Up</Button>
+            </Link>
+          </div>
+        )}
+        {user && (
+          <Link to="/home">
+            <Button className="py-2 lg:px-8">Dashboard</Button>
           </Link>
-          <Link to="/signup">
-            <Button className="py-2 lg:px-8">Sign Up</Button>
-          </Link>
-        </div>
+        )}
       </div>
 
       {/* Mobile menu */}

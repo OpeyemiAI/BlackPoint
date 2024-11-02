@@ -6,12 +6,14 @@ import Button from '@/components/ui/Button';
 import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '@/types';
+import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState('');
   const [isTransactionComplete, setIsTransactionComplete] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubscription = async () => {
     setLoading(true);
@@ -26,6 +28,12 @@ const Subscription = () => {
       } else {
         const { message } = await verifySubscription(reference);
         toast.success(message);
+        // Redirects the user after a successful subscription.
+        setTimeout(() => {
+          navigate('/dashboard', {
+            replace: true,
+          });
+        }, 1000);
       }
       // setReference('');
     } catch (error) {

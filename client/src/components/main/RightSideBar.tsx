@@ -6,7 +6,6 @@ import Notifications from '../Notifications';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useNotification } from '@/hooks/useNotification';
-import { SUBSCRIPTION_TYPE } from '@/types';
 
 const RightSidebar = () => {
   const { user } = useAuth();
@@ -40,18 +39,20 @@ const RightSidebar = () => {
             showNotifications={showNotifications}
           />
         </div>
-        <div className="rounded-lg border p-3">
-          <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
-          <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
-            Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
-            facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
-          </p>
-          {user?.subscription.type === SUBSCRIPTION_TYPE.PAID && (
+        {user?.subscription.type !== 'paid' && (
+          <div className="rounded-lg border p-3">
+            <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
+            <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
+              Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
+              facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
+            </p>
+            {/* {user?.subscription.type === SUBSCRIPTION_TYPE.PAID && ( */}
             <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
               Subscribe
             </Button>
-          )}
-        </div>
+            {/* // )} */}
+          </div>
+        )}
       </div>
     </aside>
   );

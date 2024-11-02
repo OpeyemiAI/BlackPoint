@@ -3,9 +3,8 @@ import LocationIcon from '@/assets/svg/location.svg';
 import UserIcon from '@/assets/svg/user.svg';
 import EyeIcon from '@/assets/svg/eye-opened.svg';
 import { Dialog } from 'primereact/dialog';
-import { useState } from 'react';
+import { Dispatch, RefObject, SetStateAction, useRef, useState } from 'react';
 import { Rating } from 'primereact/rating';
-import UploadIcon from '@/assets/svg/upload.svg';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
@@ -18,39 +17,115 @@ import {
   StarIcon,
   TodoIcon,
 } from '@/assets/svg';
+import Loader from '@/pages/Loader';
+import { createReport } from '@/api/report';
+import { Toast } from 'primereact/toast';
+import FileUpload from './FileUpload';
 
-const Review = () => {
-  const [value, setValue] = useState<number>(0);
+const Review = () =>
+  //   {
+  //   setDialog,
+  //   toast,
+  // }: {
+  //   setDialog: Dispatch<SetStateAction<DialogProps>>;
+  //   toast: RefObject<Toast>;
+  // }
+  {
+    const [value, setValue] = useState<number>(0);
 
-  return (
-    <div className="w-full">
-      {/* <div className="flex flex-col items-center">
-        <div className="h-1 w-16 rounded-full bg-accent-foreground md:hidden"></div>
-        <h2 className="w-full text-center font-semibold">Post Review</h2>
-      </div> */}
-      <div>
-        <h3 className="font-medium">Rate this user</h3>
-        <Rating
-          value={value}
-          cancel={false}
-          onChange={(e) => setValue(Number(e.value))}
-        />
+    return (
+      <div className="w-full">
+        <div>
+          <h3 className="font-medium">Rate this user</h3>
+          <Rating
+            value={value}
+            cancel={false}
+            onChange={(e) => setValue(Number(e.value))}
+          />
+        </div>
+        <div className="mt-2">
+          <h3 className="font-medium">Enter Review</h3>
+          <textarea
+            className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
+            rows={8}
+            placeholder="Add review"
+          ></textarea>
+        </div>
+
+        <Button className="mt-6 w-full">Post Review</Button>
       </div>
-      <div className="mt-2">
-        <h3 className="font-medium">Enter Review</h3>
-        <textarea
-          className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
-          rows={8}
-          placeholder="Add review"
-        ></textarea>
-      </div>
+    );
+  };
 
-      <Button className="mt-6 w-full">Post Review</Button>
-    </div>
-  );
-};
+const Report = ({
+  setDialog,
+  toast,
+}: {
+  setDialog: Dispatch<SetStateAction<DialogProps>>;
+  toast: RefObject<Toast>;
+}) => {
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [description, setDescription] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-const Report = () => {
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  const submitReport = async () => {
+    setLoading(true); // Start loading
+
+    try {
+      if (!description) throw new Error('Description must be provided.');
+      if (!selectedImage) throw new Error('Please select an image to upload.');
+
+      toast.current?.show({
+        severity: 'info',
+        summary: 'Loading...',
+        detail: 'Reporting user...',
+      });
+
+      const formData = new FormData();
+      formData.append('proof', selectedImage);
+      formData.append('description', description);
+
+      await createReport(formData);
+      setTimeout(() => {
+        setDialog({
+          visible: false,
+          mode: undefined,
+        });
+      }, 500);
+
+      return toast.current?.show({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'Successfully reported user.',
+      });
+    } catch (error) {
+      setError(String(error));
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (error as Error).message,
+      });
+      console.error('Error submitting report:', error);
+    } finally {
+      setLoading(false); // End loading
+    }
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedImage(file);
+    }
+  };
   return (
     <div className="mb-16 h-full">
       <div>
@@ -58,25 +133,49 @@ const Report = () => {
         <textarea
           className="w-full rounded-md border-2 border-accent-foreground px-2 py-3 text-sm outline-none placeholder:font-medium"
           rows={8}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
           placeholder="Add note"
         ></textarea>
       </div>
 
-      <div className="mt-3 grid w-full place-items-center rounded-md border-2 border-accent-foreground py-8 text-accent">
+      <FileUpload handleImageChange={handleImageChange} />
+      {/* <div className="mt-3 grid w-full place-items-center rounded-md border-2 border-accent-foreground py-8 text-accent">
         <img src={UploadIcon} className="h-6 w-6" />
         <p className="font-medium">Upload proof here</p>
-      </div>
+        <input
+          id="image-upload"
+          type="file"
+          accept="image/*"
+          className="w-full"
+          onChange={handleImageChange}
+        />
+      </div> */}
 
-      <Button className="mt-6 w-full">Send Report</Button>
+      <Button disabled={loading} onClick={submitReport} className="mt-6 w-full">
+        Send Report
+      </Button>
     </div>
   );
 };
 
 const UserInfo = ({ closeView, userData }: UserInfoProps) => {
   const [dialog, setDialog] = useState<DialogProps>({ visible: false, mode: undefined });
+  const toast = useRef<Toast>(null);
+
+  const startDate = new Date(userData.createdAt);
+  const currentDate = new Date();
+
+  const yearsDifference = currentDate.getFullYear() - startDate.getFullYear();
+  const monthsDifference = currentDate.getMonth() - startDate.getMonth();
+
+  // Total months = (years * 12) + months
+  const totalMonths = yearsDifference * 12 + monthsDifference;
 
   return (
     <aside className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
+      <Toast ref={toast} />
+
       <header className="flex flex-row gap-1 py-4">
         <ArrowLeft className="h-6 cursor-pointer" onClick={closeView} />
         <span className="font-semibold">Chats</span>
@@ -93,7 +192,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div>
           <StarIcon className="mr-1 inline size-4" />
           {/* <img className="mr-1 inline" src={StarIcon} /> */}
-          <h6 className="inline text-xs font-semibold text-accent">4.4(7,302 Reviews)</h6>
+          <h6 className="inline text-xs font-semibold text-accent">
+            {userData.rating}(7,302 Reviews)
+          </h6>
         </div>
       </section>
 
@@ -108,14 +209,14 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">13+</p>
+            <p className="text-xs font-semibold">{totalMonths}+</p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
           <StarChatIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-medium">4.5</p>
+            <p className="text-xs font-medium">{userData.rating}</p>
             <p className="text-xs font-medium text-accent">Ratings</p>
           </div>
         </div>
@@ -143,7 +244,12 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <img className="h-6 w-6" src={UserIcon} alt="" />
           <div>
             <h6 className="text-xs text-accent-foreground">Member since</h6>
-            <p className="text-sm font-medium text-accent">Feb 2022</p>
+            <p className="text-sm font-medium text-accent">
+              {new Date(userData.createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+              })}
+            </p>
           </div>
         </div>
 
@@ -208,31 +314,13 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         dismissableMask
         draggable={false}
         resizable={false}
-        // content={() => {
-        //   return (
-        //     <div>
-        //       <div className="relative h-screen w-screen md:hidden">
-        //         <div className="fixed -bottom-10 h-[400px] w-screen overflow-y-scroll rounded-t-xl bg-white p-4">
-        //           {dialog.mode === 'REVIEW' && <Review />}
-        //           {dialog.mode === 'REPORT' && <Report />}
-        //         </div>
-        //       </div>
-        //       <div className="hidden h-80 place-content-center bg-transparent md:grid">
-        //         <div className="w-[25vw] overflow-y-scroll rounded-md bg-white p-4">
-        //           {dialog.mode === 'REVIEW' && <Review />}
-        //           {dialog.mode === 'REPORT' && <Report />}
-        //         </div>
-        //       </div>
-        //     </div>
-        //   );
-        // }}
         onHide={() => {
           if (!dialog.visible) return;
           setDialog((prev) => ({ ...prev, visible: false }));
         }}
       >
         {dialog.mode === 'REVIEW' && <Review />}
-        {dialog.mode === 'REPORT' && <Report />}
+        {dialog.mode === 'REPORT' && <Report toast={toast} setDialog={setDialog} />}
       </Dialog>
     </aside>
   );

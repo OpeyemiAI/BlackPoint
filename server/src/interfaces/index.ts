@@ -134,5 +134,6 @@ export interface IRating extends Document {
   user: Schema.Types.ObjectId;
   reviewer: Schema.Types.ObjectId;
   rating: number;
-  review: string;
+  comment: string;
+  createdAt: Date;
 }

@@ -267,11 +267,17 @@ export default class UserService {
     return updatedUser;
   }
 
-  async addRating(userId: string, rating: number, description: string) {
-    const newRating = await RatingModel.create({ user: userId, rating });
+  async addRating(userId: string, reviewerId: string, rating: number, comment: string) {
+    try {
+      const newRating = await RatingModel.create({ user: userId, reviewer: reviewerId, rating, comment });
+      await UserModel.updateRating(userId as any);
 
-    await UserModel.updateRating(userId as any);
-
-    return newRating;
+      return newRating;
+    } catch (error: any) {
+      if (error.code === 11000) {
+        throw new HttpError('You have already rated this user', 409)
+      }
+      throw new Error(error)
+    }
   }
 }

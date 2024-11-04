@@ -32,3 +32,8 @@ export const otpSchema = Joi.object({
   email: Joi.string().email().required(),
   otp: Joi.string().length(4).required(),
 });
+
+export const ratingSchema = Joi.object({
+  comment: Joi.string().min(6).required(),
+  rating: Joi.number().min(1).required(),
+})

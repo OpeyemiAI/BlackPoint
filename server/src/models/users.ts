@@ -28,6 +28,7 @@ const userSchema = new Schema<IUser>(
   {
     timestamps: true,
     toJSON: {
+      virtuals: true,
       transform: (doc, ret) => {
         delete ret.password;
         delete ret.googleId;
@@ -38,7 +39,6 @@ const userSchema = new Schema<IUser>(
 );
 
 // Mehtod to calculate and update the ratings to a user
-
 userSchema.statics.updateRating = async function (userId: Schema.Types.ObjectId) {
   const result = await RatingModel.aggregate([
     { $match: { user: userId } },
@@ -55,5 +55,12 @@ userSchema.statics.updateRating = async function (userId: Schema.Types.ObjectId)
   await this.findByIdAndUpdate(userId, { rating: averageRating });
 
 }
+
+userSchema.virtual('reviews', {
+  ref: 'Rating',
+  localField: '_id',
+  foreignField: 'user',
+  justOne: false,
+});
 
 export const UserModel = model<IUser, IUserModel>('User', userSchema);

@@ -1,8 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Button from '@/components/ui/Button';
-import LocationIcon from '@/assets/svg/location.svg';
-import UserIcon from '@/assets/svg/user.svg';
-import EyeIcon from '@/assets/svg/eye-opened.svg';
 import React, { useState } from 'react';
 import { Rating } from 'primereact/rating';
 
@@ -12,11 +9,14 @@ import { User } from '@/types';
 import {
   ArrowLeft,
   ChatIcon,
+  EyeIcon,
   InsightIcon,
+  LocationIcon,
   StarChatIcon,
   StarIcon,
   TodoIcon,
   UploadIcon,
+  UserIcon,
 } from '@/assets/svg';
 import { Modal } from '../ui/Modal';
 import { toast } from 'react-toastify';
@@ -102,8 +102,8 @@ const ReportModal: React.FC<UserModalProps> = ({
         <textarea
           className="w-full rounded-md border border-accent-foreground bg-background p-3 text-sm outline-none"
           rows={8}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          // value={description}
+          // onChange={(e) => setDescription(e.target.value)}
           placeholder="Add note"
           onChange={(e) =>
             setValues((prev) => ({ ...prev, description: e.target.value }))
@@ -221,9 +221,8 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <h5 className="text-xs font-medium text-accent">{userData.email}</h5>
         <div>
           <StarIcon className="mr-1 inline size-4" />
-          {/* <img className="mr-1 inline" src={StarIcon} /> */}
           <h6 className="inline text-xs font-semibold text-accent">
-            {userData.rating}(7,302 Reviews)
+            {userData.rating} (7,302 Reviews)
           </h6>
         </div>
       </div>
@@ -239,7 +238,12 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">{totalMonths}+</p>
+            <p className="text-xs font-semibold">
+              {new Date(userData.createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+              })}
+            </p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
         </div>
@@ -263,15 +267,17 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
 
       <div className="mb-8 flex flex-col gap-6 px-8">
         <div className="flex flex-row items-center gap-1">
-          <img className="h-6 w-6" src={LocationIcon} alt="" />
+          <LocationIcon className="h-6 w-6 text-primary" />
           <div>
             <h6 className="text-xs text-accent-foreground">From</h6>
-            <p className="text-sm font-medium text-accent">Nigeria (07:54PM)</p>
+            <p className="text-sm font-medium text-accent">
+              Nigeria ({new Date().toLocaleTimeString()})
+            </p>
           </div>
         </div>
 
         <div className="flex flex-row items-center gap-1">
-          <img className="h-6 w-6" src={UserIcon} alt="" />
+          <UserIcon className="h-6 w-6 text-primary" />
           <div>
             <h6 className="text-xs text-accent-foreground">Member since</h6>
             <p className="text-sm font-medium text-accent">
@@ -284,7 +290,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         </div>
 
         <div className="flex flex-row items-center gap-1">
-          <img className="h-6 w-6" src={EyeIcon} alt="" />
+          <EyeIcon className="h-6 w-6 text-primary" />
           <div>
             <h6 className="text-xs text-accent-foreground">Last seen</h6>
             <p className="text-sm font-medium text-accent">

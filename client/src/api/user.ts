@@ -188,17 +188,13 @@ export const reportUser = async (userId: string, description: string, file: File
 };
 
 export const reviewUser = async (userId: string, description: string, rating: string) => {
+  console.log({ userId, comment: description, rating })
   try {
-    const response = await api.post('/rating/create', {
-      userId,
-      review: description,
-      rating,
-    });
+    const response = await api.post(`/users/${userId}/reviews`, { comment: description, rating });
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
-
-    return response.data.data;
+    return response.data;
   } catch (error: any) {
     if (error.response) {
       throw new Error(error.response.data.message || 'An error occurred.');

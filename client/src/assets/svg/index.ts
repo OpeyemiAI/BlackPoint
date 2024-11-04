@@ -39,6 +39,9 @@ import StarChatIcon from './starchat.svg?react';
 import StarIcon from './star.svg?react';
 import InsightIcon from './insight.svg?react';
 import UploadIcon from './upload.svg?react';
+import LocationIcon from './location.svg?react';
+import UserIcon from './user.svg?react';
+import EyeIcon from './eye-opened.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -82,5 +85,8 @@ export {
   DeleteIcon,
   SendIcon,
   TodoIcon,
-  UploadIcon
+  UploadIcon,
+  LocationIcon,
+  UserIcon,
+  EyeIcon
 };

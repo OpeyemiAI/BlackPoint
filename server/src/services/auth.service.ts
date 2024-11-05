@@ -16,13 +16,11 @@ import SubscriptionService from './subscription.service';
 import { RefreshTokenModel } from '../models/refreshToken';
 import config from '../config';
 
-
-
 export default class AuthService {
-  private subscriptionService: SubscriptionService
+  private subscriptionService: SubscriptionService;
 
   constructor() {
-    this.subscriptionService = new SubscriptionService()
+    this.subscriptionService = new SubscriptionService();
   }
 
   private async generateAndSendOTP(user: IUser): Promise<void> {
@@ -83,7 +81,11 @@ export default class AuthService {
     try {
       const user = await UserModel.create([payload], { session });
 
-      const freeTrialSubscription = await this.subscriptionService.createFreeTrialSubscription(user[0]._id as string, session)
+      const freeTrialSubscription =
+        await this.subscriptionService.createFreeTrialSubscription(
+          user[0]._id as string,
+          session
+        );
 
       user[0].subscription = freeTrialSubscription._id as ObjectId;
 
@@ -96,7 +98,7 @@ export default class AuthService {
       session.endSession();
       const token = generateToken({ id: user[0].id, email: user[0].email });
 
-      const { refreshToken, expiryDate } = generateRefreshToken(user[0].id)
+      const { refreshToken, expiryDate } = generateRefreshToken(user[0].id);
       await this.saveRefreshToken(user[0].id, refreshToken, expiryDate);
 
       return { token, refreshToken, user: user[0].toJSON() };
@@ -120,15 +122,18 @@ export default class AuthService {
 
     // Generate token
     const token = generateToken({ id: user.id, email: user.email });
-    const { refreshToken, expiryDate } = generateRefreshToken(user.id)
+    const { refreshToken, expiryDate } = generateRefreshToken(user.id);
     await this.saveRefreshToken(user.id, refreshToken, expiryDate);
 
     return { token, refreshToken, user: user.toJSON() };
   }
 
   async refreshAccessToken(refreshToken: string) {
-    const payload = verifyToken(refreshToken, true)
-    const savedToken = await RefreshTokenModel.findOne({ user: payload.id, token: refreshToken });
+    const payload = verifyToken(refreshToken, true);
+    const savedToken = await RefreshTokenModel.findOne({
+      user: payload.id,
+      token: refreshToken,
+    });
 
     if (!savedToken || savedToken.expiryDate < new Date()) {
       throw new HttpError('Invalid or expired refresh token', 403);

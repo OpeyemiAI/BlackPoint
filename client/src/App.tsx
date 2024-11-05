@@ -36,6 +36,7 @@ import Payments from './pages/admin/Payments';
 import Reports from './pages/admin/Reports';
 import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
+import ProtectedRouteAdmin from './pages/ProtectedRouteAdmin';
 
 function App() {
   return (
@@ -69,7 +70,7 @@ function App() {
             </Route>
           </Route>
 
-          <Route element={<ProtectedRoute />}>
+          <Route element={<ProtectedRouteAdmin />}>
             <Route path="/admin" element={<MainAdminLayout />}>
               <Route path="/admin" element={<AdminHome />} />
               <Route path="/admin/users" element={<Users />} />

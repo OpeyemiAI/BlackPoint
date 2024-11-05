@@ -86,6 +86,7 @@ const ReportModal: React.FC<UserModalProps> = ({
   setValues,
 }) => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [description, setDescription] = useState<string>('');
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -101,11 +102,11 @@ const ReportModal: React.FC<UserModalProps> = ({
           className="w-full rounded-md border border-accent-foreground bg-background p-3 text-sm outline-none"
           rows={8}
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
           placeholder="Add note"
-          onChange={(e) =>
-            setValues((prev) => ({ ...prev, description: e.target.value }))
-          }
+          onChange={(e) => {
+            setDescription(e.target.value);
+            setValues((prev) => ({ ...prev, description: e.target.value }));
+          }}
         ></textarea>
       </div>
 
@@ -236,7 +237,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">{totalMonths}+</p>
+            <p className="text-xs font-semibold">{'totalMonths'}+</p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
         </div>

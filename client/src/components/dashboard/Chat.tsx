@@ -138,7 +138,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
           <p>Loading chat...</p>
         </div>
       ) : (
-        <div className="sm:relative">
+        <div className="h-full sm:relative">
           <section className="flex w-full flex-row items-center justify-between border-l bg-[#E2E2E2] p-4 md:border-none">
             <div className="flex flex-row items-center gap-1">
               <img
@@ -159,10 +159,12 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               <a href={`tel:${receiver?.phoneNumber}`}>
                 <PhoneIcon className="h-6" />
               </a>
-              <EllipsisIcon className="h-6" />
+              <EllipsisIcon
+                className="h-6 cursor-pointer"
+                onClick={() => openProfile(receiver!)}
+              />
             </div>
           </section>
-
           <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 pb-12 md:border-none">
             {messages.length === 0 ? (
               <p className="text-center text-accent">No messages yet...</p>
@@ -178,7 +180,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             <div ref={lastMessageRef} tabIndex={-1} />
           </section>
 
-          <section className="absolute bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:bottom-0">
+          <section className="absolute -bottom-10 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:-bottom-10">
             <Input
               ref={inputRef}
               placeholder="Type here"

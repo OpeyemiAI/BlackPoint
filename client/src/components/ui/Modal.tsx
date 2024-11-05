@@ -65,7 +65,7 @@ export const Modal: React.FC<ModalProps> = ({
           isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
       >
-        <h2 className={`my-5 ${titleCenter ? 'text-center' : 'text-left'} font-medium`}>
+        <h2 className={`mb-5 ${titleCenter ? 'text-center' : 'text-left'} font-medium`}>
           {title}
         </h2>
         <button

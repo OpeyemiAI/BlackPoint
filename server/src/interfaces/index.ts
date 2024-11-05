@@ -5,6 +5,7 @@ export interface IUser extends Document {
   lastName: string;
   email: string;
   password?: string;
+  isAdmin: boolean;
   phoneNumber: string;
   profilePicture: string;
   rating: number;
@@ -127,7 +128,6 @@ export interface ICurrency extends Document {
   active: boolean;
   rate: number;
 }
-
 
 export interface IRating extends Document {
   user: Schema.Types.ObjectId;

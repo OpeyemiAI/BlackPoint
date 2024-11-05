@@ -63,4 +63,11 @@ userSchema.virtual('reviews', {
   justOne: false,
 });
 
+userSchema.virtual('reviews', {
+  ref: 'Rating',
+  localField: '_id',
+  foreignField: 'user',
+  justOne: false,
+});
+
 export const UserModel = model<IUser, IUserModel>('User', userSchema);

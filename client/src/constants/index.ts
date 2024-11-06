@@ -112,24 +112,32 @@ export const faq: { id: number; question: string; answer: string; expanded: bool
   [
     {
       id: 1,
-      question: 'Is there a free plan available?',
+      question: 'What is Black Point, and how does it work?',
       answer:
-        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+        'Black Point is a secure marketplace for buying and selling currency. It connects users who want to exchange currencies at competitive rates. Simply create an account, browse available offers, and start trading',
       expanded: true,
     },
     {
       id: 2,
-      question: 'Is there a free plan available?',
+      question: 'Is it safe to trade currency on Black Point?',
       answer:
-        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+        'Yes, Black Point prioritizes the security of all transactions. We use robust encryption and secure payment methods to protect user information and ensure a safe trading environment.',
       expanded: false,
     },
     {
       id: 3,
 
-      question: 'Is there a free plan available?',
+      question: 'Are there any fees for trading on Black Point?',
       answer:
-        'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
+        'Black Point applies monthly subscription fee, which helps maintain platform security and user support. You are required to pay a subscription fee before posting Ads after using your fee plan',
+      expanded: false,
+    },
+    {
+      id: 4,
+
+      question: 'How do I get started with Black Point?',
+      answer:
+        'Getting started is easy! Create a free account, verify your email, and explore current buy/sell offers. Once verified, you can start trading on our marketplace instantly.',
       expanded: false,
     },
   ];

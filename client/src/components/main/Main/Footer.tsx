@@ -8,8 +8,7 @@ const Footer = () => {
         <div className="mb-6 w-full md:w-1/3">
           <img src={LogoWhite} className="h-8" />
           <p className="mt-2 w-full text-accent sm:w-2/3">
-            Elevate your Trading Experience with Blackpoint Elevate your Trading
-            Experience with Blackpoint Elevate your Trading Experience with Blackpoint{' '}
+          Black Point is a dynamic currency trading platform that empowers users to buy, sell, and exchange currencies with ease. Designed for secure and efficient transactions, Black Point offers competitive rates, real-time trading, and a user-friendly interface.{' '}
           </p>
         </div>
         <div className="flex flex-1 flex-col justify-evenly gap-y-3 text-[#D5D5D5] sm:flex-row">

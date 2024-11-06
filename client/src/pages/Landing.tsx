@@ -23,19 +23,18 @@ export default function LandingPage() {
         <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
           <div className="max-w-[530px] py-4">
             <h1 className="text-2xl font-semibold sm:text-4xl lg:text-6xl">
-              Elevate your Trading Experience with{' '}
+            Discover the Power of Currency Exchange with{' '}
               <span className="text-primary">Blackpoint</span>
             </h1>
             <p className="mt-2 max-w-[400px] text-sm text-accent">
-              Elevate your Trading Experience with Blackpoint Elevate your Trading
-              Experience with Blackpoint Elevate your Trading Experience with Blackpoint
+            Black Point is a marketplace where you can buy and sell currency with ease. Start trading with Black Point today and experience a seamless, reliable platform for all your currency exchange needs.
             </p>
 
             <div className="mt-8 flex flex-row items-center gap-2">
               <Button className="px-16 py-3" variant="primary">
                 Get Started
               </Button>
-              <AvatarGroup className="flex -space-x-4 overflow-hidden">
+              {/* <AvatarGroup className="flex -space-x-4 overflow-hidden">
                 <Avatar
                   image="https://primefaces.org/cdn/primereact/images/avatar/amyelsner.png"
                   size="large"
@@ -59,7 +58,7 @@ export default function LandingPage() {
                   shape="circle"
                   className="-m-3"
                 />
-              </AvatarGroup>
+              </AvatarGroup> */}
             </div>
           </div>
           <img
@@ -80,11 +79,10 @@ export default function LandingPage() {
         <section className="mt-12 px-4">
           <header className="grid w-full place-items-center">
             <h3 className="text-center text-3xl font-medium text-primary-foreground">
-              Enhanced Trading Features For Efficiency
+            Advanced Trading Features for Maximum Efficiency
             </h3>
             <p className="max-w-[500px] text-center text-sm text-accent">
-              Elevate your Trading Experience with Blackpoint Elevate your Trading
-              Experience with Blackpoint Elevate your Trading Experience with Blackpoint{' '}
+              Black Point offers advanced trading features designed to optimize your trading experience. {' '}
             </p>
           </header>
 
@@ -97,30 +95,28 @@ export default function LandingPage() {
                 Secured trading environment
               </h4>
               <p className="mt-1 text-sm text-accent">
-                Elevate your Trading Experience with Blackpoint Elevate your Trading
-                Experience with Blackpoint Elevate your Trading Experience with Blackpoint
+              A secured trading environment ensures that all transactions are protected through advanced security measures. At Black Point, we prioritize the safety of our users with robust encryption, secure payment gateways, and constant monitoring to prevent unauthorized access or fraud.
               </p>
 
-              <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
+              {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
                 <p>Learn more</p>
                 <img src={ArrowPrimaryIcon} />
-              </div>
+              </div> */}
             </div>
             <div className="h-fit flex-1 rounded-md bg-secondary-foreground p-6 text-white">
               <div className="mb-2 grid h-16 w-16 place-content-center rounded-md bg-[#352E47]">
                 <img src={MoneyIcon} />
               </div>
               <h4 className="text-lg font-medium text-primary-foreground">
-                High rate for currency trade
+              Get the Best Rates for Currency Trading
               </h4>
               <p className="mt-1 text-sm text-[#E5E5E5]">
-                Elevate your Trading Experience with Blackpoint Elevate your Trading
-                Experience with Blackpoint Elevate your Trading Experience with Blackpoint
+              With Black Point, you can access some of the most competitive rates in currency trading. Our platform connects you with real-time offers, ensuring that you always get the best value for your trades.
               </p>
-              <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-white">
+              {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-white">
                 <p>Learn more</p>
                 <img src={ArrowIcon} />
-              </div>
+              </div> */}
             </div>
             <div className="h-fit flex-1 rounded-md bg-[#F1F1F1] p-6">
               <div className="mb-2 grid h-16 w-16 place-content-center rounded-md bg-primary">
@@ -128,16 +124,15 @@ export default function LandingPage() {
               </div>
 
               <h4 className="text-lg font-medium text-primary-foreground">
-                Chat system for traders
+               Real-Time Chat for Seamless Trader Communication
               </h4>
               <p className="mt-1 text-sm text-accent">
-                Elevate your Trading Experience with Blackpoint Elevate your Trading
-                Experience with Blackpoint Elevate your Trading Experience with Blackpoint
+              Our real-time chat feature allows traders to connect instantly, making it easy to negotiate deals, clarify terms, and build trust—all within the platform. This seamless communication tool enhances the trading experience, helping you make informed decisions quickly and confidently.
               </p>
-              <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
+              {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
                 <p>Learn more</p>
                 <img src={ArrowPrimaryIcon} />
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
@@ -152,11 +147,10 @@ export default function LandingPage() {
         <section className="mt-12 bg-[#E5E5E5] px-4 py-8">
           <header className="grid w-full place-items-center">
             <h3 className="text-3xl font-medium text-primary-foreground">
-              User Testimonials of Blackpoint
+              Users Testimonials
             </h3>
             <p className="max-w-[500px] text-center text-sm text-accent">
-              Elevate your Trading Experience with Blackpoint Elevate your Trading
-              Experience with Blackpoint Elevate your Trading Experience with Blackpoint
+            Traders appreciate the competitive rates, secure transactions, and seamless trading experience.
             </p>
           </header>
 

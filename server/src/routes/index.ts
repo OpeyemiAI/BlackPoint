@@ -8,7 +8,7 @@ import messageRoutes from './message.route';
 import currencyRoutes from './currency.route';
 import reportsRoutes from './reports.route';
 import paymentRoutes from './payment.route';
-
+import ratingRoutes from './rating.route';
 
 export const routes: Router[] = [
   authRoutes.router,
@@ -20,4 +20,6 @@ export const routes: Router[] = [
   messageRoutes.router,
   currencyRoutes.router,
   reportsRoutes.router,
+  paymentRoutes.router,
+  ratingRoutes.router,
 ];

@@ -14,6 +14,7 @@ const userSchema = new Schema<IUser>(
       default: 'https://i.imgur.com/6VBx3io.png',
     },
     rating: { type: Number, default: 0 },
+    isAdmin: { type: Boolean, default: false },
     isVerified: { type: Boolean, default: false },
     subscription: { type: Schema.Types.ObjectId, ref: 'Subscription' },
     status: {
@@ -52,7 +53,6 @@ userSchema.statics.updateRating = async function (userId: Schema.Types.ObjectId)
   const averageRating = result[0]?.averageRating || 0;
 
   await this.findByIdAndUpdate(userId, { rating: averageRating });
-
-}
+};
 
 export const UserModel = model<IUser, IUserModel>('User', userSchema);

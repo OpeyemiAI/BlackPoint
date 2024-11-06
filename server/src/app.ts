@@ -13,11 +13,9 @@ import config from './config';
 export class Application {
   private app: Express;
   private server: http.Server;
-  private port: number;
 
-  constructor(port: number) {
+  constructor() {
     this.app = express();
-    this.port = port;
     this.server = http.createServer(this.app);
     this.initializeMiddlewares();
     this.initializeRoutes();
@@ -26,8 +24,15 @@ export class Application {
   }
 
   private initializeMiddlewares(): void {
+    const allowedOrigins = [config.frontendUrl, 'http:localhost:5173']
     const corsOptions = {
-      origin: config.frontendUrl,
+      origin: function (origin: any, callback: any) {
+        if (allowedOrigins.indexOf(origin) !== -1) {
+          callback(null, true)
+        } else {
+          callback(new Error('Not allowed by CORS'))
+        }
+      },
       credentials: true,
       optionsSuccessStatus: 200,
     };
@@ -53,8 +58,8 @@ export class Application {
   }
 
   private listen(): void {
-    this.server.listen(this.port, () => {
-      console.log(`Server started on port ${this.port}`);
+    this.server.listen(config.port, () => {
+      console.log(`Server started on port ${config.port}`);
     });
 
     this.server.on('error', (error: NodeJS.ErrnoException) => {

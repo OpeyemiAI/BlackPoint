@@ -73,7 +73,7 @@ const Messages = () => {
                           'hh:mm aa'
                         )}
                         profile_picture={participant.profilePicture}
-                        onProfileClick={() => openProfile(participant)}
+                        // onProfileClick={() => openProfile(participant)}
                         onMessageClick={() => openChat(participant, conversation)}
                       />
                     ))

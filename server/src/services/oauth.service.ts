@@ -77,6 +77,7 @@ class OAuthService {
       'google',
       { session: false },
       (err: any, user: IUser | null) => {
+        console.log(err);
         if (err || !user) {
           return res.status(400).json({ message: 'Authentication failed' });
         }

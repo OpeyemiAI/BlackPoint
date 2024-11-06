@@ -1,8 +1,8 @@
 import { api } from './axiosApi';
 
-export const getPayments = async () => {
+export const getPayments = async (query: string | undefined) => {
   try {
-    const response = await api.get('/payments');
+    const response = await api.get(`/payments?${query}`);
     if (!response.data.success) {
       throw new Error(response.data.message);
     }

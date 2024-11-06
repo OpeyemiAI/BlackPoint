@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import { isAuthenticated } from '../middlewares/auth';
+import { isAdmin, isAuthenticated } from '../middlewares/auth';
 import ReportController from '../controllers/report.controller';
+import multer from 'multer';
+
+const upload = multer({ storage: multer.memoryStorage() });
 
 class ReportsRoutes {
   router: Router;
@@ -20,32 +23,36 @@ class ReportsRoutes {
     this.router.post(
       `${this.path}/create`,
       isAuthenticated,
+      upload.single('profilePicture'),
       useWrapper(this.reportController.createReport.bind(this.reportController))
     );
 
-    // Get single trade by ID
+    // Get single report by ID
     this.router.get(
       `${this.path}/:id`,
       useWrapper(this.reportController.getReport.bind(this.reportController))
     );
 
-    // Get trades with pagination, filter, and search
+    // Get reports with pagination, filter, and search
     this.router.get(
       this.path,
+      isAdmin,
       useWrapper(this.reportController.getReports.bind(this.reportController))
     );
 
-    // Update trade
+    // Update report
     this.router.put(
       `${this.path}/:id`,
       isAuthenticated,
+      isAdmin,
       useWrapper(this.reportController.updateReport.bind(this.reportController))
     );
 
-    // Delete trade
+    // Delete report
     this.router.delete(
       `${this.path}/:id`,
       isAuthenticated,
+      isAdmin,
       useWrapper(this.reportController.deleteReport.bind(this.reportController))
     );
   }

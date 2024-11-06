@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import { HttpError } from './error.handler';
 import { verifyToken } from '../utils';
 import config from '../config';
+import { UserModel } from '../models/users';
 
 export const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
   let token = req.headers.authorization?.split(' ')[1];
@@ -41,5 +42,17 @@ export const isAuthUser = (req: Request, res: Response, next: NextFunction) => {
     return res
       .status(401)
       .json({ success: false, message: 'Invalid or expired OTP code' });
+  }
+};
+
+export const isAdmin = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const user = (req as any).user;
+    if (!user) throw new HttpError('Unauthorized', 401);
+    const fetchedUser = await UserModel.findById(user.id);
+    if (!fetchedUser || !fetchedUser.isAdmin) throw new HttpError('Unauthorized', 401);
+    next();
+  } catch (error) {
+    next(error);
   }
 };

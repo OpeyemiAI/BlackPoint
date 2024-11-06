@@ -4,7 +4,6 @@ import UserController from '../controllers/user.controller';
 import { isAuthenticated } from '../middlewares/auth';
 import multer from 'multer';
 
-
 const upload = multer({ storage: multer.memoryStorage() });
 
 class UserRoutes {
@@ -21,6 +20,11 @@ class UserRoutes {
   }
 
   initializeRoutes() {
+    this.router.get(
+      `/analytics`,
+      useWrapper(this.userController.analytics.bind(this.userController))
+    );
+
     // Get user trades with pagination, filter, and search
     this.router.get(
       `${this.path}/trades`,

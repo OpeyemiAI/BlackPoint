@@ -6,6 +6,7 @@ export interface User {
   phone: string;
   profilePicture: string;
   phoneNumber: string;
+  isAdmin: boolean;
   isVerified: boolean;
   rating: number;
   subscription: Subscription;
@@ -96,6 +97,27 @@ export interface Plan {
 }
 export interface Payment {
   _id: string;
+  user: {
+    _id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    profilePicture: string;
+    rating: number;
+    isVerified: boolean;
+    status: 'active' | 'blocked' | 'restricted';
+    isGoogleUser: boolean;
+    createdAt: string;
+    updatedAt: string;
+  };
+  status: string;
+  paymentMethod: string;
+  currency: string;
+  transactionDate: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  metadata: any;
+  reference: string;
+  amount: number;
 }
 
 export interface Report {

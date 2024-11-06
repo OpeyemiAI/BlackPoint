@@ -47,7 +47,6 @@ export const uploadProfilePicture = async (file: File) => {
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
@@ -66,15 +65,12 @@ export const updateUserInfo = async (userInfo: Partial<UserData>) => {
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
     }
   }
 };
-
-
 
 export const getUserDetails = async (userId: string) => {
   try {
@@ -92,7 +88,7 @@ export const getUserDetails = async (userId: string) => {
       throw new Error('Something went wrong.');
     }
   }
-}
+};
 
 export const getUsers = async () => {
   try {
@@ -109,7 +105,7 @@ export const getUsers = async () => {
       throw new Error('Something went wrong.');
     }
   }
-}
+};
 
 export const deleteUser = async (id: string) => {
   try {
@@ -125,7 +121,7 @@ export const deleteUser = async (id: string) => {
       throw new Error('Something went wrong.');
     }
   }
-}
+};
 
 export const manageUser = async (userData: {
   id: string;
@@ -145,17 +141,33 @@ export const manageUser = async (userData: {
       throw new Error('Something went wrong.');
     }
   }
-}
+};
 
+export const getAnalytics = async (startDate: string | undefined) => {
+  try {
+    const response = await api.get(`/analytics?${startDate ? startDate : ''}`);
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+};
 
 export const reportUser = async (userId: string, description: string, file: File) => {
   const formData = new FormData();
   formData.append('profilePicture', file);
-  formData.append('description', description)
-  formData.append('userId', userId)
+  formData.append('description', description);
+  // formData.append('userId', userId);
 
   try {
-    const response = await api.put('/user/report', formData, {
+    const response = await api.post('/reports/create', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -168,18 +180,20 @@ export const reportUser = async (userId: string, description: string, file: File
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
     }
   }
-}
-
+};
 
 export const reviewUser = async (userId: string, description: string, rating: string) => {
   try {
-    const response = await api.put('/user/review', { userId, description, rating });
+    const response = await api.post('/rating/create', {
+      userId,
+      review: description,
+      rating,
+    });
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -187,10 +201,9 @@ export const reviewUser = async (userId: string, description: string, rating: st
     return response.data.data;
   } catch (error: any) {
     if (error.response) {
-
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {
       throw new Error('Something went wrong.');
     }
   }
-}
+};

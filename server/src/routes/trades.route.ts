@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import TradeController from '../controllers/trade.controller';
-import { isAuthenticated } from '../middlewares/auth';
+import { isAdmin, isAuthenticated } from '../middlewares/auth';
 
 class TradesRoutes {
   router: Router;
@@ -52,6 +52,7 @@ class TradesRoutes {
     this.router.delete(
       `${this.path}/admin/:id`,
       isAuthenticated,
+      isAdmin,
       useWrapper(this.tradeController.deleteTradeAdmin.bind(this.tradeController))
     );
   }

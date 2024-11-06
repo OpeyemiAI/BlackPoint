@@ -3,7 +3,7 @@ interface MessageProps {
   lastMessage: string;
   profile_picture: string;
   time: string;
-  onProfileClick: () => void;
+  // onProfileClick: () => void;
   onMessageClick: () => void;
 }
 
@@ -12,7 +12,7 @@ const MessageComponent = ({
   time,
   profile_picture,
   lastMessage,
-  onProfileClick,
+  // onProfileClick,
   onMessageClick,
 }: MessageProps) => {
   return (
@@ -21,7 +21,7 @@ const MessageComponent = ({
         src={profile_picture}
         className="h-12 w-12 rounded-full object-cover"
         alt="User's profile picture"
-        onClick={onProfileClick}
+        // onClick={onProfileClick}
       />
       <div className="w-full" onClick={onMessageClick}>
         <div className="flex flex-row justify-between">

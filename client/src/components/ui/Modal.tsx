@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { XIcon } from '@/assets/svg';
 
 interface ModalProps {
@@ -8,6 +8,7 @@ interface ModalProps {
   titleCenter?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  className?: string;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -17,13 +18,20 @@ export const Modal: React.FC<ModalProps> = ({
   titleCenter = false,
   children,
   footer,
+  className,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
+  const modalContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       setIsVisible(true);
       document.body.style.overflow = 'hidden';
+      console.log({ focus: modalContentRef });
+      if (modalContentRef.current) {
+        console.log({ focus: modalContentRef.current.focus() });
+        modalContentRef.current.focus();
+      }
     } else {
       document.body.style.overflow = 'unset';
     }
@@ -61,9 +69,11 @@ export const Modal: React.FC<ModalProps> = ({
       role="dialog"
     >
       <div
+        ref={modalContentRef}
+        tabIndex={-1}
         className={`relative w-full transform rounded-t-xl bg-secondary p-6 shadow-xl transition-all duration-300 max-sm:min-h-[40vh] sm:max-w-md sm:rounded-xl ${
           isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
-        }`}
+        } ${className}`}
       >
         <h2 className={`mb-5 ${titleCenter ? 'text-center' : 'text-left'} font-medium`}>
           {title}

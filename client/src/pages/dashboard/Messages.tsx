@@ -2,8 +2,7 @@ import MessageComponent from '@/components/dashboard/Message';
 import UserInfo from '@/components/dashboard/UserInfo';
 import Chat from '@/components/dashboard/Chat';
 import { useEffect, useState } from 'react';
-import SearchInput from '@/components/ui/SearchInput';
-import { CandleIcon, SearchIcon } from '@/assets/svg';
+import { SearchIcon } from '@/assets/svg';
 import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
 import { getConversations } from '@/api/messages';
@@ -23,6 +22,7 @@ const Messages = () => {
     closeChat,
   } = useChat();
   const [isMobile, setIsMobile] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
     async function fetchConversations() {
@@ -50,11 +50,17 @@ const Messages = () => {
         >
           <header className="p-4">
             <h3 className="mb-2 text-lg font-semibold">All Messages</h3>
-            <SearchInput
-              leftIcon={SearchIcon}
-              placeholder="Search messages"
-              rightIcon={CandleIcon}
-            />
+            <div className={`flex items-center rounded-md border px-2 py-3`}>
+              <input
+                type="text"
+                placeholder="Search messages"
+                className="flex-1 border-none bg-transparent placeholder-gray-400 focus:outline-none"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+              />
+
+              <SearchIcon className="ml-2 h-6 w-6 cursor-pointer" />
+            </div>
           </header>
           <section className="mt-2">
             {conversations.length === 0 ? (
@@ -75,7 +81,7 @@ const Messages = () => {
                           'hh:mm aa'
                         )}
                         profile_picture={participant.profilePicture}
-                        // onProfileClick={() => openProfile(participant)}
+                        onProfileClick={() => openProfile(participant)}
                         onMessageClick={() => openChat(participant, conversation)}
                         isOnline={onlineUsers[participant._id] || false}
                       />

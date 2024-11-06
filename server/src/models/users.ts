@@ -28,6 +28,7 @@ const userSchema = new Schema<IUser>(
   },
   {
     timestamps: true,
+    versionKey: false,
     toJSON: {
       virtuals: true,
       transform: (doc, ret) => {

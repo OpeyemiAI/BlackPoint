@@ -7,7 +7,7 @@ const ratingSchema = new Schema<IRating>({
   rating: { type: Number, default: 0 },
   comment: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
-});
+}, { versionKey: false });
 
 
 // Create a unique index to prevent duplicate ratings from the same reviewe

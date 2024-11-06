@@ -42,6 +42,7 @@ import UploadIcon from './upload.svg?react';
 import LocationIcon from './location.svg?react';
 import UserIcon from './user.svg?react';
 import EyeIcon from './eye-opened.svg?react';
+import RecentIcon from './recent.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -88,5 +89,6 @@ export {
   UploadIcon,
   LocationIcon,
   UserIcon,
-  EyeIcon
+  EyeIcon,
+  RecentIcon
 };

@@ -10,6 +10,7 @@ import { getAllPlans } from '@/api/plans';
 import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState('');
@@ -29,7 +30,6 @@ const Subscription = () => {
 
     fetchPlans();
   }, []);
-  const navigate = useNavigate();
 
   const handleSubscription = async (planId: string) => {
     setLoading(true);

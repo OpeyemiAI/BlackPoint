@@ -4,7 +4,11 @@ import { verifyToken } from '../utils';
 import config from '../config';
 import { UserModel } from '../models/users';
 
-export const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
+export const isAuthenticated = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   let token = req.headers.authorization?.split(' ')[1];
 
   if (!token && req.cookies) {

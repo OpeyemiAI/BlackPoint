@@ -115,7 +115,7 @@ export const faq: { id: number; question: string; answer: string; expanded: bool
       question: 'Is there a free plan available?',
       answer:
         'Lorem ipsum, dolor sit amet consectetur adipisicing elit. A inventore, labore aliquam consequuntur facilis tenetur odio sapiente voluptatem quibusdam et quaerat, doloribus fuga at vel tempore reprehenderit provident quasi! Blanditiis fuga cum ipsam distinctio cumque rerum illo voluptate iure sint voluptatem, consequuntur ea modi exercitationem molestiae, rem provident omnis at?',
-      expanded: true,
+      expanded: false,
     },
     {
       id: 2,

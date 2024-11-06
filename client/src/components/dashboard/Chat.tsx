@@ -8,6 +8,7 @@ import { getConversation } from '@/api/messages';
 import { useChat } from '@/hooks/useChat';
 import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
 import { useSocket } from '@/hooks/useSocket';
+import { Modal } from '../ui/Modal';
 
 interface ChatProps {
   closeView: () => void;
@@ -53,6 +54,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   const [loading, setLoading] = useState<boolean>(true);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     async function fetchMessages() {
@@ -156,9 +158,53 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             </div>
 
             <div className="flex flex-row gap-4">
-              <a href={`tel:${receiver?.phoneNumber}`}>
+              <a onClick={() => setIsOpen(true)}>
                 <PhoneIcon className="h-6" />
               </a>
+              <Modal
+                isOpen={isOpen}
+                onClose={() => setIsOpen(false)}
+                title={'Call Vendor'}
+                titleCenter
+              >
+                <div className="my-8 space-y-3">
+                  {receiver?.phoneNumber && (
+                    <div className="relative">
+                      <Input
+                        type={'text'}
+                        value={receiver.phoneNumber}
+                        className="peer w-full rounded-md bg-inherit pt-2 focus:outline-none"
+                      />
+                      <label
+                        className={`absolute left-4 top-1 transform text-xs uppercase text-accent`}
+                        htmlFor={'Phone Number'}
+                      >
+                        Phone Number
+                      </label>
+                    </div>
+                  )}
+                  {!receiver?.phoneNumber && (
+                    <p className="mx-auto w-full text-center text-red-400">
+                      User does not have a phone number.
+                    </p>
+                  )}
+                </div>
+                <div className="flex-between mt-5 gap-[10%]">
+                  <Button
+                    variant="secondary"
+                    onClick={() => setIsOpen(false)}
+                    loading={loading}
+                    className="w-full"
+                  >
+                    Close
+                  </Button>
+                  {receiver?.phoneNumber && (
+                    <Button className="w-full" loading={loading}>
+                      <a href={`tel:${receiver.phoneNumber}`}>Call</a>
+                    </Button>
+                  )}
+                </div>
+              </Modal>
               <EllipsisIcon
                 className="h-6 cursor-pointer"
                 onClick={() => openProfile(receiver!)}

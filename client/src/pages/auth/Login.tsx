@@ -62,7 +62,7 @@ export default function Login() {
             <h6 className="text-sm font-medium">Email</h6>
             <Input
               type="email"
-              placeholder="johndoe@email.com"
+              placeholder="name@email.com"
               onChange={(e) => setEmail(e.target.value)}
             />
           </article>

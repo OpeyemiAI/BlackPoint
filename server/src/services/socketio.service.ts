@@ -4,6 +4,7 @@ import { UserModel } from '../models/users';
 import MessageService from './message.service';
 import NotificationService from './notification.service';
 import { NOTIFICATION_TYPE } from '../interfaces';
+import config from '../config';
 
 const onlineUsers: { [userId: string]: boolean } = {};
 export default class SocketIOService {
@@ -14,7 +15,7 @@ export default class SocketIOService {
   constructor(server: any) {
     this.io = new Server(server, {
       cors: {
-        origin: '*',
+        origin: config.frontendUrl,
         methods: ['GET', 'POST'],
         credentials: true,
       },

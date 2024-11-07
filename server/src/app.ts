@@ -20,17 +20,18 @@ export class Application {
     this.initializeMiddlewares();
     this.initializeRoutes();
 
-    new SocketIOService(this.server)
+    new SocketIOService(this.server);
   }
 
   private initializeMiddlewares(): void {
-    const allowedOrigins = [config.frontendUrl, 'http:localhost:5173']
+    const allowedOrigins = [config.frontendUrl, 'http:localhost:5173'];
     const corsOptions = {
       origin: function (origin: any, callback: any) {
         if (allowedOrigins.indexOf(origin) !== -1) {
-          callback(null, true)
+          callback(null, true);
         } else {
-          callback(new Error('Not allowed by CORS'))
+          // !This crashes the server, must fix.
+          callback(new Error('Not allowed by CORS'));
         }
       },
       credentials: true,

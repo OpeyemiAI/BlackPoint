@@ -31,6 +31,11 @@ class UserRoutes {
       useWrapper(this.userController.getUserTrades.bind(this.userController))
     );
 
+    // Get user information
+    this.router.get(
+      `${this.path}/:id`,
+      useWrapper(this.userController.getUser.bind(this.userController))
+    );
     // Get single trade by ID
     this.router.get(
       `${this.path}/trades/:id`,

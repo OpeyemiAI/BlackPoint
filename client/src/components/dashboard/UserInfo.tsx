@@ -17,7 +17,7 @@ import {
   UploadIcon,
   LocationIcon,
   UserIcon,
-  EyeIcon,
+  EyeOpenIcon,
 } from '@/assets/svg';
 import { Modal } from '../ui/Modal';
 import { toast } from 'react-toastify';
@@ -229,7 +229,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
     };
 
     fetchUserData();
-  }, []);
+  }, [userData._id]);
 
   return (
     <div className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
@@ -267,7 +267,10 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">
               {yearsSince(new Date(userData.createdAt)) === 0
-                ? 'now'
+                ? `${new Date(userData.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                  })}`
                 : `${yearsSince(new Date(userData.createdAt))}+`}
             </p>
             <p className="text-xs font-medium text-accent">Member since</p>
@@ -297,7 +300,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <div>
             <h6 className="text-xs text-accent-foreground">From</h6>
             <p className="text-sm font-medium text-accent">
-              Nigeria ({new Date().toLocaleTimeString()})
+              {userData?.country} ({new Date().toLocaleTimeString()})
             </p>
           </div>
         </div>
@@ -316,7 +319,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         </div>
 
         <div className="flex flex-row items-center gap-1">
-          <EyeIcon className="h-6 w-6 text-primary" />
+          <EyeOpenIcon className="h-6 w-6 text-accent" />
           <div>
             <h6 className="text-xs text-accent-foreground">Last seen</h6>
             <p className="text-sm font-medium text-accent">

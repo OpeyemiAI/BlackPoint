@@ -1,7 +1,5 @@
 import { getTrades } from '@/api/trade';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
-import Footer from '@/components/ui/Footer';
-import Navbar from '@/components/ui/Navbar';
 import { Trade } from '@/types';
 import { useEffect, useState } from 'react';
 import Loader from './Loader';
@@ -38,15 +36,11 @@ export default function Marketplace() {
 
   return (
     <div className="flex h-[100dvh] flex-col bg-white">
-      <Navbar />
-
       <div className="inner-container mx-auto max-w-7xl flex-1">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <MarketplaceListing trades={trades} />
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }

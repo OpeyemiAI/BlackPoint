@@ -15,11 +15,12 @@ export default class SubscriptionController extends BaseController {
     try {
       this.validate(subscribeSchema, req.body);
       const { id: userId, email } = (req as any).user;
-      const { plan } = req.body;
+      const { planId } = req.body;
+      console.log({ planId, userId, email })
       const subscriptionResponse =
         await this.subscriptionService.initializeSubscriptionPayment(
           userId,
-          plan,
+          planId,
           email,
           'http://localhost:5173/success'
         );
@@ -31,6 +32,7 @@ export default class SubscriptionController extends BaseController {
         subscriptionResponse.data.data
       );
     } catch (error: any) {
+      console.log({ error })
       this.error(res, error.message, 500);
     }
   }

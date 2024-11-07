@@ -5,13 +5,13 @@ import { CheckIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
 import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
-import { Plan, SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE } from '@/types';
+import { Plan } from '@/types';
 import { getAllPlans } from '@/api/plans';
 import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { isSubscribed } = useAuth();
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState('');
   const [isTransactionComplete, setIsTransactionComplete] = useState(false);
@@ -35,6 +35,7 @@ const Subscription = () => {
     setLoading(true);
     try {
       if (!isTransactionComplete) {
+        console.log({ planId });
         const { access_code, reference } = await payForSubscription({ planId });
         setReference(reference);
         if (!access_code || !reference) {
@@ -45,8 +46,8 @@ const Subscription = () => {
         popup.resumeTransaction(access_code);
         setIsTransactionComplete(true);
       } else {
-        const { message } = await verifySubscription(reference);
-        toast.success(message);
+        const response = await verifySubscription(reference);
+        toast.success(response.message);
         // Redirects the user after a successful subscription.
         setTimeout(() => {
           navigate('/dashboard', {
@@ -57,7 +58,7 @@ const Subscription = () => {
       // setReference('');
     } catch (error) {
       console.error('Subscription error:', error);
-      toast.error('Subscription error');
+      toast.error(`${error}`);
     } finally {
       setLoading(false);
     }
@@ -75,8 +76,7 @@ const Subscription = () => {
               <h4 className="text-sm font-semibold">{plan?.name} Plan</h4>
               <p className="text-lg font-bold">NGN {plan?.amount.toLocaleString()}</p>
             </div>
-            {user?.subscription.type === SUBSCRIPTION_TYPE.PAID &&
-            user.subscription.status === SUBSCRIPTION_STATUS.ACTIVE ? (
+            {isSubscribed ? (
               // Display when user is already subscribed
               <div className="text-center">
                 <p className="text-sm font-semibold text-green-600">

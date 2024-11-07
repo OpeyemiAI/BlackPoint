@@ -6,6 +6,7 @@ export interface User {
   phone: string;
   profilePicture: string;
   phoneNumber: string;
+  country: string;
   isAdmin: boolean;
   isVerified: boolean;
   rating: number;

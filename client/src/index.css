@@ -72,6 +72,18 @@
 scrollbar-width: thin;
 scrollbar-color: #7c3aed #f2f0ff; */
 
+.react-international-phone-input {
+  @apply w-full !bg-background !py-4 !h-full !font-normal !text-base
+}
+
+.react-international-phone-country-selector-button {
+  @apply !h-full px-2 !bg-background focus:border-primary focus:ring-primary
+}
+
+.react-international-phone-input-container {
+  @apply !border-primary
+}
+
 .inner-container {
   @apply p-4 sm:p-6 md:p-8;
 }

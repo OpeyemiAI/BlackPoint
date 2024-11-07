@@ -48,6 +48,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/legal" element={<Legal />} />
+            <Route path="/marketplace" element={<Marketplace />} />
           </Route>
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
@@ -57,7 +58,6 @@ function App() {
           <Route path="/success" element={<Success />} />
           <Route path="/help" element={<HelpCenter />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/marketplace" element={<Marketplace />} />
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>

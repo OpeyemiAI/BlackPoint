@@ -40,7 +40,7 @@ export default function Home() {
 
   return (
     <div className="inner-container">
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <div className="flex-between">
           <div className="flex w-full items-center gap-2 pl-2 lg:pl-4">
             <img

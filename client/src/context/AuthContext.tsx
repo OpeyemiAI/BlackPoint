@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api, baseUrl } from '@/api/axiosApi';
-import { User } from '@/types';
-import React, { createContext, useState, useEffect } from 'react';
+import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, User } from '@/types';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 
 interface signupData {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber: string;
+  country: string;
   password: string;
 }
 
@@ -16,7 +18,7 @@ interface AuthContextType {
   signup: (userData: signupData) => Promise<void>;
   login: (email: string, password: string) => Promise<any>;
   googleLogin: () => void;
-  // isSubscribed: boolean;
+  isSubscribed: boolean;
   // subscriptionType: SUBSCRIPTION_TYPE;
   logout: () => void;
   isLoading: boolean;
@@ -26,7 +28,7 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  // const [isSubscribed, setIsSubscribed] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
   // const [subscriptionType, setSubscriptionType] = useState('');
 
   const [isLoading, setIsLoading] = useState(true);
@@ -94,6 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const data = await response.data;
       setUser(data.data.user);
+      checkSubscriptionStatus();
 
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
@@ -111,15 +114,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // const checkSubscriptionStatus = useCallback( async () => {
-  //   if (user?.subscription) {
-  //     const { status, type } = user.subscription;
-  //     return {
-  //       isSubscribed: status === 'active',
-  //       subscriptionType: type,
-  //     };
-  //   }
-  // }, [user]);
+  const checkSubscriptionStatus = useCallback(async () => {
+    if (user?.subscription) {
+      const { status, type } = user.subscription;
+      setIsSubscribed(
+        status === SUBSCRIPTION_STATUS.ACTIVE && type === SUBSCRIPTION_TYPE.PAID
+      );
+    }
+  }, [user]);
 
   const logout = async () => {
     try {
@@ -143,7 +145,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         googleLogin,
         logout,
         isLoading,
-        //  isSubscribed, subscriptionType
+        isSubscribed,
       }}
     >
       {children}

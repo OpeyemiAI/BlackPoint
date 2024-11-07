@@ -1,6 +1,5 @@
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
-import EyeIcon from '@/assets/svg/eye.svg';
 import AuthLayout from './AuthLayout';
 import { toast } from 'react-toastify';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -53,7 +52,6 @@ const ChangePassword = () => {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="****************"
-              icon={EyeIcon}
               required
             />
           </Label>
@@ -68,7 +66,6 @@ const ChangePassword = () => {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="****************"
-              icon={EyeIcon}
               required
             />
           </Label>

@@ -73,7 +73,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               <div className="grid place-items-center">
                 <p className="text-xs font-semibold">
                   {yearsSince(new Date(userData.createdAt)) === 0
-                    ? 'now'
+                    ? `${new Date(userData.createdAt).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                      })}`
                     : `${yearsSince(new Date(userData.createdAt))}+`}
                 </p>
                 <p className="whitespace-nowrap text-xs font-medium text-accent">

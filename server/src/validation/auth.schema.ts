@@ -5,6 +5,8 @@ export const signupSchema = Joi.object({
   lastName: Joi.string().min(3).required(),
   email: Joi.string().email().required(),
   password: Joi.string().min(6).required(),
+  phoneNumber: Joi.string().min(11).required(),
+  country: Joi.string().required(),
 });
 
 export const loginSchema = Joi.object({

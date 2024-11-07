@@ -1,5 +1,3 @@
-import EyeIcon from '@/assets/svg/eye.svg';
-import GoogleIcon from '@/assets/svg/google.svg';
 import AuthLayout from './AuthLayout';
 import Input from '@/components/ui/Input';
 import { Link, useNavigate } from 'react-router-dom';
@@ -10,7 +8,7 @@ import { toast } from 'react-toastify';
 
 export default function Login() {
   const navigate = useNavigate();
-  const { login, googleLogin } = useAuth();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -40,17 +38,17 @@ export default function Login() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setLoading(true);
-    try {
-      await googleLogin();
-    } catch (err) {
-      toast.error(`${err}`);
-      // setError(`Google login failed. Please try again. ${err}`);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const handleGoogleLogin = async () => {
+  //   setLoading(true);
+  //   try {
+  //     await googleLogin();
+  //   } catch (err) {
+  //     toast.error(`${err}`);
+  //     // setError(`Google login failed. Please try again. ${err}`);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   return (
     <AuthLayout
@@ -73,7 +71,6 @@ export default function Login() {
             <Input
               placeholder="*********"
               type="password"
-              icon={EyeIcon}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete=""
             />
@@ -104,7 +101,7 @@ export default function Login() {
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
         </div>
 
-        <Button
+        {/* <Button
           variant="secondary"
           onClick={handleGoogleLogin}
           className="flex-center w-full gap-2 font-medium"
@@ -113,7 +110,7 @@ export default function Login() {
         >
           <img src={GoogleIcon} />
           Google
-        </Button>
+        </Button> */}
 
         <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Don't have an account?{' '}

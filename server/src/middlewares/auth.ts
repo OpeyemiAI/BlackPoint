@@ -9,16 +9,15 @@ export const isAuthenticated = async (
   res: Response,
   next: NextFunction
 ) => {
-  let token = req.headers.authorization?.split(' ')[1];
-
-  if (!token && req.cookies) {
-    // token = req.cookies['__bpacetkn'];
-    token = req.cookies[config.accessCookie];
-  }
-
-  if (!token) throw new HttpError('Unauthorized', 401);
-
   try {
+    let token = req.headers.authorization?.split(' ')[1];
+
+    if (!token && req.cookies) {
+      token = req.cookies[config.accessCookie];
+    }
+
+    if (!token) throw new HttpError('Unauthorized', 401);
+
     const payload = verifyToken(token);
 
     if (!req.user) req.user = {};
@@ -31,11 +30,11 @@ export const isAuthenticated = async (
 };
 
 export const isAuthUser = (req: Request, res: Response, next: NextFunction) => {
-  const token = req.cookies[config.resetCookie];
-
-  if (!token) throw new HttpError('Unauthorized', 401);
-
   try {
+    const token = req.cookies[config.resetCookie];
+
+    if (!token) throw new HttpError('Unauthorized', 401);
+
     const payload = verifyToken(token);
 
     (req as any).user = {};
@@ -54,7 +53,7 @@ export const isAdmin = async (req: Request, res: Response, next: NextFunction) =
     const user = (req as any).user;
     if (!user) throw new HttpError('Unauthorized', 401);
     const fetchedUser = await UserModel.findById(user.id);
-    if (!fetchedUser || !fetchedUser.isAdmin) throw new HttpError('Unauthorized', 401);
+    if (!fetchedUser || !fetchedUser.isAdmin) throw new HttpError('Forbidden', 403);
     next();
   } catch (error) {
     next(error);

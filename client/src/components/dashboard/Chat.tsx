@@ -55,6 +55,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
     async function fetchMessages() {
@@ -157,7 +158,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               </div>
             </div>
 
-            <div className="flex flex-row gap-4">
+            <div className="relative flex flex-row gap-4">
               <a onClick={() => setIsOpen(true)}>
                 <PhoneIcon className="h-6" />
               </a>
@@ -207,8 +208,13 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               </Modal>
               <EllipsisIcon
                 className="h-6 cursor-pointer"
-                onClick={() => openProfile(receiver!)}
+                onClick={() => setShowTooltip(!showTooltip)}
               />
+              {showTooltip && receiver?.phoneNumber && (
+                <div className="absolute -top-8 right-0 z-10 w-max rounded-md bg-gray-800 p-2 text-xs text-white shadow-md">
+                  {receiver.phoneNumber}
+                </div>
+              )}
             </div>
           </section>
           <section className="flex max-h-[80dvh] flex-col gap-4 overflow-y-scroll border-l p-4 pb-12 md:border-none">
@@ -226,7 +232,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             <div ref={lastMessageRef} tabIndex={-1} />
           </section>
 
-          <section className="absolute -bottom-10 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:-bottom-10">
+          <section className="absolute -bottom-0 left-0 right-0 z-10 flex h-fit flex-row gap-4 border-t bg-background px-2 pt-1.5 max-sm:pb-3 sm:-bottom-20 md:-bottom-10">
             <Input
               ref={inputRef}
               placeholder="Type here"

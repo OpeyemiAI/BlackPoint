@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ParsedCountry, PhoneInput } from 'react-international-phone';
 import AuthLayout from './AuthLayout';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
-import EyeIcon from '@/assets/svg/eye.svg';
-import GoogleIcon from '@/assets/svg/google.svg';
 import { useAuth } from '@/hooks/useAuth';
 import Label from '@/components/ui/Label';
 import { toast } from 'react-toastify';
+import 'react-international-phone/style.css';
 
 export default function Signup() {
-  const { signup, googleLogin } = useAuth(); // Add signup and oauthLogin from context
+  const { signup } = useAuth(); // Add signup and oauthLogin from context
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -18,6 +18,8 @@ export default function Signup() {
     lastName: '',
     email: '',
     password: '',
+    phoneNumber: '',
+    country: '',
   });
 
   const [error, setError] = useState<string | null>(null);
@@ -35,9 +37,9 @@ export default function Signup() {
     setError('');
     e.preventDefault();
 
-    const { firstName, lastName, email, password } = formData;
+    const { firstName, lastName, email, password, phoneNumber, country } = formData;
 
-    if (!firstName || !lastName || !email || !password) {
+    if (!firstName || !lastName || !email || !password || !phoneNumber || !country) {
       setError('All fields are required');
       return;
     }
@@ -48,12 +50,7 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      await signup({
-        firstName,
-        lastName,
-        email,
-        password,
-      });
+      await signup(formData);
       navigate('/verify');
     } catch (err) {
       toast.error(`${err}`);
@@ -61,13 +58,13 @@ export default function Signup() {
     setLoading(false);
   };
 
-  const handleGoogleLogin = async () => {
-    try {
-      await googleLogin();
-    } catch (err) {
-      setError(`Google login failed. Please try again. ${err}`);
-    }
-  };
+  // const handleGoogleLogin = async () => {
+  //   try {
+  //     await googleLogin();
+  //   } catch (err) {
+  //     setError(`Google login failed. Please try again. ${err}`);
+  //   }
+  // };
 
   return (
     <AuthLayout
@@ -110,12 +107,25 @@ export default function Signup() {
               />
             </Label>
 
+            <Label text="Phone Number" id="phone" className="text-sm font-medium">
+              <PhoneInput
+                name="phone"
+                defaultCountry="ng"
+                placeholder="+234 8031245678"
+                value={formData.phoneNumber}
+                onChange={(phone, meta: { country: ParsedCountry }) => {
+                  formData.country = meta.country.name;
+                  formData.phoneNumber = phone;
+                }}
+              />
+            </Label>
+
             <Label text="Password" id="password" className="text-sm font-medium">
               <Input
                 id="password"
                 name="password"
-                icon={EyeIcon}
                 type="password"
+                placeholder="*********"
                 value={formData.password}
                 onChange={handleChange}
               />
@@ -139,7 +149,7 @@ export default function Signup() {
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
         </div>
 
-        <Button
+        {/* <Button
           variant="secondary"
           onClick={handleGoogleLogin}
           className="flex-center w-full gap-2 font-medium"
@@ -147,7 +157,7 @@ export default function Signup() {
         >
           <img src={GoogleIcon} />
           Google
-        </Button>
+        </Button> */}
 
         <p className="mt-4 cursor-default text-sm font-medium text-gray-500">
           Already have an account?{' '}

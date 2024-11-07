@@ -60,12 +60,12 @@ export default class SubscriptionService {
 
   async initializeSubscriptionPayment(
     userId: string,
-    planName: string,
+    planId: string,
     email: string,
     callback_url: string
   ) {
-    console.log(planName);
-    const plan = await PlanModel.findOne({ name: planName });
+    console.log({ planId });
+    const plan = await PlanModel.findById(planId);
     if (!plan) {
       throw new HttpError('Plan not found', 404);
     }

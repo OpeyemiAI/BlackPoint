@@ -38,7 +38,14 @@ export class Application {
       optionsSuccessStatus: 200,
     };
     this.app.use(cookieParser());
-    this.app.use(cors(corsOptions));
+    this.app.use(
+      //! Only for testing
+      cors({
+        origin: config.frontendUrl,
+        credentials: true,
+        optionsSuccessStatus: 200,
+      })
+    );
     this.app.use(morgan('dev'));
     this.app.use(express.json());
     this.app.use(passport.initialize());

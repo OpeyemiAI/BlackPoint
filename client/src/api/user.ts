@@ -172,11 +172,11 @@ export const getAnalytics = async (startDate: string | undefined) => {
   }
 };
 
-export const reportUser = async (userId: string, description: string, file: File) => {
+export const reportUser = async (description: string, file: File) => {
   const formData = new FormData();
   formData.append('profilePicture', file);
   formData.append('description', description);
-  formData.append('userId', userId);
+  // formData.append('userId', userId);
 
   try {
     const response = await api.post('/reports/create', formData, {
@@ -200,9 +200,12 @@ export const reportUser = async (userId: string, description: string, file: File
 };
 
 export const reviewUser = async (userId: string, description: string, rating: string) => {
-  console.log({ userId, comment: description, rating })
+  console.log({ userId, comment: description, rating });
   try {
-    const response = await api.post(`/users/${userId}/reviews`, { comment: description, rating });
+    const response = await api.post(`/users/${userId}/reviews`, {
+      comment: description,
+      rating,
+    });
     if (!response.data.success) {
       throw new Error(response.data.message);
     }

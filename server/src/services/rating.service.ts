@@ -44,13 +44,15 @@ export default class RatingService {
         { rating, review },
         { new: true } // This option returns the updated document
       );
-
+      console.log(1);
       if (ratingExists) {
+        console.log(2);
         // If an existing rating was updated, recalculate the user's average rating
         await this.updateUserRating(userId);
         return ratingExists;
       }
 
+      console.log(3);
       // If no existing rating was found, create a new one
       const newRating = await RatingModel.create({
         reviewer: activeUserId,
@@ -68,7 +70,10 @@ export default class RatingService {
   }
 
   async updateUserRating(userId: string) {
+    console.log('UPDATING RATING');
     const totalRatings = await RatingModel.find({ user: userId });
+
+    console.log(totalRatings);
 
     const averageRating =
       totalRatings.reduce((acc, review) => acc + review.rating, 0) / totalRatings.length;

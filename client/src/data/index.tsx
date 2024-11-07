@@ -22,6 +22,8 @@ export const trader: User = {
   isGoogleUser: false,
   createdAt: '',
   updatedAt: '',
+  isAdmin: false,
+  lastSeen: '',
 };
 
 const mockSubscription = {
@@ -48,6 +50,8 @@ export const user: User = {
   isGoogleUser: false,
   createdAt: '',
   updatedAt: '',
+  isAdmin: false,
+  lastSeen: '',
 };
 
 export const trades = [

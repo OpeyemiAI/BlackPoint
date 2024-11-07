@@ -176,7 +176,7 @@ export const reportUser = async (userId: string, description: string, file: File
   const formData = new FormData();
   formData.append('profilePicture', file);
   formData.append('description', description);
-  // formData.append('userId', userId);
+  formData.append('userId', userId);
 
   try {
     const response = await api.post('/reports/create', formData, {

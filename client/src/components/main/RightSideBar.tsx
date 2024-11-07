@@ -2,13 +2,13 @@ import { useNavigate } from 'react-router-dom';
 import { CandleIcon, SearchIcon } from '@/assets/svg';
 import Button from '../ui/Button';
 import SearchInput from '../ui/SearchInput';
-// import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 // import { useNotification } from '@/hooks/useNotification';
 // import { SUBSCRIPTION_TYPE } from '@/types';
 import NotificationBell from '../ui/NotificationBell';
 
 const RightSidebar = () => {
-  // const { user } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   return (
@@ -39,7 +39,9 @@ const RightSidebar = () => {
           <div className="rounded-lg border p-3">
             <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
             <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
-            Unlock the best of our platform with a Premium subscription! Enjoy priority support, exclusive features, and more. Subscribe now to elevate your experience and make the most of everything we offer!
+              Unlock the best of our platform with a Premium subscription! Enjoy priority
+              support, exclusive features, and more. Subscribe now to elevate your
+              experience and make the most of everything we offer!
             </p>
             {/* {user?.subscription.type === SUBSCRIPTION_TYPE.PAID && ( */}
             <Button onClick={() => navigate('/subscription')} className="my-3 w-full">

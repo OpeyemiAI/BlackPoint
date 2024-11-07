@@ -1,5 +1,4 @@
 import { useAuth } from '@/hooks/useAuth';
-import React from 'react';
 import Loader from './Loader';
 import { Navigate, Outlet } from 'react-router-dom';
 

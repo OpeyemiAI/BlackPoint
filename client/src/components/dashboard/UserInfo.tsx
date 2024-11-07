@@ -1,33 +1,30 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import Button from '@/components/ui/Button';
 import React, { useState } from 'react';
-import LocationIcon from '@/assets/svg/location.svg';
-import UserIcon from '@/assets/svg/user.svg';
-import EyeIcon from '@/assets/svg/eye-opened.svg';
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Rating } from 'primereact/rating';
 
+import Button from '@/components/ui/Button';
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
 import 'primereact/resources/primereact.min.css';
 import { User } from '@/types';
 import {
   ArrowLeft,
   ChatIcon,
-  EyeIcon,
   InsightIcon,
-  LocationIcon,
   StarChatIcon,
   StarIcon,
   TodoIcon,
   UploadIcon,
+  LocationIcon,
   UserIcon,
+  EyeIcon,
 } from '@/assets/svg';
 import { Modal } from '../ui/Modal';
 import { toast } from 'react-toastify';
 import { reportUser, reviewUser } from '@/api/user';
 import { formatDistanceToNow } from 'date-fns';
 import { useSocket } from '@/hooks/useSocket';
-import { getUser, reportUser, reviewUser } from '@/api/user';
+import { getUser } from '@/api/user';
 import { yearsSince } from '@/utils/util';
 
 interface UserModalProps {
@@ -109,7 +106,7 @@ const ReportModal: React.FC<UserModalProps> = ({
         <textarea
           className="w-full rounded-md border border-accent-foreground bg-background p-3 text-sm outline-none"
           rows={8}
-          // value={description}
+          value={description}
           // onChange={(e) => setDescription(e.target.value)}
           placeholder="Add note"
           onChange={(e) => {

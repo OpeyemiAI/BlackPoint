@@ -35,6 +35,19 @@ const RightSidebar = () => {
           </Button>
           {/* // )} */}
         </div>
+        {user?.subscription.type !== 'paid' && (
+          <div className="rounded-lg border p-3">
+            <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
+            <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
+            Unlock the best of our platform with a Premium subscription! Enjoy priority support, exclusive features, and more. Subscribe now to elevate your experience and make the most of everything we offer!
+            </p>
+            {/* {user?.subscription.type === SUBSCRIPTION_TYPE.PAID && ( */}
+            <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
+              Subscribe
+            </Button>
+            {/* // )} */}
+          </div>
+        )}
       </div>
     </aside>
   );

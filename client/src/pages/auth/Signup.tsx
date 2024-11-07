@@ -93,7 +93,7 @@ export default function Signup() {
                 id="lastName"
                 name="lastName"
                 type="text"
-                placeholder="Omitoyin"
+                placeholder="Ola"
                 value={formData.lastName}
                 onChange={handleChange}
               />
@@ -104,7 +104,7 @@ export default function Signup() {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="omitoyinayomide20@gmail.com"
+                placeholder="name@gmail.com"
                 value={formData.email}
                 onChange={handleChange}
               />

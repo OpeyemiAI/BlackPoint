@@ -14,7 +14,7 @@ interface AuthContextType {
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   signup: (userData: signupData) => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<any>;
   googleLogin: () => void;
   // isSubscribed: boolean;
   // subscriptionType: SUBSCRIPTION_TYPE;
@@ -63,6 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
       localStorage.setItem('refreshToken', data.data.refreshToken);
+      return data.data;
     } catch (error: any) {
       if (error.response) {
         throw new Error(
@@ -97,6 +98,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
       localStorage.setItem('refreshToken', data.data.refreshToken);
+
+      return data.data;
     } catch (error: any) {
       if (error.response) {
         throw new Error(error.response.data.message || 'An error occurred.');

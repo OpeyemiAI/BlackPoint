@@ -30,8 +30,9 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      await login(email, password);
-      navigate('/home');
+      const { user } = await login(email, password);
+      if (user.isAdmin) navigate('/admin');
+      else navigate('/home');
     } catch (err) {
       toast.error(`${err}`);
     } finally {
@@ -62,7 +63,7 @@ export default function Login() {
             <h6 className="text-sm font-medium">Email</h6>
             <Input
               type="email"
-              placeholder="johndoe@email.com"
+              placeholder="name@email.com"
               onChange={(e) => setEmail(e.target.value)}
             />
           </article>

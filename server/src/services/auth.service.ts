@@ -103,6 +103,7 @@ export default class AuthService {
 
       return { token, refreshToken, user: user[0].toJSON() };
     } catch (error) {
+      console.log(error);
       await session.abortTransaction();
       session.endSession();
       throw new HttpError('Failed to create user', 500);

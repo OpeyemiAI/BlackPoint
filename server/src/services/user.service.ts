@@ -14,6 +14,17 @@ export default class UserService {
     return null;
   }
 
+  async getUser(userId: string) {
+    const user = await UserModel.findById(userId);
+    if (user) {
+      const userReviewsCount = await RatingModel.countDocuments({ user: userId });
+      const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
+
+      return { user, reviewCount: userReviewsCount, tradesCount: tradesReviewCount };
+    }
+    return null;
+  }
+
   async getUserByEmail(email: string) {
     const user = await UserModel.findOne({ email });
     if (user) return user;
@@ -121,7 +132,7 @@ export default class UserService {
           { firstName: { $regex: search, $options: 'i' } },
           { lastName: { $regex: search, $options: 'i' } },
           { email: { $regex: search, $options: 'i' } },
-          { phone: { $regex: search, $options: 'i' } },
+          { phoneNumber: { $regex: search, $options: 'i' } },
         ],
       };
     }

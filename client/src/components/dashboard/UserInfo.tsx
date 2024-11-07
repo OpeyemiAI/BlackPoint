@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Button from '@/components/ui/Button';
 import React, { useState } from 'react';
+import LocationIcon from '@/assets/svg/location.svg';
+import UserIcon from '@/assets/svg/user.svg';
+import EyeIcon from '@/assets/svg/eye-opened.svg';
+import React, { useEffect, useState } from 'react';
 import { Rating } from 'primereact/rating';
 
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; // or any other theme you prefer
@@ -23,6 +27,8 @@ import { toast } from 'react-toastify';
 import { reportUser, reviewUser } from '@/api/user';
 import { formatDistanceToNow } from 'date-fns';
 import { useSocket } from '@/hooks/useSocket';
+import { getUser, reportUser, reviewUser } from '@/api/user';
+import { yearsSince } from '@/utils/util';
 
 interface UserModalProps {
   isOpen: boolean;
@@ -155,6 +161,15 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
   const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [fetchedData, setFetchedData] = useState<{
+    user?: User;
+    reviewCount: number;
+    tradesCount: number;
+  }>({
+    user: undefined,
+    reviewCount: 0,
+    tradesCount: 0,
+  });
 
   const closeModals = () => {
     setIsReportModalOpen(false);
@@ -206,6 +221,19 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
     }
   };
 
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await getUser(userData._id);
+        setFetchedData(data);
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
   return (
     <div className="h-screen flex-1 overflow-y-auto border-l px-4 pb-24">
       <div className="flex flex-row gap-1 py-4">
@@ -224,7 +252,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div>
           <StarIcon className="mr-1 inline size-4" />
           <h6 className="inline text-xs font-semibold text-accent">
-            {userData.rating} (7,302 Reviews)
+            {userData.rating}({fetchedData.reviewCount} Reviews)
           </h6>
         </div>
       </div>
@@ -233,7 +261,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <TodoIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">743+</p>
+            <p className="text-xs font-semibold">{fetchedData.tradesCount}+</p>
             <p className="text-xs font-medium text-accent">Ads</p>
           </div>
         </div>
@@ -241,10 +269,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <InsightIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">
-              {new Date(userData.createdAt).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'short',
-              })}
+              {yearsSince(new Date(userData.createdAt)) === 0
+                ? 'now'
+                : `${yearsSince(new Date(userData.createdAt))}+`}
             </p>
             <p className="text-xs font-medium text-accent">Member since</p>
           </div>
@@ -261,7 +288,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
             <ChatIcon className="h-6 w-6 text-primary" />
           </span>
           <div className="grid place-items-center">
-            <p className="text-xs font-semibold">5302</p>
+            <p className="text-xs font-semibold">{fetchedData.reviewCount}</p>
             <p className="text-xs font-medium text-accent">Reviews</p>
           </div>
         </div>

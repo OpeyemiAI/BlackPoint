@@ -4,18 +4,18 @@ import logo from '../assets/logo-auth.png';
 const slides = [
   {
     imageSrc: logo,
-    header: 'Introducing new features',
-    text: 'Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam facilisis et eget mauris. Nunc egestas sagittis tempor purus nisl. Pharetra gravida risus.',
+    header: 'Exciting Updates at Blackpoint',
+    text: 'At Blackpoint, we’re committed to constantly improving your experience. Our latest updates bring powerful new features designed to make transactions',
   },
   {
     imageSrc: logo,
-    header: 'New update available',
-    text: 'Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam facilisis et eget mauris. Nunc egestas sagittis tempor purus nisl. Pharetra gravida risus.',
+    header: 'chat with traders',
+    text: 'Stay connected and informed with our dedicated chat system for Blackpoint traders.',
   },
   {
     imageSrc: logo,
-    header: 'Experience seamless navigation',
-    text: 'Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam facilisis et eget mauris. Nunc egestas sagittis tempor purus nisl. Pharetra gravida risus.',
+    header: 'Effortless, Intuitive Navigation',
+    text: 'Discover a smoother way to explore! Our enhanced navigation is designed to make finding what you need easier and faster.',
   },
 ];
 

@@ -183,11 +183,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
 
     setLoading(true);
     try {
-      const { message } = await reportUser(
-        userData._id,
-        reportFields.description,
-        reportFields.image
-      );
+      const { message } = await reportUser(reportFields.description, reportFields.image);
       toast.success(message);
     } catch (error) {
       toast.error(`${error}` || 'Something went wrong');

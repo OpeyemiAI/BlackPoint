@@ -24,7 +24,7 @@ const userSchema = new Schema<IUser>(
     },
     googleId: { type: String, unique: true, sparse: true },
     isGoogleUser: { type: Boolean, default: false },
-    lastSeen: { type: Date, default: Date.now() }
+    lastSeen: { type: Date, default: Date.now() },
   },
   {
     timestamps: true,
@@ -42,17 +42,10 @@ const userSchema = new Schema<IUser>(
 
 // Mehtod to calculate and update the ratings to a user
 userSchema.statics.updateRating = async function (userId: Schema.Types.ObjectId) {
-  const result = await RatingModel.aggregate([
-    { $match: { user: userId } },
-    {
-      $group: {
-        _id: '$user',
-        averageRating: { $avg: '$rating' },
-      },
-    },
-  ]);
+  const result = await RatingModel.find({ user: userId });
 
-  const averageRating = result[0]?.averageRating || 0;
+  const averageRating =
+    result.reduce((acc, review) => acc + review.rating, 0) / result.length;
 
   await this.findByIdAndUpdate(userId, { rating: averageRating });
 };

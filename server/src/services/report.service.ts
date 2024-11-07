@@ -52,7 +52,6 @@ export default class ReportService {
       `${userId}-report_proof`
     );
 
-    console.log(uploadedImage);
     const report = await ReportModel.create({
       description,
       proof: uploadedImage,

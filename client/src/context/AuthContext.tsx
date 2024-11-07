@@ -16,6 +16,8 @@ interface AuthContextType {
   signup: (userData: signupData) => Promise<void>;
   login: (email: string, password: string) => Promise<any>;
   googleLogin: () => void;
+  // isSubscribed: boolean;
+  // subscriptionType: SUBSCRIPTION_TYPE;
   logout: () => void;
   isLoading: boolean;
 }
@@ -24,6 +26,9 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  // const [isSubscribed, setIsSubscribed] = useState(false);
+  // const [subscriptionType, setSubscriptionType] = useState('');
+
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -106,6 +111,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // const checkSubscriptionStatus = useCallback( async () => {
+  //   if (user?.subscription) {
+  //     const { status, type } = user.subscription;
+  //     return {
+  //       isSubscribed: status === 'active',
+  //       subscriptionType: type,
+  //     };
+  //   }
+  // }, [user]);
+
   const logout = async () => {
     try {
       await api.post('/auth/logout');
@@ -120,7 +135,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, setUser, login, signup, googleLogin, logout, isLoading }}
+      value={{
+        user,
+        setUser,
+        login,
+        signup,
+        googleLogin,
+        logout,
+        isLoading,
+        //  isSubscribed, subscriptionType
+      }}
     >
       {children}
     </AuthContext.Provider>

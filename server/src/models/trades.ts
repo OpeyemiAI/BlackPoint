@@ -11,6 +11,8 @@ const tradeSchema = new Schema<ITrade>({
   paymentMode: { type: String, required: true },
   currency: { type: String, required: true },
   postedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+}, {
+  versionKey: false,
 });
 
 export const TradeModel = model('Trade', tradeSchema);

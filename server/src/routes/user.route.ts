@@ -100,6 +100,12 @@ class UserRoutes {
       `${this.path}/notifications/:id`,
       useWrapper(this.userController.markNotificationAsRead.bind(this.userController))
     );
+
+    // Review/rate a user
+    this.router.post(
+      '/users/:userId/reviews',
+      useWrapper(this.userController.addRating.bind(this.userController))
+    )
   }
 }
 

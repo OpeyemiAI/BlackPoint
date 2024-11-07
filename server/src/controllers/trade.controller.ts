@@ -11,16 +11,6 @@ export default class TradeController extends BaseController {
     this.tradeService = new TradeService();
   }
 
-  // async createTrade(req: Request, res: Response): Promise<any> {
-  //   const trade = await this.tradeService.createTrade((req.body);
-  //   this.success(res, 'Trade created', 201, trade);
-  // }
-
-  // async getTrade(req: Request, res: Response): Promise<any> {
-  //   const trade = await this.tradeService.getTradeById((req as any).trade.id);
-  //   this.success(res, 'Successfully retrieved Trade', 200, trade);
-  // }
-
   async createTrade(req: Request, res: Response): Promise<any> {
     this.validate(tradeSchema, req.body);
 

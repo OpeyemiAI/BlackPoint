@@ -58,6 +58,35 @@ export default class TradeService {
   }
 
   async createTrade(userId: string, payload: ITrade) {
+    // // Fetch the user to check subscription status
+    // const user = await UserModel.findById(userId).populate<{subscription: {status: string, type: string}}>('subscription');
+    // if (!user) throw new HttpError('User not found', 404);
+
+    // // Check subscription and enforce posting limits
+    // if (!user.subscription) {
+    //   throw new HttpError('Subscription required to post trades', 403);
+    // }
+
+    // if (user.status === 'restricted') {
+    //   throw new HttpError('User account is restricted', 403);
+    // } else if (user.status === 'blocked') {
+    //   throw new HttpError('User account is blocked', 403);
+    // }
+
+    // const { type, status } = user.subscription;
+
+    // // If the user is on a free trial, limit to a maximum of 3 trades
+    // if (type === SUBSCRIPTION_TYPE.TRIAL && status === SUBSCRIPTION_STATUS.ACTIVE) {
+    //   const userTradeCount = await TradeModel.countDocuments({ postedBy: userId });
+    //   if (userTradeCount >= 3) {
+    //     throw new HttpError('Free trial users can post a maximum of 3 trades', 403);
+    //   }
+    // } else if (status !== SUBSCRIPTION_STATUS.ACTIVE) {
+    //   // Restrict posting if the subscription is not active
+    //   throw new HttpError('Active subscription required to post trades', 403);
+    // }
+
+    // // If all conditions pass, create the trade
     const trade = await TradeModel.create({
       ...payload,
       postedBy: userId,

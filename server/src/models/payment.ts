@@ -14,6 +14,6 @@ const paymentSchema = new Schema<IPayment>({
   currency: { type: String },
   transactionDate: { type: Date, default: Date.now },
   metadata: { type: Schema.Types.Mixed },
-});
+}, { versionKey: false });
 
 export const PaymentModel = model<IPayment>('Payment', paymentSchema);

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { navItems } from '@/constants';
 import { useAuth } from '@/hooks/useAuth';
+import { useChat } from '@/hooks/useChat';
 
 interface NavProps {
   showText?: boolean;
@@ -16,6 +17,9 @@ const Navigation = ({
   const location = useLocation();
 
   const { user } = useAuth();
+  const { unreadMessages } = useChat();
+
+  console.log({ unreadMessages });
 
   return (
     <nav
@@ -25,7 +29,7 @@ const Navigation = ({
         {navItems.map((item) => {
           const isActive = location.pathname === item.href;
           return (
-            <li key={item.href}>
+            <li key={item.href} className="relative">
               <Link
                 to={item.href}
                 className={`flex items-center hover:text-primary md:py-3 ${isCompact ? 'justify-center' : 'md:px-4'} ${isMobile ? 'flex-col p-2' : ''} ${isActive ? 'text-secondary-foreground' : 'text-primary-foreground'}`}
@@ -37,6 +41,9 @@ const Navigation = ({
                   <span className={`${isMobile ? 'mt-0.5 text-[12px]' : ''}`}>
                     {item.text}
                   </span>
+                )}
+                {item.text === 'Chats' && unreadMessages.length > 0 && (
+                  <span className="absolute right-1 top-1 inline-flex size-2.5 rounded-full bg-red-500 lg:right-24 lg:top-6"></span>
                 )}
               </Link>
             </li>

@@ -11,7 +11,7 @@ const subscriptionSchema = new Schema<ISubscription>(
     endDate: { type: Date, required: true },
     payment: { type: Schema.Types.ObjectId, ref: 'Payment' },
   },
-  { timestamps: true }
+  { timestamps: true, versionKey: false }
 );
 
 export const SubscriptionModel = model('Subscription', subscriptionSchema);

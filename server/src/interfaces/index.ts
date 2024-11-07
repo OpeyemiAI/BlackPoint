@@ -14,6 +14,7 @@ export interface IUser extends Document {
   isGoogleUser: boolean;
   status: 'active' | 'blocked' | 'restricted';
   subscription: Schema.Types.ObjectId;
+  lastSeen: Date
 }
 
 export interface IUserModel extends Model<IUser> {
@@ -133,5 +134,6 @@ export interface IRating extends Document {
   user: Schema.Types.ObjectId;
   reviewer: Schema.Types.ObjectId;
   rating: number;
-  review: string;
+  comment: string;
+  createdAt: Date;
 }

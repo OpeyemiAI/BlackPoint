@@ -13,7 +13,7 @@ const reportSchema = new Schema<IReports>(
     },
     postedBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },
-  { timestamps: true }
+  { timestamps: true, versionKey: false }
 );
 
 export const ReportModel = model('Report', reportSchema);

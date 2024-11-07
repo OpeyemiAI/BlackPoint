@@ -1,18 +1,15 @@
-import { BellIcon, CandleIcon, SearchIcon } from '@/assets/svg';
+import { useNavigate } from 'react-router-dom';
+import { CandleIcon, SearchIcon } from '@/assets/svg';
 import Button from '../ui/Button';
 import SearchInput from '../ui/SearchInput';
-import { useNavigate } from 'react-router-dom';
-import Notifications from '../Notifications';
-import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { useNotification } from '@/hooks/useNotification';
+// import { useAuth } from '@/hooks/useAuth';
+// import { useNotification } from '@/hooks/useNotification';
+// import { SUBSCRIPTION_TYPE } from '@/types';
+import NotificationBell from '../ui/NotificationBell';
 
 const RightSidebar = () => {
-  const { user } = useAuth();
-  const { notifications } = useNotification();
+  // const { user } = useAuth();
   const navigate = useNavigate();
-
-  const [showNotifications, setShowNotifications] = useState<boolean>(false);
 
   return (
     <aside className="max-w-sm p-3">
@@ -23,21 +20,20 @@ const RightSidebar = () => {
             placeholder="Search currencies"
             rightIcon={CandleIcon}
           />
-          <div
-            className={`relative h-12 cursor-pointer duration-300`}
-            onClick={() =>
-              setShowNotifications((showNotifications) => !showNotifications)
-            }
-          >
-            <BellIcon className="h-full w-full rounded-full bg-white p-2 text-primary" />
-            {notifications.length > 0 && (
-              <span className="absolute right-3 top-3 inline-block h-2 w-2 rounded-full bg-red-600"></span>
-            )}
-          </div>
-          <Notifications
-            setShowNotifications={setShowNotifications}
-            showNotifications={showNotifications}
-          />
+          <NotificationBell />
+        </div>
+        {/* {user?.subscription.type !== 'paid' && ( */}
+        <div className="rounded-lg border p-3">
+          <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
+          <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
+            Dolor sed rhoncus risus odio leo quis lobortis lacus. Nulla neque aliquam
+            facilisis et eget mauris. Nunc egestas sagittis quis lobortis lacus.
+          </p>
+          {/* {user?.subscription.type === SUBSCRIPTION_TYPE.PAID && ( */}
+          <Button onClick={() => navigate('/subscription')} className="my-3 w-full">
+            Subscribe
+          </Button>
+          {/* // )} */}
         </div>
         {user?.subscription.type !== 'paid' && (
           <div className="rounded-lg border p-3">

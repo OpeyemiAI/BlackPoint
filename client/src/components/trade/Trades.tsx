@@ -67,12 +67,12 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
           ))}
         </div>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center">
+        <div className="flex h-full flex-1 flex-col items-center justify-center">
           <img src="./assets/no-trade.svg" alt="No trade" className="mt-16 h-40 w-40" />
           <p className="mt-4 text-sm">No trades yet</p>
         </div>
       )}
-      <Button className="mt-20 w-full rounded-sm lg:py-3" onClick={handleCreateTrade}>
+      <Button className="mt-auto w-full rounded-sm lg:py-3" onClick={handleCreateTrade}>
         Create Trade
       </Button>
     </>

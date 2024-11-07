@@ -2,6 +2,7 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import TradeController from '../controllers/trade.controller';
 import { isAdmin, isAuthenticated } from '../middlewares/auth';
+import { checkSubscription } from '../middlewares/subscription';
 
 class TradesRoutes {
   router: Router;
@@ -20,6 +21,7 @@ class TradesRoutes {
     this.router.post(
       `${this.path}/create`,
       isAuthenticated,
+      checkSubscription,
       useWrapper(this.tradeController.createTrade.bind(this.tradeController))
     );
 
@@ -39,6 +41,7 @@ class TradesRoutes {
     this.router.put(
       `${this.path}/:id`,
       isAuthenticated,
+      checkSubscription,
       useWrapper(this.tradeController.updateTrade.bind(this.tradeController))
     );
 

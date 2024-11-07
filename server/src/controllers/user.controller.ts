@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import UserService from '../services/user.service';
 import { tradeSchema } from '../validation/trade.schema';
-import { changePasswordSchema, updatedUserSchema } from '../validation/auth.schema';
+import { changePasswordSchema, ratingSchema, updatedUserSchema } from '../validation/auth.schema';
 import { manageUserSchema } from '../validation/user.schema';
 import NotificationService from '../services/notification.service';
 
@@ -150,5 +150,14 @@ export default class UserController extends BaseController {
     this.success(res, 'Notification marked as read', 200, notification);
   }
 
-  async addRating(req: Request, res: Response) {}
+  async addRating(req: Request, res: Response) {
+    const reviewerId = (req as any).user.id;
+    this.validate(ratingSchema, req.body);
+
+    const { userId } = req.params
+
+    const { rating, comment } = req.body
+    const response = await this.userService.addRating(userId, reviewerId, rating, comment)
+    this.success(res, 'User rated successfully', 200, response);
+  }
 }

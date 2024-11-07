@@ -1,13 +1,9 @@
 import LogoGray from '@/assets/svg/landing-page/Logo-gray.svg';
 import Button from '@/components/ui/Button';
-import { AvatarGroup } from 'primereact/avatargroup';
-import { Avatar } from 'primereact/avatar';
 import HeroImg from '@/assets/hero.png';
 import EmailIcon from '@/assets/svg/landing-page/email.svg';
 import MoneyIcon from '@/assets/svg/landing-page/money.svg';
 import LockIcon from '@/assets/svg/landing-page/lock.svg';
-import ArrowIcon from '@/assets/svg/landing-page/arrow.svg';
-import ArrowPrimaryIcon from '@/assets/svg/landing-page/arrow_primary.svg';
 
 import Faq from '@/components/main/Main/Faq';
 import HowItWorks from '@/components/main/Main/How-it-works';
@@ -23,11 +19,13 @@ export default function LandingPage() {
         <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
           <div className="max-w-[530px] py-4">
             <h1 className="text-2xl font-semibold sm:text-4xl lg:text-6xl">
-            Discover the Power of Currency Exchange with{' '}
+              Discover the Power of Currency Exchange with{' '}
               <span className="text-primary">Blackpoint</span>
             </h1>
             <p className="mt-2 max-w-[400px] text-sm text-accent">
-            Black Point is a marketplace where you can buy and sell currency with ease. Start trading with Black Point today and experience a seamless, reliable platform for all your currency exchange needs.
+              Black Point is a marketplace where you can buy and sell currency with ease.
+              Start trading with Black Point today and experience a seamless, reliable
+              platform for all your currency exchange needs.
             </p>
 
             <div className="mt-8 flex flex-row items-center gap-2">
@@ -79,10 +77,11 @@ export default function LandingPage() {
         <section className="mt-12 px-4">
           <header className="grid w-full place-items-center">
             <h3 className="text-center text-3xl font-medium text-primary-foreground">
-            Advanced Trading Features for Maximum Efficiency
+              Advanced Trading Features for Maximum Efficiency
             </h3>
             <p className="max-w-[500px] text-center text-sm text-accent">
-              Black Point offers advanced trading features designed to optimize your trading experience. {' '}
+              Black Point offers advanced trading features designed to optimize your
+              trading experience.{' '}
             </p>
           </header>
 
@@ -95,7 +94,10 @@ export default function LandingPage() {
                 Secured trading environment
               </h4>
               <p className="mt-1 text-sm text-accent">
-              A secured trading environment ensures that all transactions are protected through advanced security measures. At Black Point, we prioritize the safety of our users with robust encryption, secure payment gateways, and constant monitoring to prevent unauthorized access or fraud.
+                A secured trading environment ensures that all transactions are protected
+                through advanced security measures. At Black Point, we prioritize the
+                safety of our users with robust encryption, secure payment gateways, and
+                constant monitoring to prevent unauthorized access or fraud.
               </p>
 
               {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
@@ -108,10 +110,12 @@ export default function LandingPage() {
                 <img src={MoneyIcon} />
               </div>
               <h4 className="text-lg font-medium text-primary-foreground">
-              Get the Best Rates for Currency Trading
+                Get the Best Rates for Currency Trading
               </h4>
               <p className="mt-1 text-sm text-[#E5E5E5]">
-              With Black Point, you can access some of the most competitive rates in currency trading. Our platform connects you with real-time offers, ensuring that you always get the best value for your trades.
+                With Black Point, you can access some of the most competitive rates in
+                currency trading. Our platform connects you with real-time offers,
+                ensuring that you always get the best value for your trades.
               </p>
               {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-white">
                 <p>Learn more</p>
@@ -124,10 +128,13 @@ export default function LandingPage() {
               </div>
 
               <h4 className="text-lg font-medium text-primary-foreground">
-               Real-Time Chat for Seamless Trader Communication
+                Real-Time Chat for Seamless Trader Communication
               </h4>
               <p className="mt-1 text-sm text-accent">
-              Our real-time chat feature allows traders to connect instantly, making it easy to negotiate deals, clarify terms, and build trust—all within the platform. This seamless communication tool enhances the trading experience, helping you make informed decisions quickly and confidently.
+                Our real-time chat feature allows traders to connect instantly, making it
+                easy to negotiate deals, clarify terms, and build trust—all within the
+                platform. This seamless communication tool enhances the trading
+                experience, helping you make informed decisions quickly and confidently.
               </p>
               {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
                 <p>Learn more</p>
@@ -150,7 +157,8 @@ export default function LandingPage() {
               Users Testimonials
             </h3>
             <p className="max-w-[500px] text-center text-sm text-accent">
-            Traders appreciate the competitive rates, secure transactions, and seamless trading experience.
+              Traders appreciate the competitive rates, secure transactions, and seamless
+              trading experience.
             </p>
           </header>
 

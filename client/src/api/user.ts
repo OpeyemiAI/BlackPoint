@@ -90,6 +90,18 @@ export const getUserDetails = async (userId: string) => {
   }
 };
 
+export const getUser = async (userId: string) => {
+  try {
+    const response = await api.get(`/user/${userId}`);
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+    return response.data.data;
+  } catch (error) {
+    return error;
+  }
+};
+
 export const getUsers = async () => {
   try {
     const response = await api.get('/user/users');

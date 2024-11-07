@@ -115,7 +115,7 @@ export const faq: { id: number; question: string; answer: string; expanded: bool
       question: 'What is Black Point, and how does it work?',
       answer:
         'Black Point is a secure marketplace for buying and selling currency. It connects users who want to exchange currencies at competitive rates. Simply create an account, browse available offers, and start trading',
-      expanded: true,
+      expanded: false,
     },
     {
       id: 2,

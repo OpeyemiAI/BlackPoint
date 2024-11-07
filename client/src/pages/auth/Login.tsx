@@ -30,8 +30,9 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      await login(email, password);
-      navigate('/home');
+      const { user } = await login(email, password);
+      if (user.isAdmin) navigate('/admin');
+      else navigate('/home');
     } catch (err) {
       toast.error(`${err}`);
     } finally {

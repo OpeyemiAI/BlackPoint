@@ -1,6 +1,9 @@
 import { Modal } from './Modal';
 import { User } from '@/types';
 import { ChatIcon, InsightIcon, StarChatIcon, StarIcon, TodoIcon } from '@/assets/svg';
+import { useEffect, useState } from 'react';
+import { getUser } from '@/api/user';
+import { yearsSince } from '@/utils/util';
 
 interface ProfileModalProps {
   isOpen: boolean;
@@ -13,6 +16,29 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   onClose,
   userData,
 }) => {
+  const [fetchedData, setFetchedData] = useState<{
+    user?: User;
+    reviewCount: number;
+    tradesCount: number;
+  }>({
+    user: undefined,
+    reviewCount: 0,
+    tradesCount: 0,
+  });
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const data = await getUser(userData._id);
+        setFetchedData(data);
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className="flex-center flex-col">
@@ -29,7 +55,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <div>
               <StarIcon className="mr-1 inline size-4" />
               <h6 className="inline text-xs font-semibold text-accent">
-                4.4(7,302 Reviews)
+                {userData.rating}({fetchedData.reviewCount} Reviews)
               </h6>
             </div>
           </section>
@@ -38,14 +64,18 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <div className="flex flex-1 flex-col items-center gap-2">
               <TodoIcon className="h-8 w-8 text-primary" />
               <div className="grid place-items-center">
-                <p className="text-xs font-semibold">743+</p>
+                <p className="text-xs font-semibold">{fetchedData.tradesCount}+</p>
                 <p className="text-xs font-medium text-accent">Ads</p>
               </div>
             </div>
             <div className="flex flex-1 flex-col items-center gap-2">
               <InsightIcon className="h-8 w-8 text-primary" />
               <div className="grid place-items-center">
-                <p className="text-xs font-semibold">13+</p>
+                <p className="text-xs font-semibold">
+                  {yearsSince(new Date(userData.createdAt)) === 0
+                    ? 'now'
+                    : `${yearsSince(new Date(userData.createdAt))}+`}
+                </p>
                 <p className="whitespace-nowrap text-xs font-medium text-accent">
                   Member since
                 </p>
@@ -54,7 +84,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <div className="flex flex-1 flex-col items-center gap-2">
               <StarChatIcon className="h-8 w-8 text-primary" />
               <div className="grid place-items-center">
-                <p className="text-xs font-medium">4.5</p>
+                <p className="text-xs font-medium">{userData.rating}</p>
                 <p className="text-xs font-medium text-accent">Ratings</p>
               </div>
             </div>
@@ -63,7 +93,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 <ChatIcon className="h-5 w-5 text-primary" />
               </span>
               <div className="grid place-items-center">
-                <p className="text-xs font-semibold">5302</p>
+                <p className="text-xs font-semibold">{fetchedData.reviewCount}</p>
                 <p className="text-xs font-medium text-accent">Reviews</p>
               </div>
             </div>

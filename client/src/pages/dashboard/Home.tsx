@@ -13,21 +13,27 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    // Fetch the trades from the server on component mount
-    const fetchTrades = async () => {
-      try {
-        // Fetch trades
-        const fetchedTrades = await getTrades('');
-        setTrades(fetchedTrades.trades);
-        setLoading(false);
-      } catch (err) {
-        setError(`Failed to load trades ${err}`);
-        setLoading(false);
-      }
-    };
+  const fetchTrades = async (query: string = '') => {
+    try {
+      // Fetch trades
+      const fetchedTrades = await getTrades(query);
+      setTrades(fetchedTrades.trades);
+      setLoading(false);
+    } catch (err) {
+      setError(`Failed to load trades ${err}`);
+      setLoading(false);
+    }
+  };
 
-    fetchTrades();
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    // const query = searchParams.get('q') || '';
+    const query: { [key: string]: string } = {};
+    searchParams.forEach((value, key) => {
+      query[key] = value;
+    });
+
+    fetchTrades(new URLSearchParams(query).toString());
   }, []);
 
   if (loading) {

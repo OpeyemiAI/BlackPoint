@@ -36,6 +36,8 @@ export default class TradeService {
       };
     }
 
+    console.log({ filter, search, page, limit });
+
     const trades = await TradeModel.find(filter)
       .populate({
         path: 'postedBy',

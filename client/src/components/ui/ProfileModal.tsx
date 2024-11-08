@@ -37,7 +37,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
     };
 
     fetchUserData();
-  }, []);
+  }, [userData._id]);
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>

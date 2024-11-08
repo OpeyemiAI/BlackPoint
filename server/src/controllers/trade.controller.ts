@@ -28,7 +28,7 @@ export default class TradeController extends BaseController {
   }
 
   async getTrades(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, search = '', status } = req.query;
+    const { page = 1, limit = 10, q: search = '', status, } = req.query;
     const filter: any = {};
     if (status) {
       filter.status = status;

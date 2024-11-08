@@ -4,12 +4,14 @@ import Button from './Button';
 import { CloseIcon, RecentIcon } from '@/assets/svg';
 import { useNavigate } from 'react-router-dom';
 
+type FilterOption = { key: string; label?: string; value?: string };
+
 interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  leftIcon?: React.ElementType; // The left-side icon (e.g., search icon)
-  rightIcon?: React.ElementType; // Optional right-side icon (e.g., filter icon)
-  placeholder?: string; // Placeholder text for the input
-  onSearch?: (query: string, filters: string[]) => void; // Callback function to handle search on large screens
-  onRightIconClick?: () => void; // Optional click handler for the right-side icon
+  leftIcon?: React.ElementType;
+  rightIcon?: React.ElementType;
+  placeholder?: string;
+  onSearch?: (query: string, filters: FilterOption[]) => void;
+  onRightIconClick?: () => void;
 }
 
 const SearchInput: React.FC<SearchInputProps> = ({
@@ -24,10 +26,15 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const [searchValue, setSearchValue] = useState('');
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [isFilterView, setIsFilterView] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [selectedFilters, setSelectedFilters] = useState<FilterOption[]>([]);
   const modalInputRef = useRef<HTMLInputElement>(null);
 
-  const filters = ['Country', 'State', '3-5 star rating', 'Premium user'];
+  const filters = [
+    { key: 'country', label: 'Country' },
+    { key: 'state', label: 'State' },
+    { key: 'rating', label: '3-5 star rating' },
+    { key: 'user', label: 'Premium user' },
+  ];
 
   useEffect(() => {
     const savedSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
@@ -51,16 +58,22 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const handleSearch = () => {
-    if (searchValue.trim() && !recentSearches.includes(searchValue)) {
+    const searchParams = new URLSearchParams();
+    if (searchValue) searchParams.set('q', searchValue.trim());
+    if (!recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
+
+    selectedFilters.forEach(({ key, value }) => {
+      if (value) searchParams.set(key, value);
+    });
 
     if (onSearch) {
       onSearch(searchValue, selectedFilters);
     } else {
       navigate({
         pathname: '/home',
-        search: `?q=${searchValue}&filters=${selectedFilters.join(',')}`,
+        search: searchParams.toString(),
       });
     }
 
@@ -74,7 +87,6 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const removeRecentSearch = (item: string) => {
-    console.log({ item }, { recentSearches });
     setRecentSearches((prevSearches) => {
       const updatedSearches = prevSearches.filter((searchValue) => searchValue !== item);
       localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
@@ -82,16 +94,21 @@ const SearchInput: React.FC<SearchInputProps> = ({
     });
   };
 
-  const toggleFilter = (filter: string) => {
-    setSelectedFilters((prevFilters) =>
-      prevFilters.includes(filter)
-        ? prevFilters.filter((f) => f !== filter)
-        : [...prevFilters, filter]
-    );
+  const toggleFilter = (key: string, value: string) => {
+    setSelectedFilters((prevFilters) => {
+      const existingFilter = prevFilters.find((filter) => filter.key === key);
+      if (existingFilter) {
+        // Remove the filter if it’s already selected
+        return prevFilters.filter((filter) => filter.key !== key);
+      } else {
+        // Add the new filter as a key-value pair
+        return [...prevFilters, { key, value }];
+      }
+    });
   };
 
   const clearFilters = () => {
-    setSelectedFilters([]); // Reset selected filters
+    setSelectedFilters([]);
   };
 
   return (
@@ -151,17 +168,17 @@ const SearchInput: React.FC<SearchInputProps> = ({
             <div className="mt-4 flex-col items-center justify-between">
               <p className="my-4 font-medium">Select preferences</p>
               <ul className="flex flex-wrap gap-4 text-xs font-light">
-                {filters.map((filter) => (
+                {filters.map(({ key, label }) => (
                   <li
-                    key={filter}
-                    onClick={() => toggleFilter(filter)}
+                    key={key}
+                    onClick={() => toggleFilter(key, label)}
                     className={`cursor-pointer rounded-full border-2 px-5 py-3 ${
-                      selectedFilters.includes(filter)
+                      selectedFilters.some((filter) => filter.key === key)
                         ? 'border-transparent bg-primary text-white'
                         : ''
                     }`}
                   >
-                    {filter}
+                    {label}
                   </li>
                 ))}
               </ul>

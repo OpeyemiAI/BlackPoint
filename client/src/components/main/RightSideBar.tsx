@@ -6,9 +6,9 @@ import { useAuth } from '@/hooks/useAuth';
 import NotificationBell from '../ui/NotificationBell';
 
 const RightSidebar = () => {
-  const { isSubscribed } = useAuth();
+  const { isSubscribed, user } = useAuth();
   const navigate = useNavigate();
-
+  console.log(user);
   return (
     <aside className="max-w-sm p-3">
       <div className="space-y-4">
@@ -21,21 +21,23 @@ const RightSidebar = () => {
           <NotificationBell />
         </div>
 
-        <div className="rounded-lg border p-3">
-          <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
-          <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
-            Unlock the best of our platform with a Premium subscription! Enjoy priority
-            support, exclusive features, and more. Subscribe now to elevate your
-            experience and make the most of everything we offer!
-          </p>
-          <Button
-            onClick={() => navigate('/subscription')}
-            className="my-3 w-full"
-            disabled={isSubscribed}
-          >
-            {isSubscribed ? 'Subscribed' : 'Subscribe'}
-          </Button>
-        </div>
+        {user?.subscription.type !== 'paid' && (
+          <div className="rounded-lg border p-3">
+            <h3 className="font-medium text-[#2F2F2F]">Subscribe to premium</h3>
+            <p className="text-sm leading-tight text-[#8D8D8D] text-muted-foreground">
+              Unlock the best of our platform with a Premium subscription! Enjoy priority
+              support, exclusive features, and more. Subscribe now to elevate your
+              experience and make the most of everything we offer!
+            </p>
+            <Button
+              onClick={() => navigate('/subscription')}
+              className="my-3 w-full"
+              disabled={isSubscribed}
+            >
+              {isSubscribed ? 'Subscribed' : 'Subscribe'}
+            </Button>
+          </div>
+        )}
       </div>
     </aside>
   );

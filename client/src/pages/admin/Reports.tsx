@@ -40,37 +40,40 @@ const Reports = () => {
         <h2 className="mt-8 font-semibold">Reports</h2>
 
         <section className="mt-8 flex flex-col gap-4">
-          {reports.map((report) => (
-            <div className="border-b-2 pb-2">
-              <header className="flex flex-row items-center gap-2">
-                <img
-                  className="h-9 w-9 rounded-full"
-                  src={report.postedBy.profilePicture}
-                  alt={`${report.postedBy.firstName}'s Profile Picture`}
-                />
-                <div className="">
-                  <h6 className="capitalize text-primary-foreground">
-                    {report.postedBy.firstName} {report.postedBy.lastName}
-                  </h6>
-                  <p className="text-sm text-accent">{report.createdAt}</p>
-                </div>
-              </header>
-              <div className="mt-3">
-                <p className="text-sm text-accent">{report.description}</p>
+          {reports.map((report) => {
+            console.log(report);
+            return (
+              <div className="border-b-2 pb-2">
+                <header className="flex flex-row items-center gap-2">
+                  <img
+                    className="h-9 w-9 rounded-full"
+                    src={report.postedBy.profilePicture}
+                    alt={`${report.postedBy.firstName}'s Profile Picture`}
+                  />
+                  <div className="">
+                    <h6 className="capitalize text-primary-foreground">
+                      {report.postedBy.firstName} {report.postedBy.lastName}
+                    </h6>
+                    <p className="text-sm text-accent">{report.createdAt}</p>
+                  </div>
+                </header>
+                <div className="mt-3">
+                  <p className="text-sm text-accent">{report.description}</p>
 
-                <div className="mt-4 flex w-1/3 flex-row items-center justify-between rounded-md bg-[#F1F1F1] px-6 py-4 text-primary-foreground">
-                  <a>
-                    <p className="mr-2 inline">Proof of scam</p>
-                    <DownloadIcon1 className="inline" />
-                  </a>
+                  <div className="mt-4 flex w-1/3 flex-row items-center justify-between rounded-md bg-[#F1F1F1] px-6 py-4 text-primary-foreground">
+                    <a>
+                      <p className="mr-2 inline">Proof of scam</p>
+                      <DownloadIcon1 className="inline" />
+                    </a>
 
-                  <a href={report.proof} download>
-                    <DownloadIcon2 className="cursor-pointer" />
-                  </a>
+                    <a href={report.proof} download>
+                      <DownloadIcon2 className="cursor-pointer" />
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
       </div>
       <div className="w-1/4">

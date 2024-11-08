@@ -1,10 +1,8 @@
-import axios from "axios";
-import { PaymentModel } from "../models/payment";
-import { PAYMENT_STATUS } from "../interfaces";
-import { HttpError } from "../middlewares/error.handler";
-import config from "../config";
-
-
+import axios from 'axios';
+import { PaymentModel } from '../models/payment';
+import { PAYMENT_STATUS } from '../interfaces';
+import { HttpError } from '../middlewares/error.handler';
+import config from '../config';
 
 export default class PaymentService {
   private paystackSecretKey: string;
@@ -14,7 +12,6 @@ export default class PaymentService {
     this.paystackSecretKey = config.paystackSecretKey;
     this.paystackBaseURL = 'https://api.paystack.co';
   }
-
 
   async getPayments(
     startDate: any,
@@ -88,7 +85,6 @@ export default class PaymentService {
 
       return response;
     } catch (error: any) {
-
       if (error.response) {
         throw new Error(
           error.response.data.message || 'An error occurred. Please try again later.'
@@ -116,6 +112,7 @@ export default class PaymentService {
 
       return response.data.data;
     } catch (error: any) {
+      console.log(error);
       if (error.response) {
         throw new Error(
           error.response.data.message || 'An error occurred. Please try again later.'
@@ -145,16 +142,14 @@ export default class PaymentService {
 
     const paystackResponse = await this.verifyPayment(reference);
 
-
     payment.status =
       paystackResponse.status === 'success'
         ? PAYMENT_STATUS.SUCCESS
         : PAYMENT_STATUS.FAILED;
-    payment.paymentMethod = paystackResponse.data.channel;
-    payment.currency = paystackResponse.data.currency;
+    payment.paymentMethod = paystackResponse.channel;
+    payment.currency = paystackResponse.currency;
     await payment.save();
 
     return payment;
   }
-
 }

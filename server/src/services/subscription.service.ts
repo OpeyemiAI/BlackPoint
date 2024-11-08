@@ -86,7 +86,8 @@ export default class SubscriptionService {
 
   async verifySubscriptionPayment(reference: string) {
     const payment = await this.paymentService.verifyAndUpdatePayment(reference);
-
+    console.log(payment);
+    console.log(1);
     if (payment)
       if (payment.status === PAYMENT_STATUS.SUCCESS) {
         const subscription = await this.createPaidSubscription(

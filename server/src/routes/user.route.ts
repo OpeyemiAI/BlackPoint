@@ -31,6 +31,18 @@ class UserRoutes {
       useWrapper(this.userController.getUserTrades.bind(this.userController))
     );
 
+    // Get User Notifications
+    this.router.get(
+      `${this.path}/notifications`,
+      useWrapper(this.userController.getUserNotifications.bind(this.userController))
+    );
+
+    // Get users with pagination, filter, and search
+    this.router.get(
+      `${this.path}/users`,
+      useWrapper(this.userController.getUsers.bind(this.userController))
+    );
+
     // Get user information
     this.router.get(
       `${this.path}/:id`,
@@ -40,12 +52,6 @@ class UserRoutes {
     this.router.get(
       `${this.path}/trades/:id`,
       useWrapper(this.userController.getUserTrade.bind(this.userController))
-    );
-
-    // Get users with pagination, filter, and search
-    this.router.get(
-      `${this.path}/users`,
-      useWrapper(this.userController.getUsers.bind(this.userController))
     );
 
     this.router.delete(
@@ -89,12 +95,6 @@ class UserRoutes {
       useWrapper(this.userController.uploadPicture.bind(this.userController))
     );
 
-    // Get User Notifications
-    this.router.get(
-      `${this.path}/notifications`,
-      useWrapper(this.userController.getUserNotifications.bind(this.userController))
-    );
-
     // Mark notification as read
     this.router.patch(
       `${this.path}/notifications/:id`,
@@ -105,7 +105,7 @@ class UserRoutes {
     this.router.post(
       '/users/:userId/reviews',
       useWrapper(this.userController.addRating.bind(this.userController))
-    )
+    );
   }
 }
 

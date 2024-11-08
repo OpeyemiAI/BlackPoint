@@ -43,6 +43,7 @@ export default class ReportService {
     userId: string,
     payload: { file: Express.Multer.File; description: string }
   ) {
+    console.log(userId);
     const { file, description } = payload;
     const b64 = Buffer.from(file.buffer).toString('base64');
     const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;

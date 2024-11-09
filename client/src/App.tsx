@@ -32,7 +32,7 @@ import AdminHome from '@/pages/admin/Home';
 import Users from './pages/admin/Users';
 import Currencies from './pages/admin/Currencies';
 import Trades from './pages/admin/Trades';
-import Payments from './pages/admin/Payments';
+import Paymentz from './pages/admin/Paymentz';
 import Reports from './pages/admin/Reports';
 import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
@@ -77,7 +77,7 @@ function App() {
               <Route path="/admin/trades" element={<Trades />} />
               <Route path="/admin/currencies" element={<Currencies />} />
               <Route path="/admin/review" element={<UserReview />} />
-              <Route path="/admin/payments" element={<Payments />} />
+              <Route path="/admin/payments" element={<Paymentz />} />
               <Route path="/admin/reports" element={<Reports />} />
             </Route>
           </Route>

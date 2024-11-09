@@ -17,6 +17,8 @@ export default class PaymentService {
     startDate: any,
     endDate: any,
     range: any,
+    status: any,
+    paymentMethod: any,
     page: number = 1,
     limit: number = 10
   ) {
@@ -41,6 +43,10 @@ export default class PaymentService {
         $gte: new Date(startDate as string),
         $lte: new Date(endDate as string),
       };
+    } else if (status) {
+      filter.status = status
+    } else if (paymentMethod) {
+      filter.paymentMethod = paymentMethod
     }
 
     const query = PaymentModel.find(filter);

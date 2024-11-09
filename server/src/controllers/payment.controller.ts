@@ -11,12 +11,14 @@ export default class PaymentController extends BaseController {
   }
 
   async getPayments(req: Request, res: Response) {
-    const { page = 1, limit = 10, startDate, endDate, range } = req.query;
+    const { page = 1, limit = 10, startDate, endDate, range, status, paymentMethod } = req.query;
 
     const payments = await this.paymentService.getPayments(
       startDate,
       endDate,
       range,
+      status,
+      paymentMethod,
       Number(page),
       Number(limit)
     );

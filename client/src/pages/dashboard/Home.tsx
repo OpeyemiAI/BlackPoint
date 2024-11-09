@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getTrades } from '@/api/trade';
 import { ArrowLeft } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
@@ -16,24 +16,23 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTrades = async () => {
+  const fetchTrades = useCallback(async () => {
     setLoading(true);
     try {
       const searchParams = new URLSearchParams(location.search);
 
       const fetchedTrades = await getTrades(searchParams.toString());
-      console.log({ fetchedTrades });
       setTrades(fetchedTrades.trades);
-      setLoading(false);
     } catch (err) {
       setError(`Failed to load trades ${err}`);
+    } finally {
       setLoading(false);
     }
-  };
+  }, [location.search]);
 
   useEffect(() => {
     fetchTrades();
-  }, [location.search]);
+  }, [fetchTrades, location.search]);
 
   const resetSearch = () => {
     fetchTrades();

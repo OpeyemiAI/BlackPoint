@@ -46,7 +46,6 @@ const SearchInput: React.FC<SearchInputProps> = ({
   }, [recentSearches]);
 
   useEffect(() => {
-    // console.log({ modalInput: modalInputRef });
     if (isModalOpen && modalInputRef.current) {
       modalInputRef.current.focus();
     }
@@ -60,7 +59,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const handleSearch = () => {
     const searchParams = new URLSearchParams();
     if (searchValue) searchParams.set('q', searchValue.trim());
-    if (!recentSearches.includes(searchValue)) {
+    if (searchValue && !recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
 

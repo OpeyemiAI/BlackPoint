@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { getTrades } from '@/api/trade';
 import { ArrowLeft } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
@@ -7,7 +8,6 @@ import { useAuth } from '@/hooks/useAuth';
 import Loader from '../Loader';
 import NotificationBell from '@/components/ui/NotificationBell';
 import Button from '@/components/ui/Button';
-import { useLocation } from 'react-router-dom';
 
 export default function Home() {
   const location = useLocation();

@@ -15,7 +15,7 @@ class UserRoutes {
     this.router = Router();
     this.userController = new UserController();
     this.path = '/user';
-    this.router.use(isAuthenticated);
+    // this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
@@ -105,6 +105,11 @@ class UserRoutes {
     this.router.post(
       '/users/:userId/reviews',
       useWrapper(this.userController.addRating.bind(this.userController))
+    );
+
+    this.router.post(
+      `${this.path}/contact`,
+      useWrapper(this.userController.contactUs.bind(this.userController))
     );
   }
 }

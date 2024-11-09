@@ -27,7 +27,7 @@ export const Modal: React.FC<ModalProps> = ({
     if (isOpen) {
       setIsVisible(true);
       document.body.style.overflow = 'hidden';
-      console.log({ focus: modalContentRef });
+      // console.log({ focus: modalContentRef });
       if (modalContentRef.current) {
         console.log({ focus: modalContentRef.current.focus() });
         modalContentRef.current.focus();

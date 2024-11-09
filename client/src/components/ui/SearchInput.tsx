@@ -1,45 +1,45 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal } from './Modal';
 import Button from './Button';
-import { CloseIcon, RecentIcon } from '@/assets/svg';
+import { CandleIcon, CloseIcon, RecentIcon, SearchIcon } from '@/assets/svg';
 import { useNavigate } from 'react-router-dom';
 
+type FilterOption = { key: string; label?: string; value?: string };
+
 interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  leftIcon?: React.ElementType; // The left-side icon (e.g., search icon)
-  rightIcon?: React.ElementType; // Optional right-side icon (e.g., filter icon)
-  placeholder?: string; // Placeholder text for the input
-  onSearch?: (query: string, filters: string[]) => void; // Callback function to handle search on large screens
-  onRightIconClick?: () => void; // Optional click handler for the right-side icon
+  rightIcon?: React.ElementType;
+  placeholder?: string;
+  onRightIconClick?: () => void;
 }
 
 const SearchInput: React.FC<SearchInputProps> = ({
-  leftIcon: LeftIcon,
-  rightIcon: RightIcon,
-  placeholder = 'Search...',
-  onSearch,
+  placeholder = 'Search currencies',
   className = '',
 }) => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
+    const savedSearches = localStorage.getItem('recentSearches');
+    return savedSearches ? JSON.parse(savedSearches) : [];
+  });
   const [isFilterView, setIsFilterView] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [selectedFilters, setSelectedFilters] = useState<FilterOption[]>([]);
   const modalInputRef = useRef<HTMLInputElement>(null);
 
-  const filters = ['Country', 'State', '3-5 star rating', 'Premium user'];
-
-  useEffect(() => {
-    const savedSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
-    setRecentSearches(savedSearches);
-  }, []);
+  const filters = [
+    { key: 'country', label: 'Country' },
+    { key: 'state', label: 'State' },
+    { key: 'rating', label: '3-5 star rating' },
+    { key: 'user', label: 'Premium user' },
+  ];
 
   useEffect(() => {
     localStorage.setItem('recentSearches', JSON.stringify(recentSearches));
   }, [recentSearches]);
 
   useEffect(() => {
-    console.log({ modalInput: modalInputRef });
+    // console.log({ modalInput: modalInputRef });
     if (isModalOpen && modalInputRef.current) {
       modalInputRef.current.focus();
     }
@@ -51,18 +51,20 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const handleSearch = () => {
-    if (searchValue.trim() && !recentSearches.includes(searchValue)) {
+    const searchParams = new URLSearchParams();
+    if (searchValue) searchParams.set('q', searchValue.trim());
+    if (!recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
 
-    if (onSearch) {
-      onSearch(searchValue, selectedFilters);
-    } else {
-      navigate({
-        pathname: '/home',
-        search: `?q=${searchValue}&filters=${selectedFilters.join(',')}`,
-      });
-    }
+    selectedFilters.forEach(({ key, value }) => {
+      if (value) searchParams.set(key, value);
+    });
+    console.log({ searchParams: searchParams.toString() });
+    navigate({
+      pathname: '/home',
+      search: searchParams.toString(),
+    });
 
     setSearchValue('');
     setIsModalOpen(false);
@@ -74,7 +76,6 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const removeRecentSearch = (item: string) => {
-    console.log({ item }, { recentSearches });
     setRecentSearches((prevSearches) => {
       const updatedSearches = prevSearches.filter((searchValue) => searchValue !== item);
       localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
@@ -82,40 +83,34 @@ const SearchInput: React.FC<SearchInputProps> = ({
     });
   };
 
-  const toggleFilter = (filter: string) => {
-    setSelectedFilters((prevFilters) =>
-      prevFilters.includes(filter)
-        ? prevFilters.filter((f) => f !== filter)
-        : [...prevFilters, filter]
-    );
+  const toggleFilter = (key: string, value: string) => {
+    setSelectedFilters((prevFilters) => {
+      const existingFilter = prevFilters.find((filter) => filter.key === key);
+      return existingFilter
+        ? prevFilters.filter((filter) => filter.key !== key)
+        : [...prevFilters, { key, value }];
+    });
   };
 
   const clearFilters = () => {
-    setSelectedFilters([]); // Reset selected filters
+    setSelectedFilters([]);
   };
 
   return (
     <>
       <div className={`flex items-center rounded-md border px-2 py-3 ${className}`}>
-        {/* Left Icon */}
-        {LeftIcon && <LeftIcon className="mr-2 h-6 w-6" />}
+        <SearchIcon className="mr-2 h-6 w-6" />
 
-        {/* Input Field */}
         <input
           type="text"
           placeholder={placeholder}
           className="flex-1 border-none bg-transparent placeholder-gray-400 focus:outline-none"
-          // value={searchValue}
-          // onChange={(e) => setSearchValue(e.target.value)}
           onFocus={openModal}
         />
 
-        {/* Right Icon (if provided) */}
-        {RightIcon && (
-          <button onClick={handleRightIconClick} className="ml-2 border-l px-4">
-            <RightIcon className="h-6 w-6" />
-          </button>
-        )}
+        <button onClick={handleRightIconClick} className="ml-2 border-l px-4">
+          <CandleIcon className="h-6 w-6" />
+        </button>
       </div>
       {isModalOpen && (
         <Modal
@@ -127,8 +122,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
           <div
             className={`flex items-center rounded-lg border px-2 py-3 ${className} bg-[#F1F1F1]`}
           >
-            {/* Left Icon */}
-            {LeftIcon && <LeftIcon className="mr-2 h-6 w-6" />}
+            <SearchIcon className="mr-2 h-6 w-6" />
 
             <input
               ref={modalInputRef}
@@ -140,28 +134,25 @@ const SearchInput: React.FC<SearchInputProps> = ({
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             />
 
-            {/* Right Icon (if provided) */}
-            {RightIcon && (
-              <button onClick={handleRightIconClick} className="ml-2 border-l px-4">
-                <RightIcon className="h-6 w-6" />
-              </button>
-            )}
+            <button onClick={handleRightIconClick} className="ml-2 border-l px-4">
+              <CandleIcon className="h-6 w-6" />
+            </button>
           </div>
           {isFilterView ? (
             <div className="mt-4 flex-col items-center justify-between">
               <p className="my-4 font-medium">Select preferences</p>
               <ul className="flex flex-wrap gap-4 text-xs font-light">
-                {filters.map((filter) => (
+                {filters.map(({ key, label }) => (
                   <li
-                    key={filter}
-                    onClick={() => toggleFilter(filter)}
+                    key={key}
+                    onClick={() => toggleFilter(key, label)}
                     className={`cursor-pointer rounded-full border-2 px-5 py-3 ${
-                      selectedFilters.includes(filter)
+                      selectedFilters.some((filter) => filter.key === key)
                         ? 'border-transparent bg-primary text-white'
                         : ''
                     }`}
                   >
-                    {filter}
+                    {label}
                   </li>
                 ))}
               </ul>
@@ -185,7 +176,8 @@ const SearchInput: React.FC<SearchInputProps> = ({
                       key={index}
                       onClick={() => {
                         setSearchValue(item);
-                        setIsModalOpen(false);
+                        handleSearch();
+                        // console.log({ item });
                       }}
                       className="flex cursor-pointer hover:text-primary"
                     >

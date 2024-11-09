@@ -19,7 +19,7 @@ const Navigation = ({
   const { user } = useAuth();
   const { unreadMessages } = useChat();
 
-  console.log({ unreadMessages });
+  // console.log({ unreadMessages });
 
   return (
     <nav

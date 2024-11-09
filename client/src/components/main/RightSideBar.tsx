@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { CandleIcon, SearchIcon } from '@/assets/svg';
 import Button from '../ui/Button';
 import SearchInput from '../ui/SearchInput';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,16 +7,12 @@ import NotificationBell from '../ui/NotificationBell';
 const RightSidebar = () => {
   const { isSubscribed, user } = useAuth();
   const navigate = useNavigate();
-  console.log(user);
+
   return (
     <aside className="max-w-sm p-3">
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <SearchInput
-            leftIcon={SearchIcon}
-            placeholder="Search currencies"
-            rightIcon={CandleIcon}
-          />
+          <SearchInput />
           <NotificationBell />
         </div>
 

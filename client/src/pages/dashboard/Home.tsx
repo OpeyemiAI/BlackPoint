@@ -1,22 +1,28 @@
 import { useEffect, useState } from 'react';
 import { getTrades } from '@/api/trade';
-import { CandleIcon, SearchIcon } from '@/assets/svg';
+import { ArrowLeft } from '@/assets/svg';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
 import { useAuth } from '@/hooks/useAuth';
 import Loader from '../Loader';
 import NotificationBell from '@/components/ui/NotificationBell';
+import Button from '@/components/ui/Button';
+import { useLocation } from 'react-router-dom';
 
 export default function Home() {
+  const location = useLocation();
   const { user } = useAuth();
   const [trades, setTrades] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTrades = async (query: string = '') => {
+  const fetchTrades = async () => {
+    setLoading(true);
     try {
-      // Fetch trades
-      const fetchedTrades = await getTrades(query);
+      const searchParams = new URLSearchParams(location.search);
+
+      const fetchedTrades = await getTrades(searchParams.toString());
+      console.log({ fetchedTrades });
       setTrades(fetchedTrades.trades);
       setLoading(false);
     } catch (err) {
@@ -26,15 +32,12 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    // const query = searchParams.get('q') || '';
-    const query: { [key: string]: string } = {};
-    searchParams.forEach((value, key) => {
-      query[key] = value;
-    });
+    fetchTrades();
+  }, [location.search]);
 
-    fetchTrades(new URLSearchParams(query).toString());
-  }, []);
+  const resetSearch = () => {
+    fetchTrades();
+  };
 
   if (loading) {
     return <Loader />;
@@ -45,7 +48,7 @@ export default function Home() {
   }
 
   return (
-    <div className="inner-container">
+    <div className="inner-container flex-1">
       <div className="lg:hidden">
         <div className="flex-between">
           <div className="flex w-full items-center gap-2 pl-2 lg:pl-4">
@@ -64,17 +67,24 @@ export default function Home() {
 
           <NotificationBell />
         </div>
-        <SearchInput
-          leftIcon={SearchIcon}
-          placeholder="Search currencies"
-          rightIcon={CandleIcon}
-          className="my-5 w-full"
-        />
+        <SearchInput placeholder="Search currencies" className="my-5 w-full" />
       </div>
       <h3 className="border-b-2 border-primary text-start text-lg font-bold text-primary sm:text-xl">
         Marketplace
       </h3>
-      <MarketplaceListing trades={trades} />
+      {trades.length > 0 ? (
+        <MarketplaceListing trades={trades} />
+      ) : (
+        <>
+          <p className="mt-[10vh] text-center text-xl font-medium">
+            No post match the search criteria
+          </p>
+          <Button onClick={resetSearch} className="flex-center mx-auto mt-4">
+            <ArrowLeft className="mr-2" />
+            Reset Search
+          </Button>
+        </>
+      )}
     </div>
   );
 }

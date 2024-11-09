@@ -68,7 +68,7 @@ const NotificationModal = ({
           </span>
         </div>
 
-        <div className="mt-4 max-h-96 space-y-2 overflow-y-scroll">
+        <div className="mt-4 max-h-[87dvh] space-y-2 overflow-y-auto rounded-lg md:max-h-96">
           {notifications.length > 0 ? (
             notifications.map((notification) => (
               <div className="rounded-lg bg-white p-3" key={notification._id}>

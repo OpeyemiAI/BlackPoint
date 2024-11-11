@@ -18,6 +18,7 @@ export default function Signup() {
     lastName: '',
     email: '',
     password: '',
+    confirmPassword: '',
     phoneNumber: '',
     country: '',
   });
@@ -45,6 +46,10 @@ export default function Signup() {
     }
     if (password.length < 6) {
       setError('Password must be at least 6 characters');
+      return;
+    }
+    if (password !== formData.confirmPassword) {
+      setError('Passwords do not match');
       return;
     }
     setLoading(true);
@@ -130,6 +135,21 @@ export default function Signup() {
                 onChange={handleChange}
               />
             </Label>
+
+            <Label
+              text="Confirm password"
+              id="confirmPassword"
+              className="text-sm font-medium"
+            >
+              <Input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                placeholder="*********"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+              />
+            </Label>
           </div>
 
           {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
@@ -143,11 +163,11 @@ export default function Signup() {
             Create account
           </Button>
         </form>
-        <div className="my-8 flex w-full flex-row items-center gap-8">
+        {/* <div className="my-8 flex w-full flex-row items-center gap-8">
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
           <p className="cursor-default text-muted-foreground">Or register with</p>
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
-        </div>
+        </div> */}
 
         {/* <Button
           variant="secondary"

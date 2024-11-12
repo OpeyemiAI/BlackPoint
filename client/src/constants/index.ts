@@ -48,6 +48,17 @@ export const homeNavItems: NavItem[] = [
   { text: 'Contact Us', href: '/contact' },
 ];
 
+export const footerLinks = [
+  { text: 'Home', href: '/' },
+  { text: 'FAQ', href: '#faq' },
+  { text: 'Join Us', href: '' },
+  { text: 'About Us', href: '/about' },
+  { text: 'Privacy Policy', href: '/legal' },
+  { text: 'How it works', href: '#how-it-works' },
+  { text: 'Contact Us', href: '/contact' },
+  { text: 'Testimonies', href: '#testimonies' },
+]
+
 export const adminNavItems: NavItem[] = [
   { icon: OverviewIcon, text: 'Overview', href: '/admin' },
   { icon: UsersIcon, text: 'Users', href: '/admin/users' },

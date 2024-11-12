@@ -2,7 +2,7 @@ import { Rating } from 'primereact/rating';
 import React, { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { HeartIcon } from '@/assets/svg';
-import { SUBSCRIPTION_STATUS, Trade } from '@/types';
+import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import PremiumIcon from '@/assets/svg/diamond.svg';
 import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
@@ -58,7 +58,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       <p className="my-2 text-sm text-gray-500">{trade.description}</p>
       <div className="flex-between w-full">
         <span className="flex-center mt-auto gap-1 text-sm text-gray-500">
-          {trade.postedBy.subscription.type === 'paid' &&
+          {trade.postedBy.subscription.type === SUBSCRIPTION_TYPE.PAID &&
             trade.postedBy.subscription?.status === SUBSCRIPTION_STATUS.ACTIVE && (
               <>
                 <img src={PremiumIcon} alt="premium" className="h-6 w-6" />

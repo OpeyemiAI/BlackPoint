@@ -41,7 +41,7 @@ export default function TradePage() {
     },
     {
       label: 'Published',
-      content: <Trades trades={publishedTrades} />,
+      content: <Trades trades={publishedTrades} editable />,
     },
   ];
 

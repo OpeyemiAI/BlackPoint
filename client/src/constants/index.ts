@@ -119,7 +119,7 @@ export const privacyPolicy: PrivacyPolicyItem[] = [
   },
 ];
 
-export const faq: { id: number; question: string; answer: string; expanded: boolean }[] =
+export const faqs: { id: number; question: string; answer: string; expanded: boolean }[] =
   [
     {
       id: 1,

@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl">
         <div className="grid place-content-between gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {/* <div className="flex flex-col gap-8 md:flex-row"> */}
-          <div className="md:col-span-1">
+          <div className="">
             <img src={LogoWhite} alt="Blackpoint" className="mb-4 h-8 w-auto" />
             <p className="text-sm text-accent">
               Black Point is a dynamic currency trading platform that empowers users to
@@ -18,7 +18,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <nav className="md:col-span-2">
+          <nav className="lg:col-start-3">
             <h3 className="mb-4 text-lg font-semibold text-white">Quick Links</h3>
             <ul className="grid grid-cols-2 gap-2 sm:gap-4">
               {footerLinks.map((link) => (

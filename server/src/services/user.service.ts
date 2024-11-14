@@ -173,9 +173,9 @@ export default class UserService {
       throw new HttpError('Trade not found', 404);
     }
 
-    if (trade.status === 'published') {
-      throw new HttpError('This trade is already published', 400);
-    }
+    // if (trade.status === 'published') {
+    //   throw new HttpError('This trade is already published', 400);
+    // }
 
     trade.status = 'published';
 

@@ -28,8 +28,15 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const modalInputRef = useRef<HTMLInputElement>(null);
 
   const filters = [
-    { key: 'country', label: 'Country' },
-    { key: 'state', label: 'State' },
+    { key: 'country', label: 'Nigeria' },
+    { key: 'country', label: 'Ghana' },
+    { key: 'country', label: 'Kenya' },
+    { key: 'state', label: 'Lagos' },
+    { key: 'state', label: 'Ogun' },
+    { key: 'state', label: 'Oyo' },
+    { key: 'state', label: 'Rivers' },
+    { key: 'state', label: 'Abuja' },
+    { key: 'state', label: 'Akwa ibom' },
     { key: 'rating', label: '3-5 star rating' },
     { key: 'user', label: 'Premium user' },
   ];
@@ -39,7 +46,6 @@ const SearchInput: React.FC<SearchInputProps> = ({
   }, [recentSearches]);
 
   useEffect(() => {
-    // console.log({ modalInput: modalInputRef });
     if (isModalOpen && modalInputRef.current) {
       modalInputRef.current.focus();
     }
@@ -53,9 +59,10 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const handleSearch = () => {
     const searchParams = new URLSearchParams();
     if (searchValue) searchParams.set('q', searchValue.trim());
-    if (!recentSearches.includes(searchValue)) {
+    if (searchValue && !recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
+    console.log({ searchValue });
 
     selectedFilters.forEach(({ key, value }) => {
       if (value) searchParams.set(key, value);
@@ -85,10 +92,15 @@ const SearchInput: React.FC<SearchInputProps> = ({
 
   const toggleFilter = (key: string, value: string) => {
     setSelectedFilters((prevFilters) => {
-      const existingFilter = prevFilters.find((filter) => filter.key === key);
+      const existingFilter = prevFilters.find(
+        (filter) => filter.key === key && filter.value === value
+      );
       return existingFilter
-        ? prevFilters.filter((filter) => filter.key !== key)
-        : [...prevFilters, { key, value }];
+        ? prevFilters.filter((filter) => !(filter.key === key && filter.value === value))
+        : [
+            ...prevFilters,
+            { key, label: filters.find((f) => f.key === key)?.label || key, value },
+          ];
     });
   };
 
@@ -144,10 +156,12 @@ const SearchInput: React.FC<SearchInputProps> = ({
               <ul className="flex flex-wrap gap-4 text-xs font-light">
                 {filters.map(({ key, label }) => (
                   <li
-                    key={key}
+                    key={key + label}
                     onClick={() => toggleFilter(key, label)}
                     className={`cursor-pointer rounded-full border-2 px-5 py-3 ${
-                      selectedFilters.some((filter) => filter.key === key)
+                      selectedFilters.some(
+                        (filter) => filter.key === key && filter.value === label
+                      )
                         ? 'border-transparent bg-primary text-white'
                         : ''
                     }`}
@@ -159,10 +173,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
               <button onClick={clearFilters} className="my-3 text-primary">
                 Clear filters
               </button>
-              <Button
-                className="w-full rounded-sm"
-                onClick={() => setIsFilterView(false)}
-              >
+              <Button className="w-full rounded-sm" onClick={() => handleSearch()}>
                 Apply
               </Button>
             </div>

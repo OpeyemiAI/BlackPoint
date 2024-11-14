@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
   --background: 0 0% 96%;
   --foreground: 0, 0%, 24%, 1;
@@ -34,7 +33,7 @@
 
 @layer base {
   * {
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: 'Bricolage Grotesque', sans-serif;
     @apply border-border;
   }
 
@@ -42,7 +41,6 @@
     @apply bg-background text-foreground;
   }
 }
-
 
 /* Scrollbar for webkit browsers (Chrome, Safari) */
 ::-webkit-scrollbar {
@@ -73,15 +71,15 @@ scrollbar-width: thin;
 scrollbar-color: #7c3aed #f2f0ff; */
 
 .react-international-phone-input {
-  @apply w-full !bg-background !py-4 !h-full !font-normal !text-base
+  @apply !h-full w-full !bg-background !py-4 !text-base !font-normal;
 }
 
 .react-international-phone-country-selector-button {
-  @apply !h-full px-2 !bg-background focus:border-primary focus:ring-primary
+  @apply !h-full !bg-background px-2 focus:border-primary focus:ring-primary;
 }
 
 .react-international-phone-input-container {
-  @apply !border-primary
+  @apply !border-primary;
 }
 
 .inner-container {
@@ -104,4 +102,12 @@ scrollbar-color: #7c3aed #f2f0ff; */
   .right-sidebar {
     display: block;
   }
+}
+
+.rating-space > .p-rating {
+  width: 1.7rem !important;
+}
+
+.rating-space svg {
+  color: goldenrod !important;
 }

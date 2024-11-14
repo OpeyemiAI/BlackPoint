@@ -2,29 +2,32 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getTrades } from '@/api/trade';
 import { ArrowLeft } from '@/assets/svg';
-import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import SearchInput from '@/components/ui/SearchInput';
 import { useAuth } from '@/hooks/useAuth';
 import Loader from '../Loader';
 import NotificationBell from '@/components/ui/NotificationBell';
 import Button from '@/components/ui/Button';
+import TradeListItem from '@/components/trade/TradeListItem';
+import { Trade } from '@/types';
 
 export default function Home() {
   const location = useLocation();
   const { user } = useAuth();
-  const [trades, setTrades] = useState([]);
+  const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  // const [error, setError] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
 
   const fetchTrades = useCallback(async () => {
     setLoading(true);
     try {
       const searchParams = new URLSearchParams(location.search);
-
       const fetchedTrades = await getTrades(searchParams.toString());
       setTrades(fetchedTrades.trades);
+      // setError(null);
     } catch (err) {
-      setError(`Failed to load trades ${err}`);
+      // setError('Failed to load trades. Please try again later.');
+      console.error('Error fetching trades:', err);
     } finally {
       setLoading(false);
     }
@@ -32,23 +35,22 @@ export default function Home() {
 
   useEffect(() => {
     fetchTrades();
-  }, [fetchTrades, location.search]);
+  }, [fetchTrades]);
 
   const resetSearch = () => {
+    setSearchTerm('');
     fetchTrades();
   };
 
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return;
-  }
+  const filteredTrades = trades.filter(
+    (trade) =>
+      trade.currency.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      trade.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="inner-container flex-1">
-      <div className="lg:hidden">
+      <header className="lg:hidden">
         <div className="flex-between">
           <div className="flex w-full items-center gap-2 pl-2 lg:pl-4">
             <img
@@ -67,23 +69,32 @@ export default function Home() {
           <NotificationBell />
         </div>
         <SearchInput placeholder="Search currencies" className="my-5 w-full" />
-      </div>
-      <h3 className="border-b-2 border-primary text-start text-lg font-bold text-primary sm:text-xl">
-        Marketplace
-      </h3>
-      {trades.length > 0 ? (
-        <MarketplaceListing trades={trades} />
-      ) : (
-        <>
-          <p className="mt-[10vh] text-center text-xl font-medium">
-            No post match the search criteria
-          </p>
-          <Button onClick={resetSearch} className="flex-center mx-auto mt-4">
-            <ArrowLeft className="mr-2" />
-            Reset Search
-          </Button>
-        </>
-      )}
+      </header>
+      <main>
+        <h1 className="mb-4 border-b-2 border-primary text-start text-lg font-bold text-primary sm:text-xl">
+          Marketplace
+        </h1>
+        {loading ? (
+          <Loader />
+        ) : filteredTrades.length > 0 ? (
+          <div className="space-y-6">
+            {trades.map((trade) => (
+              <TradeListItem trade={trade} key={trade._id} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-12 text-center">
+            <p className="mb-4 text-xl font-medium">No post match the search criteria</p>
+            <Button
+              onClick={resetSearch}
+              className="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none"
+            >
+              <ArrowLeft className="-ml-1 mr-2 h-5 w-5" />
+              Reset Search
+            </Button>
+          </div>
+        )}
+      </main>
     </div>
   );
 }

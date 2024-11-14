@@ -99,8 +99,8 @@ export default class TradeService {
   async updateTrade(userId: string, tradeId: string, payload: ITrade) {
     const trade = await this.getTradeById(tradeId);
     if (!trade) throw new HttpError('Trade not found', 404);
-    if (trade.status === 'published')
-      throw new HttpError('Cannot edit a published trade', 400);
+    // if (trade.status === 'published')
+    //   throw new HttpError('Cannot edit a published trade', 400);
     if (String(trade.postedBy) !== userId) throw new HttpError('Unauthorized', 401);
 
     // Allow update only if trade is not published

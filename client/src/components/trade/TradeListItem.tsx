@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
 import { getConversationWithUser } from '@/api/messages';
 import { ProfileModal } from '../ui/ProfileModal';
+import { logInteraction } from '@/api/trade';
 
 interface TradeListItemProps {
   trade: Trade;
@@ -36,12 +37,22 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     // TODO: Implement like functionality
   };
 
+  const handleView = (tradeId: string) => {
+    logInteraction(user!._id, tradeId, 'view');
+  };
+
   const isPremium =
     trade.postedBy.subscription.type === SUBSCRIPTION_TYPE.PAID &&
     trade.postedBy.subscription?.status === SUBSCRIPTION_STATUS.ACTIVE;
 
   return (
-    <div className="my-2 rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg">
+    <div
+      className="my-2 rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
+      onClick={() => {
+        console.log(`Trade ${trade._id} clicked`);
+        handleView(trade._id);
+      }}
+    >
       <div className="mb-4 flex w-full items-start justify-between">
         <div className="flex-center">
           <img
@@ -72,7 +83,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
         </button>
       </div>
       <div className="flex flex-col">
-        <span className="font-medium">{trade.currency}</span>
+        <span className="">{trade.currency}</span>
         {/* {' - '} */}
         <span className="font-medium">{trade.rate}</span>
       </div>

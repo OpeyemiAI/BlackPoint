@@ -9,14 +9,17 @@ import {
 } from '../validation/auth.schema';
 import { manageUserSchema } from '../validation/user.schema';
 import NotificationService from '../services/notification.service';
+import TradeService from '../services/trade.service';
 
 export default class UserController extends BaseController {
   private userService: UserService;
+  private tradeService: TradeService;
   private notificationService: NotificationService;
 
   constructor() {
     super();
     this.userService = new UserService();
+    this.tradeService = new TradeService();
     this.notificationService = new NotificationService();
   }
 
@@ -168,5 +171,18 @@ export default class UserController extends BaseController {
       comment
     );
     this.success(res, 'User rated successfully', 200, response);
+  }
+
+  async interactWithTrade(req: Request, res: Response) {
+    // Get user ID from request
+    const userId = (req as any).user?.id
+    // const tradeId = req.params.id;
+    const { tradeId, action } = req.body;
+    const response = await this.tradeService.interactWithTrade(
+      tradeId,
+      action,
+      userId,
+    );
+    this.success(res, 'Trade interaction successful', 200, response);
   }
 }

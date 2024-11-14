@@ -28,6 +28,7 @@ export interface ITrade extends Document {
   status: string;
   rate: string;
   views: number;
+  likesCount: number;
   paymentMode: string;
   currency: string;
   postedBy: Partial<IUser>;
@@ -136,4 +137,12 @@ export interface IRating extends Document {
   rating: number;
   comment: string;
   createdAt: Date;
+}
+
+export interface IUserInteraction extends Document {
+  user: Schema.Types.ObjectId;
+  trade: Schema.Types.ObjectId;
+  action: string;
+  ip: string;
+  timestamp: Date;
 }

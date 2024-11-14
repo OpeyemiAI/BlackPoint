@@ -9,6 +9,9 @@ COPY ./package*.json ./
 # Install dependencies
 RUN npm install
 
+# Install PM2 globally
+RUN npm install -g pm2
+
 # Copy the rest of the application code
 COPY . .
 
@@ -16,4 +19,4 @@ COPY . .
 EXPOSE 4200
 
 # Start the application with PM2 (In production)
-CMD ["npm", "start"]
+CMD ["pm2-runtime", "start", "src/server.ts", "--node-args", "--max-old-space-size=4096", "--name", "blackpoint-server"]

@@ -46,6 +46,7 @@ import RecentIcon from './recent.svg?react';
 import EyeClosedIcon from './eye-closed.svg?react';
 import EyeOpenIcon from './eye-open.svg?react';
 import ChevronIcon from './chevron.svg?react';
+import DiamondIcon from './diamond-icon.svg?react';
 
 // Exporting the Ico as named exports
 export {
@@ -96,5 +97,6 @@ export {
   RecentIcon,
   EyeClosedIcon,
   EyeOpenIcon,
-  ChevronIcon
+  ChevronIcon,
+  DiamondIcon
 };

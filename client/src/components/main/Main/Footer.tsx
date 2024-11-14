@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#18161F] px-4 py-8 md:px-8 lg:px-12">
+    <footer className="bg-[#18161F] px-4 pt-8 md:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="grid place-content-between gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {/* <div className="flex flex-col gap-8 md:flex-row"> */}
           <div className="">
-            <img src={LogoWhite} alt="Blackpoint" className="mb-4 h-8 w-auto" />
+            <img src={LogoWhite} alt="Blackpoint" className="mb-2 h-8 w-auto md:mb-4" />
             <p className="text-sm text-accent">
               Black Point is a dynamic currency trading platform that empowers users to
               buy, sell, and exchange currencies with ease. Designed for secure and
@@ -19,8 +19,8 @@ const Footer = () => {
           </div>
 
           <nav className="lg:col-start-3">
-            <h3 className="mb-4 text-lg font-semibold text-white">Quick Links</h3>
-            <ul className="grid grid-cols-2 gap-2 sm:gap-4">
+            <h3 className="text-lg font-semibold text-white md:mb-4">Quick Links</h3>
+            <ul className="grid grid-cols-2 gap-1 sm:gap-4 md:gap-2">
               {footerLinks.map((link) => (
                 <li key={link.text}>
                   <Link
@@ -92,7 +92,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-4 text-center">
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-medium text-[#D5D5D5]">
             &copy; {new Date().getFullYear()} BLACKPOINT. All rights reserved.
           </p>
         </div>

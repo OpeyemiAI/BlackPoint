@@ -62,6 +62,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
     if (searchValue && !recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
+    console.log({ searchValue });
 
     selectedFilters.forEach(({ key, value }) => {
       if (value) searchParams.set(key, value);
@@ -172,10 +173,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
               <button onClick={clearFilters} className="my-3 text-primary">
                 Clear filters
               </button>
-              <Button
-                className="w-full rounded-sm"
-                onClick={() => setIsFilterView(false)}
-              >
+              <Button className="w-full rounded-sm" onClick={() => handleSearch()}>
                 Apply
               </Button>
             </div>

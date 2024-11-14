@@ -63,7 +63,7 @@ const Navigation = () => {
           {/* Hamburger menu button */}
           <div className="flex md:hidden">
             <button
-              className="inline-flex text-primary-foreground focus:outline-none"
+              className="inline-flex rounded-md bg-[#7C52F4]/10 p-2 text-primary-foreground focus:outline-none"
               onClick={toggleMenu}
             >
               <span className="sr-only">Open main menu</span>
@@ -90,43 +90,74 @@ const Navigation = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="md:hidden"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-30 bg-background md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
           >
-            <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
-              {homeNavItems.map((item) => (
-                <Link
-                  key={item.text}
-                  to={item.href}
-                  className={`block rounded-md px-3 py-2 text-base font-medium ${
-                    isActive(item.href) ? 'bg-primary/40 text-primary' : 'hover:bg-accent'
-                  }`}
+            <div className="flex h-full flex-col overflow-y-auto">
+              <div className="flex h-16 items-center justify-between px-4">
+                <a href="/" className="flex-shrink-0">
+                  <img src="/assets/logo.svg" alt="Logo" className="h-8 w-auto" />
+                </a>
+                <button
+                  className="inline-flex items-center justify-center rounded-md bg-[#7C52F4]/10 p-2 focus:outline-none"
                   onClick={toggleMenu}
                 >
-                  {item.text}
-                </Link>
-              ))}
-            </div>
-            <div className="border-t border-accent px-4 py-4">
-              {user ? (
-                <div className="space-y-4">
-                  <Link to="/login" onClick={toggleMenu} className="w-full">
-                    <Button variant="secondary" className="w-full justify-center">
-                      Sign In
-                    </Button>
-                  </Link>
-                  <Link to="/signup" onClick={toggleMenu} className="w-full">
-                    <Button className="w-full justify-center">Sign Up</Button>
-                  </Link>
+                  <span className="sr-only">Close main menu</span>
+                  <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d={isMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="flex-1 px-4">
+                <div className="space-y-1">
+                  {homeNavItems.map((item) => (
+                    <Link
+                      key={item.text}
+                      to={item.href}
+                      className={`block rounded-md p-2 text-base font-medium ${
+                        isActive(item.href)
+                          ? 'bg-[#7C52F4]/10 text-primary'
+                          : 'hover:bg-[#7C52F4]/15'
+                      }`}
+                      onClick={toggleMenu}
+                    >
+                      {item.text}
+                    </Link>
+                  ))}
                 </div>
-              ) : (
-                <Link to="/home" onClick={toggleMenu} className="w-full">
-                  <Button className="w-full justify-center">Dashboard</Button>
-                </Link>
-              )}
+                <div className="mt-8 border-t border-accent pt-6">
+                  {!user ? (
+                    <div className="space-y-4">
+                      <Link to="/login" className="w-full">
+                        <Button variant="secondary" className="w-full justify-center">
+                          Sign In
+                        </Button>
+                      </Link>
+                      <Link to="/signup" className="w-full">
+                        <Button className="mt-4 w-full justify-center">Sign Up</Button>
+                      </Link>
+                    </div>
+                  ) : (
+                    <Link to="/home" className="w-full">
+                      <Button className="w-full justify-center">Dashboard</Button>
+                    </Link>
+                  )}
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

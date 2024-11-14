@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { EditIcon } from '@/assets/svg';
 import { EditProfileModal } from '@/components/main/profile/EditProfileModal';
 import ProfileWrapper from '@/components/main/profile/ProfileWrapper';
 import { useAuth } from '@/hooks/useAuth';
-import { toast } from 'react-toastify';
-import { updateUserInfo } from '@/api/user';
+import { deleteUser, updateUserInfo } from '@/api/user';
+import Button from '@/components/ui/Button';
+import { confirmPopup, ConfirmPopup } from 'primereact/confirmpopup';
+import { useNavigate } from 'react-router-dom';
+import { Toast } from 'primereact/toast';
 
 type FieldType = 'name' | 'phoneNumber' | 'email';
 
@@ -14,8 +17,8 @@ interface ProfileDetailsProps {
 
 const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
   const { user, setUser } = useAuth();
+  const toast = useRef<Toast>(null);
   const [loading, setLoading] = useState<boolean>(false);
-
   const [editField, setEditField] = useState<FieldType | null>(null);
   const [editValue, setEditValue] = useState<{ [key: string]: string }>({
     firstName: '',
@@ -23,6 +26,23 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
     phoneNumber: '',
     email: '',
   });
+  const navigate = useNavigate();
+
+  const onSubmitClick = async () => {
+    setLoading(true);
+    try {
+      await deleteUser(user?._id as string);
+      navigate('/login');
+    } catch (err) {
+      return toast.current?.show({
+        severity: 'error',
+        summary: 'An error occurred',
+        detail: (err as Error).message || 'Something went wrong',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const openEditModal = (field: FieldType) => {
     if (field === 'name') {
@@ -57,20 +77,32 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
       } else if (editField === 'phoneNumber') {
         updatedData = { phoneNumber: editValue.phoneNumber };
       }
-      const updatedUser = await updateUserInfo(updatedData);
 
+      const updatedUser = await updateUserInfo(updatedData);
       setUser(updatedUser);
-      toast.success('Profile updated successfully');
+
+      // Display success toast message using PrimeReact Toast
+      toast.current?.show({
+        severity: 'success',
+        summary: 'Profile Updated',
+        detail: 'Your profile was updated successfully.',
+      });
     } catch (error) {
-      toast.error(`${error}` || 'Failed to update profile');
+      // Display error toast message using PrimeReact Toast
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (error as Error).message || 'Failed to update profile',
+      });
     } finally {
       setLoading(false);
       closeEditModal();
     }
   };
-
   return (
     <ProfileWrapper title="Profile Details" onBack={onBack}>
+      <Toast ref={toast} />
+      <ConfirmPopup />
       <div className="flex-between text-[#5D5D5D rounded-lg bg-white px-4 py-3 text-sm leading-tight drop-shadow">
         <div className="flex flex-col">
           <span className="font-medium">Account Name</span>
@@ -97,6 +129,25 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
         <button onClick={() => openEditModal('email')}>
           <EditIcon className="h-5 w-5" />
         </button>
+      </div>
+
+      <div>
+        <Button
+          variant="primary"
+          className="w-full border-red-900 bg-red-600 transition-all duration-300 hover:bg-red-800"
+          onClick={(e) =>
+            confirmPopup({
+              target: e.currentTarget,
+              message: `Are you sure you want to delete your account?`,
+              icon: 'pi pi-info-circle',
+              defaultFocus: 'reject',
+              acceptClassName: 'bg-red-500 text-white',
+              accept: async () => await onSubmitClick(),
+            })
+          }
+        >
+          Delete Account
+        </Button>
       </div>
       {editField && (
         <EditProfileModal

@@ -6,6 +6,7 @@ import { TradeModel } from '../models/trades';
 import { UserModel } from '../models/users';
 import { comparePassword, hashPassword } from '../utils';
 import storageService from './cloudinary.service';
+import mailService from './mail.service';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -280,15 +281,26 @@ export default class UserService {
 
   async addRating(userId: string, reviewerId: string, rating: number, comment: string) {
     try {
-      const newRating = await RatingModel.create({ user: userId, reviewer: reviewerId, rating, comment });
+      const newRating = await RatingModel.create({
+        user: userId,
+        reviewer: reviewerId,
+        rating,
+        comment,
+      });
       await UserModel.updateRating(userId as any);
 
       return newRating;
     } catch (error: any) {
       if (error.code === 11000) {
-        throw new HttpError('You have already rated this user', 409)
+        throw new HttpError('You have already rated this user', 409);
       }
-      throw new Error(error)
+      throw new Error(error);
     }
+  }
+
+  async contactUs(body: any) {
+    const { email: to, fullname, phoneNumber, message } = body;
+    await mailService.sendContactUsMail(to, fullname, phoneNumber, message);
+    return true;
   }
 }

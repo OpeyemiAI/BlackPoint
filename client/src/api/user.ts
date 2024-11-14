@@ -122,7 +122,7 @@ export const getUsers = async () => {
 export const deleteUser = async (id: string) => {
   try {
     const response = await api.delete(`/user/users/${id}`);
-    if (!response.data.success) {
+    if (response.status !== 204) {
       throw new Error('Failed to delete user');
     }
     return;
@@ -200,7 +200,6 @@ export const reportUser = async (description: string, file: File) => {
 };
 
 export const reviewUser = async (userId: string, description: string, rating: string) => {
-  console.log({ userId, comment: description, rating });
   try {
     const response = await api.post(`/users/${userId}/reviews`, {
       comment: description,
@@ -210,6 +209,32 @@ export const reviewUser = async (userId: string, description: string, rating: st
       throw new Error(response.data.message);
     }
     return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+};
+
+export const contactUs = async (
+  email: string,
+  fullname: string,
+  phoneNumber: string,
+  message: string
+) => {
+  try {
+    const response = await api.post(
+      '/user/contact',
+      JSON.stringify({ email, fullname, phoneNumber, message })
+    );
+
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
   } catch (error: any) {
     if (error.response) {
       throw new Error(error.response.data.message || 'An error occurred.');

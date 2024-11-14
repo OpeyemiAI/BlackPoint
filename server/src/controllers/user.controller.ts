@@ -7,7 +7,7 @@ import {
   ratingSchema,
   updatedUserSchema,
 } from '../validation/auth.schema';
-import { manageUserSchema } from '../validation/user.schema';
+import { contactUsSchema, manageUserSchema } from '../validation/user.schema';
 import NotificationService from '../services/notification.service';
 import TradeService from '../services/trade.service';
 
@@ -184,5 +184,11 @@ export default class UserController extends BaseController {
       userId,
     );
     this.success(res, 'Trade interaction successful', 200, response);
+
+  //! Should be a ratelimited route.
+  async contactUs(req: Request, res: Response) {
+    this.validate(contactUsSchema, req.body);
+    const response = await this.userService.contactUs(req.body);
+    this.success(res, 'Successfully sent message', 200, response);
   }
 }

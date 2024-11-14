@@ -15,6 +15,7 @@ class ReportsRoutes {
     this.router = Router();
     this.reportController = new ReportController();
     this.path = '/reports';
+    this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
@@ -22,7 +23,7 @@ class ReportsRoutes {
     // Create trade
     this.router.post(
       `${this.path}/create`,
-      isAuthenticated,
+      // isAuthenticated,
       upload.single('profilePicture'),
       useWrapper(this.reportController.createReport.bind(this.reportController))
     );
@@ -43,7 +44,7 @@ class ReportsRoutes {
     // Update report
     this.router.put(
       `${this.path}/:id`,
-      isAuthenticated,
+      // isAuthenticated,
       isAdmin,
       useWrapper(this.reportController.updateReport.bind(this.reportController))
     );
@@ -51,7 +52,7 @@ class ReportsRoutes {
     // Delete report
     this.router.delete(
       `${this.path}/:id`,
-      isAuthenticated,
+      // isAuthenticated,
       isAdmin,
       useWrapper(this.reportController.deleteReport.bind(this.reportController))
     );

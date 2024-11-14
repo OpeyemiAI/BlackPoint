@@ -28,7 +28,7 @@ export const updatedUserSchema = Joi.object({
   lastName: Joi.string().min(3).optional(),
   email: Joi.string().email().optional(),
   phoneNumber: Joi.string().min(11).optional(),
-})
+});
 
 export const otpSchema = Joi.object({
   email: Joi.string().email().required(),
@@ -38,4 +38,4 @@ export const otpSchema = Joi.object({
 export const ratingSchema = Joi.object({
   comment: Joi.string().min(6).required(),
   rating: Joi.number().min(1).required(),
-})
+});

@@ -61,4 +61,16 @@ export default class TradeController extends BaseController {
     await this.tradeService.deleteTradeAdmin(tradeId);
     this.success(res, 'Trade deleted successfully', 200);
   }
+
+  async interactWithTrade(req: Request, res: Response): Promise<any> {
+    const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() || req.socket.remoteAddress;
+    const { userId, tradeId, action } = req.body;
+    const response = await this.tradeService.interactWithTrade(
+      userId,
+      tradeId,
+      action,
+      ip
+    );
+    this.success(res, 'interaction updated successfully', 200, response);
+  }
 }

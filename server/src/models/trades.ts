@@ -8,6 +8,7 @@ const tradeSchema = new Schema<ITrade>({
   status: { type: String, enum: ['draft', 'published', 'expired'], default: 'draft' },
   rate: { type: String, required: true },
   views: { type: Number, default: 0 },
+  likesCount: { type: Number, default: 0 },
   paymentMode: { type: String, required: true },
   currency: { type: String, required: true },
   postedBy: { type: Schema.Types.ObjectId, ref: 'User' },

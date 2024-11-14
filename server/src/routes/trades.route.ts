@@ -25,6 +25,11 @@ class TradesRoutes {
       useWrapper(this.tradeController.createTrade.bind(this.tradeController))
     );
 
+    this.router.post(
+      `/interactions`,
+      useWrapper(this.tradeController.interactWithTrade.bind(this.tradeController))
+    );
+
     // Get single trade by ID
     this.router.get(
       `${this.path}/:id`,

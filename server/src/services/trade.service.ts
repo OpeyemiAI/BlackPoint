@@ -1,6 +1,7 @@
 import { ITrade } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
 import { TradeModel } from '../models/trades';
+import { UserInteractionModel } from '../models/userInteraction';
 
 export default class TradeService {
   async getTradeById(tradeId: string) {
@@ -123,5 +124,21 @@ export default class TradeService {
 
     await trade.deleteOne();
     return true;
+  }
+
+  async interactWithTrade(userId: string, tradeId: string, action: 'like' | 'view', ip?: string) {
+    const trade = await TradeModel.findById(tradeId);
+    if (!trade) {
+      throw new HttpError('Trade not found', 404);
+    }
+
+    await UserInteractionModel.create({ user: userId || null, trade: tradeId, action, ip });
+
+    // Update counts based on interaction type
+    if (action === 'view') {
+      const trade = await TradeModel.findByIdAndUpdate(tradeId, { $inc: { views: 1 } });
+    } else if (!userId && action === 'like') {
+      await TradeModel.findByIdAndUpdate(tradeId, { $inc: { likesCount: 1 } });
+    }
   }
 }

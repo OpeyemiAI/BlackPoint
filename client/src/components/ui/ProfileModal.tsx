@@ -53,9 +53,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <h4 className="font-medium text-primary-foreground">{`${userData.firstName} ${userData.lastName}`}</h4>
             <h5 className="text-xs font-medium text-accent">{userData.email}</h5>
             <div>
-              <StarIcon className="mr-1 inline size-4" />
+              <StarIcon className="mr-1 inline size-4 fill-current text-[#daa520]" />
               <h6 className="inline text-xs font-semibold text-accent">
-                {userData.rating}({fetchedData.reviewCount} Reviews)
+                {userData.rating} ({fetchedData.reviewCount} Reviews)
               </h6>
             </div>
           </section>

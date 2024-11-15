@@ -184,6 +184,7 @@ export default class UserController extends BaseController {
       userId,
     );
     this.success(res, 'Trade interaction successful', 200, response);
+  }
 
   //! Should be a ratelimited route.
   async contactUs(req: Request, res: Response) {

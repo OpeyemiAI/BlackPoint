@@ -118,7 +118,7 @@ class UserRoutes {
 
     // Mark notification as read
     this.router.patch(
-      `${this.path}/notifications/:id`,
+      `${this.path}/notifications/:notificationId`,
       isAuthenticated,
 
       useWrapper(this.userController.markNotificationAsRead.bind(this.userController))

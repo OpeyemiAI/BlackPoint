@@ -23,25 +23,33 @@ export default class PaymentController extends BaseController {
     this.success(res, 'Successfully retrieved reports', 200, payments);
   }
 
-  async initPayment(req: Request, res: Response) {
-    try {
-      const { amount, email } = req.body;
-      const paymentResponse = await this.paymentService.initializePayment(
-        email,
-        amount,
-        'http://localhost:5173/success'
-      );
+  // async initPayment(req: Request, res: Response) {
+  //   try {
+  //     const { amount, email } = req.body;
+  //     const paymentResponse = await this.paymentService.initializePayment(
+  //       email,
+  //       amount,
+  //       'http://localhost:5173/success'
+  //     );
 
-      this.success(
-        res,
-        paymentResponse.data.message,
-        paymentResponse.status,
-        paymentResponse.data.data
-      );
-    } catch (error: any) {
-      this.error(res, error.message, 500);
-    }
-  }
+  //     this.success(
+  //       res,
+  //       paymentResponse.data.message,
+  //       paymentResponse.status,
+  //       paymentResponse.data.data
+  //     );
+  //   } catch (error: any) {
+  //     this.error(res, error.message, 500);
+  //   }
+  // }
+  // async webhook(req: Request, res: Response) {
+  //   await this.paymentService.updatePaymentViaWebhook({
+  //     order_id: req.body.invoice_id,
+  //     payment_status: req.body.payment_status,
+  //   });
+
+  //   return res.status(200).json({ message: 'Webhook received' });
+  // }
 
   async verifyPayment(req: Request, res: Response) {
     try {

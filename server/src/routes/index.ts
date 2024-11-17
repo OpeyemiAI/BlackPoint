@@ -11,15 +11,14 @@ import paymentRoutes from './payment.route';
 import ratingRoutes from './rating.route';
 
 export const routes: Router[] = [
+  paymentRoutes.router,
   authRoutes.router,
   tradesRoutes.router,
   userRoutes.router,
   subscriptionRoutes.router,
   planRoutes.router,
-  paymentRoutes.router,
+  reportsRoutes.router,
   messageRoutes.router,
   currencyRoutes.router,
-  reportsRoutes.router,
-  paymentRoutes.router,
   ratingRoutes.router,
 ];

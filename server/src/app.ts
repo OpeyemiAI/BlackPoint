@@ -57,7 +57,6 @@ export class Application {
     });
 
     routes.forEach((route: Router) => this.app.use('/api', route));
-
     this.app.use(errorHandler);
 
     this.app.all('*', (req, res) => {

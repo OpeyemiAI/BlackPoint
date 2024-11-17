@@ -5,6 +5,7 @@ import { SubscriptionModel } from '../models/subscriptions';
 import PaymentService from './payment.service';
 import { Schema } from 'mongoose';
 import UserService from './user.service';
+import { PaymentModel } from '../models/payment';
 
 export default class SubscriptionService {
   private paymentService: PaymentService;
@@ -29,6 +30,37 @@ export default class SubscriptionService {
 
     await trialSubscription.save({ session });
     return trialSubscription;
+  }
+
+  async updatePaymentViaWebhook({
+    order_id: reference,
+    payment_status,
+  }: {
+    order_id: string;
+    payment_status: string;
+  }) {
+    console.log(reference);
+    const Payment = await PaymentModel.findOne({ reference });
+
+    let status = undefined;
+
+    if (payment_status.toLowerCase() === 'finished') status = 'success';
+    else if (
+      payment_status.toLowerCase() === 'failed' ||
+      payment_status.toLowerCase() === 'expired' ||
+      payment_status.toLowerCase() === 'refunded'
+    )
+      status = 'failed';
+    else status = 'pending';
+
+    if (!Payment) throw new HttpError('Subscription not found', 404);
+    Payment.status = status as PAYMENT_STATUS;
+
+    Payment.save();
+
+    this.verifySubscriptionPayment(reference);
+
+    return 0;
   }
 
   async createPaidSubscription(userId: Schema.Types.ObjectId, paymentId: string) {
@@ -64,7 +96,6 @@ export default class SubscriptionService {
     email: string,
     callback_url: string
   ) {
-    console.log({ planId });
     const plan = await PlanModel.findById(planId);
     if (!plan) {
       throw new HttpError('Plan not found', 404);
@@ -73,21 +104,17 @@ export default class SubscriptionService {
     const paymentResponse = await this.paymentService.initializePayment(
       email,
       plan.amount,
+      plan.id,
       callback_url
     );
 
-    this.paymentService.createPaymentRecord(
-      userId,
-      plan.amount,
-      paymentResponse.data.data.reference
-    );
+    this.paymentService.createPaymentRecord(userId, plan.amount, paymentResponse.data.id);
+
     return paymentResponse;
   }
 
   async verifySubscriptionPayment(reference: string) {
     const payment = await this.paymentService.verifyAndUpdatePayment(reference);
-    console.log(payment);
-    console.log(1);
     if (payment)
       if (payment.status === PAYMENT_STATUS.SUCCESS) {
         const subscription = await this.createPaidSubscription(

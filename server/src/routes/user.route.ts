@@ -128,7 +128,6 @@ class UserRoutes {
     this.router.post(
       '/users/:userId/reviews',
       isAuthenticated,
-
       useWrapper(this.userController.addRating.bind(this.userController))
     );
 

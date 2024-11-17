@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import PaystackPop from '@paystack/inline-js';
+// import PaystackPop from '@paystack/inline-js';
 import { payForSubscription, verifySubscription } from '@/api/subscription';
 import { CheckIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { isSubscribed } = useAuth();
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState('');
@@ -19,6 +20,16 @@ const Subscription = () => {
 
   useEffect(() => {
     // Fetch all available plans from backend
+    if (
+      user &&
+      user.subscription &&
+      user.subscription.type.toLowerCase() === 'paid' &&
+      user.subscription.status.toLowerCase() === 'active'
+    )
+      navigate('/dashboard', {
+        replace: true,
+      });
+
     const fetchPlans = async () => {
       try {
         const { data: fetchedPlans } = await getAllPlans();
@@ -35,15 +46,22 @@ const Subscription = () => {
     setLoading(true);
     try {
       if (!isTransactionComplete) {
-        console.log({ planId });
-        const { access_code, reference } = await payForSubscription({ planId });
+        // const { access_code, order_id: reference } = await payForSubscription({ planId });
+        const {
+          data: { id: reference, invoice_url },
+        } = await payForSubscription({ planId });
+
         setReference(reference);
-        if (!access_code || !reference) {
+
+        if (!reference || !invoice_url) {
           toast.error('Payment could not be processed.');
           return;
         }
-        const popup = new PaystackPop();
-        popup.resumeTransaction(access_code);
+
+        window.open(invoice_url, '_self');
+        // window.location.replace(invoice_url);
+        // const popup = new PaystackPop();
+        // popup.resumeTransaction(access_code);
         setIsTransactionComplete(true);
       } else {
         const response = await verifySubscription(reference);
@@ -88,6 +106,7 @@ const Subscription = () => {
               </div>
             ) : (
               // Display subscription button when user is not subscribed
+
               <Button
                 className="w-full text-sm text-white"
                 onClick={() => handleSubscription(plan._id)}

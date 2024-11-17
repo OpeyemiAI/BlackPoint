@@ -9,6 +9,7 @@ import { useChat } from '@/hooks/useChat';
 import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
 import { useSocket } from '@/hooks/useSocket';
 import { Modal } from '../ui/Modal';
+import Loader from '@/pages/Loader';
 
 import { Tooltip } from 'primereact/tooltip';
 
@@ -140,6 +141,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
       </header>
       {loading ? (
         <div className="flex h-full items-center justify-center">
+          <Loader />
           <p>Loading chat...</p>
         </div>
       ) : (

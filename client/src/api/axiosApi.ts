@@ -21,10 +21,11 @@ const refreshAccessToken = async () => {
     localStorage.setItem('authToken', token);
 
     return token;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
-    console.error('Failed to authorize', error);
+    console.error('Authentication failed');
     // throw error;
-    console.clear();
+    // console.clear();
   }
 };
 

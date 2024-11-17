@@ -319,8 +319,9 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
           <div>
             <h6 className="text-xs text-accent-foreground">Last seen</h6>
             <p className="text-sm font-medium text-accent">
-              {onlineUsers[userData._id] ||
-                formatDistanceToNow(new Date(userData?.lastSeen), { addSuffix: true })}
+              {onlineUsers[userData._id]
+                ? 'Online'
+                : formatDistanceToNow(new Date(userData?.lastSeen), { addSuffix: true })}
             </p>
           </div>
         </div>

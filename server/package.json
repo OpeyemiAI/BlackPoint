@@ -7,7 +7,7 @@
     "dev": "NODE_OPTIONS=\"--max-old-space-size=4096\" nodemon --exec ts-node src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" nodemon src/server.ts",
-    "build-start": "npx tsc && node dist/server.js"
+    "build-start": "npx tsc && pm2-runtime start dist/server.js --name blackpoint-server"
   },
   "dependencies": {
     "@types/cookie-parser": "^1.4.7",
@@ -28,6 +28,7 @@
     "nodemailer": "^6.9.15",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
+    "pm2": "^5.4.3",
     "socket.io": "^4.8.0"
   },
   "devDependencies": {

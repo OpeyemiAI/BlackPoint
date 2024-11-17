@@ -191,3 +191,21 @@ export const deleteTrade = async (id: string) => {
     }
   }
 };
+
+
+export const logInteraction = async (userId: string, tradeId: string, action: string) => {
+  try {
+    const response = await api.post(`/interactions`, JSON.stringify({ userId, tradeId, action }));
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+    console.log({ response: response.data });
+    return response.data.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+}

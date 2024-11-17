@@ -1,9 +1,6 @@
 import LogoGray from '@/assets/svg/landing-page/Logo-gray.svg';
 import Button from '@/components/ui/Button';
 import HeroImg from '@/assets/hero.png';
-import EmailIcon from '@/assets/svg/landing-page/email.svg';
-import MoneyIcon from '@/assets/svg/landing-page/money.svg';
-import LockIcon from '@/assets/svg/landing-page/lock.svg';
 
 import Faq from '@/components/main/Main/Faq';
 import HowItWorks from '@/components/main/Main/How-it-works';

@@ -95,11 +95,11 @@ export default function Login() {
             Sign In
           </Button>
         </form>
-        <div className="my-8 flex w-full flex-row items-center gap-8">
+        {/* <div className="my-8 flex w-full flex-row items-center gap-8">
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
           <p className="cursor-default text-muted-foreground">Or sign in with</p>
           <div className="h-0.5 flex-1 bg-muted-foreground"></div>
-        </div>
+        </div> */}
 
         {/* <Button
           variant="secondary"

@@ -57,6 +57,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const handleSearch = () => {
+    console.log({ searchValue });
     const searchParams = new URLSearchParams();
     if (searchValue) searchParams.set('q', searchValue.trim());
     if (searchValue && !recentSearches.includes(searchValue)) {

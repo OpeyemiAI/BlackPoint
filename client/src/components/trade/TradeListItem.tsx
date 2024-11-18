@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { DiamondIcon, HeartIcon, StarIcon } from '@/assets/svg';
+import DiamondIcon from '@/assets/svg/diamond.svg';
+import { HeartIcon, StarIcon } from '@/assets/svg';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
@@ -92,8 +93,8 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
         <div className="flex-center mt-auto gap-1 text-xs md:text-sm">
           {isPremium ? (
             <span className="inline-flex items-center">
-              <DiamondIcon className="h-6 w-6" />
-              {/* <img src={PremiumIcon} alt="premium" className="h-6 w-6" /> */}
+              {/* <DiamondIcon className="h-6 w-6" /> */}
+              <img src={DiamondIcon} alt="premium" className="h-6 w-6 object-contain" />
               Premium User
             </span>
           ) : (

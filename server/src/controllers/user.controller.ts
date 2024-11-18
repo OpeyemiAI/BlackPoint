@@ -106,7 +106,10 @@ export default class UserController extends BaseController {
   async deleteTrade(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
     const tradeId = req.params.id;
-    await this.userService.deleteTrade(userId, tradeId);
+    const isDeleted = await this.userService.deleteTrade(userId, tradeId);
+    if (!isDeleted) {
+      return this.error(res, 'Trade not found', 404);
+    }
     this.success(res, 'Trade deleted successfully', 204);
   }
 

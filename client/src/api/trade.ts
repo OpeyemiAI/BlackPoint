@@ -176,6 +176,19 @@ export const updateTrade = async (tradeData: TradeData, id: string) => {
   }
 };
 
+export const DeleteTradeById = async (id: string) => {
+  try {
+    return await api.delete(`/user/trades/${id}`);
+  } catch (error: any) {
+    console.log({ error });
+    if (error.response) {
+      throw new Error(error.response.data.message || 'An error occurred.');
+    } else {
+      throw new Error('Something went wrong.');
+    }
+  }
+};
+
 export const deleteTrade = async (id: string) => {
   try {
     const response = await api.delete(`trades/admin/${id}`);

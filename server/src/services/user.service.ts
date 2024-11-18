@@ -116,7 +116,7 @@ export default class UserService {
   }
 
   async getUserTrade(userId: string, tradeId: string) {
-    const trade = await TradeModel.findOne({ _id: tradeId, user: userId });
+    const trade = await TradeModel.findOne({ _id: tradeId, postedBy: userId });
     return trade;
   }
 
@@ -262,7 +262,8 @@ export default class UserService {
   }
 
   async deleteTrade(userId: string, tradeId: string) {
-    const trade = await TradeModel.findOneAndDelete({ _id: tradeId, user: userId });
+    const trade = await TradeModel.findOneAndDelete({ _id: tradeId, postedBy: userId });
+    console.log({ trade });
     return trade;
   }
 

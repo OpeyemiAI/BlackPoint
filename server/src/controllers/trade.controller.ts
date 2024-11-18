@@ -28,7 +28,7 @@ export default class TradeController extends BaseController {
   }
 
   async getTrades(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, q: search = '', status, } = req.query;
+    const { page = 1, limit = 10, q: search = '', status = 'published', } = req.query;
     const filter: any = {};
     if (status) {
       filter.status = status;
@@ -52,8 +52,11 @@ export default class TradeController extends BaseController {
   async deleteTrade(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
     const tradeId = req.params.id;
-    await this.tradeService.deleteTrade(userId, tradeId);
-    this.success(res, 'Trade deleted successfully', 200);
+    const isDeleted = await this.tradeService.deleteTrade(userId, tradeId);
+    if (!isDeleted) {
+      return this.error(res, 'Trade not found', 404);
+    }
+    this.success(res, 'Trade deleted successfully', 204);
   }
 
   async deleteTradeAdmin(req: Request, res: Response): Promise<any> {

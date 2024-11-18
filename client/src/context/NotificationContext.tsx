@@ -32,7 +32,8 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   const unreadNotificationsCount = notifications.filter((notif) => !notif.isRead).length;
 
   const markAsRead = async (notificationId: string) => {
-    await api.patch(`/user/notifications/${notificationId}`);
+    const response = await api.patch(`/user/notifications/${notificationId}`);
+    console.log({ response });
     setNotifications((prev) =>
       prev.map((notif) =>
         notif._id === notificationId ? { ...notif, read: true } : notif

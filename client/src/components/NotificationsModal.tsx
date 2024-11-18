@@ -73,7 +73,7 @@ const Notifications = ({
             notifications.map((notification) => (
               <div className="rounded-lg bg-white p-3" key={notification._id}>
                 <div className="flex flex-row items-center gap-2">
-                  <img src={Logo} className="h-5" />
+                  <img src={Logo} className="h-4" />
                   <h6 className="font-medium">{notification.title}</h6>
                 </div>
                 <p className="mt-2 border-b pb-4 text-sm leading-tight">
@@ -83,12 +83,14 @@ const Notifications = ({
                   <span className="text-xs font-medium text-accent-foreground">
                     {format(new Date(notification.date), 'MMM dd, yyyy hh:mmaa')}
                   </span>
-                  <span
-                    className="cursor-pointer text-xs text-primary"
-                    onClick={() => markAsRead(notification._id)}
-                  >
-                    Mark as read
-                  </span>
+                  {!notification.isRead && (
+                    <span
+                      className="cursor-pointer text-xs text-primary"
+                      onClick={() => markAsRead(notification._id)}
+                    >
+                      Mark as read
+                    </span>
+                  )}
                 </div>
               </div>
             ))

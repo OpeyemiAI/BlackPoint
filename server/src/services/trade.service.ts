@@ -37,8 +37,6 @@ export default class TradeService {
       };
     }
 
-    console.log({ filter, search, page, limit });
-
     const trades = await TradeModel.find(filter)
       .populate({
         path: 'postedBy',
@@ -110,11 +108,12 @@ export default class TradeService {
   }
 
   async deleteTrade(userId: string, tradeId: string) {
-    const trade = await this.getTradeById(tradeId);
-    if (!trade) throw new HttpError('Trade not found', 404);
-    if (String(trade.postedBy) !== userId) throw new HttpError('Unauthorized', 401);
+    const tradeExists = await this.getTradeById(tradeId);
+    if (!tradeExists) throw new HttpError('Trade not found', 404);
+    // if (String(trade.postedBy) !== userId) throw new HttpError('Unauthorized', 401);
+    const trade = await TradeModel.findOneAndDelete({ _id: tradeId, postedBy: userId });
 
-    await trade.deleteOne();
+    if (!trade) return false;
     return true;
   }
 

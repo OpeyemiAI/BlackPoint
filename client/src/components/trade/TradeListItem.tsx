@@ -33,6 +33,10 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     }
   };
 
+  const handleTradeEdit = (id: string) => {
+    navigate(`/trades/${id}`);
+  };
+
   const toggleLike = () => {
     setIsLiked(!isLiked);
     // TODO: Implement like functionality
@@ -113,7 +117,14 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             ))}
           </span>
         </div>
-        {trade.postedBy._id !== user?._id && (
+        {trade.postedBy._id === user?._id ? (
+          <button
+            className="rounded-md bg-primary px-4 py-1 text-white"
+            onClick={() => handleTradeEdit(trade._id)}
+          >
+            Edit
+          </button>
+        ) : (
           <button
             className="rounded-md bg-primary px-4 py-1 text-white"
             onClick={handleChatClick}

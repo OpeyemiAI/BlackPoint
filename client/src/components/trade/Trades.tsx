@@ -6,6 +6,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { DeleteIcon } from '@/assets/svg';
 import { DeleteTradeById } from '@/api/trade';
 import { toast } from 'react-toastify';
+import { ConfirmModal } from '../ui/ConfirmModal';
 
 interface TradeProps {
   trades: Trade[];
@@ -13,8 +14,9 @@ interface TradeProps {
 }
 
 const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
-  const [tradeList, setTradeList] = useState<Trade[]>(trades);
   const navigate = useNavigate();
+  const [tradeList, setTradeList] = useState<Trade[]>(trades);
+  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
 
   const handleEditTrade = (id: string) => {
     navigate(`/trades/${id}`);
@@ -76,7 +78,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
 
                   <Button
                     className="rounded-xs flex-center 1 ml-auto gap-1 border-transparent bg-red-500 py-[7px] text-xs leading-none hover:bg-red-500/80"
-                    onClick={() => handleDeleteTrade(trade._id)}
+                    onClick={() => setIsConfirmModalOpen(true)}
                   >
                     <DeleteIcon className="text-white" /> Delete
                   </Button>
@@ -92,6 +94,14 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                 {/* <div className='flex'>
                 </div> */}
               </div>
+              {isConfirmModalOpen && (
+                <ConfirmModal
+                  title="Are you sure you want to delete this trade?"
+                  isOpen={isConfirmModalOpen}
+                  onClose={() => setIsConfirmModalOpen(false)}
+                  onConfirm={() => handleDeleteTrade(trade._id)}
+                />
+              )}
             </div>
           ))}
         </div>

@@ -16,7 +16,7 @@ interface TradeProps {
 const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
   const navigate = useNavigate();
   const [tradeList, setTradeList] = useState<Trade[]>(trades);
-  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [confirmModalOpen, setConfirmModalOpen] = useState(false);
 
   const handleEditTrade = (id: string) => {
     navigate(`/trades/${id}`);
@@ -31,6 +31,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
       await DeleteTradeById(id);
       toast.success('Trade deleted successfully');
       setTradeList(tradeList.filter((trade) => trade._id !== id));
+      setConfirmModalOpen(false);
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       console.log(error);
@@ -78,7 +79,7 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
 
                   <Button
                     className="rounded-xs flex-center 1 ml-auto gap-1 border-transparent bg-red-500 py-[7px] text-xs leading-none hover:bg-red-500/80"
-                    onClick={() => setIsConfirmModalOpen(true)}
+                    onClick={() => setConfirmModalOpen(true)}
                   >
                     <DeleteIcon className="text-white" /> Delete
                   </Button>
@@ -94,11 +95,11 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                 {/* <div className='flex'>
                 </div> */}
               </div>
-              {isConfirmModalOpen && (
+              {confirmModalOpen && (
                 <ConfirmModal
                   title="Are you sure you want to delete this trade?"
-                  isOpen={isConfirmModalOpen}
-                  onClose={() => setIsConfirmModalOpen(false)}
+                  isOpen={confirmModalOpen}
+                  onClose={() => setConfirmModalOpen(false)}
                   onConfirm={() => handleDeleteTrade(trade._id)}
                 />
               )}

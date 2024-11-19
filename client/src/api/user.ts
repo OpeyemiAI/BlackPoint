@@ -243,3 +243,16 @@ export const contactUs = async (
     }
   }
 };
+
+export const getBanks = async () => {
+  try {
+    const response = await api.get('/banks');
+    if (!response.data.success) {
+      throw new Error(response.data.message);
+    }
+
+    return response.data.data;
+  } catch (error) {
+    console.log('Cannot fetch available banks', error)
+  }
+}

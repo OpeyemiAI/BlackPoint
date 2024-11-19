@@ -6,8 +6,10 @@ interface TradeData {
   title: string;
   currency: string;
   rate: string;
-  paymentMode: string;
+  paymentMode: string[];
   description: string;
+  minRate: string;
+  maxRate: string;
 }
 
 export const createTrade = async (tradeData: TradeData) => {

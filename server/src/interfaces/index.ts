@@ -146,3 +146,8 @@ export interface IUserInteraction extends Document {
   ip: string;
   timestamp: Date;
 }
+
+export interface IBank extends Document {
+  name: string;
+  code: string;
+}

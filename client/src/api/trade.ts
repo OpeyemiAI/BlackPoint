@@ -5,9 +5,10 @@ export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 interface TradeData {
   title: string;
   currency: string;
-  rate: string;
-  paymentMode: string;
+  paymentMode: string[];
   description: string;
+  minRate: string;
+  maxRate: string;
 }
 
 export const createTrade = async (tradeData: TradeData) => {
@@ -158,9 +159,9 @@ export const getUserDrafts = async () => {
   }
 };
 
-export const updateTrade = async (tradeData: TradeData, id: string) => {
+export const updateTrade = async (tradeId: string, tradeData: TradeData) => {
   try {
-    const response = await api.put(`/user/trades/${id}`, JSON.stringify(tradeData));
+    const response = await api.put(`/trades/${tradeId}`, JSON.stringify(tradeData));
     if (!response.data.success) {
       throw new Error(response.data.message);
     }

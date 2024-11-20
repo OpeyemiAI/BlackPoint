@@ -9,6 +9,7 @@ import { connectDB } from './config/database';
 import { errorHandler } from './middlewares/error.handler';
 import SocketIOService from './services/socketio.service';
 import config from './config';
+import { fetchAndSaveBanks } from './services/bank.service';
 
 export class Application {
   private app: Express;
@@ -77,6 +78,7 @@ export class Application {
 
   public async start() {
     await connectDB();
+    await fetchAndSaveBanks();
     this.listen();
   }
 }

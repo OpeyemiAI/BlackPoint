@@ -7,6 +7,7 @@ import { UserModel } from '../models/users';
 import { comparePassword, hashPassword } from '../utils';
 import storageService from './cloudinary.service';
 import mailService from './mail.service';
+import { BankModel } from '../models/banks';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -182,7 +183,8 @@ export default class UserService {
     // Check if any of the payload changes
     if (payload.title) trade.title = payload.title;
     if (payload.currency) trade.currency = payload.currency;
-    if (payload.rate) trade.rate = payload.rate;
+    if (payload.minRate) trade.minRate = payload.minRate;
+    if (payload.maxRate) trade.maxRate = payload.maxRate;
     if (payload.paymentMode) trade.paymentMode = payload.paymentMode;
     if (payload.description) trade.description = payload.description;
 
@@ -297,6 +299,11 @@ export default class UserService {
       }
       throw new Error(error);
     }
+  }
+
+  async getBanks() {
+    const banks = await BankModel.find()
+    return banks;
   }
 
   async contactUs(body: any) {

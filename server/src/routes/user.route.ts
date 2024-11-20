@@ -135,6 +135,8 @@ class UserRoutes {
       `${this.path}/contact`,
       useWrapper(this.userController.contactUs.bind(this.userController))
     );
+
+    this.router.get('/banks', useWrapper(this.userController.fetchBanks.bind(this.userController)))
   }
 }
 

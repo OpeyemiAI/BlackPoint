@@ -15,7 +15,6 @@ export default function Home() {
   const { user } = useAuth();
   const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
 
   const fetchTrades = useCallback(async () => {
@@ -24,9 +23,7 @@ export default function Home() {
       const searchParams = new URLSearchParams(location.search);
       const fetchedTrades = await getTrades(searchParams.toString());
       setTrades(fetchedTrades.trades);
-      // setError(null);
     } catch (err) {
-      // setError('Failed to load trades. Please try again later.');
       console.error('Error fetching trades:', err);
     } finally {
       setLoading(false);
@@ -38,6 +35,7 @@ export default function Home() {
   }, [fetchTrades]);
 
   const resetSearch = () => {
+    location.search = '';
     setSearchTerm('');
     fetchTrades();
   };
@@ -47,6 +45,8 @@ export default function Home() {
       trade.currency.toLowerCase().includes(searchTerm.toLowerCase()) ||
       trade.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const isDefaultEmpty = trades.length === 0 && location.search === '';
 
   return (
     <div className="inner-container flex-1">
@@ -76,6 +76,16 @@ export default function Home() {
         </h1>
         {loading ? (
           <Loader />
+        ) : trades.length === 0 && isDefaultEmpty ? (
+          <div className="py-12 text-center">
+            <p className="mb-4 text-xl font-medium">No trades available at the moment.</p>
+            <Button
+              onClick={fetchTrades}
+              className="inline-flex items-center rounded-md border border-transparent px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none"
+            >
+              Refresh
+            </Button>
+          </div>
         ) : filteredTrades.length > 0 ? (
           <div className="space-y-6">
             {trades.map((trade) => (

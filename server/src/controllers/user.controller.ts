@@ -189,6 +189,12 @@ export default class UserController extends BaseController {
     this.success(res, 'Trade interaction successful', 200, response);
   }
 
+  async fetchBanks(req: Request, res: Response) {
+    const banks = await this.userService.getBanks(
+    );
+    this.success(res, 'Banks retrieved', 200, banks);
+  }
+
   //! Should be a ratelimited route.
   async contactUs(req: Request, res: Response) {
     this.validate(contactUsSchema, req.body);

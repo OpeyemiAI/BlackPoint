@@ -90,7 +90,9 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       <div className="flex flex-col">
         <span className="">{trade.currency}</span>
         {/* {' - '} */}
-        <span className="font-medium">{trade.rate}</span>
+        <span className="font-medium">
+          {trade.minRate} - {trade.maxRate}
+        </span>
       </div>
       <p className="my-2 text-gray-500 max-md:text-sm">{trade.description}</p>
       <div className="flex-between w-full">

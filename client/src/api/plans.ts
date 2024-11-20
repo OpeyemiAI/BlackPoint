@@ -1,12 +1,25 @@
 import { api } from "./axiosApi";
 
-export const updatePlan = async (planId: string) => {
+export const createPlan = async (payload: { name: string; amount: string }) => {
     try {
-        const response = await api.get(`/plans/${planId}`);
+        const response = await api.post(`/plans`, JSON.stringify(payload));
         if (!response.data.success) {
             throw new Error(response.data.message);
         }
-        return response.data.data;
+        return response.data;
+    } catch (error) {
+        return error;
+    }
+};
+
+
+export const updatePlan = async (planId: string, payload: { name: string; amount: string }) => {
+    try {
+        const response = await api.patch(`/plans/${planId}`, JSON.stringify(payload));
+        if (!response.data.success) {
+            throw new Error(response.data.message);
+        }
+        return response.data;
     } catch (error) {
         return error;
     }

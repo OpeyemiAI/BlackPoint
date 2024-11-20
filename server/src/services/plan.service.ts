@@ -23,13 +23,11 @@ export default class PlanService {
         return plan;
     }
 
-    async updatePlan(planId: string, newAmount: number, duration?: number) {
+    async updatePlan(planId: string, name: string, newAmount: number) {
         const plan = await this.getPlanById(planId)
 
+        plan.name = name
         plan.amount = newAmount;
-        if (duration) {
-            plan.durationInMonths = duration
-        }
 
         await plan.save();
         return plan;

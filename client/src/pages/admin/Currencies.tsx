@@ -1,4 +1,9 @@
-import { createCurrency, deleteCurrency, getCurrencies, manageCurrency } from '@/api';
+import {
+  createCurrency,
+  deleteCurrency,
+  getCurrencies,
+  manageCurrency,
+} from '@/api/currencies';
 import { AddIcon, DeleteIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -6,10 +11,11 @@ import { Currency } from '@/types';
 import { Column } from 'primereact/column';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { DataTable } from 'primereact/datatable';
-import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import { useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
+import { Modal } from '@/components/ui/Modal';
+import Label from '@/components/ui/Label';
 
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
@@ -17,7 +23,7 @@ const Currencies = () => {
   const [data, setData] = useState({
     symbol: '',
     name: '',
-    rate: 0,
+    rate: '',
   });
   const [currencies, setCurrencies] = useState<Currency[]>([]);
   const toast = useRef<Toast>(null);
@@ -61,11 +67,33 @@ const Currencies = () => {
   };
 
   const CreateCurrency = async () => {
+    if (!data.name || !data.symbol || !data.rate) {
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Validation Error',
+        detail: 'Please fill out all fields.',
+      });
+      return;
+    }
+
+    // Convert rate to a number and check validity
+    const rateNumber = parseFloat(data.rate);
+    if (isNaN(rateNumber) || rateNumber <= 0) {
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Invalid Rate',
+        detail: 'Rate must be a positive number.',
+      });
+      return;
+    }
+
     try {
-      const newCurrency = await createCurrency(data);
+      const response = await createCurrency(data);
+      console.log({ response });
+      // const newCurrency
       // Closes the dialog overlay
       setIsVisible(false);
-      setCurrencies((prev) => [...prev, newCurrency]);
+      setCurrencies((prev) => [...prev, response]);
       return toast.current?.show({
         severity: 'success',
         summary: 'Success',
@@ -209,7 +237,7 @@ const Currencies = () => {
         </DataTable>
       </section>
 
-      <Dialog
+      {/* <Dialog
         header="Add Currency"
         visible={isVisible}
         draggable={false}
@@ -220,46 +248,42 @@ const Currencies = () => {
         }}
         dismissableMask={true}
         onHide={() => isVisible && setIsVisible(false)}
-      >
-        <div className="h-full px-8">
-          <article className="flex flex-col items-start">
-            <h6 className="text-sm font-medium">Currency Name</h6>
+      > */}
+      <Modal isOpen={isVisible} onClose={() => setIsVisible(false)} title="Add Currency">
+        <div className="space-y-4">
+          <Label id="currencyName" text="Currency Name">
             <Input
               value={data.name}
               type="text"
               onChange={(e) => setData((prev) => ({ ...prev, name: e.target.value }))}
-              className="py-2"
               placeholder="Australian Dollar"
             />
-          </article>
-          <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Currency Symbol</h6>
+          </Label>
+
+          <Label id="symbol" text="Currency Symbol">
             <Input
               value={data.symbol}
               onChange={(e) => setData((prev) => ({ ...prev, symbol: e.target.value }))}
               type="text"
-              className="py-2"
               placeholder="AUD"
             />
-          </article>
-          <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Rate</h6>
+          </Label>
+
+          <Label id="rate" text="Rate">
             <Input
               value={data.rate}
-              onChange={(e) =>
-                setData((prev) => ({ ...prev, rate: Number(e.target.value) }))
-              }
+              onChange={(e) => setData((prev) => ({ ...prev, rate: e.target.value }))}
               type="number"
-              className="py-2"
               placeholder="1500"
             />
-          </article>
-
-          <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
-            Add Currency
-          </Button>
+          </Label>
         </div>
-      </Dialog>
+
+        <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
+          Add Currency
+        </Button>
+      </Modal>
+      {/* </Dialog> */}
     </div>
   );
 };

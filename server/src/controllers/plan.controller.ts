@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import BaseController from "./base.controller";
 import PlanService from "../services/plan.service";
-import { planSchema, updatePlanSchema } from "../validation/plan";
+import { planSchema } from "../validation/plan";
 
 export default class PlanController extends BaseController {
     private planService: PlanService;
@@ -46,10 +46,10 @@ export default class PlanController extends BaseController {
     async update(req: Request, res: Response) {
         try {
             const { planId } = req.params;
-            this.validate(updatePlanSchema, req.body);
-            const { amount } = req.body;
-            const plan = await this.planService.updatePlan(planId, amount);
-            this.success(res, 'Plan verified successfully', 200, plan);
+            this.validate(planSchema, req.body);
+            const { name, amount } = req.body;
+            const plan = await this.planService.updatePlan(planId, name, amount);
+            this.success(res, 'Plan updated successfully', 200, plan);
         } catch (error: any) {
             this.error(res, error.message, 500);
         }

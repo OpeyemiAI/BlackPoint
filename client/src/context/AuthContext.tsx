@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api, baseUrl } from '@/api/axiosApi';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, User } from '@/types';
-import React, { createContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useEffect } from 'react';
 
 interface signupData {
   firstName: string;
@@ -96,7 +96,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const data = await response.data;
       setUser(data.data.user);
-      checkSubscriptionStatus();
 
       // Store token in localStorage
       localStorage.setItem('authToken', data.data.token);
@@ -114,7 +113,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const checkSubscriptionStatus = useCallback(async () => {
+  useEffect(() => {
     if (user?.subscription) {
       const { status, type } = user.subscription;
       setIsSubscribed(

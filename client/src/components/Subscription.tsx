@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Subscription = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  // const { user } = useAuth();
   const { isSubscribed } = useAuth();
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState('');
@@ -20,15 +20,15 @@ const Subscription = () => {
 
   useEffect(() => {
     // Fetch all available plans from backend
-    if (
-      user &&
-      user.subscription &&
-      user.subscription.type.toLowerCase() === 'paid' &&
-      user.subscription.status.toLowerCase() === 'active'
-    )
-      navigate('/dashboard', {
-        replace: true,
-      });
+    // if (
+    //   user &&
+    //   user.subscription &&
+    //   user.subscription.type.toLowerCase() === 'paid' &&
+    //   user.subscription.status.toLowerCase() === 'active'
+    // )
+    //   navigate('/dashboard', {
+    //     replace: true,
+    //   });
 
     const fetchPlans = async () => {
       try {

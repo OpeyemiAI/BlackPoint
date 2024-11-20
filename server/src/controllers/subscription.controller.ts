@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import BaseController from './base.controller';
 import SubscriptionService from '../services/subscription.service';
 import { subscribeSchema } from '../validation/subscription';
-import axios from 'axios';
+import config from '../config';
 
 export default class SubscriptionController extends BaseController {
   private subscriptionService: SubscriptionService;
@@ -23,7 +23,8 @@ export default class SubscriptionController extends BaseController {
           userId,
           planId,
           email,
-          'http://localhost:5173/home'
+          `${config.frontendUrl}/home`
+          // 'http://localhost:5173/home'
         );
 
       this.success(res, subscriptionResponse.data.message, subscriptionResponse.status, {

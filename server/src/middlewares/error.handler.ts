@@ -32,6 +32,7 @@ export const errorHandler = (
   if (config.nodeEnv !== 'production') {
     console.log(err.stack);
   }
+  console.log(err); //! temp, For testing
 
   const status = err.status || 500;
   const success = err.success || false;

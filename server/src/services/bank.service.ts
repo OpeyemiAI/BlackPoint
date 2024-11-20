@@ -3,6 +3,13 @@ import { BankModel } from "../models/banks";
 
 export const fetchAndSaveBanks = async (): Promise<void> => {
     try {
+        // Check if banks already exist
+        const existingBanksCount = await BankModel.countDocuments();
+        if (existingBanksCount > 0) {
+            console.log("Banks already exist in the database. Skipping fetch.");
+            return;
+        }
+
         const response = await axios.get('https://api.paystack.co/bank');
         const { data } = response.data;
 

@@ -24,9 +24,10 @@ export interface Trade {
   description: string;
   posted_at: string;
   status: string;
-  rate: string;
+  minRate: string;
+  maxRate: string;
   views: string;
-  paymentMode: string;
+  paymentMode: string[];
   currency: string;
   postedBy: User;
 }

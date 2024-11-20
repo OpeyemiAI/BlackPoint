@@ -32,7 +32,6 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
       toast.success('Trade deleted successfully');
       setTradeList(tradeList.filter((trade) => trade._id !== id));
       setConfirmModalOpen(false);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       console.log(error);
       toast.error('Failed to delete trade');
@@ -71,10 +70,12 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                   </div>
                   <p className="items-start text-xs text-accent">{trade.views} views</p>
                 </div>
-                <span className="text-sm font-semibold leading-none">{trade.rate}</span>
+                <span className="text-sm font-semibold leading-none">
+                  {trade.minRate} - {trade.maxRate}
+                </span>
                 <div className="flex w-full items-end justify-between">
                   <p className="border-l-2 border-primary pl-1 text-xs">
-                    {trade.paymentMode}
+                    {trade.paymentMode.join(', ')}
                   </p>
 
                   <Button

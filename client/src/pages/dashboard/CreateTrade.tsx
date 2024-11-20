@@ -10,17 +10,23 @@ import { RestrictionModal } from '@/components/ui/RestrictionModal';
 import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api/trade';
 import { getBanks } from '@/api/user';
 
-type Trade = {
+interface Bank {
+  _id: string;
+  name: string;
+  code: string;
+}
+
+interface Trade {
   title: string;
   currency: string;
   minRate: string;
   maxRate: string;
   paymentMode: string[];
   description: string;
-};
+}
 
 const CreateTrade = () => {
-  const [banks, setBanks] = useState([]);
+  const [banks, setBanks] = useState<Bank[]>([]);
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const emptyTrade = {
@@ -32,14 +38,6 @@ const CreateTrade = () => {
     description: '',
   };
   const [trade, setTrade] = useState<Trade>(emptyTrade);
-  // const [currency, setCurrency] = useState('');
-  // const [title, setTitle] = useState('');
-  // const [rate, setRate] = useState({
-  //   minimum: '',
-  //   maximum: '',
-  // });
-  // const [paymentMode, setPaymentMode] = useState([]);
-  // const [description, setDescription] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -50,7 +48,9 @@ const CreateTrade = () => {
       const fetchTrade = async () => {
         const fetchedTrade = await getTradeById(tradeId);
         if (fetchedTrade) {
-          setTrade(fetchedTrade);
+          const { title, currency, minRate, maxRate, paymentMode, description } =
+            fetchedTrade;
+          setTrade({ title, currency, minRate, maxRate, paymentMode, description });
         }
       };
       fetchTrade();
@@ -77,11 +77,6 @@ const CreateTrade = () => {
     setTrade((prev) => ({ ...prev, [name]: value }));
   };
 
-  // const handleRateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const { name, value } = e.target;
-  //   setTrade((prev) => ({ ...prev, rate: { ...prev.rate, [name]: value } }));
-  // };
-
   const validateForm = () => {
     if (
       !trade.title ||
@@ -94,6 +89,13 @@ const CreateTrade = () => {
       setError('Please fill in all fields');
       return false;
     }
+
+    // const cleanedpaymentMode = trade.paymentMode.map((bank: Bank | string) =>
+    //   typeof bank === 'string' ? bank : bank.name
+    // );
+    // console.log({ cleanedpaymentMode });
+    // setTrade((prev) => ({ ...prev, paymentMode: cleanedpaymentMode }));
+    // console.log({ trade });
     setError('');
     return true;
   };
@@ -148,6 +150,7 @@ const CreateTrade = () => {
           <Label id="title" text="Title" htmlFor="title">
             <Input
               id="title"
+              name="title"
               type="text"
               placeholder="Cheap Naira/US Dollar Trade"
               value={trade.title}
@@ -175,7 +178,9 @@ const CreateTrade = () => {
           <div className="flex-center gap-[5%]">
             <Input
               id="minRate"
-              type="text"
+              name="minRate"
+              min={0}
+              type="number"
               placeholder="NGN 1500/$"
               value={trade.minRate}
               onChange={handleInputChange}
@@ -184,7 +189,8 @@ const CreateTrade = () => {
 
             <Input
               id="maxRate"
-              type="text"
+              name="maxRate"
+              type="number"
               placeholder="NGN 1600/$"
               value={trade.maxRate}
               onChange={handleInputChange}
@@ -195,8 +201,8 @@ const CreateTrade = () => {
             <MultiSelect
               value={trade.paymentMode}
               onChange={(e) => setTrade((prev) => ({ ...prev, paymentMode: e.value }))}
-              options={banks}
-              optionLabel="name"
+              options={banks.map((bank) => bank.name)}
+              // optionLabel="name"
               display="chip"
               filter
               placeholder="Select Banks"
@@ -207,6 +213,7 @@ const CreateTrade = () => {
           <Label id="description" text="Description" htmlFor="description">
             <textarea
               id="description"
+              name="description"
               rows={6}
               placeholder="Add description"
               value={trade.description}

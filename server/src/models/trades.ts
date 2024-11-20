@@ -6,14 +6,15 @@ const tradeSchema = new Schema<ITrade>({
   description: { type: String, required: true },
   posted_at: { type: Date, required: true, default: Date.now },
   status: { type: String, enum: ['draft', 'published', 'expired'], default: 'draft' },
-  rate: { type: String, required: true },
+  minRate: { type: String, required: true },
+  maxRate: { type: String, required: true },
   views: { type: Number, default: 0 },
   likesCount: { type: Number, default: 0 },
-  paymentMode: { type: String, required: true },
+  paymentMode: { type: [String], required: true },
   currency: { type: String, required: true },
   postedBy: { type: Schema.Types.ObjectId, ref: 'User' },
 }, {
   versionKey: false,
 });
 
-export const TradeModel = model('Trade', tradeSchema);
+export const TradeModel = model<ITrade>('Trade', tradeSchema);

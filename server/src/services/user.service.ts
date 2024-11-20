@@ -183,7 +183,8 @@ export default class UserService {
     // Check if any of the payload changes
     if (payload.title) trade.title = payload.title;
     if (payload.currency) trade.currency = payload.currency;
-    if (payload.rate) trade.rate = payload.rate;
+    if (payload.minRate) trade.minRate = payload.minRate;
+    if (payload.maxRate) trade.maxRate = payload.maxRate;
     if (payload.paymentMode) trade.paymentMode = payload.paymentMode;
     if (payload.description) trade.description = payload.description;
 

@@ -16,14 +16,19 @@ export const tradeSchema = Joi.object({
       'any.only': 'Status must be one of [draft, published, expired]',
     })
     .optional(),
-  rate: Joi.string().required().messages({
-    'string.base': 'Rate must be a string',
-    'string.empty': 'Rate is required',
+  minRate: Joi.string().required().messages({
+    'string.empty': 'Minimum rate is required',
   }),
-  paymentMode: Joi.string().required().messages({
-    'string.base': 'Payment Mode must be a string',
-    'string.empty': 'Payment Mode is required',
+  maxRate: Joi.string().required().messages({
+    'string.empty': 'Maximum rate is required',
   }),
+  paymentMode: Joi.array().items(Joi.string())
+    .required()
+    .messages({
+      'array.base': 'Payment Mode must be an array of strings',
+      'array.empty': 'Payment Mode is required',
+      'string.base': 'Each payment mode must be a string'
+    }),
   currency: Joi.string().required().messages({
     'string.base': 'Currency must be a string',
     'string.empty': 'Currency is required',

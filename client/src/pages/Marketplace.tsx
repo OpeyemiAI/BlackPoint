@@ -61,6 +61,8 @@ export default function Marketplace() {
     return matchesSearch && matchesLocation;
   });
 
+  const isDefaultEmpty = !searchTerm && !filterOptions.author && !filterOptions.location;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -164,6 +166,16 @@ export default function Marketplace() {
           >
             <div className="h-16 w-16 animate-spin rounded-full border-b-2 border-t-2 border-primary"></div>
           </motion.div>
+        ) : trades.length === 0 && isDefaultEmpty ? (
+          <div className="py-12 text-center">
+            <p className="mb-4 text-xl font-medium">No trades available at the moment.</p>
+            <Button
+              onClick={fetchTrades}
+              className="inline-flex items-center rounded-md border border-transparent px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none"
+            >
+              Refresh
+            </Button>
+          </div>
         ) : filteredTrades.length > 0 ? (
           <motion.div
             initial={{ opacity: 0 }}

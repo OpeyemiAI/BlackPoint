@@ -159,9 +159,9 @@ export const getUserDrafts = async () => {
   }
 };
 
-export const updateTrade = async (tradeData: TradeData, id: string) => {
+export const updateTrade = async (tradeId: string, tradeData: TradeData) => {
   try {
-    const response = await api.put(`/user/trades/${id}`, JSON.stringify(tradeData));
+    const response = await api.put(`/trades/${tradeId}`, JSON.stringify(tradeData));
     if (!response.data.success) {
       throw new Error(response.data.message);
     }

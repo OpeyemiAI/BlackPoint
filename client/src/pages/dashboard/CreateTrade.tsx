@@ -7,7 +7,13 @@ import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
-import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api/trade';
+import {
+  getTradeById,
+  publishDraftTrade,
+  publishTrade,
+  saveTrade,
+  updateTrade,
+} from '@/api/trade';
 import { getBanks } from '@/api/user';
 
 interface Bank {
@@ -90,12 +96,6 @@ const CreateTrade = () => {
       return false;
     }
 
-    // const cleanedpaymentMode = trade.paymentMode.map((bank: Bank | string) =>
-    //   typeof bank === 'string' ? bank : bank.name
-    // );
-    // console.log({ cleanedpaymentMode });
-    // setTrade((prev) => ({ ...prev, paymentMode: cleanedpaymentMode }));
-    // console.log({ trade });
     setError('');
     return true;
   };
@@ -111,7 +111,11 @@ const CreateTrade = () => {
 
     try {
       if (validateForm()) {
-        await saveTrade(trade);
+        if (tradeId) {
+          await updateTrade(tradeId, trade);
+        } else {
+          await saveTrade(trade);
+        }
         toast.success('Trade saved as draft');
         resetForm();
       }

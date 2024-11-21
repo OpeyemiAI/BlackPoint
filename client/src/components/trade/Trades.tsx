@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Button from '../ui/Button';
 import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
-import { DeleteIcon } from '@/assets/svg';
+// import { DeleteIcon } from '@/assets/svg';
 import { DeleteTradeById } from '@/api/trade';
 import { toast } from 'react-toastify';
 import { ConfirmModal } from '../ui/ConfirmModal';
@@ -74,16 +74,16 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                   {trade.minRate} - {trade.maxRate}
                 </span>
                 <div className="flex w-full items-end justify-between">
-                  <p className="border-l-2 border-primary pl-1 text-xs">
+                  <p className="truncate border-l-2 border-primary pl-1 text-xs">
                     {trade.paymentMode.join(', ')}
                   </p>
 
-                  <Button
+                  {/* <Button
                     className="rounded-xs flex-center 1 ml-auto gap-1 border-transparent bg-red-500 py-[7px] text-xs leading-none hover:bg-red-500/80"
                     onClick={() => setConfirmModalOpen(true)}
                   >
                     <DeleteIcon className="text-white" /> Delete
-                  </Button>
+                  </Button> */}
                   {editable && (
                     <Button
                       className="rounded-xs ml-2 w-16 py-[7px] text-xs leading-none"

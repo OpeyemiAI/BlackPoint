@@ -33,9 +33,9 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     }
   };
 
-  const handleTradeEdit = (id: string) => {
-    navigate(`/trades/${id}`);
-  };
+  // const handleTradeEdit = (id: string) => {
+  //   navigate(`/trades/${id}`);
+  // };
 
   const toggleLike = () => {
     setIsLiked(!isLiked);
@@ -94,7 +94,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           {trade.minRate} - {trade.maxRate}
         </span>
       </div>
-      <p className="my-2 text-gray-500 max-md:text-sm">{trade.description}</p>
+      <p className="my-2 break-words text-gray-500 max-md:text-sm">{trade.description}</p>
       <div className="flex-between w-full">
         <div className="flex-center mt-auto gap-1 text-xs md:text-sm">
           {isPremium ? (
@@ -119,14 +119,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             ))}
           </span>
         </div>
-        {trade.postedBy._id === user?._id ? (
-          <button
-            className="rounded-md bg-primary px-4 py-1 text-white"
-            onClick={() => handleTradeEdit(trade._id)}
-          >
-            Edit
-          </button>
-        ) : (
+        {trade.postedBy._id !== user?._id && (
           <button
             className="rounded-md bg-primary px-4 py-1 text-white"
             onClick={handleChatClick}

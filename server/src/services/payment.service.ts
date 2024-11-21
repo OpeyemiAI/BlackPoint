@@ -194,6 +194,7 @@ export default class PaymentService {
     }
 
     if (payment.status !== PAYMENT_STATUS.SUCCESS) {
+      console.log(payment, 'payment-service-197');
       // TODO: Still needs being worked on
       const paystackResponse = await this.verifyPayment(reference);
 

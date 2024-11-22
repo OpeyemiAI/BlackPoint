@@ -152,7 +152,7 @@ export default class PaymentService {
         `${this.nowPaymentBaseURL}/v1/payment/${reference}`,
         {
           headers: {
-            Authorization: this.nowPaymentApiSecret,
+            [`x-api-key`]: this.nowPaymentApiSecret,
           },
         }
       );

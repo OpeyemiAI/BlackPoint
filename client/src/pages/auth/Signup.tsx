@@ -55,7 +55,7 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      await signup({ ...formData, confirmPassword: undefined });
+      await signup({ firstName, lastName, email, password, phoneNumber, country });
       navigate('/verify');
     } catch (err) {
       toast.error(`${err}`);

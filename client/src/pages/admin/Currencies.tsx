@@ -6,10 +6,11 @@ import { Currency } from '@/types';
 import { Column } from 'primereact/column';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { DataTable } from 'primereact/datatable';
-import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import { useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
+import { Modal } from '@/components/ui/Modal';
+import Label from '@/components/ui/Label';
 
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
@@ -209,21 +210,9 @@ const Currencies = () => {
         </DataTable>
       </section>
 
-      <Dialog
-        header="Add Currency"
-        visible={isVisible}
-        draggable={false}
-        resizable={false}
-        className="h-3/5"
-        contentStyle={{
-          height: '100%',
-        }}
-        dismissableMask={true}
-        onHide={() => isVisible && setIsVisible(false)}
-      >
-        <div className="h-full px-8">
-          <article className="flex flex-col items-start">
-            <h6 className="text-sm font-medium">Currency Name</h6>
+      <Modal isOpen={isVisible} onClose={() => setIsVisible(false)} title="Add Currency">
+        <div className="space-y-4">
+          <Label id="currencyName" text="Currency Name">
             <Input
               value={data.name}
               type="text"
@@ -231,9 +220,8 @@ const Currencies = () => {
               className="py-2"
               placeholder="Australian Dollar"
             />
-          </article>
-          <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Currency Symbol</h6>
+          </Label>
+          <Label id="currencySymbol" text="Currency Symbol">
             <Input
               value={data.symbol}
               onChange={(e) => setData((prev) => ({ ...prev, symbol: e.target.value }))}
@@ -241,9 +229,8 @@ const Currencies = () => {
               className="py-2"
               placeholder="AUD"
             />
-          </article>
-          <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Rate</h6>
+          </Label>
+          <Label id="rate" text="Rate">
             <Input
               value={data.rate}
               onChange={(e) =>
@@ -253,13 +240,13 @@ const Currencies = () => {
               className="py-2"
               placeholder="1500"
             />
-          </article>
+          </Label>
 
           <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
             Add Currency
           </Button>
         </div>
-      </Dialog>
+      </Modal>
     </div>
   );
 };

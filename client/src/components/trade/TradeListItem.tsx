@@ -52,7 +52,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
 
   return (
     <div
-      className="my-2 flex flex-col rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
+      className="my-2 flex flex-col overflow-hidden rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
       onClick={() => {
         console.log(`Trade ${trade._id} clicked`);
         handleView(trade._id);

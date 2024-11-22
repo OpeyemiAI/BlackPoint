@@ -12,7 +12,7 @@ class PaymentRoutes {
     this.router = Router();
     this.paymentController = new PaymentController();
     this.path = '/payments';
-    this.router.use(isAuthenticated);
+    // this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
@@ -20,8 +20,14 @@ class PaymentRoutes {
     // Get all payments
     this.router.get(
       `${this.path}`,
+      isAuthenticated,
       useWrapper(this.paymentController.getPayments.bind(this.paymentController))
     );
+
+    // this.router.post(
+    //   `${this.path}/webhook`,
+    //   useWrapper(this.paymentController.webhook.bind(this.paymentController))
+    // );
   }
 }
 

@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { DiamondIcon, HeartIcon, StarIcon } from '@/assets/svg';
+import DiamondIcon from '@/assets/svg/diamond.svg';
+import { HeartIcon, StarIcon } from '@/assets/svg';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
@@ -31,6 +32,10 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       navigate('/login');
     }
   };
+
+  // const handleTradeEdit = (id: string) => {
+  //   navigate(`/trades/${id}`);
+  // };
 
   const toggleLike = () => {
     setIsLiked(!isLiked);
@@ -85,15 +90,17 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
       <div className="flex flex-col">
         <span className="">{trade.currency}</span>
         {/* {' - '} */}
-        <span className="font-medium">{trade.rate}</span>
+        <span className="font-medium">
+          {trade.minRate} - {trade.maxRate}
+        </span>
       </div>
-      <p className="my-2 text-gray-500 max-md:text-sm">{trade.description}</p>
+      <p className="my-2 break-words text-gray-500 max-md:text-sm">{trade.description}</p>
       <div className="flex-between w-full">
         <div className="flex-center mt-auto gap-1 text-xs md:text-sm">
           {isPremium ? (
             <span className="inline-flex items-center">
-              <DiamondIcon className="h-6 w-6" />
-              {/* <img src={PremiumIcon} alt="premium" className="h-6 w-6" /> */}
+              {/* <DiamondIcon className="h-6 w-6" /> */}
+              <img src={DiamondIcon} alt="premium" className="h-6 w-6 object-contain" />
               Premium User
             </span>
           ) : (

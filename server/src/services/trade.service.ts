@@ -37,8 +37,6 @@ export default class TradeService {
       };
     }
 
-    console.log({ filter, search, page, limit });
-
     const trades = await TradeModel.find(filter)
       .populate({
         path: 'postedBy',
@@ -61,6 +59,7 @@ export default class TradeService {
   }
 
   async createTrade(userId: string, payload: ITrade) {
+    let trade;
     // // Fetch the user to check subscription status
     // const user = await UserModel.findById(userId).populate<{subscription: {status: string, type: string}}>('subscription');
     // if (!user) throw new HttpError('User not found', 404);
@@ -89,11 +88,18 @@ export default class TradeService {
     //   throw new HttpError('Active subscription required to post trades', 403);
     // }
 
-    // // If all conditions pass, create the trade
-    const trade = await TradeModel.create({
-      ...payload,
-      postedBy: userId,
-    });
+    if (payload._id) {
+      trade = await TradeModel.findByIdAndUpdate(payload.id, payload)
+      // const trade = await TradeModel.findByIdAndUpdate(tradeId, { $inc: { views: 1 } });
+      return trade;
+    } else {
+
+      // // If all conditions pass, create the trade
+      trade = await TradeModel.create({
+        ...payload,
+        postedBy: userId,
+      });
+    }
     return trade;
   }
 
@@ -110,11 +116,12 @@ export default class TradeService {
   }
 
   async deleteTrade(userId: string, tradeId: string) {
-    const trade = await this.getTradeById(tradeId);
-    if (!trade) throw new HttpError('Trade not found', 404);
-    if (String(trade.postedBy) !== userId) throw new HttpError('Unauthorized', 401);
+    const tradeExists = await this.getTradeById(tradeId);
+    if (!tradeExists) throw new HttpError('Trade not found', 404);
+    // if (String(trade.postedBy) !== userId) throw new HttpError('Unauthorized', 401);
+    const trade = await TradeModel.findOneAndDelete({ _id: tradeId, postedBy: userId });
 
-    await trade.deleteOne();
+    if (!trade) return false;
     return true;
   }
 

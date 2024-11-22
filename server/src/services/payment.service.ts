@@ -3,14 +3,24 @@ import { PaymentModel } from '../models/payment';
 import { PAYMENT_STATUS } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
 import config from '../config';
+import { SubscriptionModel } from '../models/subscriptions';
+import SubscriptionService from './subscription.service';
 
 export default class PaymentService {
-  private paystackSecretKey: string;
-  private paystackBaseURL: string;
+  private nowPaymentBaseURL: string;
+  private currency: string;
+  private ipn_callback_url: string;
+  private frontend_base_url: string;
+  private nowPaymentApiSecret: string;
 
   constructor() {
-    this.paystackSecretKey = config.paystackSecretKey;
-    this.paystackBaseURL = 'https://api.paystack.co';
+    // this.nowPaymentBaseURL = 'https://api.nowpayments.io';
+    this.nowPaymentBaseURL = config.nowPaymentBaseURL;
+    this.currency = 'usd';
+    this.frontend_base_url = config.frontendUrl;
+    // this.ipn_callback_url = 'http://localhost:5000/api/payments/verify';
+    this.ipn_callback_url = config.nowPaymentIpnCallbackURL;
+    this.nowPaymentApiSecret = config.nowPaymentApiSecret;
   }
 
   async getPayments(
@@ -63,25 +73,35 @@ export default class PaymentService {
     };
   }
 
-  async initializePayment(email: string, amount: number, callback_url: string) {
+  async initializePayment(
+    email: string,
+    amount: number,
+    plan_id: string,
+    callback_url: string
+  ) {
     try {
       const response = await axios.post(
-        `${this.paystackBaseURL}/transaction/initialize`,
+        `${this.nowPaymentBaseURL}/v1/invoice`,
         {
-          email,
-          amount: amount * 100,
-          callback_url,
+          cancel_url: `${this.frontend_base_url}/subscription`,
+          price_amount: amount,
+          price_currency: this.currency,
+          pay_currency: 'btc',
+          order_id: plan_id,
+          customer_email: email,
+          ipn_callback_url: this.ipn_callback_url,
+          success_url: callback_url,
         },
         {
           headers: {
-            Authorization: `Bearer ${this.paystackSecretKey}`,
+            [`x-api-key`]: this.nowPaymentApiSecret,
           },
         }
       );
 
-      if (!response.data.status) {
-        throw new Error(response.data.message);
-      }
+      // if (!response.data.status) {
+      //   throw new Error(response.data.message);
+      // }
 
       return response;
     } catch (error: any) {
@@ -95,13 +115,44 @@ export default class PaymentService {
     }
   }
 
+  // async updatePaymentViaWebhook({
+  //   order_id: reference,
+  //   payment_status,
+  // }: {
+  //   order_id: string;
+  //   payment_status: string;
+  // }) {
+  //   console.log(reference);
+  //   const Payment = await PaymentModel.findOne({ reference });
+
+  //   let status = undefined;
+
+  //   if (payment_status.toLowerCase() === 'finished') status = 'success';
+  //   else if (
+  //     payment_status.toLowerCase() === 'failed' ||
+  //     payment_status.toLowerCase() === 'expired' ||
+  //     payment_status.toLowerCase() === 'refunded'
+  //   )
+  //     status = 'failed';
+  //   else status = 'pending';
+
+  //   if (!Payment) throw new HttpError('Subscription not found', 404);
+  //   Payment.status = status as PAYMENT_STATUS;
+
+  //   Payment.save();
+
+  //   // this.subscriptionService.verifySubscriptionPayment(reference);
+
+  //   return 0;
+  // }
+
   async verifyPayment(reference: string) {
     try {
       const response = await axios.get(
-        `${this.paystackBaseURL}/transaction/verify/${reference}`,
+        `${this.nowPaymentBaseURL}/v1/payment/${reference}`,
         {
           headers: {
-            Authorization: `Bearer ${this.paystackSecretKey}`,
+            [`x-api-key`]: this.nowPaymentApiSecret,
           },
         }
       );
@@ -109,6 +160,8 @@ export default class PaymentService {
       if (!response.data.status) {
         throw new Error(response.data.message);
       }
+
+      console.log(response.data);
 
       return response.data.data;
     } catch (error: any) {
@@ -140,15 +193,19 @@ export default class PaymentService {
       throw new HttpError('Payment not found', 404);
     }
 
-    const paystackResponse = await this.verifyPayment(reference);
+    if (payment.status !== PAYMENT_STATUS.SUCCESS) {
+      console.log(payment, 'payment-service-197');
+      // TODO: Still needs being worked on
+      const paystackResponse = await this.verifyPayment(reference);
 
-    payment.status =
-      paystackResponse.status === 'success'
-        ? PAYMENT_STATUS.SUCCESS
-        : PAYMENT_STATUS.FAILED;
-    payment.paymentMethod = paystackResponse.channel;
-    payment.currency = paystackResponse.currency;
-    await payment.save();
+      payment.status =
+        paystackResponse.status === 'success'
+          ? PAYMENT_STATUS.SUCCESS
+          : PAYMENT_STATUS.FAILED;
+      payment.paymentMethod = paystackResponse.channel;
+      payment.currency = paystackResponse.currency;
+      await payment.save();
+    }
 
     return payment;
   }

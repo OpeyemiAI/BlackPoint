@@ -1,8 +1,12 @@
 import { Trade } from '@/types';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Button from '../ui/Button';
 import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
+// import { DeleteIcon } from '@/assets/svg';
+import { DeleteTradeById } from '@/api/trade';
+import { toast } from 'react-toastify';
+import { ConfirmModal } from '../ui/ConfirmModal';
 
 interface TradeProps {
   trades: Trade[];
@@ -11,6 +15,8 @@ interface TradeProps {
 
 const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
   const navigate = useNavigate();
+  const [tradeList, setTradeList] = useState<Trade[]>(trades);
+  const [confirmModalOpen, setConfirmModalOpen] = useState(false);
 
   const handleEditTrade = (id: string) => {
     navigate(`/trades/${id}`);
@@ -20,11 +26,27 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
     navigate('/trades');
   };
 
+  const handleDeleteTrade = async (id: string) => {
+    try {
+      await DeleteTradeById(id);
+      toast.success('Trade deleted successfully');
+      setTradeList(tradeList.filter((trade) => trade._id !== id));
+      setConfirmModalOpen(false);
+    } catch (error) {
+      console.log(error);
+      toast.error('Failed to delete trade');
+    }
+  };
+
+  useEffect(() => {
+    setTradeList(trades);
+  }, [trades]);
+
   return (
     <>
-      {trades.length > 0 ? (
+      {tradeList.length > 0 ? (
         <div className="flex flex-1 flex-col">
-          {trades.map((trade) => (
+          {tradeList.map((trade) => (
             <div
               key={trade._id}
               className="flex w-full items-center justify-between border-b border-border pb-1 pt-4"
@@ -48,21 +70,40 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                   </div>
                   <p className="items-start text-xs text-accent">{trade.views} views</p>
                 </div>
-                <span className="text-sm font-semibold leading-none">{trade.rate}</span>
+                <span className="text-sm font-semibold leading-none">
+                  {trade.minRate} - {trade.maxRate}
+                </span>
                 <div className="flex w-full items-end justify-between">
-                  <p className="border-l-2 border-primary pl-1 text-xs">
-                    {trade.paymentMode}
+                  <p className="truncate border-l-2 border-primary pl-1 text-xs">
+                    {trade.paymentMode.join(', ')}
                   </p>
+
+                  {/* <Button
+                    className="rounded-xs flex-center 1 ml-auto gap-1 border-transparent bg-red-500 py-[7px] text-xs leading-none hover:bg-red-500/80"
+                    onClick={() => setConfirmModalOpen(true)}
+                  >
+                    <DeleteIcon className="text-white" /> Delete
+                  </Button> */}
                   {editable && (
                     <Button
-                      className="rounded-xs w-16 items-end py-[7px] text-xs leading-none"
+                      className="rounded-xs ml-2 w-16 py-[7px] text-xs leading-none"
                       onClick={() => handleEditTrade(trade._id)}
                     >
                       Edit
                     </Button>
                   )}
                 </div>
+                {/* <div className='flex'>
+                </div> */}
               </div>
+              {confirmModalOpen && (
+                <ConfirmModal
+                  title="Are you sure you want to delete this trade?"
+                  isOpen={confirmModalOpen}
+                  onClose={() => setConfirmModalOpen(false)}
+                  onConfirm={() => handleDeleteTrade(trade._id)}
+                />
+              )}
             </div>
           ))}
         </div>

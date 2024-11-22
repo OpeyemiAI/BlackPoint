@@ -106,7 +106,10 @@ export default class UserController extends BaseController {
   async deleteTrade(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
     const tradeId = req.params.id;
-    await this.userService.deleteTrade(userId, tradeId);
+    const isDeleted = await this.userService.deleteTrade(userId, tradeId);
+    if (!isDeleted) {
+      return this.error(res, 'Trade not found', 404);
+    }
     this.success(res, 'Trade deleted successfully', 204);
   }
 
@@ -184,6 +187,13 @@ export default class UserController extends BaseController {
       userId,
     );
     this.success(res, 'Trade interaction successful', 200, response);
+  }
+
+  async fetchBanks(req: Request, res: Response) {
+    const banks = await this.userService.getBanks(
+    );
+    this.success(res, 'Banks retrieved', 200, banks);
+  }
 
   //! Should be a ratelimited route.
   async contactUs(req: Request, res: Response) {

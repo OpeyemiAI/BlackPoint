@@ -26,10 +26,11 @@ export interface ITrade extends Document {
   description: string;
   posted_at: Date;
   status: string;
-  rate: string;
+  minRate: string;
+  maxRate: string;
   views: number;
   likesCount: number;
-  paymentMode: string;
+  paymentMode: string[];
   currency: string;
   postedBy: Partial<IUser>;
 }
@@ -145,4 +146,9 @@ export interface IUserInteraction extends Document {
   action: string;
   ip: string;
   timestamp: Date;
+}
+
+export interface IBank extends Document {
+  name: string;
+  code: string;
 }

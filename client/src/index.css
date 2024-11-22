@@ -111,3 +111,13 @@ scrollbar-color: #7c3aed #f2f0ff; */
 .rating-space svg {
   color: goldenrod !important;
 }
+
+.p-multiselect-filter-container > .p-inputtext {
+  border: 1px solid #7c3aed;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+
+.p-checkbox-box {
+  border: 1px solid #7c3aed;
+}

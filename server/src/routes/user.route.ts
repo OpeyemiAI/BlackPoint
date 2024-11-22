@@ -118,7 +118,7 @@ class UserRoutes {
 
     // Mark notification as read
     this.router.patch(
-      `${this.path}/notifications/:id`,
+      `${this.path}/notifications/:notificationId`,
       isAuthenticated,
 
       useWrapper(this.userController.markNotificationAsRead.bind(this.userController))
@@ -128,7 +128,6 @@ class UserRoutes {
     this.router.post(
       '/users/:userId/reviews',
       isAuthenticated,
-
       useWrapper(this.userController.addRating.bind(this.userController))
     );
 
@@ -136,6 +135,8 @@ class UserRoutes {
       `${this.path}/contact`,
       useWrapper(this.userController.contactUs.bind(this.userController))
     );
+
+    this.router.get('/banks', useWrapper(this.userController.fetchBanks.bind(this.userController)))
   }
 }
 

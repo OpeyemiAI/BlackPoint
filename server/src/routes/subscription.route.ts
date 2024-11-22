@@ -3,8 +3,6 @@ import useWrapper from '../utils/wrapper';
 import { isAuthenticated } from '../middlewares/auth';
 import SubscriptionController from '../controllers/subscription.controller';
 
-
-
 class SubscriptionRoutes {
   router: Router;
   subscriptionController: SubscriptionController;
@@ -14,7 +12,7 @@ class SubscriptionRoutes {
     this.router = Router();
     this.subscriptionController = new SubscriptionController();
     this.path = '/subscriptions';
-    this.router.use(isAuthenticated);
+    // this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 
@@ -22,15 +20,23 @@ class SubscriptionRoutes {
     // Initiate subscription payment
     this.router.post(
       `${this.path}/subscribe`,
+      isAuthenticated,
       useWrapper(this.subscriptionController.subscribe.bind(this.subscriptionController))
     );
 
     // Verify subscription and create subscription record
     this.router.get(
       `${this.path}/verify/:reference`,
-      useWrapper(this.subscriptionController.verifySubscription.bind(this.subscriptionController))
+      isAuthenticated,
+      useWrapper(
+        this.subscriptionController.verifySubscription.bind(this.subscriptionController)
+      )
     );
 
+    this.router.post(
+      `${this.path}/webhook`,
+      useWrapper(this.subscriptionController.webhook.bind(this.subscriptionController))
+    );
   }
 }
 

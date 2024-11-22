@@ -32,7 +32,10 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({ onBack }) => {
     setLoading(true);
     try {
       await deleteUser(user?._id as string);
-      navigate('/login');
+      setUser(null);
+      navigate('/login', {
+        replace: true,
+      });
     } catch (err) {
       return toast.current?.show({
         severity: 'error',

@@ -1,21 +1,49 @@
-import { useParams } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { MultiSelect } from 'primereact/multiselect';
+import { toast } from 'react-toastify';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
 import { RestrictionModal } from '@/components/ui/RestrictionModal';
-import { getTradeById, publishDraftTrade, publishTrade, saveTrade } from '@/api/trade';
-import { toast } from 'react-toastify';
+import {
+  getTradeById,
+  publishDraftTrade,
+  publishTrade,
+  saveTrade,
+  updateTrade,
+} from '@/api/trade';
+import { getBanks } from '@/api/user';
+
+interface Bank {
+  _id: string;
+  name: string;
+  code: string;
+}
+
+interface Trade {
+  title: string;
+  currency: string;
+  minRate: string;
+  maxRate: string;
+  paymentMode: string[];
+  description: string;
+}
 
 const CreateTrade = () => {
+  const [banks, setBanks] = useState<Bank[]>([]);
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
-  const [currency, setCurrency] = useState('');
-  const [title, setTitle] = useState('');
-  const [rate, setRate] = useState('');
-  const [paymentMode, setPaymentMode] = useState('');
-  const [description, setDescription] = useState('');
+  const emptyTrade = {
+    title: '',
+    currency: '',
+    minRate: '',
+    maxRate: '',
+    paymentMode: [],
+    description: '',
+  };
+  const [trade, setTrade] = useState<Trade>(emptyTrade);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -24,39 +52,56 @@ const CreateTrade = () => {
   useEffect(() => {
     if (tradeId) {
       const fetchTrade = async () => {
-        const trade = await getTradeById(tradeId);
-        if (trade) {
-          setTitle(trade.title);
-          setCurrency(trade.currency);
-          setRate(trade.rate);
-          setPaymentMode(trade.paymentMode);
-          setDescription(trade.description);
+        const fetchedTrade = await getTradeById(tradeId);
+        if (fetchedTrade) {
+          const { title, currency, minRate, maxRate, paymentMode, description } =
+            fetchedTrade;
+          setTrade({ title, currency, minRate, maxRate, paymentMode, description });
         }
       };
       fetchTrade();
     }
   }, [tradeId]);
 
+  useEffect(() => {
+    const fetchBanks = async () => {
+      const data = await getBanks();
+      setBanks(data);
+    };
+    fetchBanks();
+  }, []);
+
   const handleSelect = (option: string) => {
-    setCurrency(option);
+    setTrade((prev) => ({ ...prev, currency: option }));
     setIsSelectModalOpen(false);
   };
 
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setTrade((prev) => ({ ...prev, [name]: value }));
+  };
+
   const validateForm = () => {
-    if (!title || !currency || !rate || !paymentMode || !description) {
+    if (
+      !trade.title ||
+      !trade.currency ||
+      !trade.minRate ||
+      !trade.maxRate ||
+      trade.paymentMode.length === 0 ||
+      !trade.description
+    ) {
       setError('Please fill in all fields');
       return false;
     }
+
     setError('');
     return true;
   };
 
   const resetForm = () => {
-    setTitle('');
-    setCurrency('');
-    setRate('');
-    setPaymentMode('');
-    setDescription('');
+    setTrade(emptyTrade);
     setError('');
   };
 
@@ -66,13 +111,11 @@ const CreateTrade = () => {
 
     try {
       if (validateForm()) {
-        await saveTrade({
-          title,
-          currency,
-          rate,
-          paymentMode,
-          description,
-        });
+        if (tradeId) {
+          await updateTrade(tradeId, trade);
+        } else {
+          await saveTrade(trade);
+        }
         toast.success('Trade saved as draft');
         resetForm();
       }
@@ -89,21 +132,9 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await publishDraftTrade(tradeId, {
-            title,
-            currency,
-            rate,
-            paymentMode,
-            description,
-          });
+          await publishDraftTrade(tradeId, trade);
         } else {
-          await publishTrade({
-            title,
-            currency,
-            rate,
-            paymentMode,
-            description,
-          });
+          await publishTrade(trade);
         }
         toast.success('Trade created successfully');
         resetForm();
@@ -117,25 +148,26 @@ const CreateTrade = () => {
 
   return (
     <div className="inner-container overflow-y-auto">
-      <h3 className="mb-2 text-lg font-semibold">Create Trade</h3>
+      <h3 className="mb-2 text-lg font-semibold">{tradeId ? 'Edit' : 'Create'} Trade</h3>
       <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
           <Label id="title" text="Title" htmlFor="title">
             <Input
               id="title"
+              name="title"
               type="text"
               placeholder="Cheap Naira/US Dollar Trade"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              value={trade.title}
+              onChange={handleInputChange}
             />
           </Label>
 
           <Label id="currency" text="Currency">
             <div
               onClick={() => setIsSelectModalOpen(true)}
-              className={`${currency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
+              className={`${trade.currency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
             >
-              {currency || 'Select Currency'}
+              {trade.currency || 'Select Currency'}
             </div>
             <SelectModal
               isOpen={isSelectModalOpen}
@@ -146,32 +178,50 @@ const CreateTrade = () => {
             />
           </Label>
 
-          <Label id="rate" text="Rate" htmlFor="rate">
+          <Label id="rate" text="Rate (Min - Max)" htmlFor="rate"></Label>
+          <div className="flex-center gap-[5%]">
             <Input
-              id="rate"
-              type="text"
-              placeholder="NGN 1600/$"
-              value={rate}
-              onChange={(e) => setRate(e.target.value)}
+              id="minRate"
+              name="minRate"
+              min={0}
+              type="number"
+              placeholder="NGN 1500/$"
+              value={trade.minRate}
+              onChange={handleInputChange}
+              className="w-full"
             />
-          </Label>
+
+            <Input
+              id="maxRate"
+              name="maxRate"
+              type="number"
+              placeholder="NGN 1600/$"
+              value={trade.maxRate}
+              onChange={handleInputChange}
+            />
+          </div>
 
           <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
-            <Input
-              id="paymentMode"
-              type="text"
-              placeholder="Bank Transfer"
-              value={paymentMode}
-              onChange={(e) => setPaymentMode(e.target.value)}
+            <MultiSelect
+              value={trade.paymentMode}
+              onChange={(e) => setTrade((prev) => ({ ...prev, paymentMode: e.value }))}
+              options={banks.map((bank) => bank.name)}
+              // optionLabel="name"
+              display="chip"
+              filter
+              placeholder="Select Banks"
+              maxSelectedLabels={3}
+              className="md:w-20rem w-full rounded-md border bg-inherit"
             />
           </Label>
           <Label id="description" text="Description" htmlFor="description">
             <textarea
               id="description"
+              name="description"
               rows={6}
               placeholder="Add description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={trade.description}
+              onChange={handleInputChange}
               className="w-full rounded-md border bg-inherit px-4 py-2 focus:outline-primary focus:ring-primary"
             />
           </Label>
@@ -198,7 +248,7 @@ const CreateTrade = () => {
               onClick={handleSubmit}
               loading={loading}
             >
-              Create Trade
+              Post Trade
             </Button>
           </div>
         </div>

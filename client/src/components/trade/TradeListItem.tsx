@@ -52,7 +52,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
 
   return (
     <div
-      className="my-2 rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
+      className="felx my-2 flex-col rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
       onClick={() => {
         console.log(`Trade ${trade._id} clicked`);
         handleView(trade._id);
@@ -94,8 +94,10 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           {trade.minRate} - {trade.maxRate}
         </span>
       </div>
-      <p className="my-2 break-words text-gray-500 max-md:text-sm">{trade.description}</p>
-      <div className="flex-between w-full">
+      <p className="my-2 line-clamp-5 break-words text-gray-500 max-md:text-sm">
+        {trade.description}
+      </p>
+      <div className="flex-between mt-auto w-full">
         <div className="flex-center mt-auto gap-1 text-xs md:text-sm">
           {isPremium ? (
             <span className="inline-flex items-center">

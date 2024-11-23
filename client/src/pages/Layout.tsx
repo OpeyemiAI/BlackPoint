@@ -4,11 +4,11 @@ import { Outlet } from 'react-router-dom';
 
 const Layout = () => {
   return (
-    <>
+    <main className="flex min-h-[100dvh] flex-col">
       <Navigation />
       <Outlet />
       <Footer />
-    </>
+    </main>
   );
 };
 

@@ -28,14 +28,25 @@ export default class TradeController extends BaseController {
   }
 
   async getTrades(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, q: search = '', status = 'published', } = req.query;
-    const filter: any = {};
-    if (status) {
-      filter.status = status;
-    }
+    const {
+      page = 1,
+      limit = 10,
+      q: search = '',
+      status = 'published',
+      state = '',
+      country = '',
+      rating = '',
+      subscriptionType = '',
+    } = req.query;
     const trades = await this.tradeService.getTrades(
-      filter,
-      String(search),
+      {
+        search: String(search),
+        status: String(status),
+        state: String(state),
+        country: String(country),
+        rating: String(rating),
+        subscriptionType: String(subscriptionType),
+      },
       Number(page),
       Number(limit)
     );
@@ -66,7 +77,9 @@ export default class TradeController extends BaseController {
   }
 
   async interactWithTrade(req: Request, res: Response): Promise<any> {
-    const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() || req.socket.remoteAddress;
+    const ip =
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() ||
+      req.socket.remoteAddress;
     const { userId, tradeId, action } = req.body;
     const response = await this.tradeService.interactWithTrade(
       userId,

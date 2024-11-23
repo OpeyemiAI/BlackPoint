@@ -11,31 +11,44 @@ export default class TradeService {
   }
 
   async getTrades(
-    filter: any = {},
-    search: string = '',
+    query: {
+      search?: string;
+      status?: string;
+      state?: string;
+      country?: string;
+      rating?: string;
+      subscriptionType?: string;
+      minRate?: string;
+      maxRate?: string;
+      sortBy?: string;
+      sortOrder?: 'asc' | 'desc';
+    },
     page: number = 1,
     limit: number = 10
   ) {
-    // Fetch published trades is no query is supplied.
-    filter = {
-      ...filter,
-    };
+    const filter: any = {};
 
-    if (filter.status)
-      filter = {
-        ...filter,
-        status: filter.status,
-      };
+    if (query.status) filter.status = query.status;
+    if (query.state) filter.state = query.state;
+    if (query.country) filter.country = query.country;
+    if (query.subscriptionType) filter.subscriptionType = query.subscriptionType;
 
-    if (search) {
-      filter = {
-        ...filter,
-        $or: [
-          { title: { $regex: search, $options: 'i' } }, // Case-insensitive search
-          { description: { $regex: search, $options: 'i' } },
-        ],
-      };
+    if (query.rating) filter.rating = { $gte: parseInt(query.rating) };
+    if (query.minRate) filter.minRate = { $gte: parseFloat(query.minRate) };
+    if (query.maxRate) {
+      filter.maxRate = { ...filter.maxRate, $lte: parseFloat(query.maxRate) };
     }
+
+    if (query.search) {
+      filter.$or = [
+        { title: { $regex: query.search, $options: 'i' } },
+        { description: { $regex: query.search, $options: 'i' } },
+      ];
+    }
+
+    // const sortField = query.sortBy || 'posted_at';
+    // const sortOrder = query.sortOrder === 'asc' ? 1 : -1;
+    // const sortOptions = { [sortField]: sortOrder };
 
     const trades = await TradeModel.find(filter)
       .populate({
@@ -44,6 +57,7 @@ export default class TradeService {
           path: 'subscription',
         },
       })
+      // .sort(sortOptions)
       .skip((page - 1) * limit)
       .limit(limit)
       .exec();
@@ -89,11 +103,10 @@ export default class TradeService {
     // }
 
     if (payload._id) {
-      trade = await TradeModel.findByIdAndUpdate(payload.id, payload)
+      trade = await TradeModel.findByIdAndUpdate(payload.id, payload);
       // const trade = await TradeModel.findByIdAndUpdate(tradeId, { $inc: { views: 1 } });
       return trade;
     } else {
-
       // // If all conditions pass, create the trade
       trade = await TradeModel.create({
         ...payload,
@@ -133,13 +146,23 @@ export default class TradeService {
     return true;
   }
 
-  async interactWithTrade(userId: string, tradeId: string, action: 'like' | 'view', ip?: string) {
+  async interactWithTrade(
+    userId: string,
+    tradeId: string,
+    action: 'like' | 'view',
+    ip?: string
+  ) {
     const trade = await TradeModel.findById(tradeId);
     if (!trade) {
       throw new HttpError('Trade not found', 404);
     }
 
-    await UserInteractionModel.create({ user: userId || null, trade: tradeId, action, ip });
+    await UserInteractionModel.create({
+      user: userId || null,
+      trade: tradeId,
+      action,
+      ip,
+    });
 
     // Update counts based on interaction type
     if (action === 'view') {

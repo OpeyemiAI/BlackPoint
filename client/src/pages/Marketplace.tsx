@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { getTrades } from '@/api/trade';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import { Trade } from '@/types';
@@ -107,7 +107,7 @@ export default function Marketplace() {
               />
             </button>
           </motion.div>
-          <AnimatePresence>
+          {/* <AnimatePresence>
             {isFilterVisible && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -154,7 +154,7 @@ export default function Marketplace() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
+          </AnimatePresence> */}
         </div>
 
         {loading ? (

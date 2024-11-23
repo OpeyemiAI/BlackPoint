@@ -28,17 +28,18 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const modalInputRef = useRef<HTMLInputElement>(null);
 
   const filters = [
-    { key: 'country', label: 'Nigeria' },
-    { key: 'country', label: 'Ghana' },
-    { key: 'country', label: 'Kenya' },
-    { key: 'state', label: 'Lagos' },
-    { key: 'state', label: 'Ogun' },
-    { key: 'state', label: 'Oyo' },
-    { key: 'state', label: 'Rivers' },
-    { key: 'state', label: 'Abuja' },
-    { key: 'state', label: 'Akwa ibom' },
-    { key: 'rating', label: '3-5 star rating' },
-    { key: 'user', label: 'Premium user' },
+    { key: 'country', label: 'Nigeria', value: 'nigeria' },
+    { key: 'country', label: 'Ghana', value: 'ghana' },
+    { key: 'country', label: 'Kenya', value: 'kenya' },
+    { key: 'state', label: 'Lagos', value: 'lagos' },
+    { key: 'state', label: 'Ogun', value: 'ogun' },
+    { key: 'state', label: 'Oyo', value: 'oyo' },
+    { key: 'state', label: 'Rivers', value: 'rivers' },
+    { key: 'state', label: 'Abuja', value: 'abuja' },
+    { key: 'state', label: 'Akwa Ibom', value: 'akwa_ibom' },
+    { key: 'rating', label: '3+ star rating', value: '3+' },
+    { key: 'rating', label: '4+ star rating', value: '4+' },
+    { key: 'subscriptionType', label: 'Premium user', value: 'premium' },
   ];
 
   useEffect(() => {
@@ -57,13 +58,13 @@ const SearchInput: React.FC<SearchInputProps> = ({
   };
 
   const handleSearch = () => {
-    console.log({ searchValue });
+    // console.log({ searchValue });
     const searchParams = new URLSearchParams();
     if (searchValue) searchParams.set('q', searchValue.trim());
     if (searchValue && !recentSearches.includes(searchValue)) {
       setRecentSearches((prev) => [searchValue, ...prev].slice(0, 5));
     }
-    console.log({ searchValue });
+    // console.log({ searchValue });
 
     selectedFilters.forEach(({ key, value }) => {
       if (value) searchParams.set(key, value);
@@ -93,15 +94,14 @@ const SearchInput: React.FC<SearchInputProps> = ({
 
   const toggleFilter = (key: string, value: string) => {
     setSelectedFilters((prevFilters) => {
-      const existingFilter = prevFilters.find(
-        (filter) => filter.key === key && filter.value === value
-      );
-      return existingFilter
-        ? prevFilters.filter((filter) => !(filter.key === key && filter.value === value))
-        : [
-            ...prevFilters,
-            { key, label: filters.find((f) => f.key === key)?.label || key, value },
-          ];
+      return [
+        ...prevFilters.filter((filter) => filter.key !== key),
+        {
+          key,
+          label: filters.find((f) => f.key === key && f.value === value)?.label || key,
+          value,
+        },
+      ];
     });
   };
 

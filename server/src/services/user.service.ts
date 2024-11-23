@@ -242,6 +242,12 @@ export default class UserService {
 
   async deleteUser(userId: string) {
     const user = await UserModel.findOneAndDelete({ _id: userId });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    await TradeModel.deleteMany({ postedBy: userId });
     return user;
   }
 
@@ -302,7 +308,7 @@ export default class UserService {
   }
 
   async getBanks() {
-    const banks = await BankModel.find()
+    const banks = await BankModel.find();
     return banks;
   }
 

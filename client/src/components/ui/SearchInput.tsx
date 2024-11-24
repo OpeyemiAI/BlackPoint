@@ -3,6 +3,9 @@ import { Modal } from './Modal';
 import Button from './Button';
 import { CandleIcon, CloseIcon, RecentIcon, SearchIcon } from '@/assets/svg';
 import { useNavigate } from 'react-router-dom';
+import { CountrySelect, StateSelect } from 'react-country-state-city';
+import { Country, State } from 'react-country-state-city/dist/esm/types';
+import 'react-country-state-city/dist/react-country-state-city.css';
 
 type FilterOption = { key: string; label?: string; value?: string };
 
@@ -26,17 +29,11 @@ const SearchInput: React.FC<SearchInputProps> = ({
   const [isFilterView, setIsFilterView] = useState(false);
   const [selectedFilters, setSelectedFilters] = useState<FilterOption[]>([]);
   const modalInputRef = useRef<HTMLInputElement>(null);
+  const [countryId, setCountryId] = useState(0);
+  const [country, setCountry] = useState('');
+  const [state, setstate] = useState('');
 
   const filters = [
-    { key: 'country', label: 'Nigeria', value: 'nigeria' },
-    { key: 'country', label: 'Ghana', value: 'ghana' },
-    { key: 'country', label: 'Kenya', value: 'kenya' },
-    { key: 'state', label: 'Lagos', value: 'lagos' },
-    { key: 'state', label: 'Ogun', value: 'ogun' },
-    { key: 'state', label: 'Oyo', value: 'oyo' },
-    { key: 'state', label: 'Rivers', value: 'rivers' },
-    { key: 'state', label: 'Abuja', value: 'abuja' },
-    { key: 'state', label: 'Akwa Ibom', value: 'akwa_ibom' },
     { key: 'rating', label: '3+ star rating', value: '3+' },
     { key: 'rating', label: '4+ star rating', value: '4+' },
     { key: 'subscriptionType', label: 'Premium user', value: 'premium' },
@@ -69,6 +66,10 @@ const SearchInput: React.FC<SearchInputProps> = ({
     selectedFilters.forEach(({ key, value }) => {
       if (value) searchParams.set(key, value);
     });
+
+    if (country) searchParams.set('country', country.toString());
+    if (state) searchParams.set('state', state.toString());
+
     console.log({ searchParams: searchParams.toString() });
     navigate({
       pathname: '/home',
@@ -107,6 +108,9 @@ const SearchInput: React.FC<SearchInputProps> = ({
 
   const clearFilters = () => {
     setSelectedFilters([]);
+    setCountryId(0);
+    setCountry('');
+    setstate('');
   };
 
   return (
@@ -154,6 +158,22 @@ const SearchInput: React.FC<SearchInputProps> = ({
           {isFilterView ? (
             <div className="mt-4 flex-col items-center justify-between">
               <p className="my-4 font-medium">Select preferences</p>
+              <div className="mb-4 flex flex-col gap-2">
+                <CountrySelect
+                  onChange={(e) => {
+                    setCountryId((e as Country).id);
+                    setCountry((e as Country).name);
+                  }}
+                  placeHolder="Select Country"
+                />
+                <StateSelect
+                  countryid={countryId}
+                  onChange={(e) => {
+                    setstate((e as State).name);
+                  }}
+                  placeHolder="Select State"
+                />
+              </div>
               <ul className="flex flex-wrap gap-4 text-xs font-light">
                 {filters.map(({ key, label }) => (
                   <li
@@ -171,6 +191,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
                   </li>
                 ))}
               </ul>
+
               <button onClick={clearFilters} className="my-3 text-primary">
                 Clear filters
               </button>

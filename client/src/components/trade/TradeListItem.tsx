@@ -3,7 +3,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import DiamondIcon from '@/assets/svg/diamond.svg';
-import { HeartIcon, StarIcon } from '@/assets/svg';
+import { StarIcon } from '@/assets/svg';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, Trade } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
 import { useChat } from '@/hooks/useChat';
@@ -20,7 +20,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   const { user } = useAuth();
   const { openChat } = useChat();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
+  // const [isLiked, setIsLiked] = useState(false);
 
   const handleChatClick = async () => {
     if (user && trade.postedBy?._id) {
@@ -37,10 +37,10 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   //   navigate(`/trades/${id}`);
   // };
 
-  const toggleLike = () => {
-    setIsLiked(!isLiked);
-    // TODO: Implement like functionality
-  };
+  // const toggleLike = () => {
+  //   setIsLiked(!isLiked);
+  //   // TODO: Implement like functionality
+  // };
 
   const handleView = (tradeId: string) => {
     logInteraction(user!._id, tradeId, 'view');

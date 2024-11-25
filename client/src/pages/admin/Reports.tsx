@@ -76,7 +76,7 @@ const Reports = () => {
         </section>
       </div>
       <div className="w-1/4">
-        <RecentActivities />
+        <RecentActivities activities={[]} />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { getTrades } from '@/api';
-import RecentActivities from '@/components/admin/RecentActivities';
+// import RecentActivities from '@/components/admin/RecentActivities';
 import MarketplaceListing from '@/components/trade/MarketplaceListing';
 import { Trade } from '@/types';
 import { useEffect, useState } from 'react';

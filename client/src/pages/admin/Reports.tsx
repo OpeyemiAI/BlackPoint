@@ -41,7 +41,6 @@ const Reports = () => {
 
         <section className="mt-8 flex flex-col gap-4">
           {reports.map((report) => {
-            console.log(report);
             return (
               <div className="border-b-2 pb-2">
                 <header className="flex flex-row items-center gap-2">

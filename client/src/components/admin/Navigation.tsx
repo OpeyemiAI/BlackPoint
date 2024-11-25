@@ -35,7 +35,7 @@ const Navigation = () => {
             {adminNavItems.map((item) => {
               const isActive = location.pathname === item.href;
               return (
-                <Link to={item.href}>
+                <Link key={item.href} to={item.href}>
                   <Button
                     variant="secondary"
                     className={`${isActive ? 'border-r-2 text-primary' : 'border-r-0 text-primary-foreground'} flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-t-0`}

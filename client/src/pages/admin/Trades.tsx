@@ -42,9 +42,9 @@ const Trades = () => {
         </h3>
         <MarketplaceListing trades={trades} />
       </div>
-      <div className="mt-6 w-1/4">
-        <RecentActivities />
-      </div>
+      {/* <div className="mt-6 w-1/4">
+        <RecentActivities activities={[]} />
+      </div> */}
     </div>
   );
 };

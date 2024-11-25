@@ -77,6 +77,7 @@ const Home = () => {
     TradesCount: 0,
     CurrenciesCount: 0,
     Trades: [],
+    Activities: [],
   });
 
   useEffect(() => {
@@ -262,7 +263,7 @@ const Home = () => {
           </div>
         </div>
         <div className="w-1/4">
-          <RecentActivities />
+          <RecentActivities activities={data.Activities} />
         </div>
       </div>
 

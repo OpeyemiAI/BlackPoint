@@ -25,7 +25,11 @@ export class Application {
   }
 
   private initializeMiddlewares(): void {
-    const allowedOrigins = [config.frontendUrl, 'http:localhost:5173'];
+    const allowedOrigins = [
+      config.frontendUrl,
+      'http:localhost:5173',
+      'http:192.168.201.101:5173',
+    ];
     const corsOptions = {
       origin: function (origin: any, callback: any) {
         if (allowedOrigins.indexOf(origin) !== -1) {
@@ -42,7 +46,7 @@ export class Application {
     this.app.use(
       //! Only for testing
       cors({
-        origin: config.frontendUrl,
+        origin: [config.frontendUrl, 'http://192.168.201.101:5173'],
         credentials: true,
         optionsSuccessStatus: 200,
       })

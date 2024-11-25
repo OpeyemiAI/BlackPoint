@@ -26,6 +26,13 @@ class UserRoutes {
       useWrapper(this.userController.analytics.bind(this.userController))
     );
 
+    // this.router.get(
+    //   `/activities`,
+    //   isAuthenticated,
+    //   isAdmin,
+    //   useWrapper(this.userController..bind(this.userController))
+    // );
+
     // Get user trades with pagination, filter, and search
     this.router.get(
       `${this.path}/trades`,
@@ -136,7 +143,10 @@ class UserRoutes {
       useWrapper(this.userController.contactUs.bind(this.userController))
     );
 
-    this.router.get('/banks', useWrapper(this.userController.fetchBanks.bind(this.userController)))
+    this.router.get(
+      '/banks',
+      useWrapper(this.userController.fetchBanks.bind(this.userController))
+    );
   }
 }
 

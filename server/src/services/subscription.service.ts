@@ -6,6 +6,7 @@ import PaymentService from './payment.service';
 import { Schema } from 'mongoose';
 import UserService from './user.service';
 import { PaymentModel } from '../models/payment';
+import { createActivity } from '../utils';
 
 export default class SubscriptionService {
   private paymentService: PaymentService;
@@ -126,6 +127,14 @@ export default class SubscriptionService {
           payment.user as unknown as string,
           subscription._id as string
         );
+
+        await createActivity({
+          type: 'INFO',
+          title: 'Successfull payment',
+          description: `A subscription has been made successfully.`,
+          userId: payment.user as unknown as string,
+        });
+
         return user;
       }
     throw new HttpError('Payment verification failed', 400);

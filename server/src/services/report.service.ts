@@ -1,6 +1,7 @@
 import { IReports } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
 import { ReportModel } from '../models/reports';
+import { createActivity } from '../utils';
 import storageService from './cloudinary.service';
 
 export default class ReportService {
@@ -57,6 +58,13 @@ export default class ReportService {
       description,
       proof: uploadedImage,
       postedBy: userId,
+    });
+
+    await createActivity({
+      type: 'REPORT',
+      title: 'Issue Report',
+      description: `A new report has been created.`,
+      userId: userId,
     });
 
     return report;

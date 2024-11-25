@@ -14,7 +14,14 @@ export interface IUser extends Document {
   isGoogleUser: boolean;
   status: 'active' | 'blocked' | 'restricted';
   subscription: Schema.Types.ObjectId;
-  lastSeen: Date
+  lastSeen: Date;
+}
+
+export interface IActivity extends Document {
+  type: string;
+  title: string;
+  description: string;
+  user: Schema.Types.ObjectId;
 }
 
 export interface IUserModel extends Model<IUser> {

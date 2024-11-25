@@ -1,6 +1,7 @@
 import { ICurrency } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
 import { CurrencyModel } from '../models/currency';
+import { createActivity } from '../utils';
 
 export default class CurrencyService {
   async getCurrencyById(currencyId: string) {
@@ -46,6 +47,12 @@ export default class CurrencyService {
       ...payload,
     });
 
+    await createActivity({
+      type: 'INFO',
+      title: 'New Currency',
+      description: `A new currency '${payload.name}' has been created.`,
+    });
+
     return currency;
   }
 
@@ -62,6 +69,12 @@ export default class CurrencyService {
     if (!currency) throw new HttpError('Currency not found', 404);
 
     await currency.deleteOne();
+    await createActivity({
+      type: 'INFO',
+      title: 'Currency Deletion',
+      description: `'${currency.name}' currency has been deleted.`,
+    });
+
     return true;
   }
 }

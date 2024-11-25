@@ -8,6 +8,7 @@ import { comparePassword, hashPassword } from '../utils';
 import storageService from './cloudinary.service';
 import mailService from './mail.service';
 import { BankModel } from '../models/banks';
+import { ActivityModel } from '../models/activities';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -18,6 +19,7 @@ export default class UserService {
 
   async getUser(userId: string) {
     const user = await UserModel.findById(userId);
+
     if (user) {
       const userReviewsCount = await RatingModel.countDocuments({ user: userId });
       const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
@@ -38,10 +40,10 @@ export default class UserService {
       // Set endDate to the current date
       const endDate = new Date();
 
-      // Convert startDate to a Date object if it's provided; otherwise, use a default date (e.g., one week ago)
+      // Convert startDate to a Date object if it's provided; otherwise, use a default date (e.g., 2 weeks ago)
       const start = startDate
         ? new Date(startDate)
-        : new Date(endDate.setDate(endDate.getDate() - 7));
+        : new Date(endDate.setDate(endDate.getDate() - 14));
 
       // Fetch total counts, filtering documents by the timeframe
       const UsersCount = await UserModel.countDocuments({
@@ -63,6 +65,9 @@ export default class UserService {
       // Retrieve trade data for the chart within the timeframe
       const Trades = await TradeModel.find({ createdAt: { $gte: start, $lte: endDate } });
 
+      // Retrieve 5 most recent activites
+      const Activities = await ActivityModel.find().sort({ createdAt: -1 }).limit(5);
+
       return {
         timeframe: {
           start,
@@ -73,6 +78,7 @@ export default class UserService {
         TradesCount,
         CurrenciesCount,
         Trades,
+        Activities,
       };
     } catch (error) {
       throw new HttpError('Error fetching analytics', 400);

@@ -42,10 +42,14 @@ export default class UserController extends BaseController {
       dateObject = new Date(year, 0, day, 0, 0, 0, 0); // Assign to dateObject
     }
 
-    // Now dateObject is available even if startDate is undefined
     const analytics = await this.userService.getAnalytics(dateObject);
     this.success(res, 'Successfully retrieved analytics', 200, analytics);
   }
+
+  // async activities(req: Request, res: Response): Promise<any> {
+  //   const activities = await this.userService.getActivities();
+  //   this.success(res, 'Successfully retrieved activities', 200, activities);
+  // }
 
   async getUserTrades(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;
@@ -178,20 +182,15 @@ export default class UserController extends BaseController {
 
   async interactWithTrade(req: Request, res: Response) {
     // Get user ID from request
-    const userId = (req as any).user?.id
+    const userId = (req as any).user?.id;
     // const tradeId = req.params.id;
     const { tradeId, action } = req.body;
-    const response = await this.tradeService.interactWithTrade(
-      tradeId,
-      action,
-      userId,
-    );
+    const response = await this.tradeService.interactWithTrade(tradeId, action, userId);
     this.success(res, 'Trade interaction successful', 200, response);
   }
 
   async fetchBanks(req: Request, res: Response) {
-    const banks = await this.userService.getBanks(
-    );
+    const banks = await this.userService.getBanks();
     this.success(res, 'Banks retrieved', 200, banks);
   }
 

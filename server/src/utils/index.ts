@@ -3,8 +3,7 @@ import jwt from 'jsonwebtoken';
 import { addDays } from 'date-fns';
 import { HttpError } from '../middlewares/error.handler';
 import config from '../config';
-
-
+import { ActivityModel } from '../models/activities';
 
 //Function to generate a random id
 export const generateId = (length: number = 5): string => {
@@ -41,8 +40,7 @@ export const generateToken = (payload: object, expiresIn: string = '1hr'): strin
 export const generateRefreshToken = (userId: string) => {
   const refreshToken = jwt.sign({ id: userId }, config.refreshKey, { expiresIn: '7d' });
   return { refreshToken, expiryDate: addDays(new Date(), 7) };
-}
-
+};
 
 // Function to verify a JWT token
 export const verifyToken = (token: string, refresh: boolean = false): any => {
@@ -59,4 +57,29 @@ export const verifyToken = (token: string, refresh: boolean = false): any => {
 // Function to generate 4 digit OTP code
 export const generateOTP = () => {
   return Math.floor(1000 + Math.random() * 9000).toString();
+};
+
+export const createActivity = async ({
+  type,
+  title,
+  description,
+  userId,
+}: {
+  type: 'INFO' | 'REPORT';
+  description: String;
+  title: String;
+  userId?: String;
+}) => {
+  try {
+    const newActivity = await ActivityModel.create({
+      type,
+      title,
+      description,
+      user: userId && userId,
+    });
+
+    return newActivity;
+  } catch (error) {
+    console.log('Error trying to create activity...');
+  }
 };

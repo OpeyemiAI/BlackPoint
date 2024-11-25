@@ -75,7 +75,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             </p>
           </div>
         </div>
-        <button
+        {/* <button
           onClick={toggleLike}
           className={`rounded-full p-2 transition-colors duration-300 ${
             isLiked ? 'bg-red-100 text-red-500' : 'text-gray-500'
@@ -85,7 +85,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           <HeartIcon
             className={`h-5 w-5 cursor-pointer hover:text-red-500 ${isLiked ? 'fill-current' : ''}`}
           />
-        </button>
+        </button> */}
       </div>
       <div className="flex flex-col">
         <span className="">{trade.currency}</span>

@@ -9,6 +9,8 @@ import storageService from './cloudinary.service';
 import mailService from './mail.service';
 import { BankModel } from '../models/banks';
 import { ActivityModel } from '../models/activities';
+import { ReportModel } from '../models/reports';
+import { ConversationModel, MessageModel } from '../models/message';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -35,50 +37,44 @@ export default class UserService {
     return null;
   }
 
-  async getAnalytics(startDate: Date | undefined) {
+  async getRecentActivities(length = 5) {
+    const Activities = await ActivityModel.find().sort({ createdAt: -1 }).limit(length);
+    return Activities;
+  }
+
+  async getAnalytics() {
     try {
-      // Set endDate to the current date
-      const endDate = new Date();
-
-      // Convert startDate to a Date object if it's provided; otherwise, use a default date (e.g., 2 weeks ago)
-      const start = startDate
-        ? new Date(startDate)
-        : new Date(endDate.setDate(endDate.getDate() - 14));
-
       // Fetch total counts, filtering documents by the timeframe
       const UsersCount = await UserModel.countDocuments({
-        createdAt: { $gte: start, $lte: endDate },
+        // createdAt: { $gte: start, $lte: endDate },
       });
       const Payments = await PaymentModel.find({
-        createdAt: { $gte: start, $lte: endDate },
+        // createdAt: { $gte: start, $lte: endDate },
       });
       const TradesCount = await TradeModel.countDocuments({
-        createdAt: { $gte: start, $lte: endDate },
+        // createdAt: { $gte: start, $lte: endDate },
       });
       const CurrenciesCount = await CurrencyModel.countDocuments({
-        createdAt: { $gte: start, $lte: endDate },
+        // createdAt: { $gte: start, $lte: endDate },
       });
 
       // Calculate total revenue within the timeframe
       const totalRevenue = Payments.reduce((sum, payment) => sum + payment.amount, 0);
 
       // Retrieve trade data for the chart within the timeframe
-      const Trades = await TradeModel.find({ createdAt: { $gte: start, $lte: endDate } });
+      const Trades = await TradeModel.find({});
 
       // Retrieve 5 most recent activites
-      const Activities = await ActivityModel.find().sort({ createdAt: -1 }).limit(5);
+      const Activities = await this.getRecentActivities(5);
 
       return {
-        timeframe: {
-          start,
-          end: endDate,
-        },
         UsersCount,
         totalRevenue,
         TradesCount,
         CurrenciesCount,
         Trades,
         Activities,
+        Payments,
       };
     } catch (error) {
       throw new HttpError('Error fetching analytics', 400);
@@ -254,6 +250,7 @@ export default class UserService {
     }
 
     await TradeModel.deleteMany({ postedBy: userId });
+    await ReportModel.deleteMany({ postedBy: userId });
     return user;
   }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { MultiSelect } from 'primereact/multiselect';
 import { toast } from 'react-toastify';
 import Button from '@/components/ui/Button';
@@ -43,6 +43,7 @@ const CreateTrade = () => {
     paymentMode: [],
     description: '',
   };
+  const Navigate = useNavigate();
   const [trade, setTrade] = useState<Trade>(emptyTrade);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -118,6 +119,10 @@ const CreateTrade = () => {
         }
         toast.success('Trade saved as draft');
         resetForm();
+
+        setTimeout(() => {
+          Navigate('/home');
+        }, 1000);
       }
     } catch (error) {
       toast.error(`${error}` || 'Failed to save trade');

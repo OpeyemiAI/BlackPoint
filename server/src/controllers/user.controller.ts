@@ -34,22 +34,17 @@ export default class UserController extends BaseController {
   }
 
   async analytics(req: Request, res: Response): Promise<any> {
-    let dateObject: Date | undefined; // Declare dateObject outside the if block
-    const { startDate } = req.query;
-
-    if (typeof startDate === 'string') {
-      const [day, year] = startDate.split('/').map(Number);
-      dateObject = new Date(year, 0, day, 0, 0, 0, 0); // Assign to dateObject
-    }
-
-    const analytics = await this.userService.getAnalytics(dateObject);
+    const analytics = await this.userService.getAnalytics();
     this.success(res, 'Successfully retrieved analytics', 200, analytics);
   }
 
-  // async activities(req: Request, res: Response): Promise<any> {
-  //   const activities = await this.userService.getActivities();
-  //   this.success(res, 'Successfully retrieved activities', 200, activities);
-  // }
+  async recentActivities(req: Request, res: Response): Promise<any> {
+    const {
+      query: { length = 5 },
+    } = req;
+    const activities = await this.userService.getRecentActivities(Number(length));
+    this.success(res, 'Successfully retrieved recent activities', 200, activities);
+  }
 
   async getUserTrades(req: Request, res: Response): Promise<any> {
     const userId = (req as any).user.id;

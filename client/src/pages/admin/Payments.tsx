@@ -1,6 +1,6 @@
 import { getPayments } from '@/api/payment';
 import { ArrowRight } from '@/assets/svg';
-import RecentActivities from '@/components/admin/RecentActivities';
+// import RecentActivities from '@/components/admin/RecentActivities';
 import Button from '@/components/ui/Button';
 import { Calendar } from 'primereact/calendar';
 import { useEffect, useState } from 'react';
@@ -27,7 +27,7 @@ const Payments = () => {
   };
 
   useEffect(() => {
-    fetchPayments();
+    handleLast7Days();
   }, []);
 
   const handleToday = () => {
@@ -99,61 +99,65 @@ const Payments = () => {
           <p className="mb-2 text-sm font-light">
             Showing payments for <span className="font-medium">{displayMode}</span>
           </p>
-          {payments.map((payment) => (
-            <div
-              key={payment._id}
-              className="flex w-full flex-row items-center justify-between rounded-md border p-4"
-            >
-              <div className="flex flex-row items-center gap-4">
-                <div className="grid h-24 w-24 place-content-center rounded-full bg-[#7C52F429]">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-12 w-12 -rotate-45"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M9.57 5.93018L3.5 12.0002L9.57 18.0702"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeMiterlimit="10"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M20.5 12H3.67001"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeMiterlimit="10"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+          {payments.map((payment) => {
+            if (payment.user) {
+              return (
+                <div
+                  key={payment._id}
+                  className="flex w-full flex-row items-center justify-between rounded-md border p-4"
+                >
+                  <div className="flex flex-row items-center gap-4">
+                    <div className="grid h-24 w-24 place-content-center rounded-full bg-[#7C52F429]">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-12 w-12 -rotate-45"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M9.57 5.93018L3.5 12.0002L9.57 18.0702"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeMiterlimit="10"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M20.5 12H3.67001"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeMiterlimit="10"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <div className="">
+                      <h4 className="text-lg text-primary-foreground">
+                        Received from{' '}
+                        <span className="capitalize">
+                          {payment.user.lastName} {payment.user.firstName}
+                        </span>
+                      </h4>
+                      <span className="text-sm text-accent">
+                        {new Date(payment.transactionDate).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-lg font-medium text-primary-foreground">
+                    +NGN {payment.amount}
+                  </p>
                 </div>
-                <div className="">
-                  <h4 className="text-lg text-primary-foreground">
-                    Received from{' '}
-                    <span className="capitalize">
-                      {payment.user.lastName} {payment.user.firstName}
-                    </span>
-                  </h4>
-                  <span className="text-sm text-accent">
-                    {new Date(payment.transactionDate).toLocaleDateString()}
-                  </span>
-                </div>
-              </div>
-              <p className="text-lg font-medium text-primary-foreground">
-                +NGN {payment.amount}
-              </p>
-            </div>
-          ))}
+              );
+            }
+          })}
         </section>
       </div>
-      <div className="mt-6 w-1/4">
+      {/* <div className="mt-6 w-1/4">
         <RecentActivities activities={[]} />
-      </div>
+      </div> */}
     </div>
   );
 };

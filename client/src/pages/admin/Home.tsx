@@ -19,16 +19,11 @@ const Card = ({
   title,
   chartIcon,
   value,
-  timeframe,
 }: {
   icon: string;
   title: string;
   chartIcon: string;
   value: number | string;
-  timeframe: {
-    startDate: string;
-    endDate: string;
-  };
 }) => {
   return (
     <div className="max-w-[300px] flex-1 overflow-hidden rounded-md border">
@@ -45,13 +40,7 @@ const Card = ({
       <h6 className="my-2 px-2 text-2xl font-medium">{value}</h6>
       <footer className="bg-[#F8F8F8] p-2 text-sm text-accent">
         <p>
-          From{' '}
-          {new Date(timeframe.startDate).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-          })}{' '}
-          to{' '}
-          {new Date(timeframe.endDate).toLocaleDateString('en-US', {
+          {new Date().toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'short',
           })}
@@ -61,53 +50,22 @@ const Card = ({
   );
 };
 const Home = () => {
-  const [chartData, setChartData] = useState({});
   const [chartOptions, setChartOptions] = useState({});
   const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const toast = useRef<Toast>(null);
   const [data, setData] = useState({
-    timeframe: {
-      start: '2024-10-26T07:18:51.911Z',
-      end: '2024-10-26T07:18:51.911Z',
-    },
     UsersCount: 0,
     totalRevenue: 0,
     TradesCount: 0,
     CurrenciesCount: 0,
     Trades: [],
     Activities: [],
+    Payments: [],
   });
 
   useEffect(() => {
-    const data = {
-      labels: ['Sept 29', 'Sept 30', 'Oct 1', 'Oct 2'],
-      datasets: [
-        {
-          label: 'Bar 1',
-          data: [20000, 50000, 20000, 40000],
-          backgroundColor: 'rgba(35, 27, 58, 1)',
-          borderRadius: 10,
-          borderSkipped: false,
-        },
-        {
-          label: 'Bar 2',
-          data: [50000, 45000, 15000, 25000],
-          backgroundColor: 'rgba(225, 231, 233, 1)',
-
-          borderRadius: 10,
-          borderSkipped: false,
-        },
-        {
-          label: 'Bar 3',
-          data: [30000, 30000, 40000, 40000],
-          backgroundColor: 'rgba(165, 135, 252, 1)',
-          borderRadius: 10,
-          borderSkipped: false,
-        },
-      ],
-    };
     const options = {
       responsive: true,
       scales: {
@@ -157,15 +115,13 @@ const Home = () => {
     };
 
     fetchTrades();
-
-    setChartData(data);
     setChartOptions(options);
   }, []);
 
   useEffect(() => {
     const fetchAnalytics = async () => {
       try {
-        const fetchedAnalytics = await getAnalytics(undefined);
+        const fetchedAnalytics = await getAnalytics();
         setData(fetchedAnalytics);
         console.log(fetchedAnalytics);
       } catch (err) {
@@ -196,6 +152,99 @@ const Home = () => {
     }
   };
 
+  function transformTradesData(trades: ITrade[]) {
+    // Helper to format dates
+    const formatDate = (isoDate: string) =>
+      new Date(isoDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    // Aggregate data by date
+    const aggregatedData = trades.reduce(
+      (acc: { [key: string]: { trades: number; views: number } }, trade) => {
+        const date = formatDate(trade.posted_at);
+        if (!acc[date]) {
+          acc[date] = { trades: 0, views: 0 };
+        }
+        acc[date].trades += 1;
+        acc[date].views += trade.views;
+        return acc;
+      },
+      {}
+    );
+
+    // Convert aggregated data into chart format
+    const labels = Object.keys(aggregatedData);
+    const tradesData = labels.map((label) => aggregatedData[label].trades);
+    const viewsData = labels.map((label) => aggregatedData[label].views);
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: 'Number of Trades Posted',
+          data: tradesData,
+          backgroundColor: 'rgba(35, 27, 58, 1)',
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        {
+          label: 'Total Views',
+          data: viewsData,
+          // backgroundColor: 'rgba(225, 231, 233, 1)',
+          backgroundColor: 'rgba(165, 135, 252, 1)',
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+      ],
+    };
+  }
+
+  function transformPaymentsData(transactions: ITransaction[]) {
+    // Helper function to format dates to 'MMM DD'
+    const formatDate = (dateStr: string) => {
+      const options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
+      return new Date(dateStr).toLocaleDateString(undefined, options);
+    };
+
+    // Group transactions by date
+    const groupedData = transactions.reduce(
+      (acc: { [key: string]: { count: number; totalAmount: number } }, transaction) => {
+        const date = formatDate(transaction.transactionDate);
+        if (!acc[date]) {
+          acc[date] = { count: 0, totalAmount: 0 };
+        }
+        acc[date].count += 1;
+        acc[date].totalAmount += transaction.amount;
+        return acc;
+      },
+      {}
+    );
+
+    // Prepare chart data
+    const labels = Object.keys(groupedData);
+    const tradesCount = labels.map((date) => groupedData[date].count);
+    const totalAmounts = labels.map((date) => groupedData[date].totalAmount);
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: 'Trades Count',
+          data: tradesCount,
+          backgroundColor: 'rgba(35, 27, 58, 1)',
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        {
+          label: 'Total Amount',
+          data: totalAmounts,
+          backgroundColor: 'rgba(225, 231, 233, 1)',
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+      ],
+    };
+  }
+
   if (loading) {
     return <Loader />;
   }
@@ -214,28 +263,28 @@ const Home = () => {
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">
             <Card
               value={data.UsersCount}
-              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Users"
               chartIcon={UptrendIcon}
             />
             <Card
               value={data.totalRevenue}
-              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Revenue"
               chartIcon={UptrendIcon}
             />
             <Card
               value={data.TradesCount}
-              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              // timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Trades"
               chartIcon={UptrendIcon}
             />
             <Card
               value={data.CurrenciesCount}
-              timeframe={{ startDate: data.timeframe.start, endDate: data.timeframe.end }}
+              // timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Currencies"
               chartIcon={UptrendIcon}
@@ -246,7 +295,7 @@ const Home = () => {
               <h3 className="text-xl font-semibold">Trade Summary</h3>
               <Chart
                 type="bar"
-                data={chartData}
+                data={transformTradesData(data.Trades)}
                 className="mt-6"
                 options={chartOptions}
               />
@@ -255,7 +304,7 @@ const Home = () => {
               <h3 className="text-xl font-semibold">Revenue</h3>
               <Chart
                 type="bar"
-                data={chartData}
+                data={transformPaymentsData(data.Payments)}
                 className="mt-6"
                 options={chartOptions}
               />
@@ -317,3 +366,25 @@ const Home = () => {
 };
 
 export default Home;
+
+interface ITrade {
+  _id: string;
+  title: string;
+  description: string;
+  status: 'published' | 'draft' | 'archived'; // Assuming other possible statuses
+  rate: string; // e.g., 'NGN1500/$'
+  views: number;
+  likesCount: number;
+  paymentMode: string[]; // e.g., ['Bank Transfer']
+  currency: string; // e.g., 'USD/NGN'
+  postedBy: string; // User ID or identifier
+  posted_at: string; // ISO date string
+}
+interface ITransaction {
+  _id: string;
+  user: string; // User ID or identifier
+  amount: number; // Transaction amount
+  reference: string; // Unique transaction reference
+  status: 'pending' | 'completed' | 'failed'; // Adjust based on possible statuses
+  transactionDate: string; // ISO date string
+}

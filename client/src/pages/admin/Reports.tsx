@@ -1,6 +1,6 @@
 import { getReports } from '@/api/report';
 import { DownloadIcon1, DownloadIcon2 } from '@/assets/svg';
-import RecentActivities from '@/components/admin/RecentActivities';
+// import RecentActivities from '@/components/admin/RecentActivities';
 import { Report } from '@/types';
 import { useEffect, useState } from 'react';
 import Loader from '../Loader';
@@ -75,9 +75,9 @@ const Reports = () => {
           })}
         </section>
       </div>
-      <div className="w-1/4">
+      {/* <div className="w-1/4">
         <RecentActivities activities={[]} />
-      </div>
+      </div> */}
     </div>
   );
 };

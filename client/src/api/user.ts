@@ -155,9 +155,9 @@ export const manageUser = async (userData: {
   }
 };
 
-export const getAnalytics = async (startDate: string | undefined) => {
+export const getAnalytics = async () => {
   try {
-    const response = await api.get(`/analytics?${startDate ? startDate : ''}`);
+    const response = await api.get('/analytics');
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -253,6 +253,6 @@ export const getBanks = async () => {
 
     return response.data.data;
   } catch (error) {
-    console.log('Cannot fetch available banks', error)
+    console.log('Cannot fetch available banks', error);
   }
-}
+};

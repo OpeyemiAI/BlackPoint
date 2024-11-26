@@ -263,14 +263,12 @@ const Home = () => {
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">
             <Card
               value={data.UsersCount}
-              timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Users"
               chartIcon={UptrendIcon}
             />
             <Card
               value={data.totalRevenue}
-              timeframe={{ startDate: new Date(), endDate: new Date() }}
               icon={UserIcon}
               title="Total Revenue"
               chartIcon={UptrendIcon}

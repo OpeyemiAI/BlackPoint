@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { MultiSelect } from 'primereact/multiselect';
+// import { MultiSelect } from 'primereact/multiselect';
 import { toast } from 'react-toastify';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -14,13 +14,14 @@ import {
   saveTrade,
   updateTrade,
 } from '@/api/trade';
-import { getBanks } from '@/api/user';
+// import { getBanks } from '@/api/user';
+import { Chips } from 'primereact/chips';
 
-interface Bank {
-  _id: string;
-  name: string;
-  code: string;
-}
+// interface Bank {
+//   _id: string;
+//   name: string;
+//   code: string;
+// }
 
 interface Trade {
   title: string;
@@ -28,11 +29,12 @@ interface Trade {
   minRate: string;
   maxRate: string;
   paymentMode: string[];
+  paymentFrom: string;
   description: string;
 }
 
 const CreateTrade = () => {
-  const [banks, setBanks] = useState<Bank[]>([]);
+  // const [banks, setBanks] = useState<Bank[]>([]);
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const emptyTrade = {
@@ -41,6 +43,7 @@ const CreateTrade = () => {
     minRate: '',
     maxRate: '',
     paymentMode: [],
+    paymentFrom: '',
     description: '',
   };
   const Navigate = useNavigate();
@@ -55,22 +58,37 @@ const CreateTrade = () => {
       const fetchTrade = async () => {
         const fetchedTrade = await getTradeById(tradeId);
         if (fetchedTrade) {
-          const { title, currency, minRate, maxRate, paymentMode, description } =
-            fetchedTrade;
-          setTrade({ title, currency, minRate, maxRate, paymentMode, description });
+          const {
+            title,
+            currency,
+            minRate,
+            maxRate,
+            paymentMode,
+            description,
+            paymentFrom,
+          } = fetchedTrade;
+          setTrade({
+            title,
+            currency,
+            minRate,
+            maxRate,
+            paymentFrom,
+            paymentMode,
+            description,
+          });
         }
       };
       fetchTrade();
     }
   }, [tradeId]);
 
-  useEffect(() => {
-    const fetchBanks = async () => {
-      const data = await getBanks();
-      setBanks(data);
-    };
-    fetchBanks();
-  }, []);
+  // useEffect(() => {
+  //   const fetchBanks = async () => {
+  //     const data = await getBanks();
+  //     setBanks(data);
+  //   };
+  //   fetchBanks();
+  // }, []);
 
   const handleSelect = (option: string) => {
     setTrade((prev) => ({ ...prev, currency: option }));
@@ -121,7 +139,7 @@ const CreateTrade = () => {
         resetForm();
 
         setTimeout(() => {
-          Navigate('/home');
+          Navigate('/dashboard');
         }, 1000);
       }
     } catch (error) {
@@ -143,6 +161,10 @@ const CreateTrade = () => {
         }
         toast.success('Trade created successfully');
         resetForm();
+
+        setTimeout(() => {
+          Navigate('/home');
+        }, 1000);
       }
     } catch (error) {
       toast.error(`${error}` || 'Failed to create trade');
@@ -206,8 +228,28 @@ const CreateTrade = () => {
             />
           </div>
 
-          <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
-            <MultiSelect
+          <div className="flex-center gap-[5%]">
+            <div className="w-full">
+              <Label id="paymentFrom" text="Payment From" htmlFor="paymentFrom">
+                <Input
+                  id="paymentFrom"
+                  name="Payment From"
+                  type="text"
+                  placeholder="What bank will you be utilizing?"
+                  value={trade.paymentFrom}
+                  onChange={(e) =>
+                    setTrade((prev) => ({
+                      ...prev,
+                      paymentFrom: e.target.value as string,
+                    }))
+                  }
+                />
+              </Label>
+            </div>
+
+            <div className="w-full">
+              <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
+                {/* <MultiSelect
               value={trade.paymentMode}
               onChange={(e) => setTrade((prev) => ({ ...prev, paymentMode: e.value }))}
               options={banks.map((bank) => bank.name)}
@@ -217,8 +259,31 @@ const CreateTrade = () => {
               placeholder="Select Banks"
               maxSelectedLabels={3}
               className="md:w-20rem w-full rounded-md border bg-inherit"
-            />
-          </Label>
+            /> */}
+
+                <Chips
+                  value={trade.paymentMode}
+                  onChange={(e) =>
+                    setTrade((prev) => ({ ...prev, paymentMode: e.value as string[] }))
+                  }
+                  separator=","
+                />
+                {/* <Input
+                  id="paymentMode"
+                  name="Payment To"
+                  type="text"
+                  placeholder="Banks that you can send to."
+                  value={trade.paymentMode}
+                  onChange={(e) =>
+                    setTrade((prev) => ({
+                      ...prev,
+                      paymentMode: e.target.value as string,
+                    }))
+                  }
+                /> */}
+              </Label>
+            </div>
+          </div>
           <Label id="description" text="Description" htmlFor="description">
             <textarea
               id="description"

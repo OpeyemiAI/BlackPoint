@@ -6,6 +6,7 @@ interface TradeData {
   title: string;
   currency: string;
   paymentMode: string[];
+  paymentFrom: string;
   description: string;
   minRate: string;
   maxRate: string;
@@ -38,7 +39,6 @@ export const publishTrade = async (tradeData: TradeData) => {
       throw new Error(response.data.message);
     }
     const data = await response.data.data;
-
 
     return data;
   } catch (error: any) {
@@ -81,7 +81,7 @@ export const saveTrade = async (tradeData: TradeData) => {
     if (error.response) {
       throw new Error(
         error.response.data.message ||
-        'An error occurred during signup. Please try again later.'
+          'An error occurred during signup. Please try again later.'
       );
     } else {
       throw new Error('Something went wrong.');
@@ -206,10 +206,12 @@ export const deleteTrade = async (id: string) => {
   }
 };
 
-
 export const logInteraction = async (userId: string, tradeId: string, action: string) => {
   try {
-    const response = await api.post(`/interactions`, JSON.stringify({ userId, tradeId, action }));
+    const response = await api.post(
+      `/interactions`,
+      JSON.stringify({ userId, tradeId, action })
+    );
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
@@ -222,4 +224,4 @@ export const logInteraction = async (userId: string, tradeId: string, action: st
       throw new Error('Something went wrong.');
     }
   }
-}
+};

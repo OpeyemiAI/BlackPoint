@@ -51,7 +51,7 @@ class UserRoutes {
     this.router.get(
       `${this.path}/users`,
       isAuthenticated,
-
+      isAdmin,
       useWrapper(this.userController.getUsers.bind(this.userController))
     );
 
@@ -59,7 +59,6 @@ class UserRoutes {
     this.router.get(
       `${this.path}/:id`,
       isAuthenticated,
-
       useWrapper(this.userController.getUser.bind(this.userController))
     );
     // Get single trade by ID
@@ -71,7 +70,6 @@ class UserRoutes {
     this.router.delete(
       `${this.path}/users/:id`,
       isAuthenticated,
-
       useWrapper(this.userController.deleteUser.bind(this.userController))
     );
 

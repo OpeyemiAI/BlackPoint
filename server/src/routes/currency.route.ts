@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import { isAuthenticated } from '../middlewares/auth';
+import { isAdmin, isAuthenticated } from '../middlewares/auth';
 import CurrencyController from '../controllers/currency.controller';
 
 class CurrencyRoutes {
@@ -37,18 +37,21 @@ class CurrencyRoutes {
 
     this.router.patch(
       `${this.path}/:id`,
+      isAdmin,
       useWrapper(this.currencyController.updateCurrency.bind(this.currencyController))
     );
 
     // Create currency
     this.router.post(
       `${this.path}/`,
+      isAdmin,
       useWrapper(this.currencyController.createCurrency.bind(this.currencyController))
     );
 
     // Delete currency
     this.router.delete(
       `${this.path}/:id`,
+      isAdmin,
       useWrapper(this.currencyController.deleteCurrency.bind(this.currencyController))
     );
   }

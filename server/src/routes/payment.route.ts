@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import { isAuthenticated } from '../middlewares/auth';
+import { isAdmin, isAuthenticated } from '../middlewares/auth';
 import PaymentController from '../controllers/payment.controller';
 
 class PaymentRoutes {
@@ -21,6 +21,7 @@ class PaymentRoutes {
     this.router.get(
       `${this.path}`,
       isAuthenticated,
+      isAdmin,
       useWrapper(this.paymentController.getPayments.bind(this.paymentController))
     );
 

@@ -12,7 +12,7 @@ const Payments = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [displayMode, setDisplayMode] = useState<string>('Today');
-  const [dateRange, setDateRange] = useState<[Date | null, Date | null]>([null, null]);
+  const [dateRange, setDateRange] = useState<null | [Date | null, Date | null]>(null);
 
   const fetchPayments = async (query: string | undefined = undefined) => {
     try {
@@ -83,10 +83,9 @@ const Payments = () => {
             </Button>
             <Calendar
               value={dateRange}
-              // onChange={(e) =>
-              //   handleDateRangeChange(e.value as [Date | null, Date | null])
-              // }
-              onChange={(e) => setDateRange(e.value as [Date | null, Date | null])}
+              onChange={(e) =>
+                handleDateRangeChange(e.value as [Date | null, Date | null])
+              }
               selectionMode="range"
               readOnlyInput
               hideOnRangeSelection

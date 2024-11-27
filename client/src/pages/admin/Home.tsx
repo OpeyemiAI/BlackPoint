@@ -13,6 +13,8 @@ import { Toast } from 'primereact/toast';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { deleteTrade } from '@/api/trade';
 import { getAnalytics } from '@/api/user';
+import Button from '@/components/ui/Button';
+import { LogoutModal } from '@/components/main/profile/LogoutModal';
 
 const Card = ({
   icon,
@@ -55,6 +57,8 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const toast = useRef<Toast>(null);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
   const [data, setData] = useState({
     UsersCount: 0,
     totalRevenue: 0,
@@ -358,6 +362,22 @@ const Home = () => {
           </DataTable>
         </div>
       </section>
+      <div className="my-4 flex flex-row justify-end md:hidden">
+        <Button
+          onClick={() => setIsLogoutModalOpen(true)}
+          variant="secondary"
+          className="w-full"
+        >
+          Logout
+        </Button>
+      </div>
+
+      {isLogoutModalOpen && (
+        <LogoutModal
+          isOpen={isLogoutModalOpen}
+          onClose={() => setIsLogoutModalOpen(false)}
+        />
+      )}
     </main>
   );
 };

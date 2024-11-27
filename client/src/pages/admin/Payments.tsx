@@ -83,9 +83,10 @@ const Payments = () => {
             </Button>
             <Calendar
               value={dateRange}
-              onChange={(e) =>
-                handleDateRangeChange(e.value as [Date | null, Date | null])
-              }
+              // onChange={(e) =>
+              //   handleDateRangeChange(e.value as [Date | null, Date | null])
+              // }
+              onChange={(e) => setDateRange(e.value as [Date | null, Date | null])}
               selectionMode="range"
               readOnlyInput
               hideOnRangeSelection

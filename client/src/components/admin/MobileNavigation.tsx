@@ -5,12 +5,10 @@ import { adminNavItems } from '@/constants';
 import { Dialog } from 'primereact/dialog';
 import Input from '../ui/Input';
 import { useState } from 'react';
-import { LogoutModal } from '../main/profile/LogoutModal';
 
 const MobileNavigation = () => {
   const location = useLocation();
   const [isVisible, setIsVisible] = useState(false);
-  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white shadow-md">
@@ -75,13 +73,6 @@ const MobileNavigation = () => {
           </Button>
         </div>
       </Dialog>
-
-      {isLogoutModalOpen && (
-        <LogoutModal
-          isOpen={isLogoutModalOpen}
-          onClose={() => setIsLogoutModalOpen(false)}
-        />
-      )}
     </nav>
   );
 };

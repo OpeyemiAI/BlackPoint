@@ -59,7 +59,7 @@ const Reports = () => {
                 <div className="mt-3">
                   <p className="text-sm text-accent">{report.description}</p>
 
-                  <div className="mt-4 flex w-1/3 flex-row items-center justify-between rounded-md bg-[#F1F1F1] px-6 py-4 text-primary-foreground">
+                  <div className="mt-4 flex w-fit flex-row items-center justify-between gap-2 rounded-md bg-[#F1F1F1] px-6 py-4 text-primary-foreground md:w-1/3">
                     <a>
                       <p className="mr-2 inline">Proof of scam</p>
                       <DownloadIcon1 className="inline" />

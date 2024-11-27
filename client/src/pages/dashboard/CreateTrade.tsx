@@ -249,38 +249,14 @@ const CreateTrade = () => {
 
             <div className="w-full">
               <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
-                {/* <MultiSelect
-              value={trade.paymentMode}
-              onChange={(e) => setTrade((prev) => ({ ...prev, paymentMode: e.value }))}
-              options={banks.map((bank) => bank.name)}
-              // optionLabel="name"
-              display="chip"
-              filter
-              placeholder="Select Banks"
-              maxSelectedLabels={3}
-              className="md:w-20rem w-full rounded-md border bg-inherit"
-            /> */}
-
                 <Chips
                   value={trade.paymentMode}
+                  className="flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border bg-inherit px-4 outline-primary focus-within:border-primary"
                   onChange={(e) =>
                     setTrade((prev) => ({ ...prev, paymentMode: e.value as string[] }))
                   }
                   separator=","
                 />
-                {/* <Input
-                  id="paymentMode"
-                  name="Payment To"
-                  type="text"
-                  placeholder="Banks that you can send to."
-                  value={trade.paymentMode}
-                  onChange={(e) =>
-                    setTrade((prev) => ({
-                      ...prev,
-                      paymentMode: e.target.value as string,
-                    }))
-                  }
-                /> */}
               </Label>
             </div>
           </div>

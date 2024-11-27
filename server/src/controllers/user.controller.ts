@@ -64,7 +64,12 @@ export default class UserController extends BaseController {
 
   async getUser(req: Request, res: Response): Promise<any> {
     const { id } = req.params;
-    const user = await this.userService.getUser(id);
+    const { includeTrades = 'false' } = req.query;
+
+    const user = await this.userService.getUser(id, {
+      includeTrades:
+        includeTrades && String(includeTrades).toLowerCase() === 'true' ? true : false,
+    });
     this.success(res, 'Successfully retrieved user', 200, user);
   }
 

@@ -37,6 +37,7 @@ import Reports from './pages/admin/Reports';
 import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
 import ProtectedRouteAdmin from './pages/ProtectedRouteAdmin';
+import UserProfile from './pages/dashboard/UserProfile';
 
 function App() {
   return (
@@ -67,6 +68,7 @@ function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/chats" element={<Messages />} />
               <Route path="/subscription" element={<Subscription />} />
+              <Route path="/profile/:userId" element={<UserProfile />} />
             </Route>
           </Route>
 

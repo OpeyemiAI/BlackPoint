@@ -65,7 +65,11 @@ const Users = () => {
         detail: 'Successfully deleted user.',
       });
     } catch (err) {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: (err as Error).message });
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (err as Error).message,
+      });
       // setError(`Failed to load trades ${err}`);
     } finally {
       setLoading(false);
@@ -151,10 +155,10 @@ const Users = () => {
           <h1>All Users</h1>
         </div>
 
-        <Button variant="secondary" className="h-fit !py-1 px-6 text-primary">
+        {/* <Button variant="secondary" className="h-fit !py-1 px-6 text-primary">
           <img />
           Filter
-        </Button>
+        </Button> */}
       </header>
 
       <section className="mt-4 h-full rounded-md border px-2 py-4">
@@ -168,7 +172,8 @@ const Users = () => {
           dataKey="_id"
           onRowDoubleClick={({ data }) => setPopup({ visible: true, data: data as User })}
         >
-          <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column>
+          {/* <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column> */}
+          <Column headerStyle={{ width: '3rem' }}></Column>
           <Column header="No" body={(_, options) => options.rowIndex + 1} />
           <Column
             body={(val) => {

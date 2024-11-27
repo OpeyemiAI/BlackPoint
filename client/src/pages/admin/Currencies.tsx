@@ -135,7 +135,7 @@ const Currencies = () => {
           <Button
             onClick={() => setIsVisible(true)}
             variant="primary"
-            className="flex flex-row !px-8 !py-2 font-light"
+            className="!md:px-8 flex !h-fit flex-row items-center px-4 py-2 font-light"
           >
             <AddIcon className="h-6 w-fit" />
             Add new

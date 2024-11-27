@@ -26,7 +26,7 @@ const Card = ({
   value: number | string;
 }) => {
   return (
-    <div className="max-w-[300px] flex-1 overflow-hidden rounded-md border">
+    <div className="min-w-[150px] max-w-[300px] flex-1 overflow-hidden rounded-md border">
       <header className="flex flex-row items-center justify-between gap-4 p-2">
         <div className="flex flex-row gap-1">
           <img className="w-4" src={icon} />
@@ -249,16 +249,15 @@ const Home = () => {
     return <Loader />;
   }
 
-  // TODO: Render an error page ?
   if (error) {
-    return;
+    return <div>Error: {error}</div>;
   }
 
   return (
     <main className="">
       <Toast ref={toast} />
       <ConfirmPopup />
-      <div className="flex w-full flex-row gap-4">
+      <div className="flex w-full flex-col gap-4 md:flex-row">
         <div className="flex-1">
           <div className="flex w-full flex-row flex-wrap justify-center gap-2 py-4">
             <Card
@@ -288,7 +287,7 @@ const Home = () => {
               chartIcon={UptrendIcon}
             />
           </div>
-          <div className="mt-4 flex flex-row gap-3">
+          <div className="mt-4 flex flex-col gap-3 md:flex-row">
             <div className="flex-1 rounded-md border p-2">
               <h3 className="text-xl font-semibold">Trade Summary</h3>
               <Chart
@@ -309,7 +308,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-        <div className="w-1/4">
+        <div className="w-full md:w-1/4">
           <RecentActivities activities={data.Activities} />
         </div>
       </div>

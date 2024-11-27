@@ -90,9 +90,9 @@ export const getUserDetails = async (userId: string) => {
   }
 };
 
-export const getUser = async (userId: string) => {
+export const getUser = async (userId: string, query: string | undefined = undefined) => {
   try {
-    const response = await api.get(`/user/${userId}`);
+    const response = await api.get(`/user/${userId}${query ? `?${query}` : ''}`);
     if (!response.data.success) {
       throw new Error(response.data.message);
     }

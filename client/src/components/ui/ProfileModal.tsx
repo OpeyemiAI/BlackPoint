@@ -4,6 +4,7 @@ import { ChatIcon, InsightIcon, StarChatIcon, StarIcon, TodoIcon } from '@/asset
 import { useEffect, useState } from 'react';
 import { getUser } from '@/api/user';
 import { yearsSince } from '@/utils/util';
+import { useNavigate } from 'react-router-dom';
 
 interface ProfileModalProps {
   isOpen: boolean;
@@ -25,6 +26,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
     reviewCount: 0,
     tradesCount: 0,
   });
+  const Navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -61,7 +63,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           </section>
 
           <section className="flex-between my-4 w-full px-4 max-sm:max-w-sm">
-            <div className="flex flex-1 flex-col items-center gap-2">
+            <div
+              onClick={() => {
+                if (fetchedData.user?._id) Navigate(`/profile/${fetchedData.user?._id}`);
+              }}
+              className="flex flex-1 cursor-pointer flex-col items-center gap-2"
+            >
               <TodoIcon className="h-8 w-8 text-primary" />
               <div className="grid place-items-center">
                 <p className="text-xs font-semibold">{fetchedData.tradesCount}+</p>

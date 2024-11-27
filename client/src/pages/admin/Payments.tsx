@@ -64,11 +64,11 @@ const Payments = () => {
     <div className="flex w-full flex-row gap-4">
       <div className="mt-4 flex-1">
         <h2 className="text-lg font-semibold">Transaction History</h2>
-        <div className="mt-4 flex flex-row items-center gap-6">
+        <div className="flex-warp mt-4 flex flex-row items-center gap-6">
           <Button
             onClick={handleToday}
             variant="secondary"
-            className="!border-accent-foreground"
+            className="w-fit !border-accent-foreground"
           >
             Today
           </Button>
@@ -76,7 +76,7 @@ const Payments = () => {
             <Button
               onClick={handleLast7Days}
               variant="secondary"
-              className="w-fit rounded-r-none !border-accent-foreground"
+              className="min-w-fit rounded-r-none !border-accent-foreground"
             >
               Last 7 days
               <ArrowRight className="mx-2 inline h-4 w-4 rotate-90" />

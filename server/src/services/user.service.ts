@@ -19,14 +19,29 @@ export default class UserService {
     return null;
   }
 
-  async getUser(userId: string) {
-    const user = await UserModel.findById(userId);
+  async getUser(userId: string, { includeTrades }: { includeTrades: boolean }) {
+    try {
+      const user = await UserModel.findById(userId);
 
-    if (user) {
-      const userReviewsCount = await RatingModel.countDocuments({ user: userId });
-      const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
+      if (user) {
+        const userReviewsCount = await RatingModel.countDocuments({ user: userId });
+        const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
 
-      return { user, reviewCount: userReviewsCount, tradesCount: tradesReviewCount };
+        if (includeTrades) {
+          const trades = await TradeModel.find({ postedBy: userId }).populate('postedBy');
+          return {
+            user,
+            reviewCount: userReviewsCount,
+            tradesCount: tradesReviewCount,
+            trades,
+          };
+        }
+
+        return { user, reviewCount: userReviewsCount, tradesCount: tradesReviewCount };
+      }
+    } catch (error) {
+      console.log(error);
+      throw new HttpError('Error fetching user', 400);
     }
     return null;
   }

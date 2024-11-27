@@ -70,6 +70,10 @@
 scrollbar-width: thin;
 scrollbar-color: #7c3aed #f2f0ff; */
 
+.p-chips-input-token {
+  background-color: transparent !important;
+  width: 100%;
+}
 .react-international-phone-input {
   @apply !h-full w-full !bg-background !py-4 !text-base !font-normal;
 }

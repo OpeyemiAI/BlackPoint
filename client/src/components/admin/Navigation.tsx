@@ -6,16 +6,59 @@ import { Link, useLocation } from 'react-router-dom';
 import { adminNavItems } from '@/constants';
 import { Dialog } from 'primereact/dialog';
 import Input from '../ui/Input';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { LogoutModal } from '../main/profile/LogoutModal';
+import { Toast } from 'primereact/toast';
 
 const Navigation = () => {
   const location = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [data, setData] = useState({
+    price: 0,
+    price_confirm: 0,
+  });
+  const toast = useRef<Toast>(null);
+
+  const savePrice = async () => {
+    if (data.price !== data.price_confirm) {
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Prices do not match',
+      });
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/prices', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        toast.current?.show({
+          severity: 'success',
+          summary: 'Success!',
+          detail: 'Successfully updated price.',
+        });
+        setIsVisible(false);
+      } else throw new Error('An error occurred');
+    } catch (error) {
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: (error as Error).message,
+      });
+    }
+  };
 
   return (
     <nav className="relative h-screen overflow-hidden">
+      <Toast ref={toast} />
       <header className="mt-4 grid place-items-center p-4">
         <img src={Logo} alt="Blackpoint" />
         <Button
@@ -76,13 +119,29 @@ const Navigation = () => {
         <div className="h-full px-8">
           <article className="flex flex-col items-start">
             <h6 className="text-sm font-medium">Enter price</h6>
-            <Input type="text" className="py-2" placeholder="NGN 5000" />
+            <Input
+              value={data.price}
+              onChange={(e) =>
+                setData((prev) => ({ ...prev, price: Number(e.target.value) }))
+              }
+              type="text"
+              className="py-2"
+              placeholder="NGN 5000"
+            />
           </article>
           <article className="mt-3 flex flex-col items-start">
             <h6 className="text-sm font-medium">Confirm price</h6>
-            <Input type="text" className="py-2" placeholder="NGN 5000" />
+            <Input
+              value={data.price_confirm}
+              onChange={(e) =>
+                setData((prev) => ({ ...prev, price_confirm: Number(e.target.value) }))
+              }
+              type="text"
+              className="py-2"
+              placeholder="NGN 5000"
+            />
           </article>
-          <Button className="mt-12 w-full" variant="primary">
+          <Button onClick={savePrice} className="mt-12 w-full" variant="primary">
             Add Price
           </Button>
         </div>

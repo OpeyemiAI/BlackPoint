@@ -1,9 +1,7 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
-import { isAuthenticated } from '../middlewares/auth';
+import { isAdmin, isAuthenticated } from '../middlewares/auth';
 import PlanController from '../controllers/plan.controller';
-
-
 
 class PlanRoutes {
   router: Router;
@@ -28,6 +26,7 @@ class PlanRoutes {
     // Create a plan
     this.router.post(
       `${this.path}/create`,
+      isAdmin,
       useWrapper(this.planController.create.bind(this.planController))
     );
 
@@ -40,9 +39,9 @@ class PlanRoutes {
     // Update a plan
     this.router.patch(
       `${this.path}/:planId`,
+      isAdmin,
       useWrapper(this.planController.update.bind(this.planController))
     );
-
   }
 }
 

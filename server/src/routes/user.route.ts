@@ -76,7 +76,6 @@ class UserRoutes {
     this.router.patch(
       `${this.path}/manage`,
       isAuthenticated,
-
       useWrapper(this.userController.manageUser.bind(this.userController))
     );
 

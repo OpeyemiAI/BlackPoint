@@ -9,6 +9,7 @@ const envSchema = Joi.object({
   JWT_SECRET: Joi.string().required(),
   REFRESH_TOKEN_SECRET: Joi.string().required(),
   FRONTEND_URL: Joi.string().uri().required(),
+  PLAN_ID: Joi.string().required(),
 
   // Google OAuth
   GOOGLE_CLIENT_ID: Joi.string().required(),
@@ -58,6 +59,7 @@ const config = {
   jwtSecret: envVars.JWT_SECRET,
   refreshKey: envVars.REFRESH_TOKEN_SECRET,
   frontendUrl: envVars.FRONTEND_URL,
+  PLAN_ID: envVars.PLAN_ID,
 
   // Google OAuth
   googleClientId: envVars.GOOGLE_CLIENT_ID,

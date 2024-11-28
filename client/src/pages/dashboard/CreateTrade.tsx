@@ -205,7 +205,7 @@ const CreateTrade = () => {
             />
           </Label>
 
-          <Label id="rate" text="Rate (Min - Max)" htmlFor="rate"></Label>
+          <Label id="limit" text="Limit (Min - Max)" htmlFor="limit"></Label>
           <div className="flex-center gap-[5%]">
             <Input
               id="minRate"

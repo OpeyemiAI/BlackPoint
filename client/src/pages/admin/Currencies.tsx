@@ -1,4 +1,4 @@
-import { createCurrency, deleteCurrency, getCurrencies, manageCurrency } from '@/api';
+// import { createCurrency, deleteCurrency, manageCurrency } from '@/api';
 import { AddIcon, DeleteIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -11,6 +11,12 @@ import { useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
 import { Modal } from '@/components/ui/Modal';
 import Label from '@/components/ui/Label';
+import {
+  createCurrency,
+  deleteCurrency,
+  getCurrencies,
+  manageCurrency,
+} from '@/api/currency';
 
 const Currencies = () => {
   const [loading, setLoading] = useState(true);
@@ -28,7 +34,6 @@ const Currencies = () => {
     const fetchCurrencies = async () => {
       try {
         const fetchedCurrencies = await getCurrencies();
-        console.log(fetchedCurrencies);
         setCurrencies(fetchedCurrencies.currencies);
       } catch (err) {
         setError(`Failed to load currencies ${err}`);

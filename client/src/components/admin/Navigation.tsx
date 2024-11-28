@@ -9,6 +9,7 @@ import Input from '../ui/Input';
 import { useRef, useState } from 'react';
 import { LogoutModal } from '../main/profile/LogoutModal';
 import { Toast } from 'primereact/toast';
+import { updatePlan } from '@/api/plans';
 
 const Navigation = () => {
   const location = useLocation();
@@ -31,15 +32,11 @@ const Navigation = () => {
     }
 
     try {
-      const res = await fetch('/api/prices', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
+      const res = await updatePlan(import.meta.env.VITE_MAIN_PLAN_ID, {
+        amount: Number(data.price),
       });
 
-      if (res.ok) {
+      if (res) {
         toast.current?.show({
           severity: 'success',
           summary: 'Success!',

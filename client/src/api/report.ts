@@ -1,18 +1,13 @@
-import { baseUrl } from '.';
 import { api } from './axiosApi';
 
 export const getReports = async () => {
-  try {
-    const response = await fetch(`${baseUrl}/reports`, { credentials: 'include' });
-    if (!response.ok) {
-      throw new Error('Failed to fetch reports');
-    }
-    const data = await response.json();
-    return data.data;
-  } catch (error) {
-    console.log(error);
-    throw error;
+  const response = await api.get(`/reports`);
+
+  if (!response.data.success) {
+    throw new Error('Failed to fetch reports');
   }
+
+  return response.data.data;
 };
 
 export const createReport = async (formData: FormData) => {

@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-catch */
 import axios from 'axios';
 
 export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
@@ -216,71 +217,15 @@ export const deleteUser = async (id: string) => {
   }
 };
 
-export const getCurrencies = async () => {
-  try {
-    const response = await fetch(`${baseUrl}/currency`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to load currencies');
-    }
-    const data = await response.json();
-    return data.data;
-  } catch (error) {
-    throw error;
-  }
-};
+// export const getCurrencies = async () => {
+//   try {
+//     const response = await api.get('currency');
+//     if (!response.data.success) {
+//       throw new Error(response.data.message);
+//     }
 
-export const deleteCurrency = async (id: string) => {
-  try {
-    const response = await fetch(`${baseUrl}/currency/${id}`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to delete currency');
-    }
-    return;
-  } catch (error) {
-    throw error;
-  }
-};
-
-export const manageCurrency = async (id: string, payload: {}) => {
-  try {
-    const response = await fetch(`${baseUrl}/currency/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to update currency');
-    }
-    const data = await response.json();
-    return data.data;
-  } catch (error) {
-    throw error;
-  }
-};
-
-export const createCurrency = async (payload: {}) => {
-  try {
-    const response = await fetch(`${baseUrl}/currency`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      credentials: 'include',
-    });
-    if (!response.ok) {
-      throw new Error('Failed to create currency');
-    }
-    const data = await response.json();
-    return data.data;
-  } catch (error) {
-    throw error;
-  }
-};
+//     return response.data.data;
+//   } catch (error) {
+//     throw error;
+//   }
+// };

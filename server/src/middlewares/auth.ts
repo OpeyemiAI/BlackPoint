@@ -10,9 +10,7 @@ export const isAuthenticated = async (
   next: NextFunction
 ) => {
   try {
-    console.log(req.headers.authorization);
     let token = req.headers.authorization?.split(' ')[1];
-    console.log(token);
 
     if (!token && req.cookies) {
       token = req.cookies[config.accessCookie];

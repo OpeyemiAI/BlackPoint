@@ -46,7 +46,7 @@ class TradesRoutes {
     this.router.put(
       `${this.path}/:id`,
       isAuthenticated,
-      checkSubscription,
+      // checkSubscription,
       useWrapper(this.tradeController.updateTrade.bind(this.tradeController))
     );
 

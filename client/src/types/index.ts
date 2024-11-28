@@ -73,7 +73,6 @@ export interface Currency {
   name: string;
   symbol: string;
   active: boolean;
-  rate: number;
 }
 
 export enum NOTIFICATION_TYPE {

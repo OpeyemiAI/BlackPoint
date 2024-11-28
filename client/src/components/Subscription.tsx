@@ -92,7 +92,7 @@ const Subscription = () => {
           <div className="my-2 h-full w-full space-y-4 rounded-lg bg-white p-4 text-[#323232]">
             <div className="mb-4">
               <h4 className="text-sm font-semibold">{plan?.name} Plan</h4>
-              <p className="text-lg font-bold">NGN {plan?.amount.toLocaleString()}</p>
+              <p className="text-lg font-bold">USD {plan?.amount.toLocaleString()}</p>
             </div>
             {isSubscribed ? (
               // Display when user is already subscribed

@@ -11,8 +11,9 @@ export const getCurrencies = async () => {
 
 export const deleteCurrency = async (id: string) => {
   const response = await api.delete(`currency/${id}`);
+  console.log(response);
 
-  if (!response.data.success) {
+  if (response.status !== 204) {
     throw new Error('Failed to delete currency');
   }
 };

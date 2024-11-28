@@ -19,12 +19,12 @@ import {
 } from '@/api/currency';
 
 const Currencies = () => {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [mainLoading, setMainLoading] = useState(true);
   const [error, setError] = useState<null | string>(null);
   const [data, setData] = useState({
     symbol: '',
     name: '',
-    rate: 0,
   });
   const [currencies, setCurrencies] = useState<Currency[]>([]);
   const toast = useRef<Toast>(null);
@@ -38,7 +38,7 @@ const Currencies = () => {
       } catch (err) {
         setError(`Failed to load currencies ${err}`);
       } finally {
-        setLoading(false);
+        setMainLoading(false);
       }
     };
 
@@ -47,6 +47,8 @@ const Currencies = () => {
 
   const DeleteCurrency = async (id: string) => {
     try {
+      setLoading(true);
+
       await deleteCurrency(id);
       setCurrencies(currencies.filter((currency) => currency._id !== id));
       return toast.current?.show({
@@ -67,10 +69,13 @@ const Currencies = () => {
   };
 
   const CreateCurrency = async () => {
+    setLoading(true);
+
     try {
       const newCurrency = await createCurrency(data);
       // Closes the dialog overlay
       setIsVisible(false);
+      setData(() => ({ symbol: '', name: '' }));
       setCurrencies((prev) => [...prev, newCurrency]);
       return toast.current?.show({
         severity: 'success',
@@ -90,6 +95,7 @@ const Currencies = () => {
   };
 
   const ManageCurrency = async (id: string, status: 'ACTIVATE' | 'DEACTIVATE') => {
+    setLoading(true);
     try {
       await manageCurrency(id, {
         active: status === 'ACTIVATE' ? true : false,
@@ -120,7 +126,7 @@ const Currencies = () => {
 
   const [isVisible, setIsVisible] = useState(false);
 
-  if (loading) {
+  if (mainLoading) {
     return <Loader />;
   }
 
@@ -140,6 +146,7 @@ const Currencies = () => {
           <Button
             onClick={() => setIsVisible(true)}
             variant="primary"
+            disabled={loading}
             className="!md:px-8 flex !h-fit flex-row items-center px-4 py-2 font-light"
           >
             <AddIcon className="h-6 w-fit" />
@@ -151,7 +158,6 @@ const Currencies = () => {
           {/* <Column field="symbol" header="ID" /> */}
           <Column field="name" header="Name" />
           <Column field="symbol" header="Currency" />
-          <Column field="rate" header="Rate" body={(value) => <p>{value.rate}/$</p>} />
           <Column
             field="status"
             header="Status"
@@ -235,19 +241,13 @@ const Currencies = () => {
               placeholder="AUD"
             />
           </Label>
-          <Label id="rate" text="Rate">
-            <Input
-              value={data.rate}
-              onChange={(e) =>
-                setData((prev) => ({ ...prev, rate: Number(e.target.value) }))
-              }
-              type="number"
-              className="py-2"
-              placeholder="1500"
-            />
-          </Label>
 
-          <Button onClick={CreateCurrency} className="mt-12 w-full" variant="primary">
+          <Button
+            onClick={CreateCurrency}
+            disabled={loading}
+            className="mt-12 w-full"
+            variant="primary"
+          >
             Add Currency
           </Button>
         </div>

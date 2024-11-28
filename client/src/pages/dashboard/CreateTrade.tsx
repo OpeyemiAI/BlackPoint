@@ -249,12 +249,14 @@ const CreateTrade = () => {
 
             <div className="w-full">
               <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
+                {' '}
                 <Chips
                   value={trade.paymentMode}
-                  className="flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border bg-inherit px-4 outline-primary focus-within:border-primary"
+                  className="flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border bg-inherit px-4 py-1 outline-primary focus-within:border-primary"
                   onChange={(e) =>
                     setTrade((prev) => ({ ...prev, paymentMode: e.value as string[] }))
                   }
+                  placeholder="e.g FirstBank"
                   separator=","
                 />
               </Label>

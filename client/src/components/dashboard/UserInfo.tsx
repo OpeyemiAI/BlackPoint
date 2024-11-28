@@ -26,6 +26,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { useSocket } from '@/hooks/useSocket';
 import { getUser } from '@/api/user';
 import { yearsSince } from '@/utils/util';
+import { useNavigate } from 'react-router-dom';
 
 interface UserModalProps {
   isOpen: boolean;
@@ -167,6 +168,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
     reviewCount: 0,
     tradesCount: 0,
   });
+  const Navigate = useNavigate();
 
   const closeModals = () => {
     setIsReportModalOpen(false);
@@ -251,7 +253,12 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
       </div>
 
       <div className="my-8 flex flex-row justify-between sm:px-8">
-        <div className="flex flex-col items-center gap-6">
+        <div
+          onClick={() => {
+            if (fetchedData.user?._id) Navigate(`/profile/${fetchedData.user?._id}`);
+          }}
+          className="flex flex-col items-center gap-6"
+        >
           <TodoIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
             <p className="text-xs font-semibold">{fetchedData.tradesCount}+</p>

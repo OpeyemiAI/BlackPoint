@@ -46,7 +46,7 @@ export class Application {
     this.app.use(
       //! Only for testing
       cors({
-        origin: [config.frontendUrl, 'http://192.168.201.101:5173'],
+        origin: [config.frontendUrl],
         credentials: true,
         optionsSuccessStatus: 200,
       })

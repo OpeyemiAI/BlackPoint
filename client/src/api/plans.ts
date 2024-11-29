@@ -8,8 +8,8 @@ export const updatePlan = async (planId: string, data: { [key: string]: any }) =
     }
 
     return response.data.data;
-  } catch (error) {
-    return error;
+  } catch {
+    return undefined;
   }
 };
 

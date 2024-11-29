@@ -362,6 +362,7 @@ const Home = () => {
           </DataTable>
         </div>
       </section>
+
       <div className="my-4 flex flex-row justify-end md:hidden">
         <Button
           onClick={() => setIsLogoutModalOpen(true)}

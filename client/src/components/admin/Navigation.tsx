@@ -115,7 +115,7 @@ const Navigation = () => {
       >
         <div className="h-full px-8">
           <article className="flex flex-col items-start">
-            <h6 className="text-sm font-medium">Enter price</h6>
+            <h6 className="text-sm font-medium">Enter price (In Dollars)</h6>
             <Input
               value={data.price}
               onChange={(e) =>
@@ -123,11 +123,11 @@ const Navigation = () => {
               }
               type="text"
               className="py-2"
-              placeholder="NGN 5000"
+              placeholder="$10"
             />
           </article>
           <article className="mt-3 flex flex-col items-start">
-            <h6 className="text-sm font-medium">Confirm price</h6>
+            <h6 className="text-sm font-medium">Confirm price (In Dollars)</h6>
             <Input
               value={data.price_confirm}
               onChange={(e) =>
@@ -135,7 +135,7 @@ const Navigation = () => {
               }
               type="text"
               className="py-2"
-              placeholder="NGN 5000"
+              placeholder="$10"
             />
           </article>
           <Button onClick={savePrice} className="mt-12 w-full" variant="primary">

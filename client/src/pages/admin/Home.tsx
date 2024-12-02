@@ -320,47 +320,58 @@ const Home = () => {
       <section className="mt-6 rounded-md border px-2 py-4">
         <h3 className="text-xl font-semibold">Trade List</h3>
 
-        <div>
-          <DataTable value={trades} tableStyle={{ minWidth: '50rem' }}>
-            <Column header="No" body={(_, options) => options.rowIndex + 1} />
-            {/* <Column field="_id" header="ID"></Column> */}
-            <Column field="title" header="Title"></Column>
-            <Column field="currency" header="Currency"></Column>
-            <Column field="rate" header="Rate"></Column>
-            <Column
-              field="status"
-              header="Status"
-              body={(val) => (
-                <div className="mx-auto flex w-fit flex-row items-center gap-1 rounded-full bg-[#00FF7926] px-3 py-1 text-xs text-green-700">
-                  <div className="h-1 w-1 rounded-full bg-green-700"></div>
-                  <p className="capitalize">{val.status}</p>
-                </div>
-              )}
-            ></Column>
-            <Column
-              field="activity"
-              header="Activity"
-              body={(val) => (
-                <div
-                  onClick={(e) =>
-                    confirmPopup({
-                      target: e.currentTarget,
-                      message: 'Do you want to delete this trade?',
-                      icon: 'pi pi-info-circle',
-                      defaultFocus: 'reject',
-                      acceptClassName: 'bg-green-500 text-white',
-                      accept: async () => await DeleteTrade(val._id),
-                    })
-                  }
-                  className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent"
-                >
-                  <DeleteIcon className="h-2.5 w-2.5" />
-                  Delete
-                </div>
-              )}
-            ></Column>
-          </DataTable>
-        </div>
+        <DataTable
+          value={trades}
+          stripedRows
+          scrollable
+          tableStyle={{ minWidth: '50rem' }}
+        >
+          <Column header="No" body={(_, options) => options.rowIndex + 1} />
+          {/* <Column field="_id" header="ID"></Column> */}
+          <Column field="title" header="Title"></Column>
+          <Column field="currency" header="Currency"></Column>
+          <Column
+            field="rate"
+            header="Rate (NGN)"
+            body={(rowData) => (
+              <>
+                {rowData.minRate} - {rowData.maxRate}
+              </>
+            )}
+          ></Column>
+          <Column
+            field="status"
+            header="Status"
+            body={(val) => (
+              <div className="mx-auto flex w-fit flex-row items-center gap-1 rounded-full bg-[#00FF7926] px-3 py-1 text-xs text-green-700">
+                <div className="h-1 w-1 rounded-full bg-green-700"></div>
+                <p className="capitalize">{val.status}</p>
+              </div>
+            )}
+          ></Column>
+          <Column
+            field="activity"
+            header="Activity"
+            body={(val) => (
+              <div
+                onClick={(e) =>
+                  confirmPopup({
+                    target: e.currentTarget,
+                    message: 'Do you want to delete this trade?',
+                    icon: 'pi pi-info-circle',
+                    defaultFocus: 'reject',
+                    acceptClassName: 'bg-green-500 text-white',
+                    accept: async () => await DeleteTrade(val._id),
+                  })
+                }
+                className="mx-auto flex w-fit cursor-pointer flex-row items-center gap-0.5 rounded-md border px-3 py-1 text-xs text-accent"
+              >
+                <DeleteIcon className="h-2.5 w-2.5" />
+                Delete
+              </div>
+            )}
+          ></Column>
+        </DataTable>
       </section>
 
       <div className="my-4 flex flex-row justify-end md:hidden">

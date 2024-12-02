@@ -247,7 +247,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div>
           <StarIcon className="mr-1 inline size-4" />
           <h6 className="inline text-xs font-semibold text-accent">
-            {userData.rating}({fetchedData.reviewCount} Reviews)
+            {userData.rating.toFixed(1)}({fetchedData.reviewCount} Reviews)
           </h6>
         </div>
       </div>
@@ -282,7 +282,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         <div className="flex flex-col items-center gap-6">
           <StarChatIcon className="h-12 w-12 text-primary" />
           <div className="grid place-items-center">
-            <p className="text-xs font-medium">{userData.rating}</p>
+            <p className="text-xs font-medium">{userData.rating.toFixed(1)}</p>
             <p className="text-xs font-medium text-accent">Ratings</p>
           </div>
         </div>

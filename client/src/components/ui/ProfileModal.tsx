@@ -57,7 +57,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <div>
               <StarIcon className="mr-1 inline size-4 fill-current text-[#daa520]" />
               <h6 className="inline text-xs font-semibold text-accent">
-                {userData.rating} ({fetchedData.reviewCount} Reviews)
+                {userData.rating.toFixed(1)} ({fetchedData.reviewCount} Reviews)
               </h6>
             </div>
           </section>
@@ -94,7 +94,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             <div className="flex flex-1 flex-col items-center gap-2">
               <StarChatIcon className="h-8 w-8 text-primary" />
               <div className="grid place-items-center">
-                <p className="text-xs font-medium">{userData.rating}</p>
+                <p className="text-xs font-medium">{userData.rating.toFixed(1)}</p>
                 <p className="text-xs font-medium text-accent">Ratings</p>
               </div>
             </div>

@@ -182,7 +182,7 @@ const Users = () => {
             header="Name"
           />
           <Column field="email" header="Email" />
-          <Column field="phone" header="Phone Number" />
+          <Column field="phoneNumber" header="Phone Number" />
           <Column field="subscription.type" header="Account Type" />
           <Column
             field="status"

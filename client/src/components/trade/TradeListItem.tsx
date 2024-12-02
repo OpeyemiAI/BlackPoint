@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import DiamondIcon from '@/assets/svg/diamond.svg';
 import { StarIcon } from '@/assets/svg';
@@ -16,6 +16,7 @@ interface TradeListItemProps {
 }
 
 const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
+  const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { openChat } = useChat();
@@ -33,6 +34,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     }
   };
 
+  const adminPage = location.pathname.includes('/admin');
   // const handleTradeEdit = (id: string) => {
   //   navigate(`/trades/${id}`);
   // };
@@ -43,7 +45,9 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   // };
 
   const handleView = (tradeId: string) => {
-    logInteraction(user!._id, tradeId, 'view');
+    if (!adminPage) {
+      logInteraction(user!._id, tradeId, 'view');
+    }
   };
 
   const isPremium =
@@ -54,7 +58,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
     <div
       className="my-2 flex flex-col overflow-hidden rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
       onClick={() => {
-        console.log(`Trade ${trade._id} clicked`);
+        // console.log(`Trade ${trade._id} clicked`);
         handleView(trade._id);
       }}
     >
@@ -121,7 +125,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
             ))}
           </span>
         </div>
-        {trade.postedBy._id !== user?._id && (
+        {!adminPage && trade.postedBy._id !== user?._id && (
           <button
             className="rounded-md bg-primary px-4 py-1 text-white"
             onClick={handleChatClick}

@@ -17,5 +17,9 @@ export default function ProtectedRoute() {
     return <Navigate to="/verify" replace />;
   }
 
+  if (user && user.isAdmin) {
+    return <Navigate to="/admin" replace />;
+  }
+
   return <Outlet />;
 }

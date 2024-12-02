@@ -15,7 +15,7 @@ const Reports = () => {
       try {
         const fetchedReports = await getReports();
         setReports(fetchedReports.reports);
-        console.log(fetchedReports);
+        // console.log(fetchedReports);
       } catch (err) {
         setError(`Failed to load reports ${err}`);
       } finally {

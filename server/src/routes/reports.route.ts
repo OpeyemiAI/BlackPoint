@@ -24,7 +24,7 @@ class ReportsRoutes {
     this.router.post(
       `${this.path}/create`,
       // isAuthenticated,
-      upload.single('profilePicture'),
+      upload.array('files', 10),
       useWrapper(this.reportController.createReport.bind(this.reportController))
     );
 

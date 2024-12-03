@@ -38,7 +38,7 @@ export default class ReportController extends BaseController {
     this.validate(reportSchema, req.body);
 
     const report = await this.reportService.createReport((req as any).user.id, {
-      file: req.file as Express.Multer.File,
+      files: req.files as Express.Multer.File[],
       description: req.body.description,
     });
     this.success(res, 'Report created', 201, report);

@@ -102,6 +102,7 @@ export default class TradeService {
     //   throw new HttpError('Active subscription required to post trades', 403);
     // }
 
+    // TODO: Check the currency they're creating, and make sure it's active.
     if (payload._id) {
       trade = await TradeModel.findByIdAndUpdate(payload.id, payload);
       // const trade = await TradeModel.findByIdAndUpdate(tradeId, { $inc: { views: 1 } });

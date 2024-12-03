@@ -126,13 +126,14 @@ export interface Report {
   _id: string;
   title: string;
   description: string;
-  proof: string;
+  proof: string[];
   postedBy: {
     _id: string;
     firstName: string;
     lastName: string;
     email: string;
     profilePicture: string;
+    phoneNumber: string;
     rating: number;
     isVerified: boolean;
     status: 'active' | 'blocked' | 'restricted';

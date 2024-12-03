@@ -91,14 +91,22 @@ const ReportModal: React.FC<UserModalProps> = ({
   onSave,
   setValues,
 }) => {
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string[] | null>(null);
   const [description, setDescription] = useState<string>('');
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setValues((prev) => ({ ...prev, image: file }));
-      setImagePreview(URL.createObjectURL(file));
-    }
+    const files = e.target.files;
+
+    if (!files) return;
+
+    const images = Array.from(files);
+    const imagePreviews = images.map((image) => URL.createObjectURL(image));
+
+    setValues((prev) => ({
+      ...prev,
+      images: images,
+    }));
+
+    setImagePreview(imagePreviews);
   };
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={'Report'} titleCenter>
@@ -120,11 +128,17 @@ const ReportModal: React.FC<UserModalProps> = ({
       <label className="cursor-pointer">
         <div className="mt-3 grid h-40 w-full place-items-center rounded-md border border-accent-foreground text-accent">
           {imagePreview ? (
-            <img
-              src={imagePreview}
-              alt="Selected preview"
-              className="h-full max-h-40 w-full rounded-md object-cover"
-            />
+            <div className="flex flex-row gap-2 overflow-y-hidden">
+              {imagePreview.map((img) => {
+                return (
+                  <img
+                    src={img}
+                    alt="Selected preview"
+                    className="h-full max-h-40 w-full rounded-md object-cover"
+                  />
+                );
+              })}
+            </div>
           ) : (
             <div>
               <UploadIcon className="mx-auto h-6 w-6" />
@@ -135,6 +149,7 @@ const ReportModal: React.FC<UserModalProps> = ({
             type="file"
             accept="image/*"
             className="hidden"
+            multiple
             onChange={handleImageChange}
           />
         </div>
@@ -155,6 +170,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
   });
   const [reportFields, setReportFields] = useState<{ [key: string]: any }>({
     description: '',
+    images: [],
   });
   const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState<boolean>(false);
@@ -179,13 +195,13 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
     if (!reportFields.description) {
       return toast.error('Please describe the issue');
     }
-    if (!reportFields.image) {
+    if (reportFields.images.length === 0) {
       return toast.error('Please attach a screenshot');
     }
 
     setLoading(true);
     try {
-      const { message } = await reportUser(reportFields.description, reportFields.image);
+      const { message } = await reportUser(reportFields.description, reportFields.images);
       toast.success(message);
     } catch (error) {
       toast.error(`${error}` || 'Something went wrong');

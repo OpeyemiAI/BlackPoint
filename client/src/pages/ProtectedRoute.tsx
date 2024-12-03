@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import Loader from './Loader';
 
 export default function ProtectedRoute() {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, logout } = useAuth();
 
   if (isLoading) {
     return <Loader />;
@@ -15,6 +15,11 @@ export default function ProtectedRoute() {
 
   if (user && !user.isVerified) {
     return <Navigate to="/verify" replace />;
+  }
+
+  if (user && user.status === 'blocked') {
+    logout();
+    <Navigate to="/login" replace />;
   }
 
   if (user && user.isAdmin) {

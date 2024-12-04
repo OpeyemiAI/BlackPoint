@@ -8,7 +8,7 @@ const reportSchema = new Schema<IReports>(
       required: true,
     },
     proof: {
-      type: String,
+      type: [String],
       required: false,
     },
     postedBy: { type: Schema.Types.ObjectId, ref: 'User' },

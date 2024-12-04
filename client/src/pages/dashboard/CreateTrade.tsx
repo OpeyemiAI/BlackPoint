@@ -16,6 +16,7 @@ import {
 } from '@/api/trade';
 // import { getBanks } from '@/api/user';
 import { Chips } from 'primereact/chips';
+import { getCurrencies } from '@/api/currency';
 
 // interface Bank {
 //   _id: string;
@@ -50,6 +51,7 @@ const CreateTrade = () => {
   const [trade, setTrade] = useState<Trade>(emptyTrade);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [currencies, setCurrencies] = useState<{ active: boolean; name: string }[]>([]);
 
   const { tradeId } = useParams();
 
@@ -80,6 +82,13 @@ const CreateTrade = () => {
       };
       fetchTrade();
     }
+
+    const currencies = async () => {
+      const response = await getCurrencies();
+      setCurrencies(response.currencies);
+    };
+
+    currencies();
   }, [tradeId]);
 
   // useEffect(() => {
@@ -200,7 +209,9 @@ const CreateTrade = () => {
               isOpen={isSelectModalOpen}
               onClose={() => setIsSelectModalOpen(false)}
               onSelect={handleSelect}
-              options={['USD/NGN', 'EUR/NGN', 'GBP/NGN', 'AUD/NGN']}
+              options={currencies
+                .filter((currency) => currency.active)
+                .map((currency) => currency.name)}
               title="Select Currency"
             />
           </Label>

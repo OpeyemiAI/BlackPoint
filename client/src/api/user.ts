@@ -172,11 +172,10 @@ export const getAnalytics = async () => {
   }
 };
 
-export const reportUser = async (description: string, file: File) => {
+export const reportUser = async (description: string, files: File[]) => {
   const formData = new FormData();
-  formData.append('profilePicture', file);
+  files.forEach((image) => formData.append('files', image));
   formData.append('description', description);
-  // formData.append('userId', userId);
 
   try {
     const response = await api.post('/reports/create', formData, {

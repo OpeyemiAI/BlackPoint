@@ -86,7 +86,7 @@ export default class PaymentService {
           cancel_url: `${this.frontend_base_url}/subscription`,
           price_amount: amount,
           price_currency: this.currency,
-          pay_currency: 'usdt',
+          pay_currency: 'usdtbsc',
           order_id: plan_id,
           customer_email: email,
           ipn_callback_url: this.ipn_callback_url,

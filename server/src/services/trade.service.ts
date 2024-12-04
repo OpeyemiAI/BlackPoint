@@ -1,5 +1,6 @@
 import { ITrade } from '../interfaces';
 import { HttpError } from '../middlewares/error.handler';
+import { CurrencyModel } from '../models/currency';
 import { TradeModel } from '../models/trades';
 import { UserInteractionModel } from '../models/userInteraction';
 
@@ -101,6 +102,11 @@ export default class TradeService {
     //   // Restrict posting if the subscription is not active
     //   throw new HttpError('Active subscription required to post trades', 403);
     // }
+
+    console.log(payload);
+    // TODO: Check the currency they're creating, and make sure it's active.
+    const currency = await CurrencyModel.findOne({ name: payload.currency });
+    if (!currency) throw new HttpError('Invalid currency inputted.', 400);
 
     if (payload._id) {
       trade = await TradeModel.findByIdAndUpdate(payload.id, payload);

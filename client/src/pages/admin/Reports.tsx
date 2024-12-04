@@ -1,5 +1,4 @@
 import { getReports } from '@/api/report';
-import { DownloadIcon1, DownloadIcon2 } from '@/assets/svg';
 // import RecentActivities from '@/components/admin/RecentActivities';
 import { Report } from '@/types';
 import { useEffect, useState } from 'react';
@@ -14,6 +13,7 @@ const Reports = () => {
     const fetchReports = async () => {
       try {
         const fetchedReports = await getReports();
+        console.log(fetchedReports.reports);
         setReports(fetchedReports.reports);
         // console.log(fetchedReports);
       } catch (err) {
@@ -43,31 +43,61 @@ const Reports = () => {
           {reports.map((report) => {
             return (
               <div className="border-b-2 pb-2">
-                <header className="flex flex-row items-center gap-2">
-                  <img
-                    className="h-9 w-9 rounded-full"
-                    src={report.postedBy.profilePicture}
-                    alt={`${report.postedBy.firstName}'s Profile Picture`}
-                  />
-                  <div className="">
-                    <h6 className="capitalize text-primary-foreground">
-                      {report.postedBy.firstName} {report.postedBy.lastName}
-                    </h6>
-                    <p className="text-sm text-accent">{report.createdAt}</p>
+                <header className="flex flex-row justify-between pr-3">
+                  <div className="flex flex-row items-center gap-2">
+                    <img
+                      className="h-9 w-9 rounded-full"
+                      src={report.postedBy.profilePicture}
+                      alt={`${report.postedBy.firstName}'s Profile Picture`}
+                    />
+                    <div>
+                      <h6 className="capitalize text-primary-foreground">
+                        {report.postedBy.firstName} {report.postedBy.lastName}
+                      </h6>
+                      <p className="flex flex-col text-sm text-accent">
+                        <p>{report.postedBy.email}</p>
+                        <p className="text-xs">{report.postedBy.phoneNumber}</p>
+                      </p>
+                    </div>
                   </div>
+
+                  <p className="flex flex-row text-sm text-accent">
+                    {new Date(report.createdAt).toLocaleDateString('en-US', {
+                      weekday: 'long',
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    })}
+                  </p>
                 </header>
                 <div className="mt-3">
                   <p className="text-sm text-accent">{report.description}</p>
 
-                  <div className="mt-4 flex w-fit flex-row items-center justify-between gap-2 rounded-md bg-[#F1F1F1] px-6 py-4 text-primary-foreground md:w-1/3">
-                    <a>
-                      <p className="mr-2 inline">Proof of scam</p>
-                      <DownloadIcon1 className="inline" />
-                    </a>
+                  <div className="mt-5 text-xs"></div>
 
-                    <a href={report.proof} download>
-                      <DownloadIcon2 className="cursor-pointer" />
-                    </a>
+                  <div className="mt-4">
+                    {/* <h6 className="text-primary-foreground">Proof of Scam:</h6> */}
+                    <div className="mt-2 flex flex-wrap gap-4">
+                      {report.proof.map((url, index) => (
+                        <div
+                          key={index}
+                          className="flex flex-col items-center justify-center rounded-lg border bg-gray-100 p-4 shadow-md"
+                        >
+                          <img
+                            src={url}
+                            alt={`Proof ${index + 1}`}
+                            className="h-24 w-24 rounded object-cover"
+                          />
+                          <a
+                            href={url}
+                            download
+                            className="mt-2 text-sm text-blue-500 underline"
+                          >
+                            Download
+                          </a>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

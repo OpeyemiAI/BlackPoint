@@ -42,32 +42,42 @@ export default class ReportService {
 
   async createReport(
     userId: string,
-    payload: { file: Express.Multer.File; description: string }
+    payload: { files: Express.Multer.File[]; description: string }
   ) {
-    console.log(userId);
-    const { file, description } = payload;
-    const b64 = Buffer.from(file.buffer).toString('base64');
-    const imageFileBuffer = 'data:' + file.mimetype + ';base64,' + b64;
+    try {
+      const { files, description } = payload;
 
-    const uploadedImage = await storageService.uploadImage(
-      imageFileBuffer,
-      `${userId}-report_proof`
-    );
+      if (files.length == 0) throw new HttpError('No image attached', 400);
+      const uploadedImages = [];
+      for (const file of files) {
+        const b64 = Buffer.from(file.buffer).toString('base64');
+        const imageFileBuffer = `data:${file.mimetype};base64,${b64}`;
+        const uploadedImage = await storageService.uploadImage(
+          imageFileBuffer,
+          `${userId}-report_proof-${Date.now()}`
+        );
+        uploadedImages.push(uploadedImage);
+      }
 
-    const report = await ReportModel.create({
-      description,
-      proof: uploadedImage,
-      postedBy: userId,
-    });
+      const report = await ReportModel.create({
+        description,
+        proof: uploadedImages,
+        postedBy: userId,
+      });
 
-    await createActivity({
-      type: 'REPORT',
-      title: 'Issue Report',
-      description: `A new report has been created.`,
-      userId: userId,
-    });
+      await createActivity({
+        type: 'REPORT',
+        title: 'Issue Report',
+        description: `A new report has been created.`,
+        userId: userId,
+      });
 
-    return report;
+      return { message: 'Report created successfully', reportId: report._id };
+    } catch (error: any) {
+      if (error.status) throw new HttpError(error.message, error.status);
+      console.error('Error creating report:', error);
+      throw new Error('Failed to create report');
+    }
   }
 
   // async uploadReport(userId: string, file: Express.Multer.File) {

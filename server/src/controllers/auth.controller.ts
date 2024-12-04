@@ -2,12 +2,13 @@ import { Request, Response } from 'express';
 import AuthService from '../services/auth.service';
 import BaseController from './base.controller';
 import {
-  emailSchema, loginSchema,
+  emailSchema,
+  loginSchema,
   otpSchema,
-  signupSchema
+  signupSchema,
 } from '../validation/auth.schema';
 import config from '../config';
-
+import { HttpError } from '../middlewares/error.handler';
 
 export default class AuthController extends BaseController {
   private authService: AuthService;
@@ -43,10 +44,13 @@ export default class AuthController extends BaseController {
       req.body.email,
       req.body.password
     );
-    if (user) {
+    if (user && user.status !== 'blocked') {
       res.cookie(config.accessCookie, token, { httpOnly: true, secure: true });
       return this.success(res, 'Login successful', 200, { token, refreshToken, user });
     }
+    if (user && user.status === 'blocked') throw new HttpError('User is blocked.', 403);
+
+    throw new HttpError('Something went wrong. Please try again', 500);
   }
 
   async refreshAccessToken(req: Request, res: Response): Promise<any> {
@@ -55,8 +59,7 @@ export default class AuthController extends BaseController {
     if (!refreshToken) return this.error(res, 'Refresh token required', 401);
 
     try {
-
-      const token = await this.authService.refreshAccessToken(refreshToken)
+      const token = await this.authService.refreshAccessToken(refreshToken);
       res.cookie(config.accessCookie, token, { httpOnly: true, secure: true });
       return this.success(res, 'Access token refreshed', 200, { token });
     } catch (error) {
@@ -80,7 +83,7 @@ export default class AuthController extends BaseController {
   }
 
   async verifyEmail(req: Request, res: Response): Promise<any> {
-    this.validate(otpSchema, req.body)
+    this.validate(otpSchema, req.body);
 
     const { email, otp } = req.body;
     const user = await this.authService.verifyEmailOTP(email, otp);
@@ -88,7 +91,7 @@ export default class AuthController extends BaseController {
   }
 
   async resendEmailOTP(req: Request, res: Response): Promise<any> {
-    this.validate(emailSchema, req.body)
+    this.validate(emailSchema, req.body);
 
     const isVerified = await this.authService.resendVerificationCode(req.body.email);
     if (isVerified) {
@@ -96,7 +99,6 @@ export default class AuthController extends BaseController {
     } else {
       return this.success(res, 'OTP resent successfully', 200);
     }
-
   }
 
   async logout(req: Request, res: Response): Promise<any> {

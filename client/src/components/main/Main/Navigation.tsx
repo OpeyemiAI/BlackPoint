@@ -4,11 +4,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { LogoutModal } from '../profile/LogoutModal';
 
 const Navigation = () => {
   const { user } = useAuth();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -42,22 +44,34 @@ const Navigation = () => {
           </div>
 
           <div className="hidden md:block">
-            {!user ? (
-              <div className="flex items-center space-x-4">
-                <Link to="/login">
-                  <Button variant="secondary" className="py-2 lg:px-8">
-                    Sign In
+            <div className="flex items-center space-x-4">
+              {!user ? (
+                <>
+                  <Link to="/login">
+                    <Button variant="secondary" className="py-2 lg:px-8">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link to="/signup">
+                    <Button className="py-2 lg:px-8">Sign Up</Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/home">
+                    <Button className="py-1 lg:px-8">Dashboard</Button>
+                  </Link>
+                  <Button
+                    className="border-none bg-red-600"
+                    onClick={() => {
+                      setIsLogoutModalOpen(true);
+                    }}
+                  >
+                    Log Out
                   </Button>
-                </Link>
-                <Link to="/signup">
-                  <Button className="py-2 lg:px-8">Sign Up</Button>
-                </Link>
-              </div>
-            ) : (
-              <Link to="/home">
-                <Button className="py-2 lg:px-8">Dashboard</Button>
-              </Link>
-            )}
+                </>
+              )}
+            </div>
           </div>
 
           {/* Hamburger menu button */}
@@ -140,28 +154,48 @@ const Navigation = () => {
                   ))}
                 </div>
                 <div className="mt-8 border-t border-accent pt-6">
-                  {!user ? (
-                    <div className="space-y-4">
-                      <Link to="/login" className="w-full">
-                        <Button variant="secondary" className="w-full justify-center">
-                          Sign In
+                  <div className="space-y-4">
+                    {!user ? (
+                      <>
+                        <Link to="/login" className="w-full">
+                          <Button variant="secondary" className="w-full justify-center">
+                            Sign In
+                          </Button>
+                        </Link>
+                        <Link to="/signup" className="w-full">
+                          <Button
+                            className="mt-4 w-full justify-center"
+                            onClick={() => {
+                              setIsLogoutModalOpen(true);
+                            }}
+                          >
+                            Sign Up
+                          </Button>
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <Link to="/home" className="w-full">
+                          <Button className="w-full justify-center">Dashboard</Button>
+                        </Link>
+                        <Button className="w-full justify-center border-none bg-red-600">
+                          Logout
                         </Button>
-                      </Link>
-                      <Link to="/signup" className="w-full">
-                        <Button className="mt-4 w-full justify-center">Sign Up</Button>
-                      </Link>
-                    </div>
-                  ) : (
-                    <Link to="/home" className="w-full">
-                      <Button className="w-full justify-center">Dashboard</Button>
-                    </Link>
-                  )}
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+      {isLogoutModalOpen && (
+        <LogoutModal
+          isOpen={isLogoutModalOpen}
+          onClose={() => setIsLogoutModalOpen(false)}
+        />
+      )}
     </nav>
   );
 };

@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Label from '@/components/ui/Label';
 import { SelectModal } from '@/components/ui/SelectModal';
-import { RestrictionModal } from '@/components/ui/RestrictionModal';
+import { SubscriptionModal } from '@/components/ui/SubscriptionModal';
 import {
   getTradeById,
   publishDraftTrade,
@@ -314,7 +314,8 @@ const CreateTrade = () => {
       </form>
 
       {isSubscriptionModalOpen && (
-        <RestrictionModal
+        <SubscriptionModal
+          title="Subscription"
           isOpen={isSubscriptionModalOpen}
           onClose={() => setIsSubscriptionModalOpen(false)}
         />

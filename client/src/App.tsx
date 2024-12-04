@@ -38,6 +38,8 @@ import UserReview from './pages/admin/UserReview';
 import Marketplace from './pages/Marketplace';
 import ProtectedRouteAdmin from './pages/ProtectedRouteAdmin';
 import UserProfile from './pages/dashboard/UserProfile';
+import RestrictedPage from './pages/dashboard/RestrictedPage';
+import BlockedPage from './pages/dashboard/BlockedPage';
 
 function App() {
   return (
@@ -50,6 +52,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/legal" element={<Legal />} />
             <Route path="/marketplace" element={<Marketplace />} />
+            <Route path="/restricted" element={<RestrictedPage />} />
+            <Route path="/blocked" element={<BlockedPage />} />
           </Route>
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />

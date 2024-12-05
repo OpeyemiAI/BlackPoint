@@ -23,7 +23,7 @@ export const isAuthenticated = async (
     if (!req.user) req.user = {};
     (req as any).user.id = payload.id;
     (req as any).user.email = payload.email;
-    console.log('Authenticated');
+    // console.log('Authenticated');
     next();
   } catch (error) {
     next(error);

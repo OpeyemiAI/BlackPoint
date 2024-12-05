@@ -28,7 +28,7 @@ export class Application {
     const allowedOrigins = [
       config.frontendUrl,
       'http:localhost:5173',
-      'http://92.112.180.64',
+      'http:92.112.180.64',
       'https://blackpoint.market',
       'http:192.168.201.101:5173',
     ];

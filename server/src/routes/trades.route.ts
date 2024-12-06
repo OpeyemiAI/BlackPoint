@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import TradeController from '../controllers/trade.controller';
-import { isAdmin, isAuthenticated } from '../middlewares/auth';
+import { checkRestriction, isAdmin, isAuthenticated } from '../middlewares/auth';
 import { checkSubscription } from '../middlewares/subscription';
 
 class TradesRoutes {
@@ -22,6 +22,7 @@ class TradesRoutes {
       `${this.path}/create`,
       isAuthenticated,
       checkSubscription,
+      checkRestriction,
       useWrapper(this.tradeController.createTrade.bind(this.tradeController))
     );
 
@@ -46,14 +47,17 @@ class TradesRoutes {
     this.router.put(
       `${this.path}/:id`,
       isAuthenticated,
+      checkRestriction,
       // checkSubscription,
       useWrapper(this.tradeController.updateTrade.bind(this.tradeController))
     );
 
     // Delete trade
+    //! DO we need this route?
     this.router.delete(
       `${this.path}/:id`,
       isAuthenticated,
+      checkRestriction,
       useWrapper(this.tradeController.deleteTrade.bind(this.tradeController))
     );
 

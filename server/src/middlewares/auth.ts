@@ -30,6 +30,25 @@ export const isAuthenticated = async (
   }
 };
 
+export const checkRestriction = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const user = await UserModel.findOne({ email: (req as any).user.email as string });
+  if (!user) {
+    return next(new Error('User does not exist.'));
+  }
+
+  if (user.status.toLowerCase() === 'restricted') {
+    return next(
+      new HttpError('You are currently restricted, please contact an admin.', 400)
+    );
+  }
+
+  return next();
+};
+
 export const isAuthUser = (req: Request, res: Response, next: NextFunction) => {
   try {
     const token = req.cookies[config.resetCookie];

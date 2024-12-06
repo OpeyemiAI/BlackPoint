@@ -7,6 +7,8 @@ import { formatDistanceToNow } from 'date-fns';
 import { DeleteTradeById } from '@/api/trade';
 import { toast } from 'react-toastify';
 import { ConfirmModal } from '../ui/ConfirmModal';
+import { RestrictionModal } from '../ui/RestrictionModal';
+import { useAuth } from '@/hooks/useAuth';
 
 interface TradeProps {
   trades: Trade[];
@@ -15,18 +17,34 @@ interface TradeProps {
 
 const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [tradeList, setTradeList] = useState<Trade[]>(trades);
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
+  const [isRestrictionModalOpen, setIsRestrictionModalOpen] = useState(false);
+
+  const isUserRestricted = user?.status === 'restricted';
 
   const handleEditTrade = (id: string) => {
+    if (isUserRestricted) {
+      setIsRestrictionModalOpen(true);
+      return;
+    }
     navigate(`/trades/${id}`);
   };
 
   const handleCreateTrade = () => {
+    if (isUserRestricted) {
+      setIsRestrictionModalOpen(true);
+      return;
+    }
     navigate('/trades');
   };
 
   const handleDeleteTrade = async (id: string) => {
+    if (isUserRestricted) {
+      setIsRestrictionModalOpen(true);
+      return;
+    }
     try {
       await DeleteTradeById(id);
       toast.success('Trade deleted successfully');
@@ -75,7 +93,9 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
                 </span>
                 <div className="flex w-full items-end justify-between">
                   <p className="truncate border-l-2 border-primary pl-1 text-xs">
-                    {trade.paymentMode.join(', ')}
+                    {Array.isArray(trade.paymentMode)
+                      ? trade.paymentMode?.join(', ')
+                      : trade.paymentMode}
                   </p>
 
                   {/* <Button
@@ -116,6 +136,12 @@ const Trades: React.FC<TradeProps> = ({ trades, editable = false }) => {
       <Button className="mt-auto w-full rounded-sm lg:py-3" onClick={handleCreateTrade}>
         Create Trade
       </Button>
+      {isRestrictionModalOpen && (
+        <RestrictionModal
+          isOpen={isRestrictionModalOpen}
+          onClose={() => setIsRestrictionModalOpen(false)}
+        />
+      )}
     </>
   );
 };

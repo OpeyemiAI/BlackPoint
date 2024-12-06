@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Button from './Button';
 import { Modal } from './Modal';
 
@@ -10,12 +11,17 @@ export const RestrictionModal: React.FC<RestrictionModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const navigate = useNavigate();
+
+  const handleContactSupport = () => {
+    navigate('/contact');
+  };
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Account Restricted">
       <div className="flex-center flex-col">
         <img
           src="./assets/support.svg"
-          alt="Subscription expired"
+          alt="Account restricted"
           className="size-28 sm:size-44"
         />
         <h4 className="mt-3 text-center font-semibold">
@@ -25,7 +31,7 @@ export const RestrictionModal: React.FC<RestrictionModalProps> = ({
           Your account is restricted and currently undergoing investigation, contact the
           support for more information
         </p>
-        <Button onClick={() => {}} className="w-full sm:mt-5">
+        <Button onClick={handleContactSupport} className="w-full sm:mt-5">
           Contact Support
         </Button>
       </div>

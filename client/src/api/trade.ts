@@ -5,7 +5,7 @@ export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
 interface TradeData {
   title: string;
   currency: string;
-  paymentMode: string[];
+  paymentMode: string;
   paymentFrom: string;
   description: string;
   minRate: string;

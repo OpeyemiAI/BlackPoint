@@ -29,6 +29,7 @@ export default function Login() {
     setLoading(true);
     try {
       const { user } = await login(email, password);
+      console.log(user);
       if (user.isAdmin) navigate('/admin');
       else navigate('/home');
     } catch (err) {

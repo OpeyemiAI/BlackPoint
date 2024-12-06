@@ -332,7 +332,7 @@ const Home = () => {
           <Column field="currency" header="Currency"></Column>
           <Column
             field="rate"
-            header="Rate (NGN)"
+            header="Limit (USD)"
             body={(rowData) => (
               <>
                 {rowData.minRate} - {rowData.maxRate}

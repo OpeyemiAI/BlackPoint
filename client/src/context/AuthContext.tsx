@@ -2,7 +2,6 @@
 import { api, baseUrl } from '@/api/axiosApi';
 import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, User } from '@/types';
 import React, { createContext, useState, useEffect, useCallback } from 'react';
-
 interface signupData {
   firstName: string;
   lastName: string;
@@ -96,6 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const data = await response.data;
       setUser(data.data.user);
+
       checkSubscriptionStatus();
 
       // Store token in localStorage
@@ -104,6 +104,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return data.data;
     } catch (error: any) {
+      console.log(error);
       if (error.response) {
         throw new Error(error.response.data.message || 'An error occurred.');
       } else {

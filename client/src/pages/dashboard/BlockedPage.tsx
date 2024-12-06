@@ -1,17 +1,17 @@
 import Button from '@/components/ui/Button';
-import { useAuth } from '@/hooks/useAuth';
-import { useEffect } from 'react';
+// import { useAuth } from '@/hooks/useAuth';
+// import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function BlockedPage() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  // const { user } = useAuth();
 
-  useEffect(() => {
-    if (!user) {
-      navigate('/login');
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!user) {
+  //     navigate('/login');
+  //   }
+  // }, []);
 
   const handleContactSupport = () => {
     navigate('/contact');
@@ -19,7 +19,7 @@ export default function BlockedPage() {
 
   return (
     <div className="flex-center flex-1">
-      <div className="flex-center max-w-sm flex-col">
+      <div className="flex-center max-w-sm flex-col py-4">
         <img
           src="./assets/support.svg"
           alt="Subscription expired"

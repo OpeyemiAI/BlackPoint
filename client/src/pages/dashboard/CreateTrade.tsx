@@ -15,7 +15,7 @@ import {
   updateTrade,
 } from '@/api/trade';
 // import { getBanks } from '@/api/user';
-import { Chips } from 'primereact/chips';
+// import { Chips } from 'primereact/chips';
 import { getCurrencies } from '@/api/currency';
 
 // interface Bank {
@@ -29,7 +29,7 @@ interface Trade {
   currency: string;
   minRate: string;
   maxRate: string;
-  paymentMode: string[];
+  paymentMode: string;
   paymentFrom: string;
   description: string;
 }
@@ -43,7 +43,7 @@ const CreateTrade = () => {
     currency: '',
     minRate: '',
     maxRate: '',
-    paymentMode: [],
+    paymentMode: '',
     paymentFrom: '',
     description: '',
   };
@@ -140,9 +140,15 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await updateTrade(tradeId, trade);
+          await updateTrade(tradeId, {
+            ...trade,
+            paymentMode: trade.paymentMode.split(','),
+          });
         } else {
-          await saveTrade(trade);
+          await saveTrade({
+            ...trade,
+            paymentMode: trade.paymentMode.split(','),
+          });
         }
         toast.success('Trade saved as draft');
         resetForm();
@@ -164,9 +170,15 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await publishDraftTrade(tradeId, trade);
+          await publishDraftTrade(tradeId, {
+            ...trade,
+            paymentMode: trade.paymentMode.split(','),
+          });
         } else {
-          await publishTrade(trade);
+          await publishTrade({
+            ...trade,
+            paymentMode: trade.paymentMode.split(','),
+          });
         }
         toast.success('Trade created successfully');
         resetForm();
@@ -261,7 +273,7 @@ const CreateTrade = () => {
             <div className="w-full">
               <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
                 {' '}
-                <Chips
+                {/* <Chips
                   value={trade.paymentMode}
                   className="flex w-full flex-row items-center gap-6 overflow-hidden rounded-md border bg-inherit px-4 py-1 outline-primary focus-within:border-primary"
                   onChange={(e) =>
@@ -269,6 +281,19 @@ const CreateTrade = () => {
                   }
                   placeholder="e.g FirstBank"
                   separator=","
+                /> */}
+                <Input
+                  id="paymentMode"
+                  name="Payment Mode"
+                  type="text"
+                  placeholder=""
+                  value={trade.paymentMode}
+                  onChange={(e) =>
+                    setTrade((prev) => ({
+                      ...prev,
+                      paymentMode: e.target.value as string,
+                    }))
+                  }
                 />
               </Label>
             </div>

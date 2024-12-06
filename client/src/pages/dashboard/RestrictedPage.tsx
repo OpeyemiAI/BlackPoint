@@ -19,7 +19,7 @@ export default function RestrictedPage() {
 
   return (
     <div className="flex-center flex-1">
-      <div className="flex-center max-w-sm flex-col">
+      <div className="flex-center my-8 max-w-sm flex-col">
         <img
           src="./assets/support.svg"
           alt="Subscription expired"

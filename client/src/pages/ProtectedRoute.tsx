@@ -17,10 +17,9 @@ export default function ProtectedRoute() {
     return <Navigate to="/verify" replace />;
   }
 
-
-  if (user && user.status === 'restricted') {
-    return <Navigate to="/restricted" replace />;
-  }
+  // if (user && user.status === 'restricted') {
+  //   return <Navigate to="/restricted" replace />;
+  // }
 
   if (user && user.status === 'blocked') {
     logout();

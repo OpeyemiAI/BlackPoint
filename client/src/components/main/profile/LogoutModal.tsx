@@ -45,7 +45,9 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({ isOpen, onClose }) => 
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    setTimeout(() => {
+      navigate('/login');
+    }, 1000);
   };
 
   return (

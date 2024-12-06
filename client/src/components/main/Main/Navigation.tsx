@@ -178,7 +178,10 @@ const Navigation = () => {
                         <Link to="/home" className="w-full">
                           <Button className="w-full justify-center">Dashboard</Button>
                         </Link>
-                        <Button className="w-full justify-center border-none bg-red-600">
+                        <Button
+                          onClick={() => setIsLogoutModalOpen(true)}
+                          className="w-full justify-center border-none bg-red-600"
+                        >
                           Logout
                         </Button>
                       </>

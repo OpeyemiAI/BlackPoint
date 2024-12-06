@@ -147,7 +147,7 @@ const Payments = () => {
                     </div>
                   </div>
                   <p className="text-lg font-medium text-primary-foreground">
-                    +NGN {payment.amount}
+                    +USD {payment.amount}
                   </p>
                 </div>
               );

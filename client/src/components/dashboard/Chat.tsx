@@ -250,7 +250,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               onKeyUp={(e) => e.key === 'Enter' && handleSendMessage()}
             />
             <Button className="flex-center">
-              <SendIcon className="h-6" onClick={handleSendMessage} />
+              <SendIcon className="h-6" onClick={() => handleSendMessage()} />
               Send
             </Button>
           </section>

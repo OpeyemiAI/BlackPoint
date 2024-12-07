@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 // import PaystackPop from '@paystack/inline-js';
-import { payForSubscription, verifySubscription } from '@/api/subscription';
+import { payForSubscription } from '@/api/subscription';
 import { CheckIcon } from '@/assets/svg';
 import Button from '@/components/ui/Button';
 import { toast } from 'react-toastify';
@@ -14,8 +14,8 @@ const Subscription = () => {
   const { user } = useAuth();
   const { isSubscribed } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [reference, setReference] = useState('');
-  const [isTransactionComplete, setIsTransactionComplete] = useState(false);
+  // const [reference, setReference] = useState('');
+  // const [isTransactionComplete, setIsTransactionComplete] = useState(false);
   const [plans, setPlans] = useState<Plan[]>([]);
 
   useEffect(() => {
@@ -45,34 +45,34 @@ const Subscription = () => {
   const handleSubscription = async (planId: string) => {
     setLoading(true);
     try {
-      if (!isTransactionComplete) {
-        // const { access_code, order_id: reference } = await payForSubscription({ planId });
-        const {
-          data: { id: reference, invoice_url },
-        } = await payForSubscription({ planId });
+      // if (!isTransactionComplete) {
+      // const { access_code, order_id: reference } = await payForSubscription({ planId });
+      const {
+        data: { id: reference, invoice_url },
+      } = await payForSubscription({ planId });
 
-        setReference(reference);
+      // setReference(reference);
 
-        if (!reference || !invoice_url) {
-          toast.error('Payment could not be processed.');
-          return;
-        }
-
-        window.open(invoice_url, '_self');
-        // window.location.replace(invoice_url);
-        // const popup = new PaystackPop();
-        // popup.resumeTransaction(access_code);
-        setIsTransactionComplete(true);
-      } else {
-        const response = await verifySubscription(reference);
-        toast.success(response.message);
-        // Redirects the user after a successful subscription.
-        setTimeout(() => {
-          navigate('/dashboard', {
-            replace: true,
-          });
-        }, 1000);
+      if (!reference || !invoice_url) {
+        toast.error('Payment could not be processed.');
+        return;
       }
+
+      window.open(invoice_url, '_self');
+      // window.location.replace(invoice_url);
+      // const popup = new PaystackPop();
+      // popup.resumeTransaction(access_code);
+      // setIsTransactionComplete(true);
+      // } else {
+      //   const response = await verifySubscription(reference);
+      //   toast.success(response.message);
+      //   // Redirects the user after a successful subscription.
+      //   setTimeout(() => {
+      //     navigate('/dashboard', {
+      //       replace: true,
+      //     });
+      //   }, 1000);
+      // }
       // setReference('');
     } catch (error) {
       console.error('Subscription error:', error);
@@ -112,9 +112,10 @@ const Subscription = () => {
                 onClick={() => handleSubscription(plan._id)}
                 loading={loading}
               >
-                {isTransactionComplete
+                Get Started With Monthly Plan
+                {/* {isTransactionComplete
                   ? 'Verify Payment'
-                  : 'Get Started With Monthly Plan'}
+                  : 'Get Started With Monthly Plan'} */}
               </Button>
             )}
 

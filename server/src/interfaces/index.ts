@@ -34,6 +34,7 @@ export interface ITrade extends Document {
   posted_at: Date;
   status: string;
   minRate: string;
+  trade_currency: string;
   maxRate: string;
   views: number;
   likesCount: number;

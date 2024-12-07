@@ -54,7 +54,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   } = useChat();
   const [messageText, setMessageText] = useState<string>('');
   const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -75,7 +75,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     }
 
     if (conversation) {
-      alert('Loading...');
+      // alert('Loading...');
       // setLoading(true);
       fetchMessages();
       joinChat(conversation._id);
@@ -84,7 +84,8 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     return () => {
       leaveChat(conversation._id);
     };
-  }, [conversation, joinChat, leaveChat]);
+  }, []);
+  // }, [conversation, joinChat, leaveChat]);
 
   useEffect(() => {
     const handleMessageReceive = (newMessage: Message) => {

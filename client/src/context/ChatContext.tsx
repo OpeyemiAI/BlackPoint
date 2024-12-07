@@ -67,6 +67,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   }, [selectedConversation?._id]);
 
   const openChat = async (participant: User, conversation: Conversation) => {
+    closeChat();
     setUnreadMessages((prev) => ({ ...prev, [conversation._id]: 0 }));
     const updatedConversation = await getConversation(conversation._id);
     setSelectedConversation(updatedConversation);

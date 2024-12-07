@@ -10,6 +10,7 @@ import { useChat } from '@/hooks/useChat';
 import { getConversationWithUser } from '@/api/messages';
 import { ProfileModal } from '../ui/ProfileModal';
 import { logInteraction } from '@/api/trade';
+import { RestrictionModal } from '../ui/RestrictionModal';
 
 interface TradeListItemProps {
   trade: Trade;
@@ -21,9 +22,15 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
   const { user } = useAuth();
   const { openChat } = useChat();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isRestrictionModalOpen, setIsRestrictionModalOpen] = useState(false);
   // const [isLiked, setIsLiked] = useState(false);
+  const isUserRestricted = user?.status === 'restricted';
 
   const handleChatClick = async () => {
+    if (isUserRestricted) {
+      setIsRestrictionModalOpen(true);
+      return;
+    }
     if (user && trade.postedBy?._id) {
       const response = await getConversationWithUser(trade.postedBy._id);
       openChat(trade.postedBy, response);
@@ -140,6 +147,12 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
           isOpen={isProfileModalOpen}
           onClose={() => setIsProfileModalOpen(false)}
           userData={trade.postedBy}
+        />
+      )}
+      {isRestrictionModalOpen && (
+        <RestrictionModal
+          isOpen={isRestrictionModalOpen}
+          onClose={() => setIsRestrictionModalOpen(false)}
         />
       )}
     </div>

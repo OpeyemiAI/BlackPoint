@@ -17,6 +17,8 @@ import {
 // import { getBanks } from '@/api/user';
 // import { Chips } from 'primereact/chips';
 import { getCurrencies } from '@/api/currency';
+import { RestrictionModal } from '@/components/ui/RestrictionModal';
+import { useAuth } from '@/hooks/useAuth';
 
 // interface Bank {
 //   _id: string;
@@ -36,9 +38,11 @@ interface Trade {
 }
 
 const CreateTrade = () => {
+  const { user } = useAuth();
   // const [banks, setBanks] = useState<Bank[]>([]);
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
+  const [isRestrictionModalOpen, setIsRestrictionModalOpen] = useState(false);
   const emptyTrade = {
     title: '',
     currency: '',
@@ -49,13 +53,15 @@ const CreateTrade = () => {
     trade_currency: '',
     description: '',
   };
-  const Navigate = useNavigate();
+  const navigate = useNavigate();
   const [trade, setTrade] = useState<Trade>(emptyTrade);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [currencies, setCurrencies] = useState<{ active: boolean; name: string }[]>([]);
 
   const { tradeId } = useParams();
+
+  const isUserRestricted = user?.status === 'restricted';
 
   useEffect(() => {
     if (tradeId) {
@@ -116,6 +122,10 @@ const CreateTrade = () => {
   };
 
   const validateForm = () => {
+    if (isUserRestricted) {
+      setIsRestrictionModalOpen(true);
+      return;
+    }
     if (
       !trade.title ||
       !trade.currency ||
@@ -146,19 +156,19 @@ const CreateTrade = () => {
         if (tradeId) {
           await updateTrade(tradeId, {
             ...trade,
-            paymentMode: trade.paymentMode.split(','),
+            paymentMode: trade.paymentMode,
           });
         } else {
           await saveTrade({
             ...trade,
-            paymentMode: trade.paymentMode.split(','),
+            paymentMode: trade.paymentMode,
           });
         }
         toast.success('Trade saved as draft');
         resetForm();
 
         setTimeout(() => {
-          Navigate('/dashboard');
+          navigate('/dashboard');
         }, 1000);
       }
     } catch (error) {
@@ -176,19 +186,19 @@ const CreateTrade = () => {
         if (tradeId) {
           await publishDraftTrade(tradeId, {
             ...trade,
-            paymentMode: trade.paymentMode.split(','),
+            paymentMode: trade.paymentMode,
           });
         } else {
           await publishTrade({
             ...trade,
-            paymentMode: trade.paymentMode.split(','),
+            paymentMode: trade.paymentMode,
           });
         }
         toast.success('Trade created successfully');
         resetForm();
 
         setTimeout(() => {
-          Navigate('/home');
+          navigate('/home');
         }, 1000);
       }
     } catch (error) {
@@ -359,6 +369,12 @@ const CreateTrade = () => {
           title="Subscription"
           isOpen={isSubscriptionModalOpen}
           onClose={() => setIsSubscriptionModalOpen(false)}
+        />
+      )}
+      {isRestrictionModalOpen && (
+        <RestrictionModal
+          isOpen={isRestrictionModalOpen}
+          onClose={() => setIsRestrictionModalOpen(false)}
         />
       )}
     </div>

@@ -111,6 +111,7 @@ const Subscription = () => {
                 className="w-full text-sm text-white"
                 onClick={() => handleSubscription(plan._id)}
                 loading={loading}
+                disabled={loading}
               >
                 Get Started With Monthly Plan
                 {/* {isTransactionComplete

@@ -75,7 +75,8 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     }
 
     if (conversation) {
-      setLoading(true);
+      alert('Loading...');
+      // setLoading(true);
       fetchMessages();
       joinChat(conversation._id);
     }

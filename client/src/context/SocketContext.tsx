@@ -54,7 +54,11 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (user) {
       if (!socket.connected) {
-        socket.connect();
+        try {
+          socket.connect();
+        } catch (err) {
+          console.log(err);
+        }
       }
 
       const handleConnect = () => {

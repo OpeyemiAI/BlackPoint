@@ -88,7 +88,6 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   // }, [conversation, joinChat, leaveChat]);
 
   useEffect(() => {
-    console.log('RUNNIG');
     const handleMessageReceive = (newMessage: Message) => {
       setMessages((prevMessages) => [...prevMessages, newMessage]);
       setConversations(

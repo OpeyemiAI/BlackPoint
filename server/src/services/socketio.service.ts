@@ -24,6 +24,7 @@ export default class SocketIOService {
         methods: ['GET', 'POST'],
         credentials: true,
       },
+      transports: ['websocket', 'polling'],
     });
     this.messageService = new MessageService();
     this.notificationService = new NotificationService();

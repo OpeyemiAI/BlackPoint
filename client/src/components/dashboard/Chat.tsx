@@ -165,10 +165,6 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
             </div>
 
             <div className="relative flex flex-row items-center gap-4">
-              {/* {isConnected ? `Connected` : `Disconnected`} */}
-              <div
-                className={`h-4 w-4 ${isConnected ? `bg-green-500` : `bg-red-500`} rounded-full`}
-              ></div>
               <a onClick={() => setIsOpen(true)}>
                 <PhoneIcon className="h-6" />
               </a>
@@ -257,6 +253,18 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               Send
             </Button>
           </section>
+
+          {!isConnected && (
+            <div className="fixed bottom-2 left-2 w-fit rounded-sm bg-red-600 px-4 py-2 text-xs text-white">
+              Chat Not Connected,{' '}
+              <span
+                className="cursor-pointer underline"
+                onClick={() => window.location.reload()}
+              >
+                please reload
+              </span>
+            </div>
+          )}
         </div>
       )}
     </aside>

@@ -78,7 +78,9 @@ const Subscription = () => {
       console.error('Subscription error:', error);
       toast.error(`${error}`);
     } finally {
-      setLoading(false);
+      setTimeout(() => {
+        setLoading(false);
+      }, 5000);
     }
   };
 

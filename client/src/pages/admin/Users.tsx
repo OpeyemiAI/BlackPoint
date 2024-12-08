@@ -106,6 +106,7 @@ const Users = () => {
     });
   };
 
+  console.log(popup);
   useEffect(() => {
     // Fetch the trades from the server on component mount
     const fetchUsers = async () => {

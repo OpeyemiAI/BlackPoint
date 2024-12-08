@@ -10,7 +10,6 @@ import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
 import { useSocket } from '@/hooks/useSocket';
 import { Modal } from '../ui/Modal';
 import Loader from '@/pages/Loader';
-
 import { Tooltip } from 'primereact/tooltip';
 
 interface ChatProps {
@@ -45,7 +44,8 @@ const MessageBubble = ({ message, isSentByUser }: MessageBubbleProps) => {
 
 const Chat = ({ conversation, closeView }: ChatProps) => {
   const { user } = useAuth();
-  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived } = useSocket();
+  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived, isConnected } =
+    useSocket();
   const {
     selectedParticipant: receiver,
     conversations,
@@ -164,7 +164,11 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               </div>
             </div>
 
-            <div className="relative flex flex-row gap-4">
+            <div className="relative flex flex-row items-center gap-4">
+              {/* {isConnected ? `Connected` : `Disconnected`} */}
+              <div
+                className={`h-4 w-4 ${isConnected ? `bg-green-500` : `bg-red-500`} rounded-full`}
+              ></div>
               <a onClick={() => setIsOpen(true)}>
                 <PhoneIcon className="h-6" />
               </a>
@@ -212,14 +216,11 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
                   )}
                 </div>
               </Modal>
-
               <Tooltip target=".ellipsisIcon" />
-
               <EllipsisIcon
                 className="ellipsisIcon h-6 cursor-pointer"
                 onClick={() => setShowTooltip(!showTooltip)}
               />
-
               {showTooltip && receiver?.phoneNumber && (
                 <div className="absolute -top-8 right-0 z-10 w-max rounded-md bg-gray-800 p-2 text-xs text-white shadow-md">
                   {receiver.phoneNumber}

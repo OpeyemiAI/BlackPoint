@@ -106,7 +106,6 @@ const Users = () => {
     });
   };
 
-  console.log(popup);
   useEffect(() => {
     // Fetch the trades from the server on component mount
     const fetchUsers = async () => {
@@ -313,7 +312,8 @@ const Users = () => {
         draggable={false}
         header="Personal Details"
         visible={popup.visible}
-        style={{ width: '50vw' }}
+        // style={{ width: '50vw' }}
+        className="mx-3 md:w-[50vw]"
         onHide={() => {
           if (!popup.visible) return;
           setPopup({ visible: false, data: undefined });
@@ -325,7 +325,7 @@ const Users = () => {
             src={popup.data?.profilePicture}
             className="h-48 w-48 rounded-full object-cover object-center"
           />
-          <div className="my-4 flex w-full flex-row justify-between px-12">
+          <div className="my-4 flex w-full flex-row flex-wrap justify-between px-12">
             <div>
               <div className="flex flex-col gap-1">
                 {' '}
@@ -356,23 +356,6 @@ const Users = () => {
                   <p className="text-primary-foreground">Sept 20, 2022</p>
                 </article>
               </div>
-
-              <Button
-                onClick={(event) =>
-                  confirmPopup({
-                    target: event.currentTarget,
-                    message: 'Do you want to delete this user?',
-                    icon: 'pi pi-info-circle',
-                    defaultFocus: 'reject',
-                    acceptClassName: 'bg-green-500 text-white',
-                    accept: async () => popup.data && (await DeleteUser(popup.data._id)),
-                  })
-                }
-                className="mt-12 !px-8 text-primary"
-                variant="secondary"
-              >
-                Delete Account
-              </Button>
             </div>
             <div>
               <div className="flex flex-col gap-1">
@@ -402,37 +385,54 @@ const Users = () => {
                   <p className="text-primary-foreground">205</p>
                 </article>
               </div>
-
-              {popup.data?.status === 'active' && (
-                <Button
-                  onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
-                  className="mt-12 !px-8"
-                  variant="primary"
-                >
-                  Restrict Account
-                </Button>
-              )}
-
-              {popup.data?.status === 'restricted' && (
-                <Button
-                  onClick={(e) =>
-                    confirmPopup({
-                      target: e.currentTarget,
-                      message: 'Do you want to restrict this user?',
-                      icon: 'pi pi-info-circle',
-                      defaultFocus: 'reject',
-                      acceptClassName: 'bg-green-500 text-white',
-                      accept: async () =>
-                        popup.data && (await manage(popup.data?._id, 'activate')),
-                    })
-                  }
-                  className="mt-12 !px-8"
-                  variant="primary"
-                >
-                  Unrestrict Account
-                </Button>
-              )}
             </div>
+          </div>
+          <div className="flex flex-row justify-between gap-8">
+            <Button
+              onClick={(event) =>
+                confirmPopup({
+                  target: event.currentTarget,
+                  message: 'Do you want to delete this user?',
+                  icon: 'pi pi-info-circle',
+                  defaultFocus: 'reject',
+                  acceptClassName: 'bg-green-500 text-white',
+                  accept: async () => popup.data && (await DeleteUser(popup.data._id)),
+                })
+              }
+              className="mt-12 !px-8 text-primary"
+              variant="secondary"
+            >
+              Delete Account
+            </Button>
+            {popup.data?.status === 'active' && (
+              <Button
+                onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
+                className="mt-12 !px-8"
+                variant="primary"
+              >
+                Restrict Account
+              </Button>
+            )}
+
+            {popup.data?.status === 'restricted' && (
+              <Button
+                onClick={(e) =>
+                  confirmPopup({
+                    target: e.currentTarget,
+                    message: 'Do you want to restrict this user?',
+                    icon: 'pi pi-info-circle',
+                    defaultFocus: 'reject',
+                    acceptClassName: 'bg-green-500 text-white',
+                    accept: async () =>
+                      popup.data && (await manage(popup.data?._id, 'activate')),
+                  })
+                }
+                className="mt-12 !px-8"
+                variant="primary"
+              >
+                Unrestrict Account
+              </Button>
+            )}
           </div>
         </main>
       </Dialog>

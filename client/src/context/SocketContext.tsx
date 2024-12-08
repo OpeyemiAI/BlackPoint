@@ -89,6 +89,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   }, [user, messageQueue]);
 
   const sendMessage = (chatId: string, message: Partial<Message>) => {
+    console.log(isConnected);
+
     if (isConnected) {
       socket.emit('send_message', { chatId, ...message });
     } else {

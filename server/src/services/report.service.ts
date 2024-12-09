@@ -6,7 +6,9 @@ import storageService from './cloudinary.service';
 
 export default class ReportService {
   async getReportById(reportId: string) {
-    const report = await ReportModel.findById(reportId);
+    const report = await ReportModel.findById(reportId)
+      .populate('postedBy')
+      .populate('reportedUser');
     if (report) return report;
     return null;
   }
@@ -26,6 +28,7 @@ export default class ReportService {
 
     const reports = await ReportModel.find(filter)
       .populate('postedBy')
+      .populate('reportedUser')
       .skip((page - 1) * limit)
       .limit(limit)
       .exec();
@@ -42,10 +45,10 @@ export default class ReportService {
 
   async createReport(
     userId: string,
-    payload: { files: Express.Multer.File[]; description: string }
+    payload: { files: Express.Multer.File[]; description: string; reportedUser: string }
   ) {
     try {
-      const { files, description } = payload;
+      const { files, description, reportedUser } = payload;
 
       if (files.length == 0) throw new HttpError('No image attached', 400);
       const uploadedImages = [];
@@ -60,6 +63,7 @@ export default class ReportService {
       }
 
       const report = await ReportModel.create({
+        reportedUser,
         description,
         proof: uploadedImages,
         postedBy: userId,
@@ -97,6 +101,9 @@ export default class ReportService {
     const report = await this.getReportById(reportId);
     if (!report) throw new HttpError('Report not found', 404);
 
+    if (payload.status && report.status !== 'pending') {
+      throw new HttpError(`Report has already been ${report.status}`, 400);
+    }
     await report.updateOne(payload);
     return report;
   }

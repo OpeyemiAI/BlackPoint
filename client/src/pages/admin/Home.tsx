@@ -127,7 +127,7 @@ const Home = () => {
       try {
         const fetchedAnalytics = await getAnalytics();
         setData(fetchedAnalytics);
-        console.log(fetchedAnalytics);
+        // console.log(fetchedAnalytics);
       } catch (err) {
         setError(`Failed to load reports ${err}`);
       } finally {

@@ -181,7 +181,7 @@ export const DeleteTradeById = async (id: string) => {
   try {
     return await api.delete(`/user/trades/${id}`);
   } catch (error: any) {
-    console.log({ error });
+    // console.log({ error });
     if (error.response) {
       throw new Error(error.response.data.message || 'An error occurred.');
     } else {

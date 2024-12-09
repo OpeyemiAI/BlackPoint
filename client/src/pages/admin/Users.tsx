@@ -5,17 +5,22 @@ import {
   DataTableSelectionSingleChangeEvent,
   DataTableValueArray,
 } from 'primereact/datatable';
-import { Dialog } from 'primereact/dialog';
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Loader from '../Loader';
 import { User } from '@/types';
 import { ConfirmPopup, confirmPopup } from 'primereact/confirmpopup';
 import { Toast } from 'primereact/toast';
-import { deleteUser, getUsers, manageUser } from '@/api/user';
+import { deleteUser, getUser, getUsers, manageUser } from '@/api/user';
+import { Modal } from '@/components/ui/Modal';
+
+interface UsersProps extends User {
+  reviewCount: number;
+  tradesCount: number;
+}
 
 const Users = () => {
   const [selectedItems, setSelectedItems] = useState<DataTableValueArray>([]);
-  const [popup, setPopup] = useState<{ visible: boolean; data: User | undefined }>({
+  const [popup, setPopup] = useState<{ visible: boolean; data: UsersProps | undefined }>({
     visible: false,
     data: undefined,
   });
@@ -111,7 +116,7 @@ const Users = () => {
     const fetchUsers = async () => {
       try {
         const fetchedUsers = await getUsers();
-        console.log(fetchedUsers);
+        // console.log(fetchedUsers);
         setUsers(fetchedUsers.users);
       } catch (err) {
         setError(`Failed to load trades ${err}`);
@@ -130,6 +135,23 @@ const Users = () => {
   if (error) {
     return;
   }
+
+  const handleRowDoubleClick = async (user: User) => {
+    try {
+      // setLoading(true);
+      const { user: userData, reviewCount, tradesCount } = await getUser(user._id);
+      console.log({ userData });
+      setPopup({ visible: true, data: { ...userData, reviewCount, tradesCount } });
+    } catch (err) {
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Error',
+        detail: `Failed to fetch user data: ${(err as Error).message}`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const StatusColor: { [key: string]: { container: string; div: string } } = {
     active: {
@@ -170,7 +192,7 @@ const Users = () => {
           ) => setSelectedItems(e.value as DataTableValueArray)}
           value={users}
           dataKey="_id"
-          onRowDoubleClick={({ data }) => setPopup({ visible: true, data: data as User })}
+          onRowDoubleClick={({ data }) => handleRowDoubleClick(data as User)}
         >
           {/* <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column> */}
           <Column headerStyle={{ width: '3rem' }}></Column>
@@ -308,133 +330,162 @@ const Users = () => {
         </DataTable>
       </section>
 
-      <Dialog
-        draggable={false}
-        header="Personal Details"
-        visible={popup.visible}
-        style={{ width: '50vw' }}
-        onHide={() => {
+      <Modal
+        isOpen={popup.visible}
+        onClose={() => {
           if (!popup.visible) return;
           setPopup({ visible: false, data: undefined });
         }}
+        className="!w-full"
+
+        // draggable={false}
+        // header="Personal Details"
+        // visible={popup.visible}
+        // style={{ width: '50vw' }}
+        // onHide={() => {
+        //   if (!popup.visible) return;
+        //   setPopup({ visible: false, data: undefined });
+        // }}
       >
-        <main className="grid place-items-center">
-          <img
-            draggable={false}
-            src={popup.data?.profilePicture}
-            className="h-48 w-48 rounded-full object-cover object-center"
-          />
-          <div className="my-4 flex w-full flex-row justify-between px-12">
-            <div>
-              <div className="flex flex-col gap-1">
-                {' '}
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">First Name:</label>
-                  <p className="text-primary-foreground">{popup.data?.firstName}</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Email:</label>
-                  <p className="text-primary-foreground">{popup.data?.email}</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Password:</label>
-                  <p className="text-primary-foreground">**********</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Account Type:</label>
-                  <p className="text-primary-foreground">
-                    {popup.data?.subscription.type}
-                  </p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
+        {/* <main className="grid place-items-center"> */}
+        <img
+          draggable={false}
+          src={popup.data?.profilePicture}
+          className="mx-auto h-40 w-40 rounded-full object-cover object-center"
+        />
+        <div className="mt-4 flex flex-wrap space-y-1 px-4">
+          <div className="flex w-full flex-wrap justify-between">
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">First Name:</label>
+              <p className="text-primary-foreground">{popup.data?.firstName}</p>
+            </article>
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Last Name:</label>
+              <p className="text-primary-foreground">{popup.data?.lastName}</p>
+            </article>
+          </div>
+          <article className="flex flex-row items-center gap-1">
+            <label className="block text-accent">Email:</label>
+            <p className="text-primary-foreground">{popup.data?.email}</p>
+          </article>
+          <article className="flex w-full flex-row items-center gap-1">
+            <label className="block text-accent">Phone Number:</label>
+            <p className="text-primary-foreground">{popup.data?.phoneNumber}</p>
+          </article>
+          <article className="flex flex-row items-center gap-1">
+            <label className="block text-accent">Account Type:</label>
+            <p className="text-primary-foreground">{popup.data?.subscription.type}</p>
+          </article>
+
+          <div className="flex w-full justify-between">
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Reports:</label>
+              <p className="text-primary-foreground">{popup.data?.tradesCount}</p>
+            </article>
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Total Views:</label>
+              <p className="text-primary-foreground">{10}</p>
+            </article>
+          </div>
+          <div className="flex w-full justify-between">
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Total Likes</label>
+              <p className="text-primary-foreground">205</p>
+            </article>
+
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Member Since:</label>
+              <p className="text-primary-foreground">
+                {popup.data?.createdAt &&
+                  new Date(popup.data?.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                  })}
+              </p>
+            </article>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap justify-between space-y-1 px-4">
+          {popup.data?.status === 'active' && (
+            <Button
+              onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
+              // className="mt-12 text-nowrap"
+              variant="primary"
+            >
+              Restrict Account
+            </Button>
+          )}
+
+          {popup.data?.status === 'restricted' && (
+            <Button
+              onClick={(e) =>
+                confirmPopup({
+                  target: e.currentTarget,
+                  message: 'Do you want to restrict this user?',
+                  icon: 'pi pi-info-circle',
+                  defaultFocus: 'reject',
+                  acceptClassName: 'bg-green-500 text-white',
+                  accept: async () =>
+                    popup.data && (await manage(popup.data?._id, 'activate')),
+                })
+              }
+              // className="mt-12"
+              variant="primary"
+            >
+              Unrestrict Account
+            </Button>
+          )}
+          <Button
+            onClick={(event) =>
+              confirmPopup({
+                target: event.currentTarget,
+                message: 'Do you want to delete this user?',
+                icon: 'pi pi-info-circle',
+                defaultFocus: 'reject',
+                acceptClassName: 'bg-green-500 text-white',
+                accept: async () => popup.data && (await DeleteUser(popup.data._id)),
+              })
+            }
+            // className="mt-12 text-primary"
+            variant="secondary"
+          >
+            Delete Account
+          </Button>
+        </div>
+        <div className="my-4 flex w-full flex-row justify-between px-2">
+          <div>
+            <div className="flex flex-col gap-1">
+              {/* <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Ads Posted:</label>
                   <p className="text-primary-foreground">155</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Member Since:</label>
-                  <p className="text-primary-foreground">Sept 20, 2022</p>
-                </article>
-              </div>
-
-              <Button
-                onClick={(event) =>
-                  confirmPopup({
-                    target: event.currentTarget,
-                    message: 'Do you want to delete this user?',
-                    icon: 'pi pi-info-circle',
-                    defaultFocus: 'reject',
-                    acceptClassName: 'bg-green-500 text-white',
-                    accept: async () => popup.data && (await DeleteUser(popup.data._id)),
-                  })
-                }
-                className="mt-12 !px-8 text-primary"
-                variant="secondary"
-              >
-                Delete Account
-              </Button>
+                </article> */}
             </div>
-            <div>
-              <div className="flex flex-col gap-1">
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Last Name:</label>
-                  <p className="text-primary-foreground">{popup.data?.lastName}</p>
-                  <p className="text-primary-foreground">{popup.data?.lastName}</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Username:</label>
-                  <p className="text-primary-foreground">david@ayomide</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Phone Number:</label>
-                  <p className="text-primary-foreground">{popup.data?.phoneNumber}</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
+
+            {/* </div>
+          <div> */}
+            {/* <div className="flex flex-col gap-1">
+              <article className="flex flex-row items-center gap-1">
+                <label className="block text-accent">Last Name:</label>
+                <p className="text-primary-foreground">{popup.data?.lastName}</p>
+              </article> */}
+
+            {/* <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Reports:</label>
                   <p className="text-primary-foreground">10</p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Total Views:</label>
-                  <p className="text-primary-foreground">1535</p>
+                  <p className="text-primary-foreground">{}</p>
                 </article>
                 <article className="flex flex-row items-center gap-1">
                   <label className="block text-accent">Total Likes</label>
                   <p className="text-primary-foreground">205</p>
-                </article>
-              </div>
-
-              {popup.data?.status === 'active' && (
-                <Button
-                  onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
-                  className="mt-12 !px-8"
-                  variant="primary"
-                >
-                  Restrict Account
-                </Button>
-              )}
-
-              {popup.data?.status === 'restricted' && (
-                <Button
-                  onClick={(e) =>
-                    confirmPopup({
-                      target: e.currentTarget,
-                      message: 'Do you want to restrict this user?',
-                      icon: 'pi pi-info-circle',
-                      defaultFocus: 'reject',
-                      acceptClassName: 'bg-green-500 text-white',
-                      accept: async () =>
-                        popup.data && (await manage(popup.data?._id, 'activate')),
-                    })
-                  }
-                  className="mt-12 !px-8"
-                  variant="primary"
-                >
-                  Unrestrict Account
-                </Button>
-              )}
-            </div>
+                </article> */}
+            {/* </div> */}
           </div>
-        </main>
-      </Dialog>
+        </div>
+        {/* </main> */}
+      </Modal>
     </div>
   );
 };

@@ -18,7 +18,7 @@ const Payments = () => {
     try {
       const fetchedPayments = await getPayments(query);
       setPayments(fetchedPayments.payments);
-      console.log(fetchedPayments);
+      // console.log(fetchedPayments);
     } catch (err) {
       setError(`Failed to load reports ${err}`);
     } finally {

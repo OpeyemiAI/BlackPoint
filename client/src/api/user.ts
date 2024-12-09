@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-catch */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from './axiosApi';
 
@@ -172,9 +173,14 @@ export const getAnalytics = async () => {
   }
 };
 
-export const reportUser = async (description: string, files: File[]) => {
+export const reportUser = async (
+  reported: string,
+  description: string,
+  files: File[]
+) => {
   const formData = new FormData();
   files.forEach((image) => formData.append('files', image));
+  formData.append('reportedUser', reported);
   formData.append('description', description);
 
   try {
@@ -252,6 +258,7 @@ export const getBanks = async () => {
 
     return response.data.data;
   } catch (error) {
-    console.log('Cannot fetch available banks', error);
+    // console.log('Cannot fetch available banks', error);
+    throw error;
   }
 };

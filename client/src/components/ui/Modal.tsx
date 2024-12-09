@@ -29,7 +29,7 @@ export const Modal: React.FC<ModalProps> = ({
       document.body.style.overflow = 'hidden';
       // console.log({ focus: modalContentRef });
       if (modalContentRef.current) {
-        console.log({ focus: modalContentRef.current.focus() });
+        // console.log({ focus: modalContentRef.current.focus() });
         modalContentRef.current.focus();
       }
     } else {

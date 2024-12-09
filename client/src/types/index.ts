@@ -127,6 +127,7 @@ export interface Report {
   title: string;
   description: string;
   proof: string[];
+  status: 'pending' | 'resolved' | 'dismissed';
   postedBy: {
     _id: string;
     firstName: string;
@@ -141,6 +142,7 @@ export interface Report {
     createdAt: string;
     updatedAt: string;
   };
+  reportedUser: User;
   createdAt: string;
   updatedAt: string;
 }

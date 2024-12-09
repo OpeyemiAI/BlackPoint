@@ -4,6 +4,9 @@ export const reportSchema = Joi.object({
   description: Joi.string().required().messages({
     'string.empty': 'Description is required.',
   }),
+  reportedUser: Joi.string().required().messages({
+    'string.empty': 'Reported user is required.',
+  }),
   // files: Joi.array()
   //   .items(
   //     Joi.string().uri().messages({
@@ -19,4 +22,5 @@ export const reportSchema = Joi.object({
 
 export const reportSchemaPartial = Joi.object({
   description: Joi.string().optional(),
+  status: Joi.string().valid('resolved', 'dismissed'),
 });

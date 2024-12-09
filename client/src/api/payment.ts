@@ -1,6 +1,7 @@
 import { api } from './axiosApi';
 
 export const getPayments = async (query: string | undefined) => {
+  // eslint-disable-next-line no-useless-catch
   try {
     const response = await api.get(`/payments?${query}`);
     if (!response.data.success) {
@@ -8,7 +9,7 @@ export const getPayments = async (query: string | undefined) => {
     }
     return response.data.data;
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     throw error;
   }
 };

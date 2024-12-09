@@ -10,7 +10,6 @@ import mailService from './mail.service';
 import { BankModel } from '../models/banks';
 import { ActivityModel } from '../models/activities';
 import { ReportModel } from '../models/reports';
-import { ConversationModel, MessageModel } from '../models/message';
 
 export default class UserService {
   async getUserById(userId: string) {
@@ -21,11 +20,19 @@ export default class UserService {
 
   async getUser(userId: string, { includeTrades }: { includeTrades: boolean }) {
     try {
-      const user = await UserModel.findById(userId);
+      const user = await UserModel.findById(userId).populate(
+        'subscription',
+        'status type'
+      );
 
       if (user) {
         const userReviewsCount = await RatingModel.countDocuments({ user: userId });
         const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
+        const reportsCount = await ReportModel.countDocuments({ reportedUser: userId });
+        const totalTradesViews = await TradeModel.aggregate([
+          { $match: { postedBy: userId } },
+          { $group: { _id: null, views: { $sum: '$views' } } },
+        ]);
 
         if (includeTrades) {
           const trades = await TradeModel.find({ postedBy: userId }).populate('postedBy');
@@ -37,7 +44,13 @@ export default class UserService {
           };
         }
 
-        return { user, reviewCount: userReviewsCount, tradesCount: tradesReviewCount };
+        return {
+          user,
+          reviewCount: userReviewsCount,
+          tradesCount: tradesReviewCount,
+          reportsCount,
+          totalTradesViews: totalTradesViews[0] ? totalTradesViews[0].views : 0,
+        };
       }
     } catch (error) {
       console.log(error);

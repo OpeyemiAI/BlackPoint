@@ -4,6 +4,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary';
   className?: string;
   loading?: boolean;
+  disabled?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -11,6 +12,7 @@ const Button: React.FC<ButtonProps> = ({
   className = '',
   children,
   loading = false,
+  disabled = false,
   ...props
 }) => {
   const baseStyles =
@@ -24,8 +26,8 @@ const Button: React.FC<ButtonProps> = ({
     <button
       className={`${baseStyles} ${variantStyles} ${className} ${
         loading ? 'cursor-not-allowed opacity-50' : ''
-      }`}
-      disabled={loading || props.disabled}
+      } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+      disabled={loading}
       {...props}
     >
       {loading ? (

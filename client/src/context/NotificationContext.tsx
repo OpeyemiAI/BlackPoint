@@ -33,7 +33,8 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 
   const markAsRead = async (notificationId: string) => {
     const response = await api.patch(`/user/notifications/${notificationId}`);
-    console.log({ response });
+    // console.log({ response });
+    return response.data;
     setNotifications((prev) =>
       prev.map((notif) =>
         notif._id === notificationId ? { ...notif, read: true } : notif
@@ -42,10 +43,10 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    console.log('Running the notification useEffect');
+    // console.log('Running the notification useEffect');
     if (socket) {
       socket.on('new_notification', (notification: Notification) => {
-        console.log('Received new notification:', notification);
+        // console.log('Received new notification:', notification);
         addNotification(notification);
       });
 

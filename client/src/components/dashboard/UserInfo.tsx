@@ -201,7 +201,11 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
 
     setLoading(true);
     try {
-      const { message } = await reportUser(reportFields.description, reportFields.images);
+      const { message } = await reportUser(
+        userData._id,
+        reportFields.description,
+        reportFields.images
+      );
       toast.success(message);
     } catch (error) {
       toast.error(`${error}` || 'Something went wrong');
@@ -238,7 +242,7 @@ const UserInfo = ({ closeView, userData }: UserInfoProps) => {
         const data = await getUser(userData._id);
         setFetchedData(data);
       } catch (err) {
-        console.log(err);
+        toast.error(`${err}` || 'Failed to fetch user data');
       }
     };
 

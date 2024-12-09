@@ -107,8 +107,10 @@ export interface IMessage extends Document {
 }
 
 export interface IReports extends Document {
+  reportedUser: Schema.Types.ObjectId;
   title: string;
   description: string;
+  status: 'pending' | 'resolved' | 'dismissed';
   proof?: Express.Multer.File;
   postedBy: Schema.Types.ObjectId;
 }

@@ -63,7 +63,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
         // Send queued messages on reconnect
         Object.entries(messageQueue).forEach(([conversationId, queuedMessages]) => {
-          console.log({ conversationId, queuedMessages });
+          // console.log({ conversationId, queuedMessages });
           queuedMessages.forEach((message) => {
             socket.emit('send_message', { conversationId, ...message });
           });
@@ -114,12 +114,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const onMessageReceived = (callback: (message: Message) => void) => {
-    console.log('This happened - New message');
+    // console.log('This happened - New message');
     socket.on('receive_message', callback);
   };
 
   const onNotificationReceived = (callback: (message: Message) => void) => {
-    console.log('This happened - New notification');
+    // console.log('This happened - New notification');
     socket.on('new_notification', callback);
   };
 

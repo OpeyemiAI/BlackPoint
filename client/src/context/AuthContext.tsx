@@ -104,7 +104,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return data.data;
     } catch (error: any) {
-      console.log(error);
+      // console.log(error);
       if (error.response) {
         throw new Error(error.response.data.message || 'An error occurred.');
       } else {

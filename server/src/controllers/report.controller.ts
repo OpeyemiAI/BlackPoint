@@ -40,6 +40,7 @@ export default class ReportController extends BaseController {
     const report = await this.reportService.createReport((req as any).user.id, {
       files: req.files as Express.Multer.File[],
       description: req.body.description,
+      reportedUser: req.body.reportedUser,
     });
     this.success(res, 'Report created', 201, report);
   }

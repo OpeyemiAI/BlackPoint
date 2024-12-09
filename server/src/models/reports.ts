@@ -7,9 +7,19 @@ const reportSchema = new Schema<IReports>(
       type: String,
       required: true,
     },
+    reportedUser: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
     proof: {
       type: [String],
       required: false,
+    },
+    status: {
+      type: String,
+      enum: ['pending', 'resolved', 'dismissed'],
+      default: 'pending',
     },
     postedBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },

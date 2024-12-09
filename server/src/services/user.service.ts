@@ -29,6 +29,10 @@ export default class UserService {
         const userReviewsCount = await RatingModel.countDocuments({ user: userId });
         const tradesReviewCount = await TradeModel.countDocuments({ postedBy: userId });
         const reportsCount = await ReportModel.countDocuments({ reportedUser: userId });
+        const totalTradesViews = await TradeModel.aggregate([
+          { $match: { postedBy: userId } },
+          { $group: { _id: null, views: { $sum: '$views' } } },
+        ]);
 
         if (includeTrades) {
           const trades = await TradeModel.find({ postedBy: userId }).populate('postedBy');
@@ -36,12 +40,17 @@ export default class UserService {
             user,
             reviewCount: userReviewsCount,
             tradesCount: tradesReviewCount,
-            reportsCount,
             trades,
           };
         }
 
-        return { user, reviewCount: userReviewsCount, tradesCount: tradesReviewCount };
+        return {
+          user,
+          reviewCount: userReviewsCount,
+          tradesCount: tradesReviewCount,
+          reportsCount,
+          totalTradesViews: totalTradesViews[0] ? totalTradesViews[0].views : 0,
+        };
       }
     } catch (error) {
       console.log(error);

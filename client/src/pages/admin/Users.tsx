@@ -16,6 +16,8 @@ import { Modal } from '@/components/ui/Modal';
 interface UsersProps extends User {
   reviewCount: number;
   tradesCount: number;
+  reportsCount: number;
+  totalTradesViews: number;
 }
 
 const Users = () => {
@@ -139,9 +141,19 @@ const Users = () => {
   const handleRowDoubleClick = async (user: User) => {
     try {
       // setLoading(true);
-      const { user: userData, reviewCount, tradesCount } = await getUser(user._id);
-      console.log({ userData });
-      setPopup({ visible: true, data: { ...userData, reviewCount, tradesCount } });
+      const {
+        user: userData,
+        reportsCount,
+        reviewCount,
+        totalTradesViews,
+        tradesCount,
+      } = await getUser(user._id);
+      console.log('Response is ', await getUser(user._id));
+      console.log({ reportsCount, reviewCount, totalTradesViews, tradesCount });
+      setPopup({
+        visible: true,
+        data: { ...userData, reportsCount, reviewCount, totalTradesViews, tradesCount },
+      });
     } catch (err) {
       toast.current?.show({
         severity: 'error',
@@ -379,31 +391,39 @@ const Users = () => {
 
           <div className="flex w-full justify-between">
             <article className="flex flex-row items-center gap-1">
-              <label className="block text-accent">Reports:</label>
-              <p className="text-primary-foreground">{popup.data?.tradesCount}</p>
-            </article>
-            <article className="flex flex-row items-center gap-1">
-              <label className="block text-accent">Total Views:</label>
-              <p className="text-primary-foreground">{10}</p>
-            </article>
-          </div>
-          <div className="flex w-full justify-between">
-            <article className="flex flex-row items-center gap-1">
-              <label className="block text-accent">Total Likes</label>
-              <p className="text-primary-foreground">205</p>
+              <label className="block text-accent">Total Trades:</label>
+              <p className="text-primary-foreground">{popup.data?.tradesCount || 0}</p>
             </article>
 
             <article className="flex flex-row items-center gap-1">
-              <label className="block text-accent">Member Since:</label>
+              <label className="block text-accent">Total Trade Views:</label>
               <p className="text-primary-foreground">
-                {popup.data?.createdAt &&
-                  new Date(popup.data?.createdAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                  })}
+                {popup.data?.totalTradesViews || 0}
               </p>
             </article>
           </div>
+
+          <div className="flex w-full justify-between">
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Total Reports:</label>
+              <p className="text-primary-foreground">{popup.data?.reportsCount || 0}</p>
+            </article>
+
+            <article className="flex flex-row items-center gap-1">
+              <label className="block text-accent">Total Reviews</label>
+              <p className="text-primary-foreground">{popup.data?.reviewCount || 0}</p>
+            </article>
+          </div>
+          <article className="flex flex-row items-center gap-1">
+            <label className="block text-accent">Member Since:</label>
+            <p className="text-primary-foreground">
+              {popup.data?.createdAt &&
+                new Date(popup.data?.createdAt).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                })}
+            </p>
+          </article>
         </div>
         <div className="mt-4 flex flex-wrap justify-between space-y-1 px-4">
           {popup.data?.status === 'active' && (

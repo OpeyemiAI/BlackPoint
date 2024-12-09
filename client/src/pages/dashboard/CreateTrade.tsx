@@ -31,6 +31,7 @@ interface Trade {
   currency: string;
   minRate: string;
   maxRate: string;
+  trade_currency: string;
   paymentMode: string;
   paymentFrom: string;
   description: string;
@@ -49,6 +50,7 @@ const CreateTrade = () => {
     maxRate: '',
     paymentMode: '',
     paymentFrom: '',
+    trade_currency: '',
     description: '',
   };
   const navigate = useNavigate();
@@ -72,6 +74,7 @@ const CreateTrade = () => {
             minRate,
             maxRate,
             paymentMode,
+            trade_currency,
             description,
             paymentFrom,
           } = fetchedTrade;
@@ -81,6 +84,7 @@ const CreateTrade = () => {
             minRate,
             maxRate,
             paymentFrom,
+            trade_currency,
             paymentMode,
             description,
           });
@@ -238,6 +242,18 @@ const CreateTrade = () => {
             />
           </Label>
 
+          <Label id="trade_currency" text="Trade Currency" htmlFor="trade_currency">
+            <Input
+              id="trade_currency"
+              name="trade_currency"
+              type="text"
+              placeholder="NGN"
+              maxLength={3}
+              value={trade.trade_currency}
+              onChange={handleInputChange}
+            />
+          </Label>
+
           <Label id="limit" text="Limit (Min - Max)" htmlFor="limit"></Label>
           <div className="flex-center gap-[5%]">
             <Input
@@ -245,7 +261,7 @@ const CreateTrade = () => {
               name="minRate"
               min={0}
               type="number"
-              placeholder="NGN 1500/$"
+              placeholder={`${trade.trade_currency.toUpperCase()} 1500/$`}
               value={trade.minRate}
               onChange={handleInputChange}
               className="w-full"
@@ -255,7 +271,7 @@ const CreateTrade = () => {
               id="maxRate"
               name="maxRate"
               type="number"
-              placeholder="NGN 1600/$"
+              placeholder={`${trade.trade_currency.toUpperCase()} 1600/$`}
               value={trade.maxRate}
               onChange={handleInputChange}
             />

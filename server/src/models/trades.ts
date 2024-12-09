@@ -7,6 +7,7 @@ const tradeSchema = new Schema<ITrade>(
     description: { type: String, required: true },
     posted_at: { type: Date, required: true, default: Date.now },
     status: { type: String, enum: ['draft', 'published', 'expired'], default: 'draft' },
+    trade_currency: { type: String, required: true, default: 'USD' },
     minRate: { type: String, required: true },
     maxRate: { type: String, required: true },
     views: { type: Number, default: 0 },

@@ -29,6 +29,7 @@ export class Application {
       config.frontendUrl,
       'http:localhost:5173',
       'http:92.112.180.64',
+      'https://blackpoint.vercel.app/',
       'https://blackpoint.market',
       'http://www.blackpoint.market',
     ];

@@ -102,7 +102,8 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
         <span className="">{trade.currency}</span>
         {/* {' - '} */}
         <span className="font-medium">
-          Limit: {trade.minRate} - {trade.maxRate}
+          Limit: {trade.trade_currency} {trade.minRate} - {trade.trade_currency}{' '}
+          {trade.maxRate}
         </span>
       </div>
       <p className="my-2 line-clamp-5 break-words text-gray-500 max-md:text-sm">

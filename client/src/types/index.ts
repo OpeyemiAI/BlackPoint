@@ -23,6 +23,7 @@ export interface Trade {
   title: string;
   description: string;
   posted_at: string;
+  trade_currency: string;
   status: string;
   minRate: string;
   maxRate: string;

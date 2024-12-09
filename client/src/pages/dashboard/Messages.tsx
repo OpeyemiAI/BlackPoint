@@ -68,6 +68,18 @@ const Messages = () => {
             ) : (
               conversations
                 .filter((conversation) => conversation.lastMessage)
+                .sort((a, b) => {
+                  if (a.lastMessage && b.lastMessage) {
+                    return (
+                      new Date(b.lastMessage.timestamp).getTime() -
+                      new Date(a.lastMessage.timestamp).getTime()
+                    );
+                  } else if (a.lastMessage) {
+                    return -1;
+                  } else {
+                    return 1;
+                  }
+                })
                 .map((conversation) =>
                   conversation.participants
                     .filter((participant) => participant._id !== user?._id)

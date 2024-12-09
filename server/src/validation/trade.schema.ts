@@ -9,6 +9,10 @@ export const tradeSchema = Joi.object({
     'string.base': 'Description must be a string',
     'string.empty': 'Description is required',
   }),
+  trade_currency: Joi.string().required().messages({
+    'string.base': 'Trade currency must be a string',
+    'string.empty': 'Trade currency is required',
+  }),
   status: Joi.string()
     .valid('draft', 'published', 'expired')
     .default('draft')

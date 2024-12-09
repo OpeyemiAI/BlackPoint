@@ -15,10 +15,16 @@ export default class SocketIOService {
   constructor(server: any) {
     this.io = new Server(server, {
       cors: {
-        origin: config.frontendUrl,
+        origin: [
+          config.frontendUrl,
+          'http://localhost:5173',
+          'https://blackpoint.market',
+          'http://www.blackpoint.market',
+        ],
         methods: ['GET', 'POST'],
         credentials: true,
       },
+      transports: ['websocket', 'polling'],
     });
     this.messageService = new MessageService();
     this.notificationService = new NotificationService();

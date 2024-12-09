@@ -10,7 +10,6 @@ import { ArrowLeft, EllipsisIcon, PhoneIcon, SendIcon } from '@/assets/svg';
 import { useSocket } from '@/hooks/useSocket';
 import { Modal } from '../ui/Modal';
 import Loader from '@/pages/Loader';
-
 import { Tooltip } from 'primereact/tooltip';
 
 interface ChatProps {
@@ -45,7 +44,8 @@ const MessageBubble = ({ message, isSentByUser }: MessageBubbleProps) => {
 
 const Chat = ({ conversation, closeView }: ChatProps) => {
   const { user } = useAuth();
-  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived } = useSocket();
+  const { socket, joinChat, leaveChat, sendMessage, onMessageReceived, isConnected } =
+    useSocket();
   const {
     selectedParticipant: receiver,
     conversations,
@@ -54,7 +54,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
   } = useChat();
   const [messageText, setMessageText] = useState<string>('');
   const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -75,7 +75,8 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     }
 
     if (conversation) {
-      setLoading(true);
+      // alert('Loading...');
+      // setLoading(true);
       fetchMessages();
       joinChat(conversation._id);
     }
@@ -83,7 +84,8 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
     return () => {
       leaveChat(conversation._id);
     };
-  }, [conversation, joinChat, leaveChat]);
+  }, []);
+  // }, [conversation, joinChat, leaveChat]);
 
   useEffect(() => {
     const handleMessageReceive = (newMessage: Message) => {
@@ -162,7 +164,7 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               </div>
             </div>
 
-            <div className="relative flex flex-row gap-4">
+            <div className="relative flex flex-row items-center gap-4">
               <a onClick={() => setIsOpen(true)}>
                 <PhoneIcon className="h-6" />
               </a>
@@ -210,14 +212,11 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
                   )}
                 </div>
               </Modal>
-
               <Tooltip target=".ellipsisIcon" />
-
               <EllipsisIcon
                 className="ellipsisIcon h-6 cursor-pointer"
                 onClick={() => setShowTooltip(!showTooltip)}
               />
-
               {showTooltip && receiver?.phoneNumber && (
                 <div className="absolute -top-8 right-0 z-10 w-max rounded-md bg-gray-800 p-2 text-xs text-white shadow-md">
                   {receiver.phoneNumber}
@@ -250,10 +249,22 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               onKeyUp={(e) => e.key === 'Enter' && handleSendMessage()}
             />
             <Button className="flex-center">
-              <SendIcon className="h-6" onClick={handleSendMessage} />
+              <SendIcon className="h-6" onClick={() => handleSendMessage()} />
               Send
             </Button>
           </section>
+
+          {!isConnected && (
+            <div className="fixed bottom-2 left-2 w-fit rounded-sm bg-red-600 px-4 py-2 text-xs text-white">
+              Chat Not Connected,{' '}
+              <span
+                className="cursor-pointer underline"
+                onClick={() => window.location.reload()}
+              >
+                please reload
+              </span>
+            </div>
+          )}
         </div>
       )}
     </aside>

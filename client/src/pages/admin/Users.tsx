@@ -188,11 +188,6 @@ const Users = () => {
           <img />
           <h1>All Users</h1>
         </div>
-
-        {/* <Button variant="secondary" className="h-fit !py-1 px-6 text-primary">
-          <img />
-          Filter
-        </Button> */}
       </header>
 
       <section className="mt-4 h-full rounded-md border px-2 py-4">
@@ -349,17 +344,7 @@ const Users = () => {
           setPopup({ visible: false, data: undefined });
         }}
         className="!w-full"
-
-        // draggable={false}
-        // header="Personal Details"
-        // visible={popup.visible}
-        // style={{ width: '50vw' }}
-        // onHide={() => {
-        //   if (!popup.visible) return;
-        //   setPopup({ visible: false, data: undefined });
-        // }}
       >
-        {/* <main className="grid place-items-center"> */}
         <img
           draggable={false}
           src={popup.data?.profilePicture}
@@ -429,7 +414,6 @@ const Users = () => {
           {popup.data?.status === 'active' && (
             <Button
               onClick={(e) => popup.data?._id && confirmRestrict(e, popup.data._id)}
-              // className="mt-12 text-nowrap"
               variant="primary"
             >
               Restrict Account
@@ -449,7 +433,6 @@ const Users = () => {
                     popup.data && (await manage(popup.data?._id, 'activate')),
                 })
               }
-              // className="mt-12"
               variant="primary"
             >
               Unrestrict Account
@@ -472,39 +455,6 @@ const Users = () => {
             Delete Account
           </Button>
         </div>
-        <div className="my-4 flex w-full flex-row justify-between px-2">
-          <div>
-            <div className="flex flex-col gap-1">
-              {/* <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Ads Posted:</label>
-                  <p className="text-primary-foreground">155</p>
-                </article> */}
-            </div>
-
-            {/* </div>
-          <div> */}
-            {/* <div className="flex flex-col gap-1">
-              <article className="flex flex-row items-center gap-1">
-                <label className="block text-accent">Last Name:</label>
-                <p className="text-primary-foreground">{popup.data?.lastName}</p>
-              </article> */}
-
-            {/* <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Reports:</label>
-                  <p className="text-primary-foreground">10</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Total Views:</label>
-                  <p className="text-primary-foreground">{}</p>
-                </article>
-                <article className="flex flex-row items-center gap-1">
-                  <label className="block text-accent">Total Likes</label>
-                  <p className="text-primary-foreground">205</p>
-                </article> */}
-            {/* </div> */}
-          </div>
-        </div>
-        {/* </main> */}
       </Modal>
     </div>
   );

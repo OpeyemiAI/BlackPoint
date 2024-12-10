@@ -2,9 +2,10 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import UserController from '../controllers/user.controller';
 import { isAdmin, isAuthenticated } from '../middlewares/auth';
-import multer from 'multer';
+import upload from '../middlewares/upload';
+// import multer from 'multer';
 
-const upload = multer({ storage: multer.memoryStorage() });
+// const upload = multer({ storage: multer.memoryStorage() });
 
 class UserRoutes {
   router: Router;

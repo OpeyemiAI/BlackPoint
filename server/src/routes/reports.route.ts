@@ -2,9 +2,7 @@ import { Router } from 'express';
 import useWrapper from '../utils/wrapper';
 import { isAdmin, isAuthenticated } from '../middlewares/auth';
 import ReportController from '../controllers/report.controller';
-import multer from 'multer';
-
-const upload = multer({ storage: multer.memoryStorage() });
+import upload from '../middlewares/upload';
 
 class ReportsRoutes {
   router: Router;
@@ -23,7 +21,7 @@ class ReportsRoutes {
     // Create trade
     this.router.post(
       `${this.path}/create`,
-      // isAuthenticated,
+      isAuthenticated,
       upload.array('files', 10),
       useWrapper(this.reportController.createReport.bind(this.reportController))
     );
@@ -52,7 +50,7 @@ class ReportsRoutes {
     // Delete report
     this.router.delete(
       `${this.path}/:id`,
-      // isAuthenticated,
+      isAuthenticated,
       isAdmin,
       useWrapper(this.reportController.deleteReport.bind(this.reportController))
     );

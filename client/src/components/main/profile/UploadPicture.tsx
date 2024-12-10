@@ -149,7 +149,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
             <input
               id="image-upload"
               type="file"
-              accept="image/*"
+              accept=".jpg, .jpeg, .png"
               className="hidden"
               onChange={handleImageChange}
             />

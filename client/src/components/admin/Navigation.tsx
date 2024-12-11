@@ -54,7 +54,7 @@ const Navigation = () => {
   };
 
   return (
-    <nav className="relative h-screen overflow-hidden">
+    <nav className="relative flex h-screen flex-col overflow-auto">
       <Toast ref={toast} />
       <header className="mt-4 grid place-items-center p-4">
         <img src={Logo} alt="Blackpoint" />
@@ -67,31 +67,32 @@ const Navigation = () => {
           Add new Price
         </Button>
       </header>
-      <section className="mt-3 border-t pl-4 pt-3">
-        <div>
-          <h2 className="text-sm text-accent-foreground">MENU</h2>
+      <div className="flex flex-1 flex-col justify-between py-2">
+        <section className="mt-3 border-t pl-4 pt-3">
+          <div className="flex flex-col">
+            <h2 className="text-sm text-accent-foreground">MENU</h2>
 
-          <section className="mt-6 flex flex-col gap-2">
-            {adminNavItems.map((item) => {
-              const isActive = location.pathname === item.href;
-              return (
-                <Link key={item.href} to={item.href}>
-                  <Button
-                    variant="secondary"
-                    className={`${isActive ? 'border-r-2 text-primary' : 'border-r-0 text-primary-foreground'} flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-t-0`}
-                  >
-                    {item.icon && <item.icon />}
-                    <p>{item.text}</p>
-                  </Button>
-                </Link>
-              );
-            })}
-          </section>
-        </div>
-
+            <section className="mt-6 flex flex-col gap-2">
+              {adminNavItems.map((item) => {
+                const isActive = location.pathname === item.href;
+                return (
+                  <Link key={item.href} to={item.href}>
+                    <Button
+                      variant="secondary"
+                      className={`${isActive ? 'border-r-2 text-primary' : 'border-r-0 text-primary-foreground'} flex w-full flex-row items-center gap-4 rounded-none border-b-0 border-l-0 border-t-0`}
+                    >
+                      {item.icon && <item.icon />}
+                      <p>{item.text}</p>
+                    </Button>
+                  </Link>
+                );
+              })}
+            </section>
+          </div>
+        </section>
         <Button
           variant="secondary"
-          className="absolute bottom-10 flex w-full flex-row items-center gap-4 self-end rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
+          className="flex w-full flex-row items-center gap-4 self-end rounded-none border-b-0 border-l-0 border-r-0 border-t-0"
           onClick={() => {
             setIsLogoutModalOpen(true);
           }}
@@ -99,7 +100,7 @@ const Navigation = () => {
           <LogoutIcon />
           <p>Logout</p>
         </Button>
-      </section>
+      </div>
 
       <Dialog
         header="Add Price"

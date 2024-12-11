@@ -53,7 +53,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
         onBack();
       } catch {
         // toast.error(`${error}` || 'Error uploading profile picture');
-        toast.error('Error trying to upload profile picture, please try again.');
+        toast.error('Picture size is not supported, please try another picture.');
       } finally {
         setLoading(false);
       }

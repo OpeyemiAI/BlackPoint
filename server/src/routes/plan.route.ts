@@ -12,7 +12,7 @@ class PlanRoutes {
     this.router = Router();
     this.planController = new PlanController();
     this.path = '/plans';
-    // this.router.use(isAuthenticated);
+    this.router.use(isAuthenticated);
     this.initializeRoutes();
   }
 

@@ -84,7 +84,6 @@ class UserRoutes {
     this.router.post(
       `${this.path}/trades/:id/publish`,
       isAuthenticated,
-
       useWrapper(this.userController.publishTrade.bind(this.userController))
     );
 

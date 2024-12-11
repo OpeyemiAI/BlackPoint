@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import config from '..';
 
-
 // Connect to MongoDB
 const connectDB = async (): Promise<void> => {
   const mongodbUri = config.mongodbUri;
@@ -16,6 +15,7 @@ const connectDB = async (): Promise<void> => {
 
     console.log('🚀 Connected to MongoDB');
   } catch (error) {
+    console.log(error);
     console.error('❌Failed to connect to MongoDB');
     process.exit(1);
   }

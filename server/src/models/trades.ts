@@ -12,7 +12,7 @@ const tradeSchema = new Schema<ITrade>(
     maxRate: { type: String, required: true },
     views: { type: Number, default: 0 },
     likesCount: { type: Number, default: 0 },
-    paymentMode: { type: [String], required: true },
+    paymentMode: { type: String, required: true },
     paymentFrom: { type: String, required: true },
     currency: { type: String, required: true },
     postedBy: { type: Schema.Types.ObjectId, ref: 'User' },

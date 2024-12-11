@@ -38,7 +38,7 @@ export interface ITrade extends Document {
   maxRate: string;
   views: number;
   likesCount: number;
-  paymentMode: string[];
+  paymentMode: string;
   paymentFrom: string;
   currency: string;
   postedBy: Partial<IUser>;

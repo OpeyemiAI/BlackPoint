@@ -156,6 +156,7 @@ export default class UserController extends BaseController {
   async markNotificationAsRead(req: Request, res: Response) {
     const { notificationId } = req.params;
     const notification = await this.notificationService.markNotificationAsRead(
+      (req as any).user.id,
       notificationId
     );
     if (!notification) {

@@ -51,8 +51,9 @@ const UploadPicture: React.FC<UploadPictureProps> = ({
 
         // Return to the profile page
         onBack();
-      } catch (error) {
-        toast.error(`${error}` || 'Error uploading profile picture');
+      } catch {
+        // toast.error(`${error}` || 'Error uploading profile picture');
+        toast.error('Error trying to upload profile picture, please try again.');
       } finally {
         setLoading(false);
       }

@@ -1,7 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
 import { navItems } from '@/constants';
 import { useAuth } from '@/hooks/useAuth';
-import { useChat } from '@/hooks/useChat';
+import { useNotification } from '@/hooks/useNotification';
+import { useEffect, useState } from 'react';
+import { Notification } from '@/types';
 
 interface NavProps {
   showText?: boolean;
@@ -17,9 +19,12 @@ const Navigation = ({
   const location = useLocation();
 
   const { user } = useAuth();
-  const { unreadMessages } = useChat();
+  const { notifications } = useNotification();
+  const [unreadNotifications, setUnreadNotifications] = useState<Notification[]>([]);
 
-  // console.log({ unreadMessages });
+  useEffect(() => {
+    setUnreadNotifications(() => notifications.filter((notif) => !notif.isRead));
+  }, [notifications]);
 
   return (
     <nav
@@ -42,9 +47,16 @@ const Navigation = ({
                     {item.text}
                   </span>
                 )}
-                {item.text === 'Chats' && unreadMessages.length > 0 && (
-                  <span className="absolute right-1 top-1 inline-flex size-2.5 rounded-full bg-red-500 lg:right-24 lg:top-6"></span>
-                )}
+                {item.text.toLowerCase() === 'chats' &&
+                  unreadNotifications.length !== 0 && (
+                    <span className="absolute right-2 top-1 inline-block rounded-full bg-red-600 px-1 py-1 md:px-2">
+                      <p className="text-xs text-white">
+                        {unreadNotifications.length > 9
+                          ? '9+'
+                          : unreadNotifications.length}
+                      </p>
+                    </span>
+                  )}
               </Link>
             </li>
           );

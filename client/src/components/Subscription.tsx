@@ -8,17 +8,21 @@ import { useAuth } from '@/hooks/useAuth';
 import { Plan } from '@/types';
 import { getAllPlans } from '@/api/plans';
 import { useNavigate } from 'react-router-dom';
+import Loader from '@/pages/Loader';
 
 const Subscription = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isSubscribed } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [initLoading, setInitLoading] = useState(true);
   // const [reference, setReference] = useState('');
   // const [isTransactionComplete, setIsTransactionComplete] = useState(false);
   const [plans, setPlans] = useState<Plan[]>([]);
 
   useEffect(() => {
+    setInitLoading(true);
+
     // Fetch all available plans from backend
     if (
       user &&
@@ -36,6 +40,8 @@ const Subscription = () => {
         setPlans(fetchedPlans);
       } catch (error) {
         console.error('Error fetching plans:', error);
+      } finally {
+        setInitLoading(false);
       }
     };
 
@@ -45,13 +51,9 @@ const Subscription = () => {
   const handleSubscription = async (planId: string) => {
     setLoading(true);
     try {
-      // if (!isTransactionComplete) {
-      // const { access_code, order_id: reference } = await payForSubscription({ planId });
       const {
         data: { id: reference, invoice_url },
       } = await payForSubscription({ planId });
-
-      // setReference(reference);
 
       if (!reference || !invoice_url) {
         toast.error('Payment could not be processed.');
@@ -59,21 +61,6 @@ const Subscription = () => {
       }
 
       window.open(invoice_url, '_self');
-      // window.location.replace(invoice_url);
-      // const popup = new PaystackPop();
-      // popup.resumeTransaction(access_code);
-      // setIsTransactionComplete(true);
-      // } else {
-      //   const response = await verifySubscription(reference);
-      //   toast.success(response.message);
-      //   // Redirects the user after a successful subscription.
-      //   setTimeout(() => {
-      //     navigate('/dashboard', {
-      //       replace: true,
-      //     });
-      //   }, 1000);
-      // }
-      // setReference('');
     } catch (error) {
       console.error('Subscription error:', error);
       toast.error(`${error}`);
@@ -83,6 +70,8 @@ const Subscription = () => {
       }, 5000);
     }
   };
+
+  if (initLoading) return <Loader />;
 
   return (
     <div className="flex-center flex-1">

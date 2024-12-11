@@ -1,11 +1,19 @@
 import { BellIcon } from '@/assets/svg';
 import { useNotification } from '@/hooks/useNotification';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Notification } from '@/types';
 import NotificationModal from './NotificationsModal';
 
 export default function NotificationBell() {
   const { notifications } = useNotification();
   const [showNotifications, setShowNotifications] = useState<boolean>(false);
+  const [unreadNotifications, setUnreadNotifications] = useState<Notification[]>([]);
+
+  useEffect(() => {
+    setUnreadNotifications(() => {
+      return notifications.filter((notification) => !notification.isRead);
+    });
+  }, [notifications]);
 
   return (
     <>
@@ -14,8 +22,12 @@ export default function NotificationBell() {
         onClick={() => setShowNotifications((showNotifications) => !showNotifications)}
       >
         <BellIcon className="h-full w-full rounded-full bg-white p-2 text-primary" />
-        {notifications.length > 0 && (
-          <span className="absolute right-3 top-3 inline-block h-2 w-2 rounded-full bg-red-600"></span>
+        {unreadNotifications.length > 0 && (
+          <span className="absolute right-2 top-1 inline-block rounded-full bg-red-600 px-2 py-1">
+            <p className="text-xs text-white">
+              {unreadNotifications.length > 9 ? '9+' : unreadNotifications.length}
+            </p>
+          </span>
         )}
       </div>
       <NotificationModal

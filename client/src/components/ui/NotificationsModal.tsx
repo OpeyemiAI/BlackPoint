@@ -70,28 +70,32 @@ const NotificationModal = ({
 
         <div className="mt-4 max-h-[87dvh] space-y-2 overflow-y-auto rounded-lg md:max-h-96">
           {notifications.length > 0 ? (
-            notifications.map((notification) => (
-              <div className="rounded-lg bg-white p-3" key={notification._id}>
-                <div className="flex flex-row items-center gap-2">
-                  <img src={Logo} className="h-5" />
-                  <h6 className="font-medium">{notification.title}</h6>
+            notifications.map((notification) => {
+              return (
+                <div className="rounded-lg bg-white p-3" key={notification._id}>
+                  <div className="flex flex-row items-center gap-2">
+                    <img src={Logo} className="h-5" />
+                    <h6 className="font-medium">{notification.title}</h6>
+                  </div>
+                  <p className="mt-2 border-b pb-4 text-sm leading-tight">
+                    {notification.message}
+                  </p>
+                  <div className="flex-between">
+                    <span className="text-xs font-medium text-accent-foreground">
+                      {format(new Date(notification.date), 'MMM dd, yyyy hh:mmaa')}
+                    </span>
+                    {!notification.isRead && (
+                      <span
+                        className="cursor-pointer text-xs text-primary"
+                        onClick={() => markAsRead(notification._id)}
+                      >
+                        Mark as read
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <p className="mt-2 border-b pb-4 text-sm leading-tight">
-                  {notification.message}
-                </p>
-                <div className="flex-between">
-                  <span className="text-xs font-medium text-accent-foreground">
-                    {format(new Date(notification.date), 'MMM dd, yyyy hh:mmaa')}
-                  </span>
-                  <span
-                    className="cursor-pointer text-xs text-primary"
-                    onClick={() => markAsRead(notification._id)}
-                  >
-                    Mark as read
-                  </span>
-                </div>
-              </div>
-            ))
+              );
+            })
           ) : (
             <p className="py-4 text-center text-gray-500">No new notifications</p>
           )}

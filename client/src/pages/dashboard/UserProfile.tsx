@@ -36,7 +36,7 @@ const UserProfile = () => {
     fetchUser();
   }, []);
 
-  if (loading) <Loader />;
+  if (loading) return <Loader />;
 
   if (error)
     Navigate('/404', {

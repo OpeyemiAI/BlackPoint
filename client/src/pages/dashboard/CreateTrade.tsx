@@ -131,7 +131,7 @@ const CreateTrade = () => {
       !trade.currency ||
       !trade.minRate ||
       !trade.maxRate ||
-      trade.paymentMode.length === 0 ||
+      !trade.paymentMode ||
       !trade.description
     ) {
       setError('Please fill in all fields');
@@ -154,15 +154,9 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await updateTrade(tradeId, {
-            ...trade,
-            paymentMode: trade.paymentMode,
-          });
+          await updateTrade(tradeId, trade);
         } else {
-          await saveTrade({
-            ...trade,
-            paymentMode: trade.paymentMode,
-          });
+          await saveTrade(trade);
         }
         toast.success('Trade saved as draft');
         resetForm();
@@ -184,15 +178,9 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await publishDraftTrade(tradeId, {
-            ...trade,
-            paymentMode: trade.paymentMode,
-          });
+          await publishDraftTrade(tradeId, trade);
         } else {
-          await publishTrade({
-            ...trade,
-            paymentMode: trade.paymentMode,
-          });
+          await publishTrade(trade);
         }
         toast.success('Trade created successfully');
         resetForm();
@@ -207,6 +195,8 @@ const CreateTrade = () => {
       setLoading(false);
     }
   };
+
+  console.log(trade);
 
   return (
     <div className="inner-container overflow-y-auto">
@@ -317,7 +307,7 @@ const CreateTrade = () => {
                   onChange={(e) =>
                     setTrade((prev) => ({
                       ...prev,
-                      paymentMode: e.target.value as string,
+                      paymentMode: e.target.value,
                     }))
                   }
                 />

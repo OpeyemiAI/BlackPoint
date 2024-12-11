@@ -32,14 +32,14 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   const unreadNotificationsCount = notifications.filter((notif) => !notif.isRead).length;
 
   const markAsRead = async (notificationId: string) => {
-    const response = await api.patch(`/user/notifications/${notificationId}`);
-    // console.log({ response });
-    return response.data;
-    setNotifications((prev) =>
-      prev.map((notif) =>
-        notif._id === notificationId ? { ...notif, read: true } : notif
-      )
-    );
+    await api.patch(`/user/notifications/${notificationId}`);
+
+    setNotifications((prev) => {
+      const updated = prev.map((notif) =>
+        notif._id === notificationId ? { ...notif, isRead: true } : notif
+      );
+      return updated;
+    });
   };
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import HeroImg from '@/assets/hero.png';
 import Faq from '@/components/main/Main/Faq';
 import HowItWorks from '@/components/main/Main/How-it-works';
 import Testimonials from '@/components/main/Main/Testimonials';
+import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
   return (
@@ -27,9 +28,11 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-8 flex flex-row items-center gap-2">
-              <Button className="px-16 py-3" variant="primary">
-                Get Started
-              </Button>
+              <Link to={'/login'}>
+                <Button variant="primary" className="px-8 py-3">
+                  Get Started
+                </Button>
+              </Link>
               {/* <AvatarGroup className="flex -space-x-4 overflow-hidden">
                 <Avatar
                   image="https://primefaces.org/cdn/primereact/images/avatar/amyelsner.png"

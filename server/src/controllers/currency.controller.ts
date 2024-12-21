@@ -22,7 +22,7 @@ export default class CurrencyController extends BaseController {
   }
 
   async getCurrencies(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, search = '', status } = req.query;
+    const { page = 1, limit = undefined, search = '', status } = req.query;
     const filter: any = {};
     if (status) {
       filter.status = status;
@@ -31,7 +31,7 @@ export default class CurrencyController extends BaseController {
       filter,
       String(search),
       Number(page),
-      Number(limit)
+      limit ? Number(limit) : undefined
     );
     this.success(res, 'Successfully retrieved currencies', 200, currencies);
   }

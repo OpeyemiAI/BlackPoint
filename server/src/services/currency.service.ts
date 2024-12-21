@@ -11,35 +11,48 @@ export default class CurrencyService {
   }
 
   async getCurrencies(
-    filter: any = {},
+    filter: Record<string, any> = {},
     search: string = '',
     page: number = 1,
-    limit: number = 10
-  ) {
-    if (search) {
-      filter = {
-        ...filter,
-        $or: [
-          { name: { $regex: search, $options: 'i' } },
-          { symbol: { $regex: search, $options: 'i' } },
-          { rate: { $regex: search, $options: 'i' } },
-        ],
+    limit?: number
+  ): Promise<{
+    currencies: any[];
+    total: number;
+    page: number;
+    pages: number;
+  }> {
+    try {
+      if (search) {
+        filter = {
+          ...filter,
+          $or: [
+            { name: { $regex: search, $options: 'i' } },
+            { symbol: { $regex: search, $options: 'i' } },
+            { rate: { $regex: search, $options: 'i' } },
+          ],
+        };
+      }
+
+      const query = CurrencyModel.find(filter).skip((page - 1) * (limit || 0));
+
+      if (limit && limit > 0) {
+        query.limit(limit);
+      }
+
+      const currencies = await query.exec();
+
+      // Count total matching records
+      const count = await CurrencyModel.countDocuments(filter);
+
+      return {
+        currencies,
+        total: count,
+        page,
+        pages: limit ? Math.ceil(count / limit) : 1,
       };
+    } catch (error: any) {
+      throw new Error(`Error fetching currencies: ${error.message}`);
     }
-
-    const currencies = await CurrencyModel.find(filter)
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .exec();
-
-    const count = await CurrencyModel.countDocuments(filter);
-
-    return {
-      currencies,
-      total: count,
-      page,
-      pages: Math.ceil(count / limit),
-    };
   }
 
   async createCurrency(payload: ICurrency) {

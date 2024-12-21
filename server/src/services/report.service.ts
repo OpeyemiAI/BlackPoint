@@ -13,7 +13,7 @@ export default class ReportService {
     return null;
   }
 
-  async getReports(search = '', page: number = 1, limit: number = 10) {
+  async getReports(search = '', page: number = 1, limit?: number) {
     let filter = {};
 
     if (search) {
@@ -26,12 +26,16 @@ export default class ReportService {
       };
     }
 
-    const reports = await ReportModel.find(filter)
+    const query = ReportModel.find(filter)
       .populate('postedBy')
       .populate('reportedUser')
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .exec();
+      .skip((page - 1) * (limit || 0));
+
+    if (limit && limit > 0) {
+      query.limit(limit);
+    }
+
+    const reports = await query.exec();
 
     const count = await ReportModel.countDocuments(filter);
 
@@ -39,7 +43,7 @@ export default class ReportService {
       reports,
       total: count,
       page,
-      pages: Math.ceil(count / limit),
+      pages: limit ? Math.ceil(count / limit) : 1,
     };
   }
 

@@ -30,7 +30,7 @@ export default class TradeController extends BaseController {
   async getTrades(req: Request, res: Response): Promise<any> {
     const {
       page = 1,
-      limit = 10,
+      limit = undefined,
       q: search = '',
       status = 'published',
       state = '',
@@ -48,7 +48,7 @@ export default class TradeController extends BaseController {
         subscriptionType: String(subscriptionType),
       },
       Number(page),
-      Number(limit)
+      limit ? Number(limit) : undefined
     );
     this.success(res, 'Successfully retrieved trades', 200, trades);
   }

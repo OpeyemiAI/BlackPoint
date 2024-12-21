@@ -155,7 +155,7 @@ export default class UserService {
     filter: any = {},
     search: string = '',
     page: number = 1,
-    limit: number = 10
+    limit?: number
   ) {
     if (search) {
       filter = {
@@ -169,18 +169,22 @@ export default class UserService {
       };
     }
 
-    const users = await UserModel.find(filter)
+    const query = UserModel.find(filter)
       .populate('subscription')
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .exec();
+      .skip((page - 1) * (limit || 0));
+
+    if (limit && limit > 0) {
+      query.limit(limit);
+    }
+
+    const users = await query.exec();
     const count = await UserModel.countDocuments(filter);
 
     return {
       users,
       total: count,
       page,
-      pages: Math.ceil(count / limit),
+      pages: limit ? Math.ceil(count / limit) : 1,
     };
   }
 

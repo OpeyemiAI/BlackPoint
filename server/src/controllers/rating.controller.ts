@@ -12,9 +12,12 @@ export default class RatingController extends BaseController {
   }
 
   async getRatings(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10 } = req.query;
+    const { page = 1, limit = undefined } = req.query;
 
-    const ratings = await this.ratingService.getRatings(Number(page), Number(limit));
+    const ratings = await this.ratingService.getRatings(
+      Number(page),
+      limit ? Number(limit) : undefined
+    );
     this.success(res, 'Successfully retrieved ratings', 200, ratings);
   }
 

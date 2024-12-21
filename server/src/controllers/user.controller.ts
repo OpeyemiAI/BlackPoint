@@ -74,12 +74,12 @@ export default class UserController extends BaseController {
   }
 
   async getUsers(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, search = '' } = req.query;
+    const { page = 1, limit = undefined, search = '' } = req.query;
     const users = await this.userService.getUsers(
       {},
       String(search),
       Number(page),
-      Number(limit)
+      limit ? Number(limit) : undefined
     );
     this.success(res, 'Successfully retrieved users', 200, users);
   }

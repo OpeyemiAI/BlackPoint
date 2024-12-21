@@ -25,7 +25,7 @@ export default class TradeService {
       sortOrder?: 'asc' | 'desc';
     },
     page: number = 1,
-    limit: number = 10
+    limit?: number
   ) {
     const filter: any = {};
 
@@ -51,7 +51,7 @@ export default class TradeService {
     // const sortOrder = query.sortOrder === 'asc' ? 1 : -1;
     // const sortOptions = { [sortField]: sortOrder };
 
-    const trades = await TradeModel.find(filter)
+    const tradesQuery = TradeModel.find(filter)
       .populate({
         path: 'postedBy',
         populate: {
@@ -59,9 +59,13 @@ export default class TradeService {
         },
       })
       // .sort(sortOptions)
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .exec();
+      .skip((page - 1) * (limit || 0));
+
+    if (limit && limit > 0) {
+      tradesQuery.limit(limit);
+    }
+
+    const trades = await tradesQuery.exec();
 
     const count = await TradeModel.countDocuments(filter);
 
@@ -69,7 +73,7 @@ export default class TradeService {
       trades,
       total: count,
       page,
-      pages: Math.ceil(count / limit),
+      pages: limit ? Math.ceil(count / limit) : 1,
     };
   }
 

@@ -28,7 +28,7 @@ export default class PaymentService {
     endDate: any,
     range: any,
     page: number = 1,
-    limit: number = 10
+    limit?: number
   ) {
     let filter: any = {};
     // Date Filters
@@ -55,13 +55,17 @@ export default class PaymentService {
 
     const query = PaymentModel.find(filter);
 
-    const payments = await query
+    const paymentsQuery = query
       .populate('user')
-      .skip((page - 1) * limit)
-      .limit(limit)
+      .skip((page - 1) * (limit || 0))
       .sort({ transactionDate: -1 }) // Sort by most recent
-      .populate('user', '_id firstName lastName')
-      .exec();
+      .populate('user', '_id firstName lastName');
+
+    if (limit && limit > 0) {
+      paymentsQuery.limit(limit);
+    }
+
+    const payments = await paymentsQuery.exec();
 
     const count = await PaymentModel.countDocuments(filter);
 
@@ -69,7 +73,7 @@ export default class PaymentService {
       payments,
       total: count,
       page,
-      pages: Math.ceil(count / limit),
+      pages: limit ? Math.ceil(count / limit) : 1,
     };
   }
 

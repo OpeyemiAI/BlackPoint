@@ -12,7 +12,7 @@ export default class ReportController extends BaseController {
   }
 
   async getReports(req: Request, res: Response): Promise<any> {
-    const { page = 1, limit = 10, search = '', status } = req.query;
+    const { page = 1, limit = undefined, search = '', status } = req.query;
     const filter: any = {};
     if (status) {
       filter.status = status;
@@ -20,7 +20,7 @@ export default class ReportController extends BaseController {
     const reports = await this.reportService.getReports(
       String(search),
       Number(page),
-      Number(limit)
+      limit ? Number(limit) : undefined
     );
     this.success(res, 'Successfully retrieved reports', 200, reports);
   }

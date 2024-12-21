@@ -10,20 +10,23 @@ export default class RatingService {
     return null;
   }
 
-  async getRatings(page: number = 1, limit: number = 10) {
-    const ratings = await RatingModel.find()
+  async getRatings(page: number = 1, limit?: number) {
+    const query = RatingModel.find()
       .populate('postedBy')
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .exec();
+      .skip((page - 1) * (limit || 0));
 
+    if (limit && limit > 0) {
+      query.limit(limit);
+    }
+
+    const ratings = await query.exec();
     const count = await RatingModel.countDocuments();
 
     return {
       ratings,
       total: count,
       page,
-      pages: Math.ceil(count / limit),
+      pages: limit ? Math.ceil(count / limit) : 1,
     };
   }
 

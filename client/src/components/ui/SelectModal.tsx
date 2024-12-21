@@ -27,7 +27,12 @@ export const SelectModal: React.FC<SelectModalProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={title}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={title}
+      className="h-fit max-h-screen overflow-y-auto"
+    >
       {options.map((option) => (
         <button
           key={option}

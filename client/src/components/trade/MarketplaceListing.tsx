@@ -10,7 +10,7 @@ const MarketplaceListing: React.FC<MarketplaceListingProps> = ({ trades }) => {
   return (
     <>
       {trades.map((trade) => (
-        <TradeListItem trade={trade} key={trade.id} />
+        <TradeListItem trade={trade} key={trade._id} />
       ))}
     </>
   );

@@ -1,93 +1,155 @@
-import { user } from '@/data';
-import { User } from '@/types';
-import React, { createContext, useState, useContext, useEffect } from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { api, baseUrl } from '@/api/axiosApi';
+import { SUBSCRIPTION_STATUS, SUBSCRIPTION_TYPE, User } from '@/types';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
+interface signupData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  country: string;
+  password: string;
+}
 
 interface AuthContextType {
   user: User | null;
-  login: (email: string, password: string) => Promise<void>;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+  signup: (userData: signupData) => Promise<void>;
+  login: (email: string, password: string) => Promise<any>;
+  googleLogin: () => void;
+  isSubscribed: boolean;
+  // subscriptionType: SUBSCRIPTION_TYPE;
   logout: () => void;
   isLoading: boolean;
 }
 
-const userData = user;
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  // const [subscriptionType, setSubscriptionType] = useState('');
+
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is logged in on mount
-    checkUserLoggedIn();
+    checkAuthStatus();
   }, []);
 
-  const checkUserLoggedIn = async () => {
+  const checkAuthStatus = async () => {
     try {
-      //   const response = await fetch('https://dummyjson.com/users/2', {
-      //     credentials: 'include', // to send cookies
-      //   });
-      //   if (response.ok) {
-      //     const userData = await response.json();
-      //     setUser(userData);
-      //   }
-      setUser(userData);
+      const response = await api.get('/auth/me');
+      if (!response.data.success) {
+        throw new Error('Login failed');
+      }
+      const data = await response.data;
+      setUser(data.data);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error('Failed to fetch user data:', error);
+      // await logout();
+      console.log('User not logged in');
+    }
+    setIsLoading(false);
+  };
+
+  const signup = async (userData: signupData) => {
+    try {
+      const response = await api.post('/auth/signup', JSON.stringify(userData));
+      if (!response.data.success) {
+        throw new Error(response.data.message);
+      }
+      const data = await response.data;
+      setUser(data.data.user);
+
+      // Store token in localStorage
+      localStorage.setItem('authToken', data.data.token);
+      localStorage.setItem('refreshToken', data.data.refreshToken);
+      return data.data;
+    } catch (error: any) {
+      if (error.response) {
+        throw new Error(
+          error.response.data.message ||
+            'An error occurred during signup. Please try again later.'
+        );
+      } else {
+        throw new Error('Something went wrong');
+      }
+    }
+  };
+
+  const googleLogin = async () => {
+    try {
+      window.location.href = `${baseUrl}/auth/google`;
+    } catch (error) {
+      return error;
+    }
+  };
+
+  const login = async (email: string, password: string) => {
+    setIsLoading(true);
+    try {
+      const response = await api.post('/auth/login', { email, password });
+      if (!response.data.success) {
+        throw new Error(response.data.message);
+      }
+
+      const data = await response.data;
+      setUser(data.data.user);
+
+      checkSubscriptionStatus();
+
+      // Store token in localStorage
+      localStorage.setItem('authToken', data.data.token);
+      localStorage.setItem('refreshToken', data.data.refreshToken);
+
+      return data.data;
+    } catch (error: any) {
+      // console.log(error);
+      if (error.response) {
+        throw new Error(error.response.data.message || 'An error occurred.');
+      } else {
+        throw new Error('Something went wrong.');
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
-  const login = async (_email: string, _password: string) => {
-    setIsLoading(true);
-    try {
-      //   const response = await fetch('https://dummyjson.com/auth/login', {
-      //     method: 'POST',
-      //     headers: { 'Content-Type': 'application/json' },
-      //     body: JSON.stringify({ email, password }),
-      //     credentials: 'include',
-      //   });
-      //   if (response.ok) {
-      //     const userData = await response.json();
-      //     setUser(userData);
-      //   } else {
-      //     throw new Error('Login failed');
-      //   }
-      setUser(userData);
-    } catch (error) {
-      console.error('Login error:', error);
-      throw error;
-    } finally {
-      setIsLoading(false);
+  const checkSubscriptionStatus = useCallback(async () => {
+    if (user?.subscription) {
+      const { status, type } = user.subscription;
+      setIsSubscribed(
+        status === SUBSCRIPTION_STATUS.ACTIVE && type === SUBSCRIPTION_TYPE.PAID
+      );
     }
-  };
+  }, [user]);
 
   const logout = async () => {
     try {
-      //   await fetch('/api/logout', {
-      //     method: 'POST',
-      //     credentials: 'include',
-      //   });
+      await api.post('/auth/logout');
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('refreshToken');
       setUser(null);
     } catch (error) {
       console.error('Logout error:', error);
-    } finally {
-      setUser(null);
+      throw error;
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        setUser,
+        login,
+        signup,
+        googleLogin,
+        logout,
+        isLoading,
+        isSubscribed,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 }

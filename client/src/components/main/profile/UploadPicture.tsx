@@ -1,18 +1,25 @@
 import Button from '@/components/ui/Button';
 import { useEffect, useRef, useState } from 'react';
 import ProfileWrapper from './ProfileWrapper';
+import { uploadProfilePicture } from '@/api/user';
+import { toast } from 'react-toastify';
 
 interface UploadPictureProps {
   onCancelClick?: () => void;
   onBack: () => void;
+  onProfilePictureUpdate: (newProfilePictureUrl: string) => void;
 }
 
-const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
+const UploadPicture: React.FC<UploadPictureProps> = ({
+  onBack,
+  onProfilePictureUpdate,
+}) => {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [cameraMode, setCameraMode] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Cleanup: Stop the video stream if the user navigates away or after the photo is taken
@@ -31,12 +38,24 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
   };
 
   const handleUpload = async () => {
+    setLoading(true);
     if (selectedImage) {
       try {
-        // API call to upload and update the user's profile picture
-        // setSelectedImage(null);
-      } catch (error) {
-        console.error('Error uploading profile picture:', error);
+        const updatedUser = await uploadProfilePicture(selectedImage);
+        toast.success('Profile picture uploaded successfully');
+        setSelectedImage(null);
+
+        if (updatedUser.profilePicture) {
+          onProfilePictureUpdate(updatedUser.profilePicture);
+        }
+
+        // Return to the profile page
+        onBack();
+      } catch {
+        // toast.error(`${error}` || 'Error uploading profile picture');
+        toast.error('Picture size is not supported, please try another picture.');
+      } finally {
+        setLoading(false);
       }
     }
   };
@@ -56,6 +75,20 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
     }
   };
 
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => {
+        track.stop();
+      });
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.src = '';
+      videoRef.current.srcObject = null;
+    }
+  };
+
   const handleCapturePhoto = () => {
     if (videoRef.current && canvasRef.current) {
       const canvas = canvasRef.current;
@@ -65,14 +98,17 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
         canvas.width = videoRef.current.videoWidth;
         canvas.height = videoRef.current.videoHeight;
         context.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         canvas.toBlob((blob: any) => {
           if (blob) {
             const file = new File([blob], 'captured-photo.jpg', { type: 'image/jpeg' });
             setSelectedImage(file);
-            setCameraMode(false); // Exit camera mode after capturing
+            stopCamera();
+            setCameraMode(false);
 
             if (streamRef.current) {
               streamRef.current.getTracks().forEach((track) => track.stop());
+              streamRef.current = null;
             }
           }
         }, 'image/jpeg');
@@ -114,7 +150,7 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
             <input
               id="image-upload"
               type="file"
-              accept="image/*"
+              accept=".jpg, .jpeg, .png"
               className="hidden"
               onChange={handleImageChange}
             />
@@ -130,14 +166,21 @@ const UploadPicture: React.FC<UploadPictureProps> = ({ onBack }) => {
         </Button>
       </div>
       {selectedImage && (
-        <div className="flex-center space-x-3">
-          <Button onClick={handleUpload}>Upload</Button>
-          <Button variant="secondary" onClick={() => setSelectedImage(null)}>
+        <div className="flex-center inner-container space-x-3">
+          <Button className="w-full" onClick={handleUpload} loading={loading}>
+            Upload
+          </Button>
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => setSelectedImage(null)}
+            disabled={loading}
+          >
             Cancel
           </Button>
         </div>
       )}
-      <canvas ref={canvasRef} className="hidden" />
+      {cameraMode && <canvas ref={canvasRef} className="hidden" />}
     </ProfileWrapper>
   );
 };

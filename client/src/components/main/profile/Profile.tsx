@@ -35,7 +35,9 @@ const Profile: React.FC<ProfileProps> = ({ user, onViewChange }) => {
             <AddIcon className="h-5 w-5" />
           </button>
         </div>
-        <h5 className="mt-4 text-xl font-semibold md:text-2xl">{user?.name}</h5>
+        <h5 className="mt-4 text-xl font-semibold md:text-2xl">
+          {user?.firstName + ' ' + user?.lastName}
+        </h5>
         <span className="text-sm md:text-base">{user?.email}</span>
       </div>
       <>

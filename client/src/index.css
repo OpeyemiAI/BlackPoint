@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
   --background: 0 0% 96%;
   --foreground: 0, 0%, 24%, 1;
@@ -34,7 +33,7 @@
 
 @layer base {
   * {
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: 'Bricolage Grotesque', sans-serif;
     @apply border-border;
   }
 
@@ -43,6 +42,14 @@
   }
 }
 
+.p-chips-multiple-container {
+  background-color: transparent;
+
+}
+
+.p-chips-token {
+  background-color: white;
+}
 
 /* Scrollbar for webkit browsers (Chrome, Safari) */
 ::-webkit-scrollbar {
@@ -72,6 +79,18 @@
 scrollbar-width: thin;
 scrollbar-color: #7c3aed #f2f0ff; */
 
+.react-international-phone-input {
+  @apply !h-full w-full !bg-background !py-4 !text-base !font-normal;
+}
+
+.react-international-phone-country-selector-button {
+  @apply !h-full !bg-background px-2 focus:border-primary focus:ring-primary;
+}
+
+.react-international-phone-input-container {
+  @apply !border-primary;
+}
+
 .inner-container {
   @apply p-4 sm:p-6 md:p-8;
 }
@@ -92,4 +111,22 @@ scrollbar-color: #7c3aed #f2f0ff; */
   .right-sidebar {
     display: block;
   }
+}
+
+.rating-space>.p-rating {
+  width: 1.7rem !important;
+}
+
+.rating-space svg {
+  color: goldenrod !important;
+}
+
+.p-multiselect-filter-container>.p-inputtext {
+  border: 1px solid #7c3aed;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+
+.p-checkbox-box {
+  border: 1px solid #7c3aed;
 }

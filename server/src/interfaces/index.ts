@@ -40,7 +40,8 @@ export interface ITrade extends Document {
   likesCount: number;
   paymentMode: string;
   paymentFrom: string;
-  currency: string;
+  currencysell: string;
+  currencybuy: string;
   postedBy: Partial<IUser>;
 }
 

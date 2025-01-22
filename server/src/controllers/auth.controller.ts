@@ -40,8 +40,11 @@ export default class AuthController extends BaseController {
   async login(req: Request, res: Response): Promise<any> {
     this.validate(loginSchema, req.body);
 
+      // Convert email to lowercase to handle case insensitivity
+  const email = req.body.email.trim().toLowerCase();
+
     const { user, token, refreshToken } = await this.authService.login(
-      req.body.email,
+      email,
       req.body.password
     );
     if (user && user.status !== 'blocked') {

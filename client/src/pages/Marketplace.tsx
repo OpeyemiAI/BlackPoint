@@ -47,7 +47,8 @@ export default function Marketplace() {
 
   const filteredTrades = trades.filter((trade) => {
     const matchesSearch =
-      trade.currency.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      trade.currencysell.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      trade.currencybuy.toLowerCase().includes(searchTerm.toLowerCase()) ||
       trade.description.toLowerCase().includes(searchTerm.toLowerCase());
     // const matchesAuthor = filterOptions.author
     //   ? trade.postedBy.firstName.toLowerCase().includes(filterOptions.author.toLowerCase()) ||

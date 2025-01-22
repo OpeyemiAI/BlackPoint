@@ -29,7 +29,9 @@ export interface Trade {
   maxRate: string;
   views: string;
   paymentMode: string[] | string;
-  currency: string;
+  paymentFrom: string[] | string;
+  currencysell: string;
+  currencybuy: string;
   postedBy: User;
 }
 

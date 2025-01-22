@@ -34,8 +34,12 @@ export const tradeSchema = Joi.object({
     'string.empty': 'Payment Mode is required',
     'string.base': 'Payment mode must be a string',
   }),
-  currency: Joi.string().required().messages({
+  currencysell: Joi.string().required().messages({
     'string.base': 'Currency must be a string',
-    'string.empty': 'Currency is required',
+    'string.empty': 'Currencysell is required',
+  }),
+  currencybuy: Joi.string().required().messages({
+    'string.base': 'Currency must be a string',
+    'string.empty': 'Currencybuy is required',
   }),
 });

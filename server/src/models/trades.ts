@@ -14,7 +14,8 @@ const tradeSchema = new Schema<ITrade>(
     likesCount: { type: Number, default: 0 },
     paymentMode: { type: String, required: true },
     paymentFrom: { type: String, required: true },
-    currency: { type: String, required: true },
+    currencysell: { type: String, required: true },
+    currencybuy: { type: String, required: true },
     postedBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },
   {

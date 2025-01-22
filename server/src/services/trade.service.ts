@@ -109,7 +109,7 @@ export default class TradeService {
 
     console.log(payload);
     // TODO: Check the currency they're creating, and make sure it's active.
-    const currency = await CurrencyModel.findOne({ name: payload.currency });
+    const currency = await CurrencyModel.findOne({ name: payload.currencysell || payload.currencybuy });
     if (!currency) throw new HttpError('Invalid currency inputted.', 400);
 
     if (payload._id) {

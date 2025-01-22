@@ -28,7 +28,8 @@ import { useAuth } from '@/hooks/useAuth';
 
 interface Trade {
   title: string;
-  currency: string;
+  currencysell: string;
+  currencybuy: string;
   minRate: string;
   maxRate: string;
   trade_currency: string;
@@ -40,12 +41,14 @@ interface Trade {
 const CreateTrade = () => {
   const { user } = useAuth();
   // const [banks, setBanks] = useState<Bank[]>([]);
-  const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
+  const [isSellModalOpen, setIsSellModalOpen] = useState(false);
+  const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const [isRestrictionModalOpen, setIsRestrictionModalOpen] = useState(false);
   const emptyTrade = {
     title: '',
-    currency: '',
+    currencysell: '',
+    currencybuy: '',
     minRate: '',
     maxRate: '',
     paymentMode: '',
@@ -70,7 +73,8 @@ const CreateTrade = () => {
         if (fetchedTrade) {
           const {
             title,
-            currency,
+            currencysell,
+            currencybuy,
             minRate,
             maxRate,
             paymentMode,
@@ -80,7 +84,8 @@ const CreateTrade = () => {
           } = fetchedTrade;
           setTrade({
             title,
-            currency,
+            currencysell,
+            currencybuy,
             minRate,
             maxRate,
             paymentFrom,
@@ -109,10 +114,27 @@ const CreateTrade = () => {
   //   fetchBanks();
   // }, []);
 
-  const handleSelect = (option: string) => {
-    setTrade((prev) => ({ ...prev, currency: option }));
-    setIsSelectModalOpen(false);
+  const handleSelect = (type: 'sell' | 'buy', option: string) => {
+    setTrade((prev) => {
+      if (type === 'sell' && option === prev.currencybuy) {
+        toast.error('Currency to sell cannot be the same as currency to buy');
+        return prev;
+      }
+      if (type === 'buy' && option === prev.currencysell) {
+        toast.error('Currency to buy cannot be the same as currency to sell');
+        return prev;
+      }
+      return { ...prev, [type === 'sell' ? 'currencysell' : 'currencybuy']: option };
+    });
+  
+    if (type === 'sell') {
+      setIsSellModalOpen(false);
+    } else {
+      setIsBuyModalOpen(false);
+    }
   };
+  
+  
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -128,7 +150,8 @@ const CreateTrade = () => {
     }
     if (
       !trade.title ||
-      !trade.currency ||
+      !trade.currencysell ||
+      !trade.currencybuy ||
       !trade.minRate ||
       !trade.maxRate ||
       !trade.paymentMode ||
@@ -203,48 +226,58 @@ const CreateTrade = () => {
       <h3 className="mb-2 text-lg font-semibold">{tradeId ? 'Edit' : 'Create'} Trade</h3>
       <form className="lg:mt-8">
         <div className="flex flex-col space-y-4">
-          <Label id="title" text="Title" htmlFor="title">
-            <Input
-              id="title"
-              name="title"
-              type="text"
-              placeholder="Cheap Naira/US Dollar Trade"
-              value={trade.title}
-              onChange={handleInputChange}
-            />
-          </Label>
+        
 
-          <Label id="currency" text="Currency">
-            <div
-              onClick={() => setIsSelectModalOpen(true)}
-              className={`${trade.currency ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
-            >
-              {trade.currency || 'Select Currency'}
-            </div>
-            <SelectModal
-              isOpen={isSelectModalOpen}
-              onClose={() => setIsSelectModalOpen(false)}
-              onSelect={handleSelect}
-              options={currencies
-                .filter((currency) => currency.active)
-                .map((currency) => currency.name)}
-              title="Select Currency"
-            />
-          </Label>
+        <Label id="currencysell" text="Sell">
+  <div
+    onClick={() => setIsSellModalOpen(true)}
+    className={`${trade.currencysell ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
+  >
+    {trade.currencysell || 'Select Currency'}
+  </div>
+  <SelectModal
+    isOpen={isSellModalOpen}
+    onClose={() => setIsSellModalOpen(false)}
+    onSelect={(option) => handleSelect('sell', option)}
+    options={currencies
+      .filter((currencysell) => currencysell.active)
+      .map((currencysell) => currencysell.name)}
+    title="Select Currency"
+  />
+</Label>
 
-          <Label id="trade_currency" text="Trade Currency" htmlFor="trade_currency">
+<Label id="currencybuy" text="Buy">
+  <div
+    onClick={() => setIsBuyModalOpen(true)}
+    className={`${trade.currencybuy ? '' : 'text-accent'} cursor-pointer rounded-md border px-4 py-3`}
+  >
+    {trade.currencybuy || 'Select Currency'}
+  </div>
+  <SelectModal
+    isOpen={isBuyModalOpen}
+    onClose={() => setIsBuyModalOpen(false)}
+    onSelect={(option) => handleSelect('buy', option)}
+    options={currencies
+      .filter((currencybuy) => currencybuy.active)
+      .map((currencybuy) => currencybuy.name)}
+    title="Select Currency"
+  />
+</Label>
+
+
+          <Label id="trade_currency" text="Trade Mark" htmlFor="trade_currency">
             <Input
               id="trade_currency"
               name="trade_currency"
               type="text"
-              placeholder="NGN"
+              placeholder="Enter the trade mark of the currency you are selling. eg AUD"
               maxLength={3}
               value={trade.trade_currency}
               onChange={handleInputChange}
             />
           </Label>
 
-          <Label id="limit" text="Limit (Min - Max)" htmlFor="limit"></Label>
+          <Label id="limit" text="Enter the Limit (Min - Max)" htmlFor="limit"></Label>
           <div className="flex-center gap-[5%]">
             <Input
               id="minRate"
@@ -267,6 +300,17 @@ const CreateTrade = () => {
             />
           </div>
 
+          <Label id="title" text="Rate" htmlFor="title">
+            <Input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Enter what rate you are selling  eg 1usd = 1800 NGN"
+              value={trade.title}
+              onChange={handleInputChange}
+            />
+          </Label>
+
           <div className="flex-center gap-[5%]">
             <div className="w-full">
               <Label id="paymentFrom" text="Payment From" htmlFor="paymentFrom">
@@ -274,7 +318,7 @@ const CreateTrade = () => {
                   id="paymentFrom"
                   name="Payment From"
                   type="text"
-                  placeholder="What bank will you be utilizing?"
+                  placeholder="Financial institute to receive payment"
                   value={trade.paymentFrom}
                   onChange={(e) =>
                     setTrade((prev) => ({
@@ -287,7 +331,7 @@ const CreateTrade = () => {
             </div>
 
             <div className="w-full">
-              <Label id="paymentMode" text="Payment Mode" htmlFor="paymentMode">
+              <Label id="paymentMode" text="Payment To" htmlFor="paymentMode">
                 {' '}
                 {/* <Chips
                   value={trade.paymentMode}
@@ -302,7 +346,7 @@ const CreateTrade = () => {
                   id="paymentMode"
                   name="Payment Mode"
                   type="text"
-                  placeholder=""
+                  placeholder="Financial institute to send payment"
                   value={trade.paymentMode}
                   onChange={(e) =>
                     setTrade((prev) => ({

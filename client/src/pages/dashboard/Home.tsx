@@ -42,7 +42,9 @@ export default function Home() {
 
   const filteredTrades = trades.filter(
     (trade) =>
-      trade.currency.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      trade.currencysell.toLowerCase().includes(searchTerm.toLowerCase()) ||
+     trade.currencysell.toLowerCase().includes(searchTerm.toLowerCase())
+     ||
       trade.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 

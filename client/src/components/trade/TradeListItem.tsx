@@ -63,7 +63,7 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
 
   return (
     <div
-      className="my-2 flex flex-col overflow-hidden rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
+      className="my-2 flex flex-col overflow-hidden rounded-lg bg-black text-white p-4 shadow-md transition-all duration-300 hover:shadow-lg"
       onClick={() => {
         // console.log(`Trade ${trade._id} clicked`);
         handleView(trade._id);
@@ -99,12 +99,20 @@ const TradeListItem: React.FC<TradeListItemProps> = ({ trade }) => {
         </button> */}
       </div>
       <div className="flex flex-col">
-        <span className="">{trade.currency}</span>
+        <div className=' flex-row  flex gap-2'>
+          <span className=" text-red-400">Sell ({trade.currencysell})</span>
+          <span>VS</span>
+        <span className=" text-green-400">Buy ({trade.currencybuy})</span></div>
         {/* {' - '} */}
-        <span className="font-medium">
-          Limit: {trade.trade_currency} {trade.minRate} - {trade.trade_currency}{' '}
-          {trade.maxRate}
+        <span className="font-medium ">
+          Limit: <span className=' text-purple-500'> {trade.trade_currency} {trade.minRate} - {trade.trade_currency}{' '}
+          {trade.maxRate}</span>
         </span>
+
+        <span className="font-medium">Rate: <span className=' text-purple-500'>{trade.title}</span></span>
+
+        <span> Bank: ({trade.paymentMode}) Vs ({trade.paymentFrom})</span>
+
       </div>
       <p className="my-2 line-clamp-5 break-words text-gray-500 max-md:text-sm">
         {trade.description}

@@ -248,15 +248,15 @@ const Chat = ({ conversation, closeView }: ChatProps) => {
               onChange={(e) => setMessageText(e.target.value)}
               onKeyUp={(e) => e.key === 'Enter' && handleSendMessage()}
             />
-            <Button className="flex-center">
-              <SendIcon className="h-6" onClick={() => handleSendMessage()} />
+            <Button className="flex-center" onClick={() => handleSendMessage()}>
+              <SendIcon className="h-6"/>
               Send
             </Button>
           </section>
 
           {!isConnected && (
             <div className="fixed bottom-2 left-2 w-fit rounded-sm bg-red-600 px-4 py-2 text-xs text-white">
-              Chat Not Connected,{' '}
+              Network error,{' '}
               <span
                 className="cursor-pointer underline"
                 onClick={() => window.location.reload()}

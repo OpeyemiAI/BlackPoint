@@ -177,7 +177,7 @@ const CreateTrade = () => {
     try {
       if (validateForm()) {
         if (tradeId) {
-          await updateTrade(tradeId, trade);
+          await updateTrade(tradeId, { ...trade, status: 'draft' });
         } else {
           await saveTrade(trade);
         }

@@ -11,6 +11,7 @@ interface TradeData {
   description: string;
   minRate: string;
   maxRate: string;
+  status?: string;
 }
 
 export const createTrade = async (tradeData: TradeData) => {

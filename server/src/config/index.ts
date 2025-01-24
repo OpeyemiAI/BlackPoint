@@ -23,7 +23,7 @@ const envSchema = Joi.object({
   PRODUCTION_MONGODB_URI: Joi.string().uri().optional(),
 
   // Mailing Service
-  MAIL_FROM: Joi.string().email().required(),
+  MAIL_FROM: Joi.string().required(),
   MAIL_HOST: Joi.string().required(),
   MAIL_USER: Joi.string().required(),
   MAIL_PASSWORD: Joi.string().required(),

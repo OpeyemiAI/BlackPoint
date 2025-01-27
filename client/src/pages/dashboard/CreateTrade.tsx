@@ -265,12 +265,12 @@ const CreateTrade = () => {
 </Label>
 
 
-          <Label id="trade_currency" text="Trade Mark" htmlFor="trade_currency">
+          <Label id="trade_currency" text="Enter currency sysmbol you are selling" htmlFor="trade_currency">
             <Input
               id="trade_currency"
               name="trade_currency"
               type="text"
-              placeholder="Enter the trade mark of the currency you are selling. eg AUD"
+              placeholder="eg AUD"
               maxLength={3}
               value={trade.trade_currency}
               onChange={handleInputChange}
@@ -300,12 +300,12 @@ const CreateTrade = () => {
             />
           </div>
 
-          <Label id="title" text="Rate" htmlFor="title">
+          <Label id="title" text="Enter Rate" htmlFor="title">
             <Input
               id="title"
               name="title"
               type="text"
-              placeholder="Enter what rate you are selling  eg 1usd = 1800 NGN"
+              placeholder="eg 1usd(sell) = 1800NGN(buy)"
               value={trade.title}
               onChange={handleInputChange}
             />
@@ -313,12 +313,12 @@ const CreateTrade = () => {
 
           <div className="flex-center gap-[5%]">
             <div className="w-full">
-              <Label id="paymentFrom" text="Payment From" htmlFor="paymentFrom">
+              <Label id="paymentFrom" text="Payment From (sell)" htmlFor="paymentFrom">
                 <Input
                   id="paymentFrom"
                   name="Payment From"
                   type="text"
-                  placeholder="Financial institute to receive payment"
+                  placeholder=" Receive payment"
                   value={trade.paymentFrom}
                   onChange={(e) =>
                     setTrade((prev) => ({
@@ -331,7 +331,7 @@ const CreateTrade = () => {
             </div>
 
             <div className="w-full">
-              <Label id="paymentMode" text="Payment To" htmlFor="paymentMode">
+              <Label id="paymentMode" text="Payment To (buy)" htmlFor="paymentMode">
                 {' '}
                 {/* <Chips
                   value={trade.paymentMode}
@@ -346,7 +346,7 @@ const CreateTrade = () => {
                   id="paymentMode"
                   name="Payment Mode"
                   type="text"
-                  placeholder="Financial institute to send payment"
+                  placeholder="Send payment"
                   value={trade.paymentMode}
                   onChange={(e) =>
                     setTrade((prev) => ({

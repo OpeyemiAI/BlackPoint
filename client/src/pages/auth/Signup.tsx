@@ -84,7 +84,7 @@ export default function Signup() {
                 id="firstName"
                 name="firstName"
                 type="text"
-                placeholder="David"
+                placeholder="Enter FirstName"
                 value={formData.firstName}
                 onChange={handleChange}
               />
@@ -95,7 +95,7 @@ export default function Signup() {
                 id="lastName"
                 name="lastName"
                 type="text"
-                placeholder="Ola"
+                placeholder="Enter LastName"
                 value={formData.lastName}
                 onChange={handleChange}
               />
@@ -116,7 +116,7 @@ export default function Signup() {
               <PhoneInput
                 name="phone"
                 defaultCountry="ng"
-                placeholder="+234 8031245678"
+                placeholder="+234 800000000"
                 value={formData.phoneNumber}
                 onChange={(phone, meta: { country: ParsedCountry }) => {
                   formData.country = meta.country.name;

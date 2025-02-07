@@ -18,13 +18,11 @@ export default function LandingPage() {
         <main className="relative mt-8 flex flex-col items-center justify-between px-8 sm:mt-16 md:flex-row md:items-baseline md:px-12 lg:px-16">
           <div className="max-w-[530px] py-4">
             <h1 className="text-2xl font-semibold sm:text-4xl lg:text-6xl">
-              Discover the Power of Currency Exchange with{' '}
+            Discover the Power of Peer-to-Peer Exchange with {' '}
               <span className="text-primary">Blackpoint</span>
             </h1>
             <p className="mt-2 max-w-[400px] text-sm text-accent">
-              Black Point is a marketplace where you can buy and sell currency with ease.
-              Start trading with Black Point today and experience a seamless, reliable
-              platform for all your currency exchange needs.
+            Blackpoint is a decentralized peer-to-peer (P2P) marketplace that allows you to effortlessly buy and sell fiat currencies, cryptocurrencies, digital assets, virtual goods, and more. Transactions are conducted directly between buyers and sellers, eliminating the need for intermediaries or third-party involvement. Start trading with Blackpoint today and enjoy a seamless, secure, and reliable platform designed to meet all your exchange needs.
             </p>
 
             <div className="mt-8 flex flex-row items-center gap-2">
@@ -81,8 +79,7 @@ export default function LandingPage() {
               Advanced Trading Features for Maximum Efficiency
             </h3>
             <p className="max-w-[500px] text-center text-sm text-accent">
-              Black Point offers advanced trading features designed to optimize your
-              trading experience.{' '}
+            Blackpoint offers advanced trading features designed to deliver a secure, efficient, and cost-effective way to exchange fiat currencies and digital assets.{' '}
             </p>
           </header>
 
@@ -123,10 +120,7 @@ export default function LandingPage() {
                 Secured trading environment
               </h4>
               <p className="mt-1 text-sm text-accent">
-                A secured trading environment ensures that all transactions are protected
-                through advanced security measures. At Black Point, we prioritize the
-                safety of our users with robust encryption, secure payment gateways, and
-                constant monitoring to prevent unauthorized access or fraud.
+              At Blackpoint, we are committed to providing a secure trading environment where users have complete control over their transactions. Our platform is designed with the highest standards of security to ensure the safety and privacy of our users.
               </p>
 
               {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-primary">
@@ -186,12 +180,10 @@ export default function LandingPage() {
                 </svg>
               </div>
               <h4 className="text-lg font-medium text-primary-foreground">
-                Get the Best Rates for Currency Trading
+               Get the Best Rates for p2p Trading
               </h4>
               <p className="mt-1 text-sm text-[#E5E5E5]">
-                With Black Point, you can access some of the most competitive rates in
-                currency trading. Our platform connects you with real-time offers,
-                ensuring that you always get the best value for your trades.
+              With Blackpoint, you can access some of the most competitive rates in p2p trading. Our platform connects you with real-time offers, ensuring that you always get the best value for your trades.
               </p>
               {/* <div className="mt-6 flex flex-row gap-2 text-sm font-medium text-white">
                 <p>Learn more</p>

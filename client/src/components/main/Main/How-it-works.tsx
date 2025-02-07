@@ -8,8 +8,7 @@ const HowItWorks = () => {
       <header className="grid w-full place-items-center">
         <h3 className="text-3xl font-medium text-primary-foreground">How it works</h3>
         <p className="max-w-[500px] text-center text-sm text-accent-foreground">
-          Black Point operates as a secure and user-friendly marketplace for currency
-          trading.
+        Blackpoint operates as a secure and user-friendly marketplace for currencies, cryptocurrencies, digital assets & virtual goods trading.
         </p>
       </header>
       <div className="mt-8 flex flex-row flex-wrap items-center justify-evenly gap-y-12 px-1 lg:px-12">
@@ -31,8 +30,7 @@ const HowItWorks = () => {
               Search for preferred currency
             </h6>
             <p className="mt-2 w-full px-8 text-center text-sm">
-              Once your account is set up, you can easily search for currencies to trade,
-              buy, or sell at competitive rates.
+            Once your account is set up, you can easily post ads or search for currencies to trade, buy, or sell at competitive rates.
             </p>
           </div>
         </div>
@@ -42,8 +40,7 @@ const HowItWorks = () => {
           <div className="mt-6 px-8">
             <h6 className="w-full text-center font-medium">Set a meeting with vendor</h6>
             <p className="mt-2 w-full px-8 text-center text-sm">
-              After selecting their preferred currency, users can arrange a meeting with
-              the vendor to complete the purchase.
+            Once you’ve selected your preferred trade, you can exchange chat messages with the counterparty to negotiate the deal. Users have the flexibility to arrange online escrow for secure transactions or, if feasible, even schedule an in-person meeting with the vendor to finalize the purchase.
             </p>
           </div>
         </div>

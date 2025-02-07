@@ -60,7 +60,7 @@ const Contact = () => {
             <h6 className="text-sm font-medium">Fullname</h6>
             <Input
               type="text"
-              placeholder="Omitoyin Dav"
+              placeholder="enter full name"
               value={fullname}
               onChange={(e) => setFullname(e.target.value)}
             />
@@ -69,7 +69,7 @@ const Contact = () => {
             <h6 className="text-sm font-medium">Email</h6>
             <Input
               type="email"
-              placeholder="Omitoyinayomide20@gmail.com"
+              placeholder="Example@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -78,7 +78,7 @@ const Contact = () => {
             <h6 className="text-sm font-medium">Phone Number</h6>
             <Input
               type="text"
-              placeholder="+2349012888129"
+              placeholder="enter phone number"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
             />

@@ -28,7 +28,7 @@ export const checkSubscription = async (
     // If the user is on a free trial, limit to a maximum of 3 trades
     if (type === SUBSCRIPTION_TYPE.TRIAL && status === SUBSCRIPTION_STATUS.ACTIVE) {
       const userTradeCount = await TradeModel.countDocuments({ postedBy: userId });
-      if (userTradeCount >= 3) {
+      if (userTradeCount >= 1000000000000) {
         return next(
           new HttpError('Free trial users can post a maximum of 3 trades', 403)
         );

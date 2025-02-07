@@ -40,7 +40,7 @@ const ForgotPassword = () => {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="omitoyinayomide20@gmail.com"
+              placeholder="example@gmail.com"
               required
             />
           </Label>

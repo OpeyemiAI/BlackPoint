@@ -11,10 +11,7 @@ const Footer = () => {
           <div className="">
             <img src={LogoWhite} alt="Blackpoint" className="mb-2 h-8 w-auto md:mb-4" />
             <p className="text-sm text-accent">
-              Black Point is a dynamic currency trading platform that empowers users to
-              buy, sell, and exchange currencies with ease. Designed for secure and
-              efficient transactions, Black Point offers competitive rates, real-time
-              trading, and a user-friendly interface.
+            Blackpoint is a decentralized peer-to-peer (P2P) marketplace that allows users to effortlessly buy and sell fiat currencies, cryptocurrencies, digital assets, virtual goods, and more. Transactions are conducted directly between buyers and sellers, eliminating the need for intermediaries or third-party involvement.
             </p>
           </div>
 

@@ -22,7 +22,7 @@ export default function LandingPage() {
               <span className="text-primary">Blackpoint</span>
             </h1>
             <p className="mt-2 max-w-[400px] text-sm text-accent">
-            Blackpoint is a decentralized peer-to-peer (P2P) marketplace that allows you to effortlessly buy and sell fiat currencies, cryptocurrencies, digital assets, virtual goods, and more. Transactions are conducted directly between buyers and sellers, eliminating the need for intermediaries or third-party involvement. Start trading with Blackpoint today and enjoy a seamless, secure, and reliable platform designed to meet all your exchange needs.
+            Blackpoint is a decentralized peer-to-peer (P2P) marketplace that allows traders to effortlessly buy and sell fiat currencies, cryptocurrencies, digital assets, virtual goods, and more. Transactions are conducted directly between buyers and sellers, eliminating the need for intermediaries or third-party involvement. Start trading with Blackpoint today and enjoy a seamless, secure, and reliable platform designed to meet all your exchange needs.
             </p>
 
             <div className="mt-8 flex flex-row items-center gap-2">

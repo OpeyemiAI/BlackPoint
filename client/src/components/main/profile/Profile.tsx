@@ -3,7 +3,7 @@ import ProfileItem from './ProfileItem';
 import {
   AddIcon,
   HelpIcon,
-  LegalIcon,
+  // LegalIcon,
   LockIcon,
   ProfileIcon,
   SignOutIcon,
@@ -60,11 +60,11 @@ const Profile: React.FC<ProfileProps> = ({ user, onViewChange }) => {
           text="Help Center"
           onClick={() => onViewChange('help')}
         />
-        <ProfileItem
+        {/* <ProfileItem
           icon={LegalIcon}
           text="Legal"
           onClick={() => onViewChange('legal')}
-        />
+        /> */}
       </>
       <>
         <h2 className="mt-3 pl-4 text-lg font-medium md:pl-8">Account</h2>

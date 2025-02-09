@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import HelpCenter from '@/components/main/profile/HelpCenter';
 import { LogoutModal } from '@/components/main/profile/LogoutModal';
 import Profile from '@/components/main/profile/Profile';
-import PrivacyPolicy from '@/components/main/profile/PrivacyPolicy';
+// import PrivacyPolicy from '@/components/main/profile/PrivacyPolicy';
 import PasswordChange from '@/components/main/profile/PasswordChange';
 import ProfileDetails from '@/components/main/profile/ProfileDetails';
 import UploadPicture from '@/components/main/profile/UploadPicture';
@@ -58,9 +58,9 @@ const ProfilePage = () => {
         <HelpCenter onBack={() => handleViewChange('profile')} />
       )}
 
-      {currentView === 'legal' && (
+      {/* {currentView === 'legal' && (
         <PrivacyPolicy onBack={() => handleViewChange('profile')} />
-      )}
+      )} */}
     </>
   );
 };

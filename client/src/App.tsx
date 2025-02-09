@@ -21,7 +21,7 @@ import Subscription from './components/Subscription';
 import Loader from './pages/Loader';
 import ProtectedRoute from './pages/ProtectedRoute';
 import HelpCenter from './components/main/profile/HelpCenter';
-import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
+// import PrivacyPolicy from './components/main/profile/PrivacyPolicy';
 
 import Layout from './pages/Layout';
 import Contact from './pages/Contact';
@@ -62,7 +62,7 @@ function App() {
           <Route path="/verify" element={<Verify />} />
           <Route path="/success" element={<Success />} />
           <Route path="/help" element={<HelpCenter />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
+          {/* <Route path="/privacy" element={<PrivacyPolicy />} /> */}
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>

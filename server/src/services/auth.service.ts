@@ -101,7 +101,7 @@ export default class AuthService {
       const { refreshToken, expiryDate } = generateRefreshToken(user[0].id);
       await this.saveRefreshToken(user[0].id, refreshToken, expiryDate);
 
-      return { token, refreshToken, user: user[0].toJSON() };
+      return { token, refreshToken, user: user[0] };
     } catch (error) {
       console.log(error);
       await session.abortTransaction();

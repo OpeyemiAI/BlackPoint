@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { addDays } from 'date-fns';
 import { HttpError } from '../middlewares/error.handler';
 import config from '../config';
+import { StringValue } from 'ms';
 import { ActivityModel } from '../models/activities';
 
 //Function to generate a random id
@@ -33,8 +34,8 @@ export const comparePassword = async (
 };
 
 // Function to generate a JWT token
-export const generateToken = (payload: object, expiresIn: string = '1hr'): string => {
-  return jwt.sign(payload, config.jwtSecret, { expiresIn: expiresIn }); // Token expires in 1 hour by default
+export const generateToken = (payload: object, expiresIn: StringValue = '1h'): string => {
+  return jwt.sign(payload, config.jwtSecret, { expiresIn });
 };
 
 export const generateRefreshToken = (userId: string) => {

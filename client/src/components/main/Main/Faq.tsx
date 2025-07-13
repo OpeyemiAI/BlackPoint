@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { faqs } from '@/constants';
 import { ChevronIcon } from '@/assets/svg';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Faq = () => {
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -20,7 +21,7 @@ const Faq = () => {
         </p>
       </header>
 
-      <div className="max-h-full px-4 transition-all duration-500 ease-in-out md:px-8">
+      <div className="max-h-full px-4 md:px-8">
         {faqs.map((faq) => (
           <div key={faq.id} className="border-b py-4 text-white">
             <button
@@ -38,11 +39,33 @@ const Faq = () => {
               />
             </button>
 
-            <div
-              className={`overflow-hidden transition-all duration-500 ease-in-out ${expandedId === faq.id ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'}`}
-            >
-              <p className="mt-3 text-sm">{faq.answer}</p>
-            </div>
+            <AnimatePresence initial={false}>
+              {expandedId === faq.id && (
+                <motion.div
+                  key="content"
+                  initial="collapsed"
+                  animate="open"
+                  exit="collapsed"
+                  variants={{
+                    open: { height: 'auto', opacity: 1 },
+                    collapsed: { height: 0, opacity: 0 },
+                  }}
+                  transition={{ duration: 0.4, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <motion.p
+                    variants={{
+                      collapsed: { opacity: 0 },
+                      open: { opacity: 1 },
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="mt-3 text-sm"
+                  >
+                    {faq.answer}
+                  </motion.p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         ))}
       </div>
@@ -51,3 +74,4 @@ const Faq = () => {
 };
 
 export default Faq;
+

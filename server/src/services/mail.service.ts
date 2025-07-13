@@ -95,7 +95,7 @@ class MailService {
 
         <!-- Disclaimer -->
         <p style="font-size: 12px; color: #999; margin-top: 20px;  text-align: center;">
-          If you have any questions or concerns, feel free to contact our support team at <a href="mailto:support@blackpoint.com" style="color: #4CAF50;">support@blackpoint.com</a>.
+          If you have any questions or concerns, feel free to contact our support team at <a href="mailto:Blackpoint@blackpoint.market" style="color: #4CAF50;">support@blackpoint.com</a>.
         </p>
 
         <p style="font-size: 12px; color: #999; text-align: center;">
@@ -131,9 +131,8 @@ class MailService {
         </div>
 
         <!-- Disclaimer -->
-        <p style="font-size: 12px; color: #999; margin-top: 20px; text-align: center;">
-          If you have any questions or concerns, contact our support team at 
-          <a href="mailto:support@blackpoint.com" style="color: #4CAF50;">support@blackpoint.com</a>.
+         <p style="font-size: 12px; color: #999; margin-top: 20px;  text-align: center;">
+          If you have any questions or concerns, feel free to contact our support team at <a href="mailto:Blackpoint@blackpoint.market" style="color: #4CAF50;">support@blackpoint.com</a>.
         </p>
 
         <p style="font-size: 12px; color: #999; text-align: center;">
@@ -150,7 +149,7 @@ class MailService {
     phoneNumber: string,
     message: string
   ) {
-    const to = 'oritsegbe2001@gmail.com';
+    const to = 'Blackpoint@blackpoint.market';
     const subject = 'A user has just sent a new message.';
     const text = `Hi Admin, \nA user has just sent a new message.`;
 
@@ -172,7 +171,7 @@ class MailService {
         <!-- Disclaimer -->
         <p style="font-size: 12px; color: #999; margin-top: 20px; text-align: center;">
           If you have any questions or concerns, contact our support team at 
-          <a href="mailto:support@blackpoint.com" style="color: #4CAF50;">support@blackpoint.com</a>.
+          <a href="mailto:Blackpoint@blackpoint.market" style="color: #4CAF50;">support@blackpoint.com</a>.
         </p>
 
         <p style="font-size: 12px; color: #999; text-align: center;">

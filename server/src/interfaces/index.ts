@@ -10,7 +10,7 @@ export interface IUser extends Document {
   profilePicture: string;
   rating: number;
   isVerified: boolean;
-  googleId: string;
+  googleId?: string;
   isGoogleUser: boolean;
   status: 'active' | 'blocked' | 'restricted';
   subscription: Schema.Types.ObjectId;

@@ -160,49 +160,49 @@ export const faqs: { id: number; question: string; answer: string; expanded: boo
         'Click "Forgot Password" and follow the instructions to reset your password.',
       expanded: false,
     },
-    {
-      id: 6,
+    // {
+    //   id: 6,
 
-      question: 'How do I find a seller/buyer?',
-      answer:
-        'Search for your preferred currency on our platform and browse available ads.',
-      expanded: false,
-    },
+    //   question: 'How do I find a seller/buyer?',
+    //   answer:
+    //     'Search for your preferred currency on our platform and browse available ads.',
+    //   expanded: false,
+    // },
 
-    {
-      id: 8,
+    // {
+    //   id: 8,
 
-      question: 'How do I negotiate a trade?',
-      answer:
-        'Exchange chat messages with the counterparty to agree on terms.',
-      expanded: false,
-    },
-    {
-      id: 9,
+    //   question: 'How do I negotiate a trade?',
+    //   answer:
+    //     'Exchange chat messages with the counterparty to agree on terms.',
+    //   expanded: false,
+    // },
+    // {
+    //   id: 9,
 
-      question: 'Are there any transaction fees?',
-      answer:
-        'No, Blackpoint does not charge transaction fees.',
-      expanded: false,
-    },
+    //   question: 'Are there any transaction fees?',
+    //   answer:
+    //     'No, Blackpoint does not charge transaction fees.',
+    //   expanded: false,
+    // },
 
-    {
-      id: 10,
+    // {
+    //   id: 10,
 
-      question: 'How do I ensure a secure transaction?',
-      answer:
-        'Use our online escrow service or schedule an in-person meeting with the vendor.',
-      expanded: false,
-    },
+    //   question: 'How do I ensure a secure transaction?',
+    //   answer:
+    //     'Use our online escrow service or schedule an in-person meeting with the vendor.',
+    //   expanded: false,
+    // },
 
-    {
-      id: 11,
+    // {
+    //   id: 11,
 
-      question: 'How do I contact support?',
-      answer:
-        'Email us at Blackpoint@blackpoint.market.',
-      expanded: false,
-    },
+    //   question: 'How do I contact support?',
+    //   answer:
+    //     'Email us at Blackpoint@blackpoint.market.',
+    //   expanded: false,
+    // },
     {
       id: 12,
 
@@ -211,44 +211,44 @@ export const faqs: { id: number; question: string; answer: string; expanded: boo
         'Our support team is available 24h/7.',
       expanded: false,
     },
-    {
-      id: 13,
+    // {
+    //   id: 13,
 
-      question: 'Is Blackpoint available worldwide?',
-      answer:
-        'Yes, Blackpoint is accessible globally',
-      expanded: false,
-    },
-    {
-      id: 14,
+    //   question: 'Is Blackpoint available worldwide?',
+    //   answer:
+    //     'Yes, Blackpoint is accessible globally',
+    //   expanded: false,
+    // },
+    // {
+    //   id: 14,
 
-      question: 'Why choose Blackpoint over other marketplaces?',
-      answer:
-        'Decentralized, Flexible, Secure, User-Friendly ',
-      expanded: false,
-    },
-    {
-      id: 15,
+    //   question: 'Why choose Blackpoint over other marketplaces?',
+    //   answer:
+    //     'Decentralized, Flexible, Secure, User-Friendly ',
+    //   expanded: false,
+    // },
+    // {
+    //   id: 15,
 
-      question: 'Do I need a middleman to trade on Blackpoint?',
-      answer:
-        'No, Blackpoint is a decentralized platform. Transactions occur directly between buyers and sellers, eliminating the need for intermediaries',
-      expanded: false,
-    },
-    {
-      id: 16,
+    //   question: 'Do I need a middleman to trade on Blackpoint?',
+    //   answer:
+    //     'No, Blackpoint is a decentralized platform. Transactions occur directly between buyers and sellers, eliminating the need for intermediaries',
+    //   expanded: false,
+    // },
+    // {
+    //   id: 16,
 
-      question: 'What can I trade on Blackpoint?',
-      answer:
-        'Fiat currencies (e.g., USD, EUR, GBP), Cryptocurrencies (e.g., Bitcoin, Ethereum), Digital assets, Virtual goods, And more! ',
-      expanded: false,
-    },
-    {
-      id: 17,
+    //   question: 'What can I trade on Blackpoint?',
+    //   answer:
+    //     'Fiat currencies (e.g., USD, EUR, GBP), Cryptocurrencies (e.g., Bitcoin, Ethereum), Digital assets, Virtual goods, And more! ',
+    //   expanded: false,
+    // },
+    // {
+    //   id: 17,
 
-      question: 'Who can use Blackpoint?',
-      answer:
-        'Blackpoint is open to anyone looking to buy or sell fiat currencies, cryptocurrencies, digital assets, or virtual goods in a secure and decentralized environment.',
-      expanded: false,
-    },
+    //   question: 'Who can use Blackpoint?',
+    //   answer:
+    //     'Blackpoint is open to anyone looking to buy or sell fiat currencies, cryptocurrencies, digital assets, or virtual goods in a secure and decentralized environment.',
+    //   expanded: false,
+    // },
   ];

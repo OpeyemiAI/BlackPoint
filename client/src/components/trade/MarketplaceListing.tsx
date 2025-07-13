@@ -7,9 +7,14 @@ interface MarketplaceListingProps {
 }
 
 const MarketplaceListing: React.FC<MarketplaceListingProps> = ({ trades }) => {
+  // Sort trades by createdAt descending (newest first)
+  const sortedTrades = [...trades].sort(
+    (a, b) => new Date(b.posted_at).getTime() - new Date(a.posted_at).getTime()
+  );
+
   return (
     <>
-      {trades.map((trade) => (
+      {sortedTrades.map((trade) => (
         <TradeListItem trade={trade} key={trade._id} />
       ))}
     </>
@@ -17,3 +22,4 @@ const MarketplaceListing: React.FC<MarketplaceListingProps> = ({ trades }) => {
 };
 
 export default MarketplaceListing;
+

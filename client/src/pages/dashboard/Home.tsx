@@ -16,12 +16,15 @@ export default function Home() {
   const [trades, setTrades] = useState<Trade[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = 10; // ✅ number of trades per page
 
   const fetchTrades = useCallback(async () => {
     setLoading(true);
     try {
       const searchParams = new URLSearchParams(location.search);
-      const fetchedTrades = await getTrades(searchParams.toString());
+      const fetchedTrades = await getTrades(`${searchParams.toString()}&sortBy=createdAt&sortOrder=desc`);
       setTrades(fetchedTrades.trades);
     } catch (err) {
       console.error('Error fetching trades:', err);
@@ -37,16 +40,25 @@ export default function Home() {
   const resetSearch = () => {
     location.search = '';
     setSearchTerm('');
+    setCurrentPage(1);
     fetchTrades();
   };
 
   const filteredTrades = trades.filter(
     (trade) =>
       trade.currencysell.toLowerCase().includes(searchTerm.toLowerCase()) ||
-     trade.currencysell.toLowerCase().includes(searchTerm.toLowerCase())
-     ||
+      trade.currencybuy.toLowerCase().includes(searchTerm.toLowerCase()) ||
       trade.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const sortedTrades = [...filteredTrades].sort(
+    (a, b) => new Date(b.posted_at).getTime() - new Date(a.posted_at).getTime()
+  );
+
+  // ✅ pagination logic
+  const totalPages = Math.ceil(sortedTrades.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedTrades = sortedTrades.slice(startIndex, startIndex + itemsPerPage);
 
   const isDefaultEmpty = trades.length === 0 && location.search === '';
 
@@ -88,12 +100,35 @@ export default function Home() {
               Refresh
             </Button>
           </div>
-        ) : filteredTrades.length > 0 ? (
-          <div className="space-y-6">
-            {trades.map((trade) => (
-              <TradeListItem trade={trade} key={trade._id} />
-            ))}
-          </div>
+        ) : sortedTrades.length > 0 ? (
+          <>
+            <div className="space-y-6">
+              {paginatedTrades.map((trade) => (
+                <TradeListItem trade={trade} key={trade._id} />
+              ))}
+            </div>
+
+            {/* ✅ Pagination controls */}
+            <div className="mt-8 flex justify-center gap-4">
+              <Button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                disabled={currentPage === 1}
+                className="px-4 py-2"
+              >
+                Previous
+              </Button>
+              <span className="self-center">
+                Page {currentPage} of {totalPages}
+              </span>
+              <Button
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2"
+              >
+                Next
+              </Button>
+            </div>
+          </>
         ) : (
           <div className="py-12 text-center">
             <p className="mb-4 text-xl font-medium">No post match the search criteria</p>
@@ -110,3 +145,4 @@ export default function Home() {
     </div>
   );
 }
+

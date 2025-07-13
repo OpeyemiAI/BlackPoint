@@ -70,7 +70,7 @@ export default function Marketplace() {
   const currentPosts = filteredTrades.slice(indexOfFirstPost, indexOfLastPost);
   const totalPages = Math.ceil(filteredTrades.length / postsPerPage);
 
-  const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
+  // const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
   const nextPage = () => currentPage < totalPages && setCurrentPage(currentPage + 1);
   const prevPage = () => currentPage > 1 && setCurrentPage(currentPage - 1);
 
@@ -164,42 +164,32 @@ export default function Marketplace() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="flex justify-center items-center mt-8 space-x-2"
-            >
-              <Button
-                onClick={prevPage}
-                disabled={currentPage === 1}
-                className="px-3 py-1 disabled:opacity-50"
-              >
-                Prev
-              </Button>
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.2 }}
+  className="flex justify-center items-center mt-8 space-x-4"
+>
+  <Button
+    onClick={prevPage}
+    disabled={currentPage === 1}
+    className="px-4 py-2 disabled:opacity-50"
+  >
+    Prev
+  </Button>
 
-              {Array.from({ length: totalPages }, (_, i) => (
-                <motion.button
-                  key={i + 1}
-                  onClick={() => paginate(i + 1)}
-                  whileTap={{ scale: 0.9 }}
-                  className={`px-3 py-1 rounded transition ${
-                    currentPage === i + 1
-                      ? 'bg-primary text-white'
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  {i + 1}
-                </motion.button>
-              ))}
+  <span className="text-gray-600 text-sm">
+    Page {currentPage} of {totalPages}
+  </span>
 
-              <Button
-                onClick={nextPage}
-                disabled={currentPage === totalPages}
-                className="px-3 py-1 disabled:opacity-50"
-              >
-                Next
-              </Button>
-            </motion.div>
+  <Button
+    onClick={nextPage}
+    disabled={currentPage === totalPages}
+    className="px-4 py-2 disabled:opacity-50"
+  >
+    Next
+  </Button>
+</motion.div>
+
           </>
         ) : (
           <motion.div

@@ -117,9 +117,9 @@ export default function Home() {
               >
                 Previous
               </Button>
-              <span className="self-center">
+              {/* <span className="self-center">
                 Page {currentPage} of {totalPages}
-              </span>
+              </span> */}
               <Button
                 onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}

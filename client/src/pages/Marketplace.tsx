@@ -177,9 +177,9 @@ export default function Marketplace() {
     Prev
   </Button>
 
-  <span className="text-gray-600 text-sm">
+  {/* <span className="text-gray-600 text-sm">
     Page {currentPage} of {totalPages}
-  </span>
+  </span> */}
 
   <Button
     onClick={nextPage}

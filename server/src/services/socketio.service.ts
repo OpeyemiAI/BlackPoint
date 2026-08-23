@@ -15,12 +15,15 @@ export default class SocketIOService {
   constructor(server: any) {
     this.io = new Server(server, {
       cors: {
-        origin: [
-          config.frontendUrl,
-          'http://localhost:5173',
-          'https://blackpoint.market',
-          'http://www.blackpoint.market',
-        ],
+        origin:
+          config.nodeEnv === 'production'
+            ? [
+                config.frontendUrl,
+                'http://localhost:5173',
+                'https://blackpoint.market',
+                'http://www.blackpoint.market',
+              ]
+            : true,
         methods: ['GET', 'POST'],
         credentials: true,
       },

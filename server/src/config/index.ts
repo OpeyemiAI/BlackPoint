@@ -6,8 +6,10 @@ dotenv.config();
 const envSchema = Joi.object({
   PORT: Joi.number().required(),
   MONGODB_URI: Joi.string().uri().required(),
-  JWT_SECRET: Joi.string().required(),
-  REFRESH_TOKEN_SECRET: Joi.string().required(),
+  // Replit provides SESSION_SECRET by default; use it for local setup unless
+  // the deployment supplies dedicated token secrets.
+  JWT_SECRET: Joi.string().default(process.env.SESSION_SECRET),
+  REFRESH_TOKEN_SECRET: Joi.string().default(process.env.SESSION_SECRET),
   FRONTEND_URL: Joi.string().uri().required(),
   PLAN_ID: Joi.string().required(),
 

@@ -5,3 +5,45 @@ channel = "stable-25_05"
 
 [agent]
 expertMode = true
+
+[userenv]
+
+[userenv.shared]
+PLAN_ID = "PLAN_ID=\"1\""
+MAIL_FROM = "MAIL_FROM=\"Blackpoint<blackpoint@blackpoint.market>\""
+MAIL_HOST = "MAIL_HOST=smtp.gmail.com"
+GOOGLE_CALLBACK_URL = "GOOGLE_CALLBACK_URL=https://blackpoint.market/api/auth/google/redirect"
+PASSWORD_COOKIE_NAME = "PASSWORD_COOKIE_NAME=secret_password_cookie"
+ACCESS_COOKIE_NAME = "ACCESS_COOKIE_NAME=secret_access_cookie"
+NOWPAYMENT_BASE_URL = "NOWPAYMENT_BASE_URL=\"https://api.nowpayments.io\""
+NOWPAYMENT_IPN_CALLBACK_URL = "NOWPAYMENT_IPN_CALLBACK_URL=\"https://blackpoint.market/api/subscriptions/webhook\""
+NODE_ENV = "development"
+PORT = "4200"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "sh -c 'cd server && npm run dev & cd client && npm run dev -- --host 0.0.0.0 --port 5000'"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80

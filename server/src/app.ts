@@ -27,18 +27,21 @@ export class Application {
   private initializeMiddlewares(): void {
     const allowedOrigins = [
       config.frontendUrl,
-      'http:localhost:5173',
-      'http:92.112.180.64',
-      'https://blackpoint.vercel.app/',
+      'http://localhost:5173',
+      'http://92.112.180.64',
+      'https://blackpoint.vercel.app',
       'https://blackpoint.market',
       'http://www.blackpoint.market',
     ];
     const corsOptions = {
       origin: function (origin: any, callback: any) {
-        if (allowedOrigins.indexOf(origin) !== -1) {
+        if (
+          !origin ||
+          config.nodeEnv !== 'production' ||
+          allowedOrigins.indexOf(origin) !== -1
+        ) {
           callback(null, true);
         } else {
-          // !This crashes the server, must fix.
           callback(new Error('Not allowed by CORS'));
         }
       },
@@ -46,14 +49,7 @@ export class Application {
       optionsSuccessStatus: 200,
     };
     this.app.use(cookieParser());
-    this.app.use(
-      //! Only for testing
-      cors({
-        origin: [config.frontendUrl],
-        credentials: true,
-        optionsSuccessStatus: 200,
-      })
-    );
+    this.app.use(cors(corsOptions));
     this.app.use(morgan('dev'));
     this.app.use(express.json());
     this.app.use(passport.initialize());

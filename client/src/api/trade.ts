@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from './axiosApi';
-export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
+const apiUrl = import.meta.env.VITE_API_URL || '';
+export const baseUrl = `${apiUrl}/api`;
 
 interface TradeData {
   title: string;

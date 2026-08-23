@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-export const baseUrl = `${import.meta.env.VITE_API_URL}/api`;
+const apiUrl = import.meta.env.VITE_API_URL || '';
+export const baseUrl = `${apiUrl}/api`;
 
 export const api = axios.create({
   baseURL: baseUrl,

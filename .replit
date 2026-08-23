@@ -20,6 +20,7 @@ NOWPAYMENT_IPN_CALLBACK_URL = "NOW\"https://blackpoint.market/api/subscriptions/
 NODE_ENV = "development"
 PORT = "4200"
 FRONTEND_URL = "http://localhost:5000"
+CLOUDINARY_CLOUD_NAME = "dzkys6ypo"
 
 [workflows]
 runButton = "Project"
@@ -44,6 +45,10 @@ waitForPort = 5000
 
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[ports]]
+localPort = 4200
+externalPort = 4200
 
 [[ports]]
 localPort = 5000

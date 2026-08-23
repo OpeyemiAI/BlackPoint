@@ -19,6 +19,7 @@ NOWPAYMENT_BASE_URL = "\"https://api.nowpayments.io\""
 NOWPAYMENT_IPN_CALLBACK_URL = "NOW\"https://blackpoint.market/api/subscriptions/webhook\""
 NODE_ENV = "development"
 PORT = "4200"
+FRONTEND_URL = "http://localhost:5000"
 
 [workflows]
 runButton = "Project"

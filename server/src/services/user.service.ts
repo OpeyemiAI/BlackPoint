@@ -72,9 +72,25 @@ export default class UserService {
 
   async getAnalytics() {
     try {
-      // Fetch total counts, filtering documents by the timeframe
+      const now = new Date();
+      const thirtyDaysAgo = new Date(now);
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+      const previousThirtyDaysStart = new Date(thirtyDaysAgo);
+      previousThirtyDaysStart.setDate(previousThirtyDaysStart.getDate() - 30);
+
+      const weekStart = new Date(now);
+      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+      weekStart.setHours(0, 0, 0, 0);
+
+      const previousWeekStart = new Date(weekStart);
+      previousWeekStart.setDate(previousWeekStart.getDate() - 7);
+
+      const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+      const activeTradeFilter = { status: { $in: ['published', 'completed'] } };
+
       const UsersCount = await UserModel.countDocuments({
-        // createdAt: { $gte: start, $lte: endDate },
+        status: { $ne: 'blocked' },
       });
       const Payments = await PaymentModel.find({
         // createdAt: { $gte: start, $lte: endDate },
@@ -86,14 +102,144 @@ export default class UserService {
         // createdAt: { $gte: start, $lte: endDate },
       });
 
-      // Calculate total revenue within the timeframe
       const totalRevenue = Payments.reduce((sum, payment) => sum + payment.amount, 0);
-
-      // Retrieve trade data for the chart within the timeframe
       const Trades = await TradeModel.find({});
-
-      // Retrieve 5 most recent activites
       const Activities = await this.getRecentActivities(5);
+
+      const [
+        newTraders,
+        previousNewTraders,
+        totalActiveTraders,
+        totalCompletedTrades,
+        liveTradeCounter,
+        activeTradeCount,
+        activeTraderIds,
+        topTraders,
+        topTradersThisWeek,
+        topActivePairs,
+        monthlyTradeVolume,
+        userGrowth,
+        recentTrades,
+        weekTradeCount,
+        previousWeekTradeCount,
+      ] = await Promise.all([
+        UserModel.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
+        UserModel.countDocuments({
+          createdAt: { $gte: previousThirtyDaysStart, $lt: thirtyDaysAgo },
+        }),
+        UserModel.countDocuments({ status: 'active' }),
+        TradeModel.countDocuments({ status: 'completed' }),
+        TradeModel.countDocuments({ status: 'published' }),
+        TradeModel.countDocuments(activeTradeFilter),
+        TradeModel.aggregate([
+          { $match: { ...activeTradeFilter, postedBy: { $exists: true, $ne: null } } },
+          { $group: { _id: '$postedBy' } },
+        ]),
+        TradeModel.aggregate([
+          { $match: activeTradeFilter },
+          { $group: { _id: '$postedBy', tradeCount: { $sum: 1 } } },
+          { $sort: { tradeCount: -1 } },
+          { $limit: 5 },
+        ]),
+        TradeModel.aggregate([
+          {
+            $match: {
+              ...activeTradeFilter,
+              posted_at: { $gte: weekStart },
+            },
+          },
+          { $group: { _id: '$postedBy', tradeCount: { $sum: 1 } } },
+          { $sort: { tradeCount: -1 } },
+          { $limit: 5 },
+        ]),
+        TradeModel.aggregate([
+          { $match: activeTradeFilter },
+          {
+            $project: {
+              pair: {
+                $concat: [
+                  { $ifNull: ['$currencysell', 'Unknown'] },
+                  ' / ',
+                  { $ifNull: ['$currencybuy', 'Unknown'] },
+                ],
+              },
+            },
+          },
+          { $group: { _id: '$pair', tradeCount: { $sum: 1 } } },
+          { $sort: { tradeCount: -1 } },
+          { $limit: 5 },
+        ]),
+        TradeModel.aggregate([
+          {
+            $match: {
+              ...activeTradeFilter,
+              posted_at: { $gte: sixMonthsAgo },
+            },
+          },
+          {
+            $group: {
+              _id: { $dateToString: { format: '%Y-%m', date: '$posted_at' } },
+              tradeCount: { $sum: 1 },
+            },
+          },
+          { $sort: { _id: 1 } },
+        ]),
+        UserModel.aggregate([
+          { $match: { createdAt: { $gte: sixMonthsAgo } } },
+          {
+            $group: {
+              _id: { $dateToString: { format: '%Y-%m', date: '$createdAt' } },
+              userCount: { $sum: 1 },
+            },
+          },
+          { $sort: { _id: 1 } },
+        ]),
+        TradeModel.find(activeTradeFilter)
+          .sort({ posted_at: -1 })
+          .limit(8)
+          .populate('postedBy', 'firstName lastName profilePicture rating'),
+        TradeModel.countDocuments({
+          ...activeTradeFilter,
+          posted_at: { $gte: weekStart },
+        }),
+        TradeModel.countDocuments({
+          ...activeTradeFilter,
+          posted_at: { $gte: previousWeekStart, $lt: weekStart },
+        }),
+      ]);
+
+      const leaderboardUserIds = [
+        ...topTraders.map((entry) => entry._id),
+        ...topTradersThisWeek.map((entry) => entry._id),
+      ].filter(Boolean);
+      const leaderboardUsers = await UserModel.find({
+        _id: { $in: leaderboardUserIds },
+      }).select('firstName lastName profilePicture rating');
+      const leaderboardById = new Map(
+        leaderboardUsers.map((user) => [String(user._id), user])
+      );
+
+      const formatLeaderboard = (entries: any[]) =>
+        entries.map((entry) => ({
+          trader: leaderboardById.get(String(entry._id)) || null,
+          tradeCount: entry.tradeCount,
+        }));
+
+      const percentChange = (current: number, previous: number) => {
+        if (previous === 0) return current > 0 ? 100 : 0;
+        return Math.round(((current - previous) / previous) * 100);
+      };
+
+      const monthLabels = Array.from({ length: 6 }, (_, index) => {
+        const month = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
+        return month.toISOString().slice(0, 7);
+      });
+      const monthlyTradesByMonth = new Map(
+        monthlyTradeVolume.map((entry) => [entry._id, entry.tradeCount])
+      );
+      const usersByMonth = new Map(
+        userGrowth.map((entry) => [entry._id, entry.userCount])
+      );
 
       return {
         UsersCount,
@@ -103,6 +249,45 @@ export default class UserService {
         Trades,
         Activities,
         Payments,
+        metrics: {
+          newTraders,
+          totalActiveTraders,
+          totalCompletedTrades,
+          liveTradeCounter,
+          averageTradesPerTrader: activeTraderIds.length
+            ? Number((activeTradeCount / activeTraderIds.length).toFixed(1))
+            : 0,
+          topTraders: formatLeaderboard(topTraders),
+          topTradersThisWeek: formatLeaderboard(topTradersThisWeek),
+          topActivePairs: topActivePairs.map((entry) => ({
+            pair: entry._id,
+            tradeCount: entry.tradeCount,
+          })),
+          monthlyTradeVolume: {
+            labels: monthLabels,
+            values: monthLabels.map((month) => monthlyTradesByMonth.get(month) || 0),
+          },
+          userGrowth: {
+            labels: monthLabels,
+            values: monthLabels.map((month) => usersByMonth.get(month) || 0),
+          },
+          platformImprovements: [
+            {
+              label: 'New traders',
+              value: percentChange(newTraders, previousNewTraders),
+            },
+            {
+              label: 'Weekly trade activity',
+              value: percentChange(weekTradeCount, previousWeekTradeCount),
+            },
+            {
+              label: 'Active traders',
+              value: totalActiveTraders,
+              absolute: true,
+            },
+          ],
+          recentTrades,
+        },
       };
     } catch (error) {
       throw new HttpError('Error fetching analytics', 400);

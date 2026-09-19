@@ -15,6 +15,9 @@ import { deleteTrade } from '@/api/trade';
 import { getAnalytics } from '@/api/user';
 import Button from '@/components/ui/Button';
 import { LogoutModal } from '@/components/main/profile/LogoutModal';
+import PlatformAnalytics, {
+  PlatformMetrics,
+} from '@/components/admin/PlatformAnalytics';
 
 const Card = ({
   icon,
@@ -67,6 +70,7 @@ const Home = () => {
     Trades: [],
     Activities: [],
     Payments: [],
+    metrics: null as PlatformMetrics | null,
   });
 
   useEffect(() => {
@@ -127,7 +131,6 @@ const Home = () => {
       try {
         const fetchedAnalytics = await getAnalytics();
         setData(fetchedAnalytics);
-        // console.log(fetchedAnalytics);
       } catch (err) {
         setError(`Failed to load reports ${err}`);
       } finally {
@@ -136,6 +139,9 @@ const Home = () => {
     };
 
     fetchAnalytics();
+    const refreshInterval = window.setInterval(fetchAnalytics, 30_000);
+
+    return () => window.clearInterval(refreshInterval);
   }, []);
 
   const DeleteTrade = async (id: string) => {
@@ -311,6 +317,7 @@ const Home = () => {
               />
             </div>
           </div>
+          <PlatformAnalytics metrics={data.metrics} />
         </div>
         <div className="w-full md:w-1/4">
           <RecentActivities activities={data.Activities} />
